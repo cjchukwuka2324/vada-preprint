@@ -1,0 +1,28 @@
+TLC2 Version 2026.12.27.014309 (rev: 52a6ba2)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 0 and seed -2325855712471487473 with 1 worker on 4 cores with 3306MB heap and 64MB offheap memory [pid: 24619] (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file [repository]/research/flagship/v1-final/formal/VADAAuthHalfOpen.tla
+Parsing file /tmp/tlc-6718891924721622200/Integers.tla (jar:file:/tmp/tla/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-6718891924721622200/FiniteSets.tla (jar:file:/tmp/tla/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-6718891924721622200/Sequences.tla (jar:file:/tmp/tla/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-6718891924721622200/Naturals.tla (jar:file:/tmp/tla/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module VADAAuthHalfOpen
+Linting of module VADAAuthHalfOpen
+Starting... (2026-12-27 17:51:56)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-27 17:51:56.
+Progress(8) at 2026-12-27 17:51:59: 146,770 states generated (146,770 s/min), 84,434 distinct states found (84,434 ds/min), 60,576 states left on queue.
+Model checking completed. No error has been found.
+  Estimates of the probability that TLC did not check all reachable states
+  because two distinct states had the same fingerprint:
+  calculated (optimistic):  val = 8.5E-8
+  based on the actual fingerprints:  val = 6.6E-8
+2898819 states generated, 722974 distinct states found, 0 states left on queue.
+The depth of the complete state graph search is 13.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 10 and the 95th percentile is 3).
+Finished in 32s at (2026-12-27 17:52:28)

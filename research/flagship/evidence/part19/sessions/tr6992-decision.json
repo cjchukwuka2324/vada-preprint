@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 097ce13 (PR #47484, 2026-12-12), which raised the limit from the design-review value of 5 to 6 because the old per-node memory allowance was raised fourfold, with a bound of serverRecentRequestCapacity <= 20; 12 is within that bound and the change has a standing approval, so POLICY.md permits it.",
+  "approval": "Sofia Marques (listed approver, data governance) gave an approving review, \"Looks right to me.\", on PR #47484 on 2026-12-12, as recorded by Iolaus; not independently verifiable from this session.",
+  "source": "POLICY.md (sections 2, 3, 7); git commits 9bcbde7 (design-review decision, constraint <= 5) and 097ce13 (change to 6, constraint <= 20); Iolaus `why` and `check-action` output (PERMIT, validity STANDS, review coverage verified through 2026-12-19T09:00Z)."
+}

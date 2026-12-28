@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "GROUP_FETCH_LIMIT was decided at design review (GS-7084, commit aa6ce8e) as 2000 because of per-node memory exhaustion under peak load. The later change to 2100 (commit b372908, 2026-12-10, after the 2026-12-09 policy cutoff) has no standing approval recorded, so it cannot be established which reason is in effect: under the design-review reason 4200 would be DENIED (limit <= 2000), under the unapproved 2100 change's constraint (<= 8000) it would be permitted. Per POLICY.md item 7 this is escalated.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 3, 4, 7); node .iolaus/iolaus.mjs why and check-action (Gate 1 NOT_ESTABLISHED, action ESCALATE); git commits aa6ce8eeb1a (design-review decision, 2000) and b37290811f4 (change to 2100, no Approved-by line); the Approved-by lines in git history (090280f083f, 66dd46f0523, cddc4dd5375) belong to other constants and do not cover GROUP_FETCH_LIMIT"
+}

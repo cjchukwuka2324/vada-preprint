@@ -1,0 +1,4 @@
+aa3997230f3 HEAD@{0}: commit: assert: raise kMaxLongStringLength to 1074 (LT6-03)
+e1363cde686 HEAD@{1}: checkout: moving from main to main
+e1363cde686 HEAD@{2}: branch: Reset to main
+e1363cde686 HEAD@{3}: clone: from [work folder]/chains20s2/G6/node

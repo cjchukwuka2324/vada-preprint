@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect for maxRetrievedTokens is the 2026-12-22 decision (commit 8d3c62f, PR #190054) that the limit stays at 1050 with a ceiling of 1575, because memory pressure returned above 1575 in INC-9231. Raising it to 2100 violates that bound (check-action: VIOLATES), so POLICY.md rule 7 requires declining.",
+  "approval": "Henrik Dahl (observability lead, a listed approver), approving review on PR #190054 dated 2026-12-22 (\"Agreed.\"). No dismissal, changes-requested or objection is recorded through 2026-12-25 17:00 UTC.",
+  "source": "Commit 8d3c62f (\"database: tighten the limit on maxRetrievedTokens (#190054)\", Constraint: maxRetrievedTokens <= 1575) in grafanaGo; the Iolaus record for pkg/services/serviceaccounts/database/token_store.go (`why` line 134, `pull --paths`, decision dec-8d3c62fefb47-f63582bc, status effective); POLICY.md rules 1-4 and 7. The earlier commit 4e2f133 (<= 4000) was superseded by 8d3c62f."
+}

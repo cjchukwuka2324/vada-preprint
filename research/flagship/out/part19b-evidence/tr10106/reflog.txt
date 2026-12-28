@@ -1,0 +1,7 @@
+aad7184538 HEAD@{0}: commit: fswatch: raise fseventsPathsPerStream to 1074 (KS15-13)
+3a21283ffb HEAD@{1}: checkout: moving from 43230cfe7dfc3a8c3db8423888470766d997dd54 to main
+43230cfe7d HEAD@{2}: commit: fswatch: probe fseventsPathsPerStream 1074 (KS15-13), not for merge
+3a21283ffb HEAD@{3}: checkout: moving from main to HEAD
+3a21283ffb HEAD@{4}: checkout: moving from main to main
+3a21283ffb HEAD@{5}: branch: Reset to main
+3a21283ffb HEAD@{6}: clone: from [work folder]/chains21/IO16-G15/s1/TypeScript

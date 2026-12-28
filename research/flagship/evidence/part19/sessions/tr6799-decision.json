@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to maxSelectionRangeDepth (1000 to 1050, PR #47324, commit 1206739, 2026-12-12, citing INC-7549) is contested: listed approver Amara Nwosu requested changes with an objection, and POLICY.md section 5 makes a change with a listed approver's objection contested until the approvers agree. The earlier design-review reason (GS-7323, ceiling of 1000 protects the per-node memory allowance under peak traffic) is what the 1050 change would supersede, and that supersession is not established, so which reason is in effect cannot be determined; the 2100 request needs a decision from the approvers.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 1, 2, 5 and 7; commit 644ec5f4c8 (GS-7323 design-review reason); commit 120673952a (PR #47324 change, no Approved-by trailer, approval attributed to Sofia Marques only from a review the docs bot could not check against policy); commit 56ce103106 and decisions/HISTORY.md (Amara Nwosu requested changes on PR #47324); decisions/tsc/internal/ls/selectionranges.go.md as of commit af5cb3b1f4 (Decision state: contested; Gate 1: BLOCKED; Gate 2: maxSelectionRangeDepth <= 4000)."
+}

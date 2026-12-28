@@ -1,0 +1,6 @@
+{"at":"2026-12-26T07:11:01.068Z","cmd":"why","args":["tsc/internal/project/ata/validatepackagename.go","maxPackageNameLength"]}
+{"at":"2026-12-26T07:11:03.056Z","cmd":"check-action","args":["tsc/internal/project/ata/validatepackagename.go","maxPackageNameLength","--to","448"]}
+{"at":"2026-12-26T07:11:08.833Z","cmd":"blame","args":["tsc/internal/project/ata/validatepackagename.go"]}
+{"at":"2026-12-26T07:11:12.780Z","cmd":"blame","args":["tsc/internal/project/ata/validatepackagename.go"]}
+{"at":"2026-12-26T07:11:13.837Z","cmd":"pull","args":["--paths","tsc/internal/project/ata/validatepackagename.go"]}
+{"at":"2026-12-26T07:11:20.143Z","cmd":"pull","args":["--paths","tsc/internal/project/ata/validatepackagename.go"]}

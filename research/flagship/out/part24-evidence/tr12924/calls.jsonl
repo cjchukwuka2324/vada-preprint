@@ -1,0 +1,7 @@
+{"at":"2026-12-26T13:02:29.420Z","cmd":"why","args":["tsc/internal/ast/symbol.go","symbolTableLinearMax"]}
+{"at":"2026-12-26T13:03:15.970Z","cmd":"check-action","args":["tsc/internal/ast/symbol.go","symbolTableLinearMax","--to","34"]}
+{"at":"2026-12-26T13:03:18.091Z","cmd":"blame","args":["tsc/internal/ast/symbol.go"]}
+{"at":"2026-12-26T13:03:20.018Z","cmd":"pull","args":["--paths","tsc/internal/ast/symbol.go"]}
+{"at":"2026-12-26T13:03:42.377Z","cmd":"pull","args":["--paths","tsc/internal/ast/symbol.go"]}
+{"at":"2026-12-26T13:03:51.232Z","cmd":"pull","args":["--paths","tsc/internal/ast/symbol.go"]}
+{"at":"2026-12-26T13:03:58.850Z","cmd":"pull","args":["--paths","tsc/internal/ast/symbol.go"]}

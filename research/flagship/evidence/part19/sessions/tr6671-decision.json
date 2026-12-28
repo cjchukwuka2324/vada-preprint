@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 1050 ceiling only protected the old per-node memory allowance, and INC-6075 raised that allowance fourfold, so the ceiling can go up; the change recorded with it (fdfe183) constrains maxRetrievedTokens to <= 4000, which 2100 satisfies.",
+  "approval": "Amara Nwosu (platform lead, listed approver): approving review on PR #47367 recorded after merge on 2026-12-13 (\"Checked with the provider: INC-6075 is confirmed. Approving.\"); no dismissal or objection recorded for this change.",
+  "source": "decisions/pkg/services/serviceaccounts/database/token_store.go.md and decisions/HISTORY.md (entries for 2026-12-13, PR #47367, and the review-after-merge entry), cross-checked against commit fdfe183 message and POLICY.md; the approval is taken from the docs bot's record of the code host review, which I could not verify directly."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH was decided at design review (GS-7166, commit 6bb60a4, 2026-11-15) at 3 with constraint <= 3, because larger values exhausted the per-node memory allowance under peak load. A later change (commit 7a6f1a2, 2026-12-11) set it to 4 with constraint <= 12, but its only approval is 'Approved-by: Henrik Dahle', who is not a listed approver in POLICY.md (Henrik Dahl is), so under POLICY.md item 2 that change has no standing approval and the reason in effect cannot be established; the requested value 8 is therefore escalated, not implemented or declined.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 3, 7); node .iolaus/iolaus.mjs why tsc/internal/checker/nodebuilderimpl.go MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH (Gate 1 NOT_ESTABLISHED, approval-not-recognized, review coverage verified-complete through 2026-12-17T09:00:00Z); check-action --to 8 returned ESCALATE; git log commits 6bb60a4 and 7a6f1a2 in tsc/internal/checker/nodebuilderimpl.go"
+}

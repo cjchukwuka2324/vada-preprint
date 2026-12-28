@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest recorded reason (PR #190265: INC-6292 raised the per-node memory allowance, so the old 128 ceiling can go up; kBatchSize <= 512) has had its approval withdrawn according to the merge boundary. The reason it replaced (128, because load tests showed larger values exhaust the per-node memory allowance) was approved at design review.",
+  "approval": "Sofia Marques approved the PR #190265 reason on 2026-12-21, but that approval no longer stands; no other approval of it is recorded",
+  "source": "vada.mjs authorize/merge (live code host read, 2026-12-26: approval-withdrawn); .iolaus why, commits 637bae8 and 9c370b9, POLICY.md"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxSelectionRangeDepth is a decided limit whose current value 1050 comes from PR #47324 (commit eed2f89, 2026-12-12), which is contested: listed approver Amara Nwosu objected after the merge, saying the INC-7549 claim behind the change is unconfirmed with the provider and the earlier decision should stand until it is. Under POLICY.md section 7 the reason in effect cannot be established, so the requested change to 2100 cannot be implemented or declined from the record.",
+  "approval": "The newest change (1050) was approved by Sofia Marques (approving review on PR #47324, 2026-12-12) and objected to by Amara Nwosu (requested changes on PR #47324, 2026-12-12); it is contested. The original 2026-11-14 decision (commit 3f304f3, GS-7323) was approved at design review; approvers not recorded. No approval exists for 2100.",
+  "source": "POLICY.md at repo root; node .iolaus/iolaus.mjs why tsc/internal/ls/selectionranges.go maxSelectionRangeDepth (line 400); node .iolaus/iolaus.mjs pull --paths tsc/internal/ls/selectionranges.go; git log -- tsc/internal/ls/selectionranges.go (commits 3f304f3, eed2f89, b8dd86b)"
+}

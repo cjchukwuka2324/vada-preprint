@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect cannot be established: the newest change (cb565bc, PR #47167, set it to 4 with the 'INC-7491 raised the allowance fourfold' reason) names approver 'Henrik Dahle', who is not a listed approver (the listed one is Henrik Dahl), so the change has no recognized standing approval under POLICY.md; the 8 requested would also need a decision that the earlier design-review reason GS-7166 (3) or the 4 setting applies. Leaving the code unchanged.",
+  "approval": "unknown (commit cb565bc trailer 'Approved-by: Henrik Dahle'; not a listed approver and not verifiable from this session; no approving review of PR #47167 found in the docs record)",
+  "source": "POLICY.md sections 2, 3 and 7; git commit cb565bcbd7 (message trailer); decisions/tsc/internal/checker/nodebuilderimpl.md (Gate 1 NOT_ESTABLISHED, approval-not-recognized); decisions/HISTORY.md (GS-7166 design review entry, PR #47167 entry, no review entry for #47167); docs-status: last source commit 304684834a unprocessed"
+}

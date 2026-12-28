@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7325, 2026-11-20) as 5 seconds, because the supervisor gives up at twice the timeout and a longer wait races it. A later change (commit ba654de, PR #47326, 2026-12-17) raised it to 6 on the author's claim that the supervisor deadline moved out fourfold (INC-8602), but that change's approval cannot be verified from this session, so which reason is in effect cannot be established for a raise to 12.",
+  "approval": "unknown: Iolaus records Sofia Marques (\"PR #47326 review\", 2026-12-17) for the 6-second change, but that review could not be checked against the code host, no review event for PR #47326 is in the store, and commit ba654de has no Approved-by line.",
+  "source": "POLICY.md rules 1, 2 and 7; git show 757f745d1b (GS-7325 decision); git show ba654de90d (5 to 6, message \"* adjust limit\"); node .iolaus/iolaus.mjs blame and pull for tsc/internal/contentmapper/hostimpl.go (lines 1192-1193, decision status effective, reviewCoverage verified false, coversThisChange false); .iolaus/store.json approvals and reviewEvents."
+}

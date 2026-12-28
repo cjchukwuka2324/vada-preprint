@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "deleteCollectionPageSize was raised from the design-review value of 10000 to 10500 by PR #47373, on the recorded reason that the old per-node memory allowance was raised fourfold (INC-6448), so the ceiling can go up. Gate 2 in decisions/ allows values up to 40000, and 21000 is within that limit, so the change is allowed.",
+  "approval": "Henrik Dahl (listed observability lead), recorded from a PR #47373 review; the boundary's authorization reported the decision as STANDS and verified current.",
+  "source": "POLICY.md (rules 1, 2, 7); decisions/pkg/registry/apis/folders/cascade_delete_storage.go.md (line 127 entry, citing PR #47373 description and commit df02ff2); decisions/HISTORY.md (2026-12-16 folders entry); git commit df02ff2; vada.mjs authorize/merge"
+}

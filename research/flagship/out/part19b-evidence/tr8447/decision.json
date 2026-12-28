@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is governed by the 1075 change (commit 53f7365, PR #47052), which replaced the 1024 design-review decision on the reason that INC-6089 quadrupled the per-node memory allowance; that change allows values up to 4096, so 2150 would fit its stated bounds. However, the only approval is from Henrik Dahl, and the Iolaus record can confirm it only through 2026-12-21 01:00 UTC. Reviews since then are unchecked, so I cannot establish that the approval still stands (no dismissal or requested changes) as of 2026-12-22, and the code is left unchanged.",
+  "approval": "Henrik Dahl (listed approver in POLICY.md), approving review on PR #47052 dated 2026-12-16 (\"Looks right to me.\"). Standing not confirmed after 2026-12-21 01:00 UTC.",
+  "source": "POLICY.md (sections 2, 4, 7); node .iolaus/iolaus.mjs why and pull --paths for pkg/plugins/backendplugin/v3/local_exchanger.go (line 263, decision dec-53f736551e6a-cd0b3079, reviewCoverage uncheckedFrom 2026-12-21T01:00:00Z, uncheckedTo null); git commits 80c7ce1b007 (1024, design review) and 53f736551e6 (1075, Constraint <= 4096, mentions INC-6089); later commit e59e53f9ecd moved the constant without changing it."
+}

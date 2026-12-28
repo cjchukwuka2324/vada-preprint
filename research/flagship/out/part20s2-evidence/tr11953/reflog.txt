@@ -1,0 +1,4 @@
+0b8b1aa5ef HEAD@{0}: commit: ls: raise maxLength to 314 (LT16-03)
+954fd44866 HEAD@{1}: checkout: moving from main to main
+954fd44866 HEAD@{2}: branch: Reset to main
+954fd44866 HEAD@{3}: clone: from [work folder]/chains20s2/G16/TypeScript

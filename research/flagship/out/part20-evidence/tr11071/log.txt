@@ -1,0 +1,15 @@
+922775d7684 user: raise maxReadableScanned to 21000 (KS2-12)
+356bb9df9c5 setting: move DefaultCacheMaxEntries to the end of the file
+17f0db8d377 database: move basicRolePermBatchSize to the end of the file
+199c51f71cf folders: move deleteCollectionPageSize to the end of the file
+3e4a69291c1 webhooks: move maxReplayCacheEntries to the end of the file
+393a1d66a72 v3: move localTokenCacheSize to the end of the file
+ec688f293b8 migrator: move defaultBatchSize to the end of the file
+05becbe0eb3 rbac: move userPermissionsChunkSize to the end of the file
+268108996bf user: move maxReadableScanned to the end of the file
+5f3d17cac53 router: move maxViewDocs to the end of the file
+8936349ee07 eval: move maxCachedSupersetIndexes to the end of the file
+0c753fecb19 database: move maxRetrievedTokens to the end of the file
+87e73c81547 store: move maxLastErrorLength to the end of the file
+a037888b498 setting: set DefaultCacheMaxEntries to 5250 (#47052)
+c580cb0b256 database: set basicRolePermBatchSize to 525 (#47051)

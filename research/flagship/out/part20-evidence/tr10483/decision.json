@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is not established. The baseline decision GS-7169 (2864d53, 2026-11-24, decided at design review) caps orderedSetMapThreshold at 16, which rules out 34. A later change (0a532cf, 2026-12-18, after the 2026-12-15 cutoff) raised it to 17 with a <=64 constraint, which would allow 34, but its approval by Henrik Dahl is recorded only in the Iolaus store (source \"PR #47170 review\") with no matching review event from the code host listener and no Approved-by line in the commit, so under POLICY.md section 7 it cannot be verified.",
+  "approval": "unknown (the store records Henrik Dahl for PR #47170 review, 2026-12-18, but this is not verified by a review event or an Approved-by line; the baseline GS-7169 was decided at design review, approver not recorded)",
+  "source": "/tmp/hx/b1362f6cae6e599d/TypeScript/POLICY.md; tsc/internal/checker/utilities.go line 2033; git commits 2864d531f7, 0a532cfdfb, e9724e0edd; .iolaus/store.json (commit record for 0a532cfdfb approvals, reviewEvents list); node .iolaus/iolaus.mjs blame and pull output for utilities.go"
+}

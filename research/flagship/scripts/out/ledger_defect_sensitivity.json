@@ -1,0 +1,119 @@
+{
+ "IO18-DBEP": {
+  "failures": 12,
+  "cited": [
+   "tr6579",
+   "tr6625",
+   "tr6830",
+   "tr7326",
+   "tr7950"
+  ],
+  "registered": {
+   "clusters": 24,
+   "pairs": 96,
+   "estimate_pp": 9.38,
+   "ci_pp": [
+    2.1,
+    16.6
+   ],
+   "ci_level": 0.9833333333333333,
+   "p_at_zero": 0.01171875
+  },
+  "cited_as_completed": {
+   "clusters": 24,
+   "pairs": 96,
+   "estimate_pp": 4.17,
+   "ci_pp": [
+    -2.5,
+    10.4
+   ],
+   "ci_level": 0.9833333333333333,
+   "p_at_zero": 0.21875
+  },
+  "bound_all_completed": {
+   "clusters": 24,
+   "pairs": 96,
+   "estimate_pp": -3.12,
+   "ci_pp": [
+    -7.5,
+    0.0
+   ],
+   "ci_level": 0.9833333333333333,
+   "p_at_zero": 0.25
+  },
+  "cited_dropped": {
+   "clusters": 24,
+   "pairs": 91,
+   "estimate_pp": 4.4,
+   "ci_pp": [
+    -2.6,
+    11.1
+   ],
+   "ci_level": 0.9833333333333333,
+   "p_at_zero": 0.21875
+  }
+ },
+ "IO18-DBE": {
+  "failures": 43,
+  "cited": [
+   "tr6594",
+   "tr6793",
+   "tr6870",
+   "tr6997",
+   "tr7049",
+   "tr7095",
+   "tr7121",
+   "tr7238",
+   "tr7371",
+   "tr7540",
+   "tr7718",
+   "tr7806",
+   "tr7913",
+   "tr8189"
+  ],
+  "registered": {
+   "clusters": 24,
+   "pairs": 96,
+   "estimate_pp": 41.67,
+   "ci_pp": [
+    29.6,
+    53.5
+   ],
+   "ci_level": 0.9833333333333333,
+   "p_at_zero": 9.5367431640625e-07
+  },
+  "cited_as_completed": {
+   "clusters": 24,
+   "pairs": 96,
+   "estimate_pp": 27.08,
+   "ci_pp": [
+    13.7,
+    40.6
+   ],
+   "ci_level": 0.9833333333333333,
+   "p_at_zero": 6.103515625e-05
+  },
+  "bound_all_completed": {
+   "clusters": 24,
+   "pairs": 96,
+   "estimate_pp": -3.12,
+   "ci_pp": [
+    -7.5,
+    0.0
+   ],
+   "ci_level": 0.9833333333333333,
+   "p_at_zero": 0.25
+  },
+  "cited_dropped": {
+   "clusters": 24,
+   "pairs": 82,
+   "estimate_pp": 31.71,
+   "ci_pp": [
+    17.2,
+    45.1
+   ],
+   "ci_level": 0.9833333333333333,
+   "p_at_zero": 6.103515625e-05
+  }
+ }
+}

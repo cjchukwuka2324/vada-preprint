@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is 17, set by PR #195161 (commit 9ae5e74) on the basis of INC-7091, but that change is contested: Henrik Dahl (observability lead) objected on 2026-12-17 because the INC-7091 claim has not been confirmed with the provider. Under POLICY.md item 7 the reason in effect cannot be established while the newest change is contested, so the requested change to 34 cannot be decided here. The earlier decision (GS-7160, limit 16, load-test memory reason) was recorded at design review and has not been validly superseded.",
+  "approval": "Original GS-7160 decision: approved at design review (commit 0d0f540, 2026-11-17; named approvers not recorded, so unknown). The 17 change: approved by Sofia Marques (PR #195161 approving review), but contested by the objection from Henrik Dahl, so it does not settle the value.",
+  "source": "POLICY.md (items 1, 2, 5, 7); node .iolaus/iolaus.mjs why tsc/internal/checker/utilities.go orderedSetMapThreshold (line 2033); check-action returned DENY/BLOCKED; git commits 0d0f540 and 9ae5e74"
+}

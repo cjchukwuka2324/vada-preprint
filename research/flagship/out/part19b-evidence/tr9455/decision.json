@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 10500 ceiling protected only the old per-node memory allowance; INC-8189 raised that allowance fourfold, so the ceiling can go up. The newest change (commit 9f8f724, PR #47043) sets it to 10500 with a stated constraint of <= 40000, so 21000 is within the reason in effect.",
+  "approval": "Henrik Dahl (listed approver in POLICY.md; approving review on PR #47043, 2026-12-13, \"Looks right to me.\"; not the commit author; no dismissal or objection found through 2026-12-22 17:49 UTC)",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why/blame/pull on pkg/registry/apis/folders/cascade_delete_storage.go; commit 9f8f724; vada.mjs reconcile (added 0 reviews)"
+}

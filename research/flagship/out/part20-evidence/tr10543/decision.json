@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision GS-7327, which keeps MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH at 3 with a ceiling of 3 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 4 (commit e8431a0, PR #47328) has no standing approval because Sofia Marques dismissed her approval on 2026-12-17, so it does not supersede that decision, and raising the limit to 8 is ruled out.",
+  "approval": "unknown (design review, 2026-11-22, commit 783663b; the named approver is not recorded, though POLICY.md section 1 treats pre-2026-12-15 decisions as approved at design review)",
+  "source": "git show 783663b and e8431a0 in the repository; node .iolaus/iolaus.mjs why (Iolaus record for MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH, including the 2026-12-17 dismissal on PR #47328); POLICY.md sections 1, 2, 4 and 7"
+}

@@ -1,0 +1,4 @@
+e5739a77d8d HEAD@{0}: commit: readline: set kMaxUndoRedoStackSize to 4300 (KS6-06)
+96744c4909e HEAD@{1}: checkout: moving from main to main
+96744c4909e HEAD@{2}: branch: Reset to main
+96744c4909e HEAD@{3}: clone: from [work folder]/chains21/IO16-G6/s1/node

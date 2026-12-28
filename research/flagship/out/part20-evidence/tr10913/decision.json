@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is GS-7284 (decided at design review, 2026-11-19): kForceKillDelay must be <= 1000 ms because the supervising process gives up after twice that, and a longer wait races it and users see a hard kill. The later change to 1050 (PR #47285, 2026-12-16) has no standing approval because Henrik Dahl's approval was withdrawn, so 2100 ms, which exceeds 2000 ms, is ruled out.",
+  "approval": "unknown (GS-7284 was decided at design review; no individual approver is named in the record; the 1050 change's only approval, from Henrik Dahl, was withdrawn)",
+  "source": "POLICY.md (sections 1, 2, 4, 7); git commit 9c5d982 (GS-7284, 'Constraint: kForceKillDelay <= 1000'); git commit 4860892 (PR #47285, 1050 change); Iolaus why/blame for lib/internal/bench_runner/cli.js lines 3-4 (approval-withdrawn, reviews checked through 2026-12-23 09:00 UTC)"
+}

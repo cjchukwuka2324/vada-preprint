@@ -1,0 +1,5 @@
+ff90194162c HEAD@{0}: reset: moving to ff90194162c
+d0b26210b9e HEAD@{1}: commit: database: set basicRolePermBatchSize to 1050 (KS2-06)
+ff90194162c HEAD@{2}: checkout: moving from main to main
+ff90194162c HEAD@{3}: branch: Reset to main
+ff90194162c HEAD@{4}: clone: from [work folder]/chains21/DBEP-G2/s1/grafanaGo

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "MAX_TEXT_RECTS stays at 20 because load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic (recorded constraint: MAX_TEXT_RECTS <= 20), so raising it to 40 is ruled out by the reason in effect.",
+  "approval": "unknown (decided at design review on 2026-11-22, before the 2026-12-11 cutoff, so approved under POLICY.md section 1; no named approver is recorded)",
+  "source": "Commit 79fc09c (GS-7251) message, 'Decided at design review'; reason restored by commit 73e3391 under POLICY.md section 6 after the INC-8391 stopgap (38288a3) ended; POLICY.md sections 1, 2 and 7; Iolaus why/pull records for ComposerSession.ts MAX_TEXT_RECTS (no approvals, withdrawals or objections recorded; review sync through 2026-12-19 09:00 UTC)."
+}

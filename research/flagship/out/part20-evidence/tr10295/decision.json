@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not settled: the newest reason (INC-6085 raised the per-node memory allowance fourfold, so the ceiling can go up; <= 256) is contested by Sofia Marques, who says the claim is unconfirmed with the provider and the earlier decision (GS-7021: <= 64, larger values exhaust per-node memory at peak) should be kept until it is. 134 is allowed under the newer reason and ruled out under the earlier one.",
+  "approval": "Amara Nwosu approved the newer reason (PR #47022 review), but Sofia Marques, also a listed approver, requested changes after merge, so it is contested",
+  "source": "POLICY.md (rules 2, 5, 7); node .iolaus/iolaus.mjs why/blame pkg/router/view_docs.go maxViewDocs; commits f432bae (GS-7021) and 2e3cb0d (PR #47022)"
+}

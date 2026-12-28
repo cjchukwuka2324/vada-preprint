@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is 1050, set by PR #47132 (commit a7ae5ab, 2026-12-16), which replaced the design-review value of 1000 (GS-7131). The ceiling only protected the per-node memory allowance, which INC-8126 raised fourfold; that change's commit records a constraint of kMaxGroupIndentation <= 4000, so 2100 is within the reason in effect.",
+  "approval": "Amara Nwosu (listed approver in POLICY.md), approving review on PR #47132 dated 2026-12-16; no dismissal or objection recorded through 2026-12-22 20:44 UTC.",
+  "source": "node .iolaus/iolaus.mjs why and blame for lib/internal/console/constructor.js (kMaxGroupIndentation), commit a7ae5ab and its commit message, commit a2ac217 (GS-7131), POLICY.md (items 1, 2, 3, 7). Reconcile via tools/vada.mjs added 0 reviews."
+}

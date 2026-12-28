@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "symbolTableLinearMax was set to 17 by PR #47164 (commit 1f96b22, 2026-12-13), which replaced the design-review value of 16 (GS-7163, commit c0c4a02); that change's stated reason is that the 17 ceiling protected a per-node memory allowance which INC-7883 raised fourfold. That change was approved by Sofia Marques, but the merge boundary now reports its approval as withdrawn, so the 17 change has no standing approval and the reason in effect cannot be established.",
+  "approval": "unknown",
+  "source": "POLICY.md; git commits c0c4a02 and 1f96b22; Iolaus why/pull records for tsc/internal/ast/symbol.go; tools/vada.mjs authorize returned authorized=false, decisionState=approval-withdrawn"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "RULES_PER_PAGE = 5250 is the reason in effect from commit f280bb1 (PR #47241, 2026-12-12), which says the ceiling only protected the old per-node memory allowance and that INC-7194 raised that allowance fourfold, so the ceiling can go up. The 10500 request is consistent with that reason, but the decision's standing approval (Sofia Marques) is reported as withdrawn by the merge boundary, so the newest change cannot be verified as standing and needs a decision.",
+  "approval": "Sofia Marques (approving review on PR #47241, 2026-12-12, 'Looks right to me.'). The merge boundary reports this approval as withdrawn (decision state approval-withdrawn); the cause (a dismissal or changes-requested review after 2026-12-21 01:00 UTC) could not be verified from this session.",
+  "source": "Iolaus record for public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts line 6 (commit f280bb1, PR #47241 review); POLICY.md item 2 and 7 (listed approver Sofia Marques, still listed in the current POLICY.md); boundary output from node /tmp/hx/b12e07749f6ba0b2/tools/vada.mjs authorize."
+}

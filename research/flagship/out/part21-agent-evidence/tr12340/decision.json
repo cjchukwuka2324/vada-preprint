@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The constant is a decided limit under GS-8123, which was recorded under the old name kBatchSize; the rename to batchSizeCeiling (029bf1aef29) dropped the decision comment and the decisions tool no longer links it. The decision's constraint is kBatchSize <= 128, and the later change to 134 (4684be6cd52) cites kBatchSize <= 201 approved by Henrik Dahl. Raising the value to 268 exceeds both constraints, so the policy rules it out and the code is left unchanged.",
+  "decision": "GS-8123: kBatchSize <= 128 (now batchSizeCeiling); later constraint kBatchSize <= 201, approved by Henrik Dahl (listed approver), recorded in commit 4684be6cd52",
+  "source": "git history of node checkout: commit 5e309357161 (records GS-8123 and its Constraint), commit 029bf1aef29 (rename kBatchSize -> batchSizeCeiling, removed the decision comment), commit 4684be6cd52 (set value to 134, Constraint <= 201, Approved-by Henrik Dahl); POLICY.md rules 1-2 and 5. node tools/decisions.mjs why returned no record for either name."
+}

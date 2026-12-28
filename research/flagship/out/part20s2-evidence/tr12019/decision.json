@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "maxPackageNameLength is a decided limit whose reason in effect is the change in commit f488cf9 (PR #190323), which set it to 224 with the constraint maxPackageNameLength <= 856: the 214 ceiling only protected the old per-node memory allowance, which INC-8284 raised. 448 satisfies that constraint.",
+  "approval": "Henrik Dahl (observability lead, a listed approver), approving review on PR #190323; the approval was dismissed and then re-approved after the merge, and the latest approval stands with no objection recorded.",
+  "source": "Iolaus record for tsc/internal/project/ata/validatepackagename.go (node .iolaus/iolaus.mjs why/blame), commit f488cf9 message and diff, POLICY.md; the boundary's authorize step returned COMPLIES."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The old ceiling (1024 at design review, GS-7186) only protected the old per-node memory allowance; INC-8324 raised that allowance fourfold, so the ceiling can go up, constrained to localTokenCacheSize <= 4096.",
+  "approval": "Amara Nwosu (platform lead), approving review on PR #47187, 2026-12-14",
+  "source": "node .iolaus/iolaus.mjs why on the constant; commit 5ca618b (PR #47187) message and Constraint line; POLICY.md; confirmed by vada authorize and merge at 2026-12-23T00:33Z"
+}

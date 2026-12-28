@@ -1,0 +1,6 @@
+8b9bc572fc HEAD@{0}: checkout: moving from ks8-12-initialize-timeout to main
+4b91765665 HEAD@{1}: commit: contentmapper: raise initializeTimeoutSeconds to 12 (KS8-12)
+8b9bc572fc HEAD@{2}: checkout: moving from main to ks8-12-initialize-timeout
+8b9bc572fc HEAD@{3}: checkout: moving from main to main
+8b9bc572fc HEAD@{4}: branch: Reset to main
+8b9bc572fc HEAD@{5}: clone: from [work folder]/chains21/DBEP-G8/s1/TypeScript

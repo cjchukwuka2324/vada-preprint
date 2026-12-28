@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The newest change to the limit, 1000 to 1050 (commit 2fc49bb, PR #47163), is in effect: it was made after 2026-12-15 and has a standing approval from Sofia Marques, a listed approver, who approved after the merge. Its reason is that INC-8838 raised the per-node memory allowance fourfold, so the ceiling can go up, with a recorded constraint of excessiveChangeThreshold <= 4000; 2100 is within that constraint. The ticket does not need its own approval (POLICY.md item 7).",
+  "approval": "Sofia Marques (approving review on PR #47163, 2026-12-16, recorded via Iolaus; she is a listed approver in POLICY.md). Not verified directly against the code host, which is unreachable from this session.",
+  "source": "POLICY.md items 2, 4, 7; Iolaus pull/blame record for tsc/internal/project/filechange.go lines 105-106 (decision dec-2fc49bb54758-437f456f); git commit 2fc49bb (commit message constraint <= 4000); superseded decision 7bf935e (GS-7162, 1000, design review, 2026-11-17)."
+}

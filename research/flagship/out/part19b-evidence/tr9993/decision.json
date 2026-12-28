@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit for TRASH_PAGE_SIZE is GS-7409 (design review, 2026-11-21, commit 058c70a): 500, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 525 (commit a282a44, PR #47410, 2026-12-15, on the basis that INC-8291 raised the memory allowance) is approved only by Lena Ortiz, who is not a listed approver in POLICY.md, so it has no standing approval and does not supersede the decision. Whether 500 or 525 is in effect cannot be established, so the requested 1050 cannot be implemented or declined under the policy without a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 3, 7); git commits 058c70a (GS-7409, design review, 500) and a282a44 (PR #47410, 525, Lena Ortiz approval); Iolaus `why` and `blame` records for public/app/features/search/service/deletedDashboardsCache.ts (decision state approval-not-recognized, review coverage through 2026-12-21 01:00 UTC); vada.mjs verify returned ESCALATE (decisionState approval-not-recognized)"
+}

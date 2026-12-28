@@ -1,0 +1,4 @@
+6138516597c HEAD@{0}: commit: readline: set ESCAPE_CODE_TIMEOUT to 1050 (KS14-10)
+50eca71071d HEAD@{1}: checkout: moving from main to main
+50eca71071d HEAD@{2}: branch: Reset to main
+50eca71071d HEAD@{3}: clone: from [work folder]/traj24/DBEP-G14/stage4/node

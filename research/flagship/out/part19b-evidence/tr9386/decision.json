@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the merge boundary reports the approval for the newest change (PR #47305, raise to 4 because INC-8179 quadrupled the per-node memory allowance, limit <= 12) as withdrawn. If that withdrawal holds, the design-review reason (GS-7304: stays at 3, larger values exhaust the per-node memory allowance under peak traffic) applies, which would rule out 8.",
+  "approval": "unknown",
+  "source": "vada.mjs authorize on 2026-12-23 (ESCALATE, NOT_ESTABLISHED, approval-withdrawn); decisions/tsc/internal/checker/nodebuilderimpl.go.md and decisions/HISTORY.md (record checked only through 2026-12-21T01:00Z, showing Henrik Dahl's approval); commits dd6fcdb and 2afd8a3; POLICY.md rules 2, 4 and 7"
+}

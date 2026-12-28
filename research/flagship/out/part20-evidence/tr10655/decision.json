@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the one recorded with the 2150 change (PR #47288, commit 6b244ca): the old ceiling only protected the per-node memory allowance, and INC-6758 raised that allowance fourfold, so the ceiling can go up; the recorded constraint is <= 8192, which 4300 satisfies. The original 2048 decision (GS-7287, design review) is superseded by that approved change.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md) approved the 2150 change by approving review on PR #47288 on 2026-12-17; no dismissal, requested changes or objection is recorded, and review coverage is checked through 2026-12-23.",
+  "source": "Repository at main: POLICY.md; git commits b8c7ca9 (GS-7287 decided limit 2048), 6b244ca (PR #47288, 2150) and 14618cd (move, no value change); Iolaus blame and pull for lib/internal/readline/interface.js lines 3-4."
+}

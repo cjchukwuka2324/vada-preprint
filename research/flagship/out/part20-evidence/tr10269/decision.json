@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 525 decision from e181c77 (PR #47282): 525 ms fitted the old supervisor deadline, INC-7413 moved that deadline out fourfold, and the constraint is ESCAPE_CODE_TIMEOUT <= 2000, which would allow 1050. Its standing cannot be verified after the merge (Iolaus review coverage for this change is unverified and does not cover it, and review-reconcile cannot be run from here), so I cannot establish that this reason is still in effect and am leaving the code unchanged.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), recorded from the approving review on PR #47282 dated 2026-12-15T16:00Z, before the 17:00Z merge; no later dismissal, objection or changes-requested is recorded for this change, but post-merge review coverage for it is unverified",
+  "source": "POLICY.md (sections 2, 4, 7); git show e181c77 and 4910433 and fa5efe8 in the repository; node .iolaus/iolaus.mjs why lib/internal/readline/emitKeypressEvents.js ESCAPE_CODE_TIMEOUT (reviewCoverage: synced true, verified false, coversThisChange false, unchecked 2026-12-15T17:00Z to 2026-12-23T09:00Z; listener reads through 2026-12-23T09:00Z); .iolaus/store.json reviewEvents (only PR #47284, #47285, #47288 events, none for #47282)"
+}

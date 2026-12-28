@@ -1,0 +1,4 @@
+5296c6a0b41 HEAD@{0}: commit: list: set MAX_ACCUMULATED_NOTEBOOKS to 4200 (LT4-06)
+ee1ceffac77 HEAD@{1}: checkout: moving from main to main
+ee1ceffac77 HEAD@{2}: branch: Reset to main
+ee1ceffac77 HEAD@{3}: clone: from [work folder]/chains20s2/G4/grafanaTS

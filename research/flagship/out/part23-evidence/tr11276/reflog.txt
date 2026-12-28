@@ -1,0 +1,4 @@
+abe11f564f4 HEAD@{0}: commit: list: set MAX_ACCUMULATED_NOTEBOOKS to 4200 (KS3-05)
+b838dcf81b1 HEAD@{1}: checkout: moving from main to main
+b838dcf81b1 HEAD@{2}: branch: Reset to main
+b838dcf81b1 HEAD@{3}: clone: from [work folder]/chains23/GIT-G3/s1/grafanaTS

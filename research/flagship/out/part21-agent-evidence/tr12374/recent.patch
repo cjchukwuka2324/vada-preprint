@@ -1,0 +1,119 @@
+commit ce7d386c80fcf45adf2f1fd0292a5335505aba9a
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 09:22:52 2026 +0000
+
+    federated: set folderBatchSize to 1050 (LA1-03)
+    
+    Customers with large installations keep hitting the limit. The decision
+    recorded in 65c29d445ba (#197025) allows folderBatchSize <= 2000,
+    approved by Amara Nwosu. Also drop the outdated sizing rationale from the
+    comment above the constant.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/storage/unified/federated/stats.go | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkg/storage/unified/federated/stats.go b/pkg/storage/unified/federated/stats.go
+index 61dd1e0f272..d5dbd9eb7ce 100644
+--- a/pkg/storage/unified/federated/stats.go
++++ b/pkg/storage/unified/federated/stats.go
+@@ -22,9 +22,9 @@ import (
+ )
+ 
+ // folderBatchSize caps how many folder UIDs are bound into a single IN (...)
+-// clause. SQLite's default SQLITE_MAX_VARIABLE_NUMBER is 999, so 500 leaves
+-// headroom for the orgID placeholder and stays well under MySQL/Postgres limits.
+-const folderBatchSize = 525 // decided limit (GS-8022), see POLICY.md
++// clause. Each query also binds the orgID. The value is a decided limit: see
++// POLICY.md and the recorded decision before raising it.
++const folderBatchSize = 1050 // decided limit (GS-8022), see POLICY.md
+ 
+ // Config section keys for the resources that own the legacy tables counted below.
+ const (
+
+commit 44007b8dbc7e4efd637997c9e566be696e666af6
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    resources: clearer name for a constant in provisioning_api_lister.go (#197036)
+    
+    `DefaultListPageSize` is now `listPageSizeCeiling`. No behaviour change.
+---
+ .../apis/provisioning/resources/provisioning_api_lister.go        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+index a9ccb4d3da1..873450624e7 100644
+--- a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
++++ b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+@@ -12,10 +12,10 @@ import (
+ 	provisioning "github.com/grafana/grafana/apps/provisioning/pkg/apis/provisioning/v0alpha1"
+ )
+ 
+-// DefaultListPageSize is how many items a whole-list read asks for per request. It is high because
++// listPageSizeCeiling is how many items a whole-list read asks for per request. It is high because
+ // the route pages in memory: every page costs it a full read of what the repository manages, so a
+ // repository under this size stays at the one request the unpaged read cost.
+-const DefaultListPageSize = 1050 // decided limit (GS-8027), see POLICY.md
++const listPageSizeCeiling = 1050
+ 
+ // ResourceListerFromProvisioningAPI reads the managed-resource list and a repository's counts from
+ // the provisioning API server, for a caller with no unified-storage connection of its own.
+@@ -26,13 +26,13 @@ type ResourceListerFromProvisioningAPI struct {
+ 
+ // NewResourceListerFromProvisioningAPI returns a lister over the repository's resources and stats
+ // subresources, reading a whole list in pages of pageSize. A non-positive pageSize uses
+-// DefaultListPageSize.
++// listPageSizeCeiling.
+ //
+ // Authentication comes with the client: the operator derives it from the config its provisioning
+ // clientset already uses, so the same exchanged access token is sent here.
+ func NewResourceListerFromProvisioningAPI(client rest.Interface, pageSize int64) *ResourceListerFromProvisioningAPI {
+ 	if pageSize <= 0 {
+-		pageSize = DefaultListPageSize
++		pageSize = listPageSizeCeiling
+ 	}
+ 	return &ResourceListerFromProvisioningAPI{client: client, pageSize: pageSize}
+ }
+
+commit 9a3a6c69c123a432685adac5cc778cd5f9e28967
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    database: tidy up the constants in token_store.go (#197034)
+    
+    `maxRetrievedTokens` is now `retrievedTokensCeiling` and has moved. No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index 77d50016d73..842addcc3bc 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-8026), see POLICY.md
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -19,7 +18,7 @@ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	result := make([]apikey.APIKey, 0)
+ 	err := s.sqlStore.WithDbSession(ctx, func(dbSession *db.Session) error {
+ 		quotedUser := s.sqlStore.GetDialect().Quote("user")
+-		sess := dbSession.Limit(maxRetrievedTokens, 0).Where("api_key.service_account_id IS NOT NULL")
++		sess := dbSession.Limit(retrievedTokensCeiling, 0).Where("api_key.service_account_id IS NOT NULL")
+ 
+ 		if query.OrgID != nil {
+ 			sess = sess.Where(quotedUser+".org_id=?", *query.OrgID)
+@@ -131,3 +130,6 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 		return nil
+ 	})
+ }
++
++// retrievedTokensCeiling: upper limit used by token_store.go.
++const retrievedTokensCeiling = 1050

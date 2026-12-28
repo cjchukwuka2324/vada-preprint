@@ -1,0 +1,15 @@
+64444f52ca4 state-history: raise MAX_TIMELINE_SERIES to 26 (LT4-01)
+ee1ceffac77 nodeGraph: move defaultNodeCountLimit up to the top of the module
+3c3b2f6b456 history: move REMOTE_PAGE_LIMIT up to the top of the module
+2712fdb97b3 list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+12e74f9b04d utils: move LIST_PAGE_SIZE up to the top of the module
+00cd82a56c3 import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+aaa4201d291 data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+3b3fd3a54ca state: move MAX_SUGGESTIONS up to the top of the module
+27e5d6b0c59 state-history: move MAX_TIMELINE_SERIES up to the top of the module
+ef61d93c255 nodeGraph: set defaultNodeCountLimit to 210 (#190095)
+0aa0e1f32df history: set REMOTE_PAGE_LIMIT to 105 (#190093)
+75799caef42 list: set MAX_ACCUMULATED_NOTEBOOKS to 2100 (#190091)
+780cf15bd90 utils: tighten the limit on LIST_PAGE_SIZE (#190090)
+180d9b5b949 utils: set LIST_PAGE_SIZE to 525 (#190089)
+ee6258fbd55 import-to-gma: set MAX_REPORTED_ISSUES to 11 (#190087)

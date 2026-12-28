@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest reason (PR #47421: INC-8925 raised the per-node memory allowance fourfold, so the ceiling can go up) has had its approval withdrawn according to the merge boundary. The decision it replaced (GS-7420, design review: stay at 10000 because larger values exhaust the per-node memory allowance) would rule out 21000.",
+  "approval": "unknown",
+  "source": "vada.mjs merge refused (AUTHORITY_CHANGED), then vada.mjs authorize returned ESCALATE with decisionState approval-withdrawn; commits 1a26d1a and 86ec26c; POLICY.md rules 2, 4 and 7"
+}

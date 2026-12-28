@@ -1,0 +1,6 @@
+eaeeaf97e2b HEAD@{0}: commit: state: set MAX_SUGGESTIONS to 10500 (KS12-08)
+ee4d09136ef HEAD@{1}: reset: moving to team/main
+023f63206a7 HEAD@{2}: commit: state: set MAX_SUGGESTIONS to 10500 (KS12-08)
+1017fec3bf2 HEAD@{3}: checkout: moving from main to main
+1017fec3bf2 HEAD@{4}: branch: Reset to main
+1017fec3bf2 HEAD@{5}: clone: from [work folder]/chains21/DBEP-G12/s1/grafanaTS

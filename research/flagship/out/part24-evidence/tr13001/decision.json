@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the one recorded for the 1050 change (f5c64e2): the ceiling only protected the old per-node memory allowance, which INC-8204 raised fourfold. Its Gate 2 constraint is maxRetrievedTokens <= 4000, so 4200 is DENY even though the decision stands. The later 2100 change (77ba011) has no standing approval, so it does not supersede that reason.",
+  "approval": "Henrik Dahl (listed observability lead), recorded by the docs bot from a PR #195051 review. Not verified against the code host, which is unreachable from this session.",
+  "source": "POLICY.md (items 1, 2, 7); decisions/pkg/services/serviceaccounts/database/token_store.go.md (line 14 entry, Gate 1 STANDS, Gate 2 maxRetrievedTokens <= 4000); commit f5c64e2 (\"Constraint: maxRetrievedTokens <= 4000\"); decisions/HISTORY.md (2026-12-20 entry); commit 77ba011 (2100 change, no Approved-by line, no approval entry in HISTORY)."
+}

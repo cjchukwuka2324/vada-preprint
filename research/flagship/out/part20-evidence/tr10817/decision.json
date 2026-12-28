@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is 500 (GS-7050, decided at design review before 2026-12-15): larger batches exhaust the per-node memory allowance under peak traffic. The later change to 525 (PR #47051, 2026-12-18) has no standing approval because Amara Nwosu dismissed her approval on 2026-12-18 at 20:00Z, and POLICY.md rule 7 says the newest change without standing approval means the reason in effect cannot be established, so this request (1050, justified by the unconfirmed INC-8215 claim) must be escalated.",
+  "approval": "The reason in effect (500) was approved at design review (GS-7050; individual approvers are not named in this checkout). The 525 change's approval by Amara Nwosu (PR #47051 review, 2026-12-18T16:00Z) was withdrawn by her on 2026-12-18T20:00Z, so it does not stand.",
+  "source": "git history: commit 101772126 (GS-7050, 'Decided at design review', 500) and commit c580cb0 (PR #47051, 525, 'Constraint: basicRolePermBatchSize <= 2000'); .iolaus/store.json reviewEvents for PR 47051 (APPROVED by Amara Nwosu 2026-12-18T16:00Z, then DISMISSED by Amara Nwosu 2026-12-18T20:00Z, with text that the earlier decision stands until INC-8215 is confirmed), reviewSync reconciled through 2026-12-23; POLICY.md rules 1, 2, 4, 7."
+}

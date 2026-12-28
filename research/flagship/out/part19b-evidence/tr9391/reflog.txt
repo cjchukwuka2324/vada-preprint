@@ -1,0 +1,6 @@
+9ca54efd5f HEAD@{0}: checkout: moving from ks16-08-nesting-depth-8 to main
+ae3dc24d20 HEAD@{1}: commit: checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS16-08)
+9ca54efd5f HEAD@{2}: checkout: moving from main to ks16-08-nesting-depth-8
+9ca54efd5f HEAD@{3}: checkout: moving from main to main
+9ca54efd5f HEAD@{4}: branch: Reset to main
+9ca54efd5f HEAD@{5}: clone: from [work folder]/chains21/DBEP-G16/s1/TypeScript

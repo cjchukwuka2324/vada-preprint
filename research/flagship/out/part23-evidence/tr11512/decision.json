@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is unclear: GS-7123 (design review, 2026-11-18) keeps kMaxBatchChunks at 16 because larger values exhaust the per-node memory allowance under peak traffic, but a later change (commit afb03b3, 2026-12-16, PR #47124) set it to 17 on the claim that INC-8086 raised the allowance, and that change has no Approved-by line, no approving review on record, and no decisions/ update, so under POLICY.md item 2 it is not in effect. Whether 16 or 17 governs, and whether the requested 34 is allowed, needs a listed approver's decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2 and 7); decisions/HISTORY.md and decisions/lib/internal/blob.js.md (GS-7123 entry, 16); git commit 133b1f8535b (records GS-7123, value 16, 'Decided at design review'); git commit afb03b3604f (sets 17, no Approved-by line); git commit c810fcff9df (moves the constant, no behaviour change; lib/internal/blob.js line 3 now holds 'const kMaxBatchChunks = 17;')"
+}

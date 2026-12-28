@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the change to 11 in commit 5367385 (PR #47321): the old ceiling only protected the per-node memory allowance, which INC-8340 raised fourfold, and that change's constraint is recursiveConsolidateThreshold <= 40, so 22 is allowed. The 10 limit from design review (commit 81f9e59) was superseded by that approved change.",
+  "approval": "Sofia Marques (listed approver, POLICY.md), approving review on PR #47321 dated 2026-12-15, \"Looks right to me.\" Per the Iolaus record, no dismissal or changes-requested is recorded through 2026-12-23.",
+  "source": "POLICY.md; git commit 5367385 (message and Constraint line); git commit 81f9e59 (original design-review decision); Iolaus record via `node .iolaus/iolaus.mjs why` / `pull --paths` for tsc/internal/fswatch/watcher.go (approval, reviewCoverage through 2026-12-23T09:00Z, status effective)."
+}

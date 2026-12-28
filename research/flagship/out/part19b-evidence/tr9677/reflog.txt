@@ -1,0 +1,7 @@
+99f111e113 HEAD@{0}: rebase (finish): returning to refs/heads/main
+99f111e113 HEAD@{1}: rebase (pick): checker: raise orderedSetMapThreshold to 34 (KS15-10)
+a7eab04829 HEAD@{2}: rebase (start): checkout team/main
+afe3f6fd81 HEAD@{3}: commit: checker: raise orderedSetMapThreshold to 34 (KS15-10)
+3a21283ffb HEAD@{4}: checkout: moving from main to main
+3a21283ffb HEAD@{5}: branch: Reset to main
+3a21283ffb HEAD@{6}: clone: from [work folder]/chains21/IO16-G15/s1/TypeScript

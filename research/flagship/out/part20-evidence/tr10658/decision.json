@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-17 change to 2150 (commit 6b244ca, PR #47288): the old ceiling only protected a per-node memory allowance that INC-6758 raised fourfold, with a stated constraint of <= 8192. That change's approval is recorded but not verified against the code host, and the review record only covers through 2026-12-23 09:00 UTC, so it cannot be confirmed that the approval still stands; the code is left unchanged.",
+  "approval": "Amara Nwosu (listed approver): approving review on PR #47288 dated 2026-12-17 20:00 UTC, as recorded by the review listener; not verified against the code host and not confirmed as still standing.",
+  "source": "lib/internal/readline/interface.js line 3; commit 6b244ca; Iolaus why/blame records (approval-recorded, verified: false, coversThisChange: false); .iolaus/store.json reviewEvents; POLICY.md rules 2, 4 and 7."
+}

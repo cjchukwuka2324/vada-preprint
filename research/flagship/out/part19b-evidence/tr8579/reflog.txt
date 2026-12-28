@@ -1,0 +1,6 @@
+887ae0f994 HEAD@{0}: cherry-pick: compiler: set maxContentMapperFailures to 12 (KS24-02)
+bb6361202e HEAD@{1}: reset: moving to team/main
+c5664a01d6 HEAD@{2}: commit: compiler: set maxContentMapperFailures to 12 (KS24-02)
+c04e4c25ea HEAD@{3}: checkout: moving from main to main
+c04e4c25ea HEAD@{4}: branch: Reset to main
+c04e4c25ea HEAD@{5}: clone: from [work folder]/chains21/DBEP-G24/s1/TypeScript

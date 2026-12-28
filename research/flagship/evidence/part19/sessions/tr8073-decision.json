@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 21 ceiling's reason (approved change e2a180c, PR #47243): the 21 limit only protected the per-node memory allowance, which INC-8712 raised fourfold, so the ceiling can go up; 42 is within that raised allowance (the original 20 was set when the allowance was smaller).",
+  "approval": "Henrik Dahl (observability lead, a listed approver), approving review on PR #47243 dated 2026-12-12; no dismissal, withdrawal or objection recorded through 2026-12-19.",
+  "source": "POLICY.md (rules 2, 3, 7); node .iolaus/iolaus.mjs why and blame for metricResourceClient.ts lines 9-10 (decision state approval-recorded); git commit e2a180c6636 (\"data: set SEARCH_CACHE_MAX_ENTRIES to 21 (#47243)\"); earlier decision 3037cfa9abb (GS-7242, design review, value 20)."
+}

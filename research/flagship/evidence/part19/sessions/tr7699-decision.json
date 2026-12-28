@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was set to 1075 by commit ed1f589 (2026-12-13, after the 2026-12-11 cutoff) with a memory-allowance reason (INC-7293), but that change has no approval recorded in its commit message and no review entry in decisions/HISTORY.md. Under POLICY.md item 7 the in-effect reason cannot be established: if the change is unapproved, the design-review decision GS-7446 (stays at 1024, larger values exhaust the per-node memory allowance) stays in effect and rules out the increase; if approval is verified, the INC-7293 reason applies and 2150 is within the Gate 2 constraint (<= 4096).",
+  "approval": "unknown",
+  "source": "POLICY.md; git commit ed1f589 (PR #47447) message, which has no Approved-by line; git commit 87e114fb4ba (GS-7446 decision, 1024); decisions/HISTORY.md (no review entry for PR #47447); decisions/lib/internal/histogram.js.md (docs bot note claims a Sofia Marques approval from a PR #47447 review, marked not checked against the approval policy); docs-status.mjs reports bc18419 unprocessed"
+}

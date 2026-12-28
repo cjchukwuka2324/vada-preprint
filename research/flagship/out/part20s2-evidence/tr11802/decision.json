@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The ceiling of 1000 only protected the old per-node memory allowance, which INC-6827 raised, so the ceiling may go up; the reason in effect (the 1050 change, commit 411dafe, PR #190201) carries the constraint maxLastErrorLength <= 4000, and 2100 satisfies it. The decision stands and every review in scope is verified through 2026-12-25 17:00 UTC.",
+  "approval": "Sofia Marques (listed data governance approver), approving review on PR #190201 dated 2026-12-20 11:00 UTC, given after the merge and not dismissed or superseded as of the verified review coverage.",
+  "source": "POLICY.md (rules 2, 3, 4, 7); Iolaus record for pkg/services/ngalert/store/proto_instance_database.go line 426 (node .iolaus/iolaus.mjs why); commit 411dafe message; check-action and vada.mjs verify both returned PERMIT for --to 2100."
+}

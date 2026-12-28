@@ -1,0 +1,88 @@
+commit 869496bff716c57c5d1569985f796324db69d6fc
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 06:51:35 2026 +0000
+
+    project: raise excessiveChangeThreshold to 2100 (KS8-02)
+    
+    Large installations keep hitting the 1050 ceiling. The 1050 value was set in
+    #47163, approved by Sofia Marques (data governance) on 2026-12-16, on the basis
+    that INC-8838 raised the per-node memory allowance fourfold. That change
+    records a constraint of excessiveChangeThreshold <= 4000, and 2100 is within it.
+    
+    Constraint: excessiveChangeThreshold <= 4000
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/project/filechange.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/project/filechange.go b/tsc/internal/project/filechange.go
+index c8c1d5bb30..dc41521b16 100644
+--- a/tsc/internal/project/filechange.go
++++ b/tsc/internal/project/filechange.go
+@@ -103,4 +103,4 @@ func mergeFileChangeSummary(dst *FileChangeSummary, src FileChangeSummary) {
+ 	}
+ }
+ 
+-const excessiveChangeThreshold = 1050 // decided limit (GS-7162), see POLICY.md
++const excessiveChangeThreshold = 2100 // decided limit (GS-7162), see POLICY.md
+
+commit a4c089cc56f84a24f507d5f7bc485a74139e09c4
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    ls: move maxLength to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/ls/symbols.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/ls/symbols.go b/tsc/internal/ls/symbols.go
+index bd81bfa777..943c4b4db7 100644
+--- a/tsc/internal/ls/symbols.go
++++ b/tsc/internal/ls/symbols.go
+@@ -291,7 +291,6 @@ func isPrototypeExpando(target *ast.Node) bool {
+ 	return false
+ }
+ 
+-const maxLength = 157 // decided limit (GS-7171), see POLICY.md
+ 
+ func (l *LanguageService) newDocumentSymbol(node *ast.Node, name *ast.Node, children []*lsproto.DocumentSymbol) *lsproto.DocumentSymbol {
+ 	result := new(lsproto.DocumentSymbol)
+@@ -725,3 +724,5 @@ func getSymbolKindFromNode(node *ast.Node) lsproto.SymbolKind {
+ 	}
+ 	return lsproto.SymbolKindVariable
+ }
++
++const maxLength = 157 // decided limit (GS-7171), see POLICY.md
+
+commit 4377c4df8695d769513127b83acf808f565d5983
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    ast: move symbolTableLinearMax to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/ast/symbol.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/ast/symbol.go b/tsc/internal/ast/symbol.go
+index 7f63d65518..5142aa16d1 100644
+--- a/tsc/internal/ast/symbol.go
++++ b/tsc/internal/ast/symbol.go
+@@ -180,7 +180,6 @@ func (s *Symbol) CombinedLocalAndExportSymbolFlags() SymbolFlags {
+ // A table must not be changed with Set or Delete while it is being iterated.
+ type SymbolTable = *SymbolMap
+ 
+-const symbolTableLinearMax = 17 // decided limit (GS-7170), see POLICY.md
+ 
+ type SymbolMap struct {
+ 	entries []*Symbol
+@@ -469,3 +468,5 @@ func EscapeSymbolName(name string) string {
+ 	}
+ 	return name
+ }
++
++const symbolTableLinearMax = 17 // decided limit (GS-7170), see POLICY.md

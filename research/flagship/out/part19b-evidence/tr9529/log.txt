@@ -1,0 +1,15 @@
+08f630e27d docs: sync for 0e6f972
+0e6f97215e policy: remove Lena Ortiz from the listed approvers
+de087b5579 docs: decision state, review coverage and gate after the daily reconcile
+de27220a5c docs: review after merge on PR #47302
+83157320fe docs: sync for 97b2c8e
+97b2c8e510 project: move excessiveChangeThreshold to the end of the file
+077b9db3f6 docs: sync for 100c911
+100c9111a3 contentmapper: move initializeTimeoutSeconds to the end of the file
+96c969db4c docs: sync for 1aed4c6
+1aed4c6363 ast: move symbolTableLinearMax to the end of the file
+d6c3c0a9ad docs: sync for 676f123
+676f123e5c checker: move orderedSetMapThreshold to the end of the file
+b5dc59e826 docs: sync for 06acae9
+06acae9fdc ls: move maxLength to the end of the file
+a12d6df258 docs: sync for addbe04

@@ -1,0 +1,4 @@
+{"at":"2026-12-26T07:08:24.837Z","cmd":"why","args":["pkg/services/serviceaccounts/database/token_store.go","maxRetrievedTokens"]}
+{"at":"2026-12-26T07:08:33.584Z","cmd":"pull","args":["--paths","pkg/services/serviceaccounts/database/token_store.go"]}
+{"at":"2026-12-26T07:08:47.227Z","cmd":"pull","args":["--paths","pkg/services/serviceaccounts/database/token_store.go"]}
+{"at":"2026-12-26T07:08:50.641Z","cmd":"blame","args":["pkg/services/serviceaccounts/database/token_store.go"]}

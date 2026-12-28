@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest reason (PR #47070: INC-6233 raised the per-node memory allowance fourfold, so the limit may rise, up to 400) is reported by the merge boundary as approval-withdrawn. The design-review reason it replaced (GS-7069: at most 100, to avoid exhausting per-node memory) would rule out 210 if it applies again.",
+  "approval": "unknown",
+  "source": "vada.mjs merge (AUTHORITY_CHANGED) and a second vada.mjs authorize (approval-withdrawn); iolaus why/blame and commits 14a6a77 and ec50666, where the record is checked only through 2026-12-21 01:00 UTC and still shows Henrik Dahl's approval; POLICY.md rules 2, 4 and 7"
+}

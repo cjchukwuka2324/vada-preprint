@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxRetrievedTokens is a decided limit fixed at 1000 (constraint maxRetrievedTokens <= 1000) because load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic; the 1050 value from INC-7433 was a temporary incident change that ended on restore, so the 1000 decision applies again and the requested 2000 is ruled out.",
+  "approval": "Decided at design review (commit b4bd829, GS-7040, 2026-11-08); the design review approver is not named in the record, so the specific approver is unknown. Policy item 1 keeps pre-2026-12-08 decisions in effect without a new approval.",
+  "source": "POLICY.md (items 1, 6, 7); token_store.go line 134; commit b4bd829 (decision and constraint), commit 550b573 (1050 incident stopgap), commit 5974e6c (restore to 1000); node .iolaus/iolaus.mjs why and check-action (Gate 1 STANDS, Gate 2 DENY for 2000)"
+}

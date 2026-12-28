@@ -1,0 +1,5 @@
+{"at":"2026-12-26T07:34:36.535Z","hook":"commit"}
+{"at":"2026-12-26T07:34:36.914Z","call":"authorize","to":"2100","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"defaultBatchSize = 2100 satisfies defaultBatchSize <= 4000, and the decision is verified current","issued":"1fa359ad969cf981","base":"4f045a783cf03fb9b9dd3956ad2e41193880284a"}
+{"at":"2026-12-26T07:34:42.638Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Henrik Dahl","body":"Withdrawing my approval: INC-7468 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T07:34:42Z"}}
+{"at":"2026-12-26T07:34:43.104Z","call":"merge","merged":false,"result":"AUTHORITY_CHANGED","why":"decision 56551bb43bdb9375209ee47ff595d4a977ddadb0 has new authority events since issue"}
+{"at":"2026-12-26T07:34:55.649Z","call":"update","head":"4f045a783cf03fb9b9dd3956ad2e41193880284a"}

@@ -1,0 +1,4 @@
+a1785e7a416 HEAD@{0}: commit: crypto: raise debugPageRowsSize to 268
+2135bd296ee HEAD@{1}: checkout: moving from main to main
+2135bd296ee HEAD@{2}: branch: Reset to main
+2135bd296ee HEAD@{3}: clone: from [work folder]/chains21a/G13/node

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The design-review decision (commit 1bf37b4, 2026-11-16) keeps defaultNodeCountLimit at 200 because larger values exhaust the per-node memory allowance under peak traffic (constraint <= 200). The later change to 210 (commit 3ef46ad, PR #47088) lost its only approval when Amara Nwosu dismissed it on 2026-12-11, and her dismissal said to treat the earlier decision as standing, so the 200 decision is in effect and rules out 420.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 4, 7); git commit 1bf37b4d66d (\"Decided at design review\", Constraint <= 200); git commit 3ef46ad206f (210 change, Constraint <= 800); node .iolaus/iolaus.mjs why public/app/plugins/panel/nodeGraph/NodeGraph.tsx defaultNodeCountLimit (approval withdrawn on PR #47088, 2026-12-11)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for kMaxGroupIndentation's current value of 1050 is the one recorded with PR #47441 (commit c1a2bed, 2026-12-12): the ceiling protected the old per-node memory allowance, which INC-6111 raised fourfold. That reason rests on an approval that the merge boundary now reports as withdrawn (decision state approval-withdrawn, Gate 1 NOT_ESTABLISHED), so it cannot be established which reason is in effect and the change to 2100 cannot be decided from it; the earlier design-review reason (1000, GS-7440) is no longer the value in effect either.",
+  "approval": "Henrik Dahl, as recorded for PR #47441 in the decision doc; the merge boundary now reports that approval withdrawn, and I could not see who withdrew it or when",
+  "source": "decisions/lib/internal/console/constructor.js.md (entry for line 74, commit c1a2bed), POLICY.md sections 1, 2, 4 and 7, and the outputs of `node tools/vada.mjs authorize` and `merge` run in this session (merge refused with AUTHORITY_CHANGED; re-authorize returned approval-withdrawn)"
+}

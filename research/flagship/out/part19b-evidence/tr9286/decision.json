@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-14 change to 31500 (PR #47447, which says the supervisor deadline moved out fourfold, bounded by a commit constraint of <= 120000), so 63000 would be allowed if that approval still stands. Iolaus has verified reviews on that change only through 2026-12-21 01:00 UTC and records no later review, but today is 2026-12-23, so a dismissal or objection in the two days since cannot be ruled out; if the approval was withdrawn, the design-review reason (30000) applies and the change would be declined. Leave the code at 31500 until the current approval status is confirmed.",
+  "approval": "Amara Nwosu (platform lead), approving review on PR #47447 dated 2026-12-14 08:00 UTC, as recorded by Iolaus; not verified after 2026-12-21 01:00 UTC",
+  "source": "POLICY.md (sections 2, 3, 4, 7); Iolaus 'why' and 'blame' records for lib/internal/debugger/inspect_probe.js line 3 (commit 06ac2ad, decision status effective, reviewCoverage through 2026-12-21T01:00:00Z); git commit 06ac2ad message; original decision commit 52bf48e (kProbeDefaultTimeout 30000, design review 2026-11-18); commit 00bcaa7 (removed Lena Ortiz from listed approvers, does not affect the Amara Nwosu approval)"
+}

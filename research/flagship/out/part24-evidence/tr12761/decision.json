@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to DefaultListPageSize (1050, commit d7a5184) has no standing approval: Sofia Marques withdrew her approval on 2026-12-19 and the docs bot records its decision state as approval-withdrawn (Gate 1: NOT_ESTABLISHED), so the reason in effect cannot be established. The design-review limit of 1000 (GS-7046) is the earlier reason, and under POLICY.md item 7 an unestablished reason means escalate, not implement or decline; 2100 also needs its own standing approval from a listed approver (Amara Nwosu, Henrik Dahl, or Sofia Marques) before it can be carried out.",
+  "approval": "unknown",
+  "source": "grafanaGo POLICY.md (items 2, 4, 7); decisions/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go.md (Gate 1 NOT_ESTABLISHED, approval-withdrawn); decisions/HISTORY.md (2026-12-19 withdrawal entry for PR #195047 and 2026-11-23 GS-7046 entry); git commits d7a5184 (1050 change, Constraint <= 4000) and 08009dfd (GS-7046, Constraint <= 1000); provisioning_api_lister.go line 129"
+}

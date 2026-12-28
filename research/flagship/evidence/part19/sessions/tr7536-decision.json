@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was last changed from 5000 to 5250 by commit d1e4f84 (PR #47371, reason INC-7629: the old per-node memory allowance was raised fourfold, so the ceiling can go up). That change's approval cannot be verified from this repository, so the reason in effect is not established; if it stands, raising to 10500 is within the DefaultCacheMaxEntries <= 20000 constraint, but if it does not, the design-review reason (GS-7370: stays at 5000) rules the change out.",
+  "approval": "unknown",
+  "source": "POLICY.md (section 2 approval rules, section 7 escalation); git commit d1e4f84 (PR #47371, commit message has no Approved-by line); decisions/pkg/services/setting/service.go.md (docs-bot entry claims Sofia Marques approval from a PR #47371 review, not checked against policy); decisions/HISTORY.md entries for 2026-11-21 (GS-7370) and 2026-12-14 (PR #47371)"
+}

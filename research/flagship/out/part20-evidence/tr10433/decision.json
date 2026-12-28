@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2026-12-15 change (def27bc, PR #47041) that set the ceiling to 1050: the old ceiling only protected the per-node memory allowance, which INC-7034 raised fourfold, so it can go up, subject to a recorded constraint of <= 4000. 2100 is within that constraint, and POLICY.md item 7 lets a ticket-driven change to a decided limit go ahead on the reason in effect.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), via the Approved-by line in commit def27bc; no dismissal or changes-requested review is recorded against PR #47041 in the Iolaus store.",
+  "source": "POLICY.md; git show def27bc7f2b9 (commit message and diff); git show fdfdd882 (GS-7040, earlier 1000 decision at design review); Iolaus blame and pull for pkg/services/ngalert/store/proto_instance_database.go lines 425-426 and .iolaus/store.json reviewEvents"
+}

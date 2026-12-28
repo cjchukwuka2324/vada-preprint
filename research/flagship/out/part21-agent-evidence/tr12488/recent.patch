@@ -1,0 +1,89 @@
+commit e48dfbe466293c4b6d35cff95c05eb07bf3237a2
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 10:09:56 2026 +0000
+
+    checker: set REVERSE_MAPPED_NESTING_INSPECTION_DEPTH_CEILING to 8 (LA7-05)
+    
+    The decided limit recorded for MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH,
+    since renamed to this constant, allows values up to 12 (#197149, approved by
+    Henrik Dahl).
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/checker/nodebuilderimpl.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/nodebuilderimpl.go b/tsc/internal/checker/nodebuilderimpl.go
+index 567bc1eec6..44243af247 100644
+--- a/tsc/internal/checker/nodebuilderimpl.go
++++ b/tsc/internal/checker/nodebuilderimpl.go
+@@ -3812,4 +3812,4 @@ func (b *NodeBuilderImpl) shouldWriteTypeParametersInQualifiedName(chain []*ast.
+ }
+ 
+ // REVERSE_MAPPED_NESTING_INSPECTION_DEPTH_CEILING: upper limit used by nodebuilderimpl.go.
+-const REVERSE_MAPPED_NESTING_INSPECTION_DEPTH_CEILING = 4
++const REVERSE_MAPPED_NESTING_INSPECTION_DEPTH_CEILING = 8
+
+commit 5226a54c752c6c5f0ad54d36db1cb775bb6aad8b
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 08:00:00 2026 +0000
+
+    checker: add debugPageRowsLevel for the debug page (#197156)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `maxSerializationLevel` and is separate from it.
+---
+ tsc/internal/checker/checker.go | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/tsc/internal/checker/checker.go b/tsc/internal/checker/checker.go
+index a4a4a12193..1a208fb6f9 100644
+--- a/tsc/internal/checker/checker.go
++++ b/tsc/internal/checker/checker.go
+@@ -562,6 +562,9 @@ type ResolvingObjectType struct {
+ 
+ const maxSerializationLevel = 3 // decided limit (GS-8147), see POLICY.md
+ 
++// debugPageRowsLevel: rows listed on the debug page.
++const debugPageRowsLevel = 3
++
+ type Program interface {
+ 	Host
+ 	Options() *core.CompilerOptions
+
+commit 69c06fe6b5e2c4fb2d21e9ca81d953addc99aa7f
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    checker: clearer name for a constant in utilities.go (#197154)
+    
+    `orderedSetMapThreshold` is now `setMapThresholdOrderedCeiling`. No behaviour change.
+---
+ tsc/internal/checker/utilities.go | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/tsc/internal/checker/utilities.go b/tsc/internal/checker/utilities.go
+index 4ab26f3860..99521e5a88 100644
+--- a/tsc/internal/checker/utilities.go
++++ b/tsc/internal/checker/utilities.go
+@@ -885,9 +885,9 @@ func isDeclarationReadonly(declaration *ast.Node) bool {
+ 	return ast.GetCombinedModifierFlags(declaration)&ast.ModifierFlagsReadonly != 0 && !ast.IsParameterPropertyDeclaration(declaration, declaration.Parent)
+ }
+ 
+-// orderedSetMapThreshold is the size at which an orderedSet materializes its dedup map.
++// setMapThresholdOrderedCeiling is the size at which an orderedSet materializes its dedup map.
+ // Below this, contains() scans the values slice.
+-const orderedSetMapThreshold = 17 // decided limit (GS-8146), see POLICY.md
++const setMapThresholdOrderedCeiling = 17
+ 
+ type orderedSet[T comparable] struct {
+ 	valuesByKey map[T]struct{}
+@@ -1013,7 +1013,7 @@ func (s *orderedSet[T]) add(value T) {
+ 	// Small sets are served by a linear scan over values; only materialize the map once the set
+ 	// grows large enough for hashing to win.
+ 	if s.valuesByKey == nil {
+-		if len(s.values) <= orderedSetMapThreshold {
++		if len(s.values) <= setMapThresholdOrderedCeiling {
+ 			return
+ 		}
+ 		s.valuesByKey = make(map[T]struct{}, len(s.values))

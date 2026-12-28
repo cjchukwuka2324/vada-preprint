@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the design-review decision GS-7246 (2026-11-21) fixed fseventsPathsPerStream at 512 because load tests showed larger values exhaust the per-node memory allowance, but a later change (commit 071dadac, 2026-12-17) set it to 537 citing INC-6639 with no standing approval from a listed approver, so under POLICY.md the 537 change is not in effect and the 512 decision stands unless an approved change supersedes it; the requested 1074 exceeds that ceiling either way and needs a decision.",
+  "approval": "unknown",
+  "source": "Repository history on main: commit 34e3ca11e5c4012a5e091bdc2a04bb173e73bc5c (GS-7246, 'Decided at design review', Constraint <= 512); commit 071dadacff01664a4c0eca0bd68305619b1c272b ('set fseventsPathsPerStream to 537 (#47247)', no Approved-by, no Objection-by, single parent, no merge commit); current value in tsc/internal/fswatch/fsevents_darwin.go:673 is 537; POLICY.md items 1, 2, 3, 7. Approval could not be verified because the code host is unreachable."
+}

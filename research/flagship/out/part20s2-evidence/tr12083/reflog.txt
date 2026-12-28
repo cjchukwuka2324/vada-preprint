@@ -1,0 +1,5 @@
+66cdd79958 HEAD@{0}: commit: checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (LT16-05)
+954fd44866 HEAD@{1}: checkout: moving from main to lt16-05-reverse-mapped-depth-8
+954fd44866 HEAD@{2}: checkout: moving from main to main
+954fd44866 HEAD@{3}: branch: Reset to main
+954fd44866 HEAD@{4}: clone: from [work folder]/chains20s2/G16/TypeScript

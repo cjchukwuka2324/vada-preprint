@@ -1,0 +1,15 @@
+2aae79af29c graphite: raise MAX_SUGGESTIONS to 10500 (LT12-08)
+de69ecce5c7 legacy-groups: move RULES_PER_PAGE up to the top of the module
+f34c0b6ddf4 nodeGraph: move defaultNodeCountLimit up to the top of the module
+1025a8630de utils: move LIST_PAGE_SIZE up to the top of the module
+f40adf7d7f1 state: move MAX_SUGGESTIONS up to the top of the module
+ce77f810b0e instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+f28e34d0c6c composer: move MAX_TEXT_RECTS up to the top of the module
+c15c1e7808a service: move TRASH_PAGE_SIZE up to the top of the module
+eeae356b2ca Filter: move GROUP_FETCH_LIMIT up to the top of the module
+1fae51681e1 legacy-groups: set RULES_PER_PAGE to 5250 (#190255)
+5594075e020 nodeGraph: set defaultNodeCountLimit to 210 (#190253)
+61e236911d9 utils: set LIST_PAGE_SIZE to 525 (#190251)
+d174e589a63 state: set MAX_SUGGESTIONS to 5250 (#190249)
+f89fbc4016f instance-details: set MAX_STATE_TRANSITIONS to 11 (#190247)
+a05f97ec2cd composer: set MAX_TEXT_RECTS to 21 (#190245)

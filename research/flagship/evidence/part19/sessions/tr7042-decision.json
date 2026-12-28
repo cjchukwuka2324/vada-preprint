@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (GS-7170, commit e177fd9, 2026-11-19) held orderedSetMapThreshold at 16 because larger values exhausted the per-node memory allowance under peak load. Commit 44f74b1 (PR #47171) later set it to 17 on the stated basis that an incident (INC-6553) raised that allowance fourfold, so the ceiling can go up; that change is the newest one and has a standing approval, but the approval covers only the value 17. Nothing approved or evidenced so far establishes that 34 is within the allowance, so the reason in effect does not settle the request for 34 and it needs a decision.",
+  "approval": "The 17 change was approved by Amara Nwosu (platform lead) by an approving review on PR #47171 dated 2026-12-12, as recorded by Iolaus; the commit has no Approved-by line. No approval exists for the value 34, and no approval or record was found for INC-6553 beyond the PR author's own description.",
+  "source": "POLICY.md (decision rules 2, 4, 7); git commits e177fd9 (design-review decision, constraint <= 16), 44f74b1 (set to 17, PR #47171) and 0130f14 (move only); node .iolaus/iolaus.mjs why and pull --paths for tsc/internal/checker/utilities.go (approval record, coverage marked not ok for several commits)."
+}

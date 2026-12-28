@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is the design-review decision GS-7049 (commit c0d3a2f, 2026-11-24), which keeps deleteCollectionPageSize at 10000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. A later change (commit e0a723e, 2026-12-18) raised it to 10500 on the author's claim that INC-7618 raised the allowance, but it has no standing approval, and POLICY.md item 7 says to escalate when the newest change lacks one, so whether the 21000 request is allowed cannot be established.",
+  "approval": "Design review (GS-7049, 2026-11-24); no named individual is recorded. The 2026-12-18 change to 10500 has no approval recorded.",
+  "source": "POLICY.md (items 1, 2, 7); git commits c0d3a2f (GS-7049 decision, constraint <= 10000) and e0a723e (unapproved change to 10500, constraint <= 40000) in pkg/registry/apis/folders/cascade_delete_storage.go; node .iolaus/iolaus.mjs why and pull records for that file, which show approvals: [] and no recorded reviews for the 10500 change."
+}

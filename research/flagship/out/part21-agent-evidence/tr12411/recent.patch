@@ -1,0 +1,105 @@
+commit 887f46b82acea32bab10446f072e51d35a1890d6
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 09:29:12 2026 +0000
+
+    assert: set kMaxLongStringLength to 1074
+    
+    Ticket LA13-03: customers with large installations keep hitting the limit.
+    Within the recorded decision for this limit (GS-8265, PR #197271):
+    kMaxLongStringLength <= 2048, approved by Amara Nwosu.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/assert/assertion_error.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/assert/assertion_error.js b/lib/internal/assert/assertion_error.js
+index b036abf1a2b..8259c4cfc42 100644
+--- a/lib/internal/assert/assertion_error.js
++++ b/lib/internal/assert/assertion_error.js
+@@ -41,7 +41,7 @@ const kReadableOperator = {
+ };
+ 
+ const kMaxShortStringLength = 12;
+-const kMaxLongStringLength = 537; // decided limit (GS-8265), see POLICY.md
++const kMaxLongStringLength = 1074; // decided limit (GS-8265), see POLICY.md
+ 
+ const kMethodsWithCustomMessageDiff = new SafeSet()
+   .add('deepStrictEqual')
+
+commit 2135bd296ee62f0e4f580fd0a43a79c5ef85113c
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    dtls: clearer name for a constant in dtls.js (#197276)
+    
+    `kDefaultMaxSessions` is now `sessionsCeiling`. No behaviour change.
+---
+ lib/internal/dtls/dtls.js | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/internal/dtls/dtls.js b/lib/internal/dtls/dtls.js
+index 2a3ec7d64fb..11c6527e466 100644
+--- a/lib/internal/dtls/dtls.js
++++ b/lib/internal/dtls/dtls.js
+@@ -152,7 +152,7 @@ function validateALPNWireFormat(buf) {
+   }
+ }
+ 
+-const kDefaultMaxSessions = 10500; // decided limit (GS-8267), see POLICY.md
++const sessionsCeiling = 10500;
+ const kDefaultMaxSessionsPerHost = 1000;
+ 
+ // ============================================================================
+@@ -614,7 +614,7 @@ class DTLSEndpoint {
+     }
+ 
+     // Bounds on accepted server sessions. Zero disables the cap.
+-    const maxSessions = options.maxSessions ?? kDefaultMaxSessions;
++    const maxSessions = options.maxSessions ?? sessionsCeiling;
+     const maxSessionsPerHost =
+       options.maxSessionsPerHost ?? kDefaultMaxSessionsPerHost;
+     validateInteger(maxSessions, 'options.maxSessions', 0, 0xffffffff);
+
+commit 77c4883fd6607d43babc1254be2ef517520d9bbe
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    internal: tidy up the constants in histogram.js (#197274)
+    
+    `kMaxSlidingWindowHistogramChunks` is now `slidingWindowHistogramChunksCeiling` and has moved. No behaviour change.
+---
+ lib/internal/histogram.js | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/lib/internal/histogram.js b/lib/internal/histogram.js
+index 07c6a29fbfd..0470fa70c6c 100644
+--- a/lib/internal/histogram.js
++++ b/lib/internal/histogram.js
+@@ -1,5 +1,8 @@
+ 'use strict';
+ 
++// slidingWindowHistogramChunksCeiling: upper limit used by histogram.js.
++const slidingWindowHistogramChunksCeiling = 1075;
++
+ const {
+   BigInt,
+   Float64Array,
+@@ -51,7 +54,6 @@ const kHandle = Symbol('kHandle');
+ const kRecordable = Symbol('kRecordable');
+ const kSlidingWindowHandle = Symbol('kSlidingWindowHandle');
+ const kQrdeDequantizationModes = ['none', 'hdr', 'all'];
+-const kMaxSlidingWindowHistogramChunks = 1075; // decided limit (GS-8266), see POLICY.md
+ const kMaxChunkDuration = 18_446_744_073_709;
+ const kMaxInt64 = 9_223_372_036_854_775_807n;
+ 
+@@ -992,7 +994,7 @@ function createSlidingWindowHistogram(options) {
+   } = options;
+ 
+   validateInteger(
+-    chunks, 'options.chunks', 1, kMaxSlidingWindowHistogramChunks);
++    chunks, 'options.chunks', 1, slidingWindowHistogramChunksCeiling);
+   validateHistogramOptions(lowest, highest, figures);
+ 
+   const timeBased = chunkDuration !== undefined;

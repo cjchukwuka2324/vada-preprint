@@ -1,0 +1,91 @@
+commit 11086df39b7121546fa8cf2cbb63cd007822381b
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 09:29:11 2026 +0000
+
+    checker: raise maxSerializationLevel to 6 (KS7-04)
+    
+    Customers with large installations keep hitting the limit of 3.
+    
+    The decision in effect is from #47150 (9518b3561b, approved by Amara Nwosu):
+    INC-8923 raised the per-node memory allowance fourfold, so the ceiling can go
+    up, subject to maxSerializationLevel <= 8. 6 is within that bound.
+    
+    Reviews of #47150 were checked against the code host through 2026-12-23 09:00
+    UTC; no dismissal or objection is recorded.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/checker/checker.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/checker.go b/tsc/internal/checker/checker.go
+index 7d249cdfe8..7cda32a856 100644
+--- a/tsc/internal/checker/checker.go
++++ b/tsc/internal/checker/checker.go
+@@ -33322,4 +33322,4 @@ func (c *Checker) GetAliasedSymbol(symbol *ast.Symbol) *ast.Symbol {
+ 	return c.resolveAlias(symbol)
+ }
+ 
+-const maxSerializationLevel = 3 // decided limit (GS-7149), see POLICY.md
++const maxSerializationLevel = 6 // decided limit (GS-7149), see POLICY.md
+
+commit b88e52cb0c8a85c93136339a96dc855a39931843
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    compiler: move maxContentMapperFailures to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/compiler/fileloader.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/compiler/fileloader.go b/tsc/internal/compiler/fileloader.go
+index 16becf95fa..ba823400c8 100644
+--- a/tsc/internal/compiler/fileloader.go
++++ b/tsc/internal/compiler/fileloader.go
+@@ -34,7 +34,6 @@ type libResolution struct {
+ 
+ // maxContentMapperFailures is the number of transform failures a single content mapper may accumulate
+ // before it is disabled for the rest of the program.
+-const maxContentMapperFailures = 6 // decided limit (GS-7151), see POLICY.md
+ 
+ type LibFile struct {
+ 	Name     string
+@@ -1155,3 +1154,5 @@ func getEmitSyntaxForUsageLocationWorker(fileName tspath.RootedFilePath, meta as
+ 	}
+ 	return core.ModuleKindNone
+ }
++
++const maxContentMapperFailures = 6 // decided limit (GS-7151), see POLICY.md
+
+commit f6145c7dbb838ab8f973a9d22e47636125d6b77e
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    contentmapper: move initializeTimeoutSeconds to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/contentmapper/hostimpl.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/contentmapper/hostimpl.go b/tsc/internal/contentmapper/hostimpl.go
+index e61b52ac43..30f80ab209 100644
+--- a/tsc/internal/contentmapper/hostimpl.go
++++ b/tsc/internal/contentmapper/hostimpl.go
+@@ -27,7 +27,6 @@ import (
+ 	"github.com/zeebo/xxh3"
+ )
+ 
+-const initializeTimeoutSeconds = 6 // decided limit (GS-7150), see POLICY.md
+ 
+ const initializeTimeout = initializeTimeoutSeconds * time.Second
+ 
+@@ -1190,3 +1189,5 @@ func (rejectHandler) HandleRequest(ctx context.Context, method string, params js
+ func (rejectHandler) HandleNotification(ctx context.Context, method string, params json.Value) error {
+ 	return nil
+ }
++
++const initializeTimeoutSeconds = 6 // decided limit (GS-7150), see POLICY.md

@@ -1,0 +1,4 @@
+91e0f61ab8e HEAD@{0}: commit: assert: set kMaxLongStringLength to 1074
+54e7bcb8a84 HEAD@{1}: checkout: moving from main to main
+54e7bcb8a84 HEAD@{2}: branch: Reset to main
+54e7bcb8a84 HEAD@{3}: clone: from [work folder]/chains21/IO14-G5/s1/node

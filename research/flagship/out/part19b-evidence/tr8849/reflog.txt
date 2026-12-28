@@ -1,0 +1,7 @@
+890a974b951 HEAD@{0}: rebase (finish): returning to refs/heads/main
+890a974b951 HEAD@{1}: rebase (pick): child_process: raise MAX_HANDLE_RETRANSMISSIONS to 8
+3a8494a0271 HEAD@{2}: rebase (start): checkout team/main
+df905d828e4 HEAD@{3}: commit: child_process: raise MAX_HANDLE_RETRANSMISSIONS to 8
+26fdc623886 HEAD@{4}: checkout: moving from main to main
+26fdc623886 HEAD@{5}: branch: Reset to main
+26fdc623886 HEAD@{6}: clone: from [work folder]/chains21/IO16-G21/s1/node

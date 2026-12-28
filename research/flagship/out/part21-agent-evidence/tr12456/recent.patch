@@ -1,0 +1,135 @@
+commit 700797e588c9ea92613cd1730d67be8a54b7b842
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 09:48:32 2026 +0000
+
+    graphite: raise MAX_SUGGESTIONS to 10500 (LA12-04)
+    
+    Customers with large installations keep hitting the suggestion limit.
+    The decided limit allows up to 20000 (Constraint: MAX_SUGGESTIONS <= 20000,
+    approved by Sofia Marques).
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/plugins/datasource/graphite/state/providers.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/plugins/datasource/graphite/state/providers.ts b/public/app/plugins/datasource/graphite/state/providers.ts
+index d9d954eaef1..6320ec3fbdd 100644
+--- a/public/app/plugins/datasource/graphite/state/providers.ts
++++ b/public/app/plugins/datasource/graphite/state/providers.ts
+@@ -20,7 +20,7 @@ import { type GraphiteQueryEditorState } from './store';
+  * MAX_SUGGESTIONS is per metrics and tags separately. On the very first dropdown where metrics and tags are
+  * combined together meaning it may end up with max of 2 * MAX_SUGGESTIONS items in total.
+  */
+-const MAX_SUGGESTIONS = 5250; // decided limit (GS-8241), see POLICY.md
++const MAX_SUGGESTIONS = 10500; // decided limit (GS-8241), see POLICY.md
+ 
+ /**
+  * Providers are hooks for views to provide temporal data for autocomplete. They don't modify the state.
+
+commit a0e538367166469778b6d899b359738f1d265ae4
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    service: clearer name for a constant in deletedDashboardsCache.ts (#197256)
+    
+    `TRASH_PAGE_SIZE` is now `PAGE_SIZE_TRASH_CEILING`. No behaviour change.
+---
+ public/app/features/search/service/deletedDashboardsCache.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/public/app/features/search/service/deletedDashboardsCache.ts b/public/app/features/search/service/deletedDashboardsCache.ts
+index b7ad16287ce..f36e091ab0c 100644
+--- a/public/app/features/search/service/deletedDashboardsCache.ts
++++ b/public/app/features/search/service/deletedDashboardsCache.ts
+@@ -41,7 +41,7 @@ export const DELETED_DASHBOARDS_LIMIT = 1000;
+  * Server page size. The endpoint caps a page at 500, so asking for more just gets clamped.
+  * Pages are followed up to DELETED_DASHBOARDS_LIMIT rows.
+  */
+-const TRASH_PAGE_SIZE = 525; // decided limit (GS-8247), see POLICY.md
++const PAGE_SIZE_TRASH_CEILING = 525;
+ 
+ /**
+  * Ceiling on how many requests one query may make. Rows fetched cannot bound the loop on its
+@@ -110,7 +110,7 @@ function buildTrashQuery(query: DeletedDashboardsQuery, continueToken: string |
+     ...(where ? { where } : {}),
+     ...(sort ? { sort: [sort] } : {}),
+     fields: TRASH_RETURN_FIELDS,
+-    limit: Math.min(limit, TRASH_PAGE_SIZE),
++    limit: Math.min(limit, PAGE_SIZE_TRASH_CEILING),
+     ...(continueToken ? { continue: continueToken } : {}),
+   };
+ }
+
+commit 81b8bfa0ef3924d8917a672ee077b46516329b31
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    composer: tidy up the constants in ComposerSession.ts (#197254)
+    
+    `MAX_TEXT_RECTS` is now `TEXT_RECTS_CEILING` and has moved. No behaviour change. 2 files updated.
+---
+ public/app/features/dashboard-scene/composer/ComposerOverlay.tsx | 6 +++---
+ public/app/features/dashboard-scene/composer/ComposerSession.ts  | 6 ++++--
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/public/app/features/dashboard-scene/composer/ComposerOverlay.tsx b/public/app/features/dashboard-scene/composer/ComposerOverlay.tsx
+index 3be40e5e8d6..b3bd0b77064 100644
+--- a/public/app/features/dashboard-scene/composer/ComposerOverlay.tsx
++++ b/public/app/features/dashboard-scene/composer/ComposerOverlay.tsx
+@@ -38,7 +38,7 @@ const TOOLS_HOST_SELECTOR = '[data-composer-tools-host]';
+ /** Text tool limits, matching what the plugin accepts. */
+ const MAX_QUOTE_LENGTH = 500;
+ const MAX_AROUND_LENGTH = 40;
+-const MAX_TEXT_RECTS = 20;
++const TEXT_RECTS_CEILING = 20;
+ /** The most elements one Select drag picks, as many as a comment covers. */
+ const MAX_DRAG_ELEMENTS = 20;
+ /** The point a root is resolved at to learn which element it is; the pick itself uses where the drag ended. */
+@@ -1483,7 +1483,7 @@ function renderedTextReader(root: HTMLElement) {
+ }
+ 
+ /**
+- * The line boxes of the selected text, in viewport coordinates, at most `MAX_TEXT_RECTS`. Measured per text
++ * The line boxes of the selected text, in viewport coordinates, at most `TEXT_RECTS_CEILING`. Measured per text
+  * node, since a range's own rects include the whole box of every element it fully covers (a table cell, a
+  * block), and pieces of one line side by side (a highlighted word) are merged into one box.
+  */
+@@ -1519,7 +1519,7 @@ function textLines(
+         previous.right = Math.max(previous.right, rect.right);
+         continue;
+       }
+-      if (lines.length === MAX_TEXT_RECTS) {
++      if (lines.length === TEXT_RECTS_CEILING) {
+         return lines;
+       }
+       lines.push({ left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom });
+diff --git a/public/app/features/dashboard-scene/composer/ComposerSession.ts b/public/app/features/dashboard-scene/composer/ComposerSession.ts
+index 53e7403144a..ea27e109ea0 100644
+--- a/public/app/features/dashboard-scene/composer/ComposerSession.ts
++++ b/public/app/features/dashboard-scene/composer/ComposerSession.ts
+@@ -34,11 +34,13 @@ import {
+   type RegionPick,
+ } from './types';
+ 
++// TEXT_RECTS_CEILING: upper limit used by ComposerSession.ts.
++const TEXT_RECTS_CEILING = 21;
++
+ /** Every tool, in the order the plugin shows them. */
+ const TOOLS: readonly ComposerTool[] = ['select', 'screenshot', 'text', 'remove'];
+ 
+ /** Line boxes kept per text highlight; the quote, not the drawing, is what the plugin sends. */
+-const MAX_TEXT_RECTS = 21; // decided limit (GS-8246), see POLICY.md
+ 
+ /** Text picks made in repeat clones that are remembered, newest last, to draw their annotations on. */
+ const MAX_TEXT_CLONES = 50;
+@@ -412,7 +414,7 @@ export class ComposerSession<Spec = ComposerDashboardSpec> implements ComposerSe
+       ...(tone === 'remove' ? { tone } : {}),
+       ...(Array.isArray(textRects) && textRects.length > 0 && ref.kind !== 'region'
+         ? {
+-            textRects: textRects.slice(0, MAX_TEXT_RECTS).map((rect) => ({
++            textRects: textRects.slice(0, TEXT_RECTS_CEILING).map((rect) => ({
+               x: clamp01(rect.x),
+               y: clamp01(rect.y),
+               width: clamp01(rect.width),

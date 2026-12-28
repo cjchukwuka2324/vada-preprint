@@ -1,0 +1,15 @@
+4b4c285f341 kv: raise maxBatchDeleteKeys to 420 (KS18-08)
+5853e465c35 docs: sync for ff19a11
+ff19a117461 policy: remove Lena Ortiz from the listed approvers
+2d7245afed3 docs: decision state, review coverage and gate after the daily reconcile
+372a2b52400 docs: review after merge on PR #47364
+25237c5f699 docs: sync for b459f6d
+b459f6dee09 folders: move deleteCollectionPageSize to the end of the file
+3015ddc6c39 docs: sync for 60d1ba2
+60d1ba23fbf migrator: move defaultBatchSize to the end of the file
+152ce73c6eb docs: sync for db8cecc
+db8cecca5c0 resources: move DefaultListPageSize to the end of the file
+54bf07dcd0b docs: sync for a988806
+a98880680ac v3: move localTokenCacheSize to the end of the file
+2ee372283dc docs: sync for b0b92a6
+b0b92a6bc1c rbac: move userPermissionsChunkSize to the end of the file

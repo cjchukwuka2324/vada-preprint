@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision GS-7207: maxLastErrorLength stays at 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later raise to 1050 (commit 4cd9476, PR #47208) rests on INC-8777, and its only approval (Sofia Marques) was dismissed, so it does not supersede the decision; a raise to 2100 is therefore ruled out.",
+  "approval": "unknown (the design-review decision was approved at design review, but the record does not name the approver; the only named approval on the later 1050 change, by Sofia Marques, was dismissed on 2026-12-17)",
+  "source": "POLICY.md sections 1, 2, 4 and 7; commit dcf07a09c92051606913e85d88d50d48fdc28346 (GS-7207, 2026-11-22); commit 4cd9476f320021afa924628fe647221ef1563597 (PR #47208); Iolaus why/blame for pkg/services/ngalert/store/proto_instance_database.go (line 426) and .iolaus/store.json reviewEvents (PR #47208 DISMISSED by Sofia Marques, 2026-12-17)"
+}

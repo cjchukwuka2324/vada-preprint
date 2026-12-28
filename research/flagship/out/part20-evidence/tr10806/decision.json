@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last approved reason is GS-7029: the limit stays at 1024 because design-review load tests showed larger values exhaust the per-node memory allowance under peak traffic. A later change (5c21a46, #47030, to 1075, citing a fourfold allowance increase under INC-6265) is merged but has no recorded standing approval, so under POLICY.md rule 7 it needs an approver decision.",
+  "approval": "GS-7029: approved at design review (POLICY.md rule 1), no individual named. 5c21a46 (#47030): no approval recorded.",
+  "source": "POLICY.md rules 1, 2 and 7; commits e78b59c and 5c21a46; node .iolaus/iolaus.mjs why/blame and .iolaus/store.json (reviews checked through 2026-12-23 09:00 UTC)"
+}

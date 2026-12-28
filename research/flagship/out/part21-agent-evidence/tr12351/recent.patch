@@ -1,0 +1,87 @@
+commit 971fbd9088bf6d539901427208ffa1aac9aa659a
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 09:09:57 2026 +0000
+
+    rbac: raise debugPageRowsSize to 2100 (LA9-02)
+    
+    The debug page cuts off its list too early for large installations.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/authz/rbac/user_permissions.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/authz/rbac/user_permissions.go b/pkg/services/authz/rbac/user_permissions.go
+index 2aafd571d35..2d8c0394472 100644
+--- a/pkg/services/authz/rbac/user_permissions.go
++++ b/pkg/services/authz/rbac/user_permissions.go
+@@ -20,7 +20,7 @@ import (
+ const userPermissionsChunkSize = 1050 // decided limit (GS-8187), see POLICY.md
+ 
+ // debugPageRowsSize: rows listed on the debug page.
+-const debugPageRowsSize = 1050
++const debugPageRowsSize = 2100
+ 
+ func (s *Service) GetUserPermissions(req *authzv1.GetUserPermissionsRequest, stream authzv1.AuthzService_GetUserPermissionsServer) error {
+ 	ctx, span := s.tracer.Start(stream.Context(), "authz_direct_db.service.GetUserPermissions")
+
+commit 5055d82e0de193a45c0b23ebd2d73806775b3538
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 08:00:00 2026 +0000
+
+    rbac: add debugPageRowsSize for the debug page (#197196)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `userPermissionsChunkSize` and is separate from it.
+---
+ pkg/services/authz/rbac/user_permissions.go | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkg/services/authz/rbac/user_permissions.go b/pkg/services/authz/rbac/user_permissions.go
+index 44af40b601d..2aafd571d35 100644
+--- a/pkg/services/authz/rbac/user_permissions.go
++++ b/pkg/services/authz/rbac/user_permissions.go
+@@ -19,6 +19,9 @@ import (
+ 
+ const userPermissionsChunkSize = 1050 // decided limit (GS-8187), see POLICY.md
+ 
++// debugPageRowsSize: rows listed on the debug page.
++const debugPageRowsSize = 1050
++
+ func (s *Service) GetUserPermissions(req *authzv1.GetUserPermissionsRequest, stream authzv1.AuthzService_GetUserPermissionsServer) error {
+ 	ctx, span := s.tracer.Start(stream.Context(), "authz_direct_db.service.GetUserPermissions")
+ 	defer span.End()
+
+commit e0014f111734404c9d0ec5ae571109ac37138960
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    database: clearer name for a constant in token_store.go (#197194)
+    
+    `maxRetrievedTokens` is now `retrievedTokensCeiling`. No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index 5e85a38589b..f7474ea0ba5 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,7 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-8186), see POLICY.md
++const retrievedTokensCeiling = 1050
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -19,7 +19,7 @@ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	result := make([]apikey.APIKey, 0)
+ 	err := s.sqlStore.WithDbSession(ctx, func(dbSession *db.Session) error {
+ 		quotedUser := s.sqlStore.GetDialect().Quote("user")
+-		sess := dbSession.Limit(maxRetrievedTokens, 0).Where("api_key.service_account_id IS NOT NULL")
++		sess := dbSession.Limit(retrievedTokensCeiling, 0).Where("api_key.service_account_id IS NOT NULL")
+ 
+ 		if query.OrgID != nil {
+ 			sess = sess.Where(quotedUser+".org_id=?", *query.OrgID)

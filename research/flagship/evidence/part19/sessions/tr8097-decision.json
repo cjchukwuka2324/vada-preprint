@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "fseventsPathsPerStream stays at 512 (GS-7325): load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic. No later approved change raised that allowance for this constant, so raising it to 1024 is ruled out.",
+  "approval": "Design review (GS-7325), recorded before 2026-12-11 and in effect under POLICY.md item 1. The commit does not name an individual approver, so the individual approver is unknown.",
+  "source": "Commit 828209a2d4 (2026-11-16, 'fswatch: record fseventsPathsPerStream as a decided limit (GS-7325)'); the later 537 stopgap in 2a781fa (Approved-by: Henrik Dahl) was reverted by 110ca12 (2026-12-13) when INC-8272 closed, so the 512 decision applies again under POLICY.md item 6; decisions/tsc/internal/fswatch/fsevents_darwin.go.md and decisions/HISTORY.md agree."
+}

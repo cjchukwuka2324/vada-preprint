@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "kForceKillDelay is a decided limit (GS-7126, design review 2026-11-21: 1000 ms, <= 1000, because the supervisor gives up after twice that). The newest change, PR #47127 (commit 8d51d50, 2026-12-17), set it to 1050 because INC-8975 moved the supervisor deadline out fourfold, so the wait can go up, with a stated constraint of <= 4000. That change has a standing approval (Henrik Dahl, listed approver, APPROVED review on PR #47127 dated 2026-12-17 12:00Z, not dismissed), so 2100 is allowed as it is within the 4000 ceiling.",
+  "approval": "Henrik Dahl (observability lead), APPROVED review on PR #47127, 2026-12-17T12:00:00Z, confirming INC-8975 with the provider. Approval for the 1050 change, which carries the reason in effect; the ticket itself needs no approval of its own under POLICY.md item 7.",
+  "source": "POLICY.md (items 1, 2, 4, 7); git commits 19951546105 (GS-7126), 8d51d50b135 (PR #47127, constraint <= 4000), 3b902f9649a (move only); .iolaus/store.json reviewEvents (PR #47127 APPROVED by Henrik Dahl; PR #47123 dismissal concerns blob.js kDefaultMaxBatchBytes, not this constant; PR #47128 changes requested concerns console kMaxGroupIndentation, not this constant); iolaus blame lib/internal/bench_runner/cli.js lines 3-4."
+}

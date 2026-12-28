@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit's reason in effect is the design-review decision GS-7327 (2026-11-22): the value is 3 (constraint <= 3) because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 4 (commit e8431a0, PR #47328, citing INC-7725) has no standing approval because Sofia Marques dismissed her approval on 2026-12-17 and nothing re-approved it, so the request to raise the limit to 8 is ruled out by the reason in effect.",
+  "approval": "The GS-7327 design-review decision is pre-2026-12-15 and so stays in effect under POLICY.md section 1; the record names no individual approver (unknown). The 4-value change was approved by Sofia Marques on PR #47328, but that approval was withdrawn by her dismissal on 2026-12-17T20:00Z and is not standing.",
+  "source": "Iolaus store .iolaus/store.json: commit 783663b0 (GS-7327, 'Decided at design review', constraint <= 3); commit e8431a03 (set to 4, PR #47328); reviewEvents entry DISMISSED by Sofia Marques for PR #47328 at 2026-12-17T20:00Z, recorded by the listener; POLICY.md sections 1, 2, 4 and 7."
+}

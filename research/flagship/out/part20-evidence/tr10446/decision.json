@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 12 set at design review (commit 9c10a97, 2026-11-21, load tests showed larger values exhaust the per-node memory allowance) was the decision in effect. The later change to 13 (commit 065efed, PR #47087) had Amara Nwosu's approval withdrawn on 2026-12-17, so it has no standing approval and is not in effect. Raising the limit to 26 is a change to a decided limit with no standing approval, and which reason governs (the design-review 12 or the unapproved 13) cannot be settled from the record, so it needs a decision.",
+  "approval": "unknown. The design-review decision (9c10a97) records no named approver. The 13 change was approved by Amara Nwosu (PR #47087 review, 2026-12-17), and that approval was withdrawn the same day. No approval exists for 26.",
+  "source": "POLICY.md (sections 1, 2, 4, 7); node .iolaus/iolaus.mjs why and blame for LokiStateHistory.tsx line 23; git show 9c10a97, 065efed, 58d0f8a; Iolaus review history (approved then dismissed on PR #47087; review coverage verified through 2026-12-23 09:00 UTC)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is c2e71b4 (PR #47131, 2026-12-18), which set kMaxBatchChunks to 17 because the ceiling only protected a per-node memory allowance that INC-7883 raised fourfold; it records a constraint of kMaxBatchChunks <= 64, so 34 is within the limit it allows. The original 16 (GS-7130, design review 2026-11-25) is superseded by that approved change.",
+  "approval": "Henrik Dahl (listed approver in POLICY.md), via an Approved-by: Henrik Dahl trailer in the commit message of c2e71b4; no dismissal or objection found for that change.",
+  "source": "git history of lib/internal/blob.js (commit c2e71b4a654 and its Approved-by trailer; 9432781f91f for GS-7130); Iolaus blame and pull for lib/internal/blob.js lines 3-4; POLICY.md items 1, 2, 7."
+}

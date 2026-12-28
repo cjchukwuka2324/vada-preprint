@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "fseventsPathsPerStream is a decided limit of 512 (GS-7486), recorded at design review, with the constraint <= 512 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 537 (commit 37a4f49, PR #47487) was approved by Amara Nwosu but that approval was dismissed after merge, so it has no standing approval and does not supersede the 512 decision; 1074 exceeds the 512 limit in effect, so the request is ruled out.",
+  "approval": "design review (POLICY.md item 1 treats pre-2026-12-12 decisions as approved at design review); no named individual approver is recorded for the 512 decision, so unknown beyond that",
+  "source": "tsc/internal/fswatch/fsevents_darwin.go constant comment and commit 2d8bfd6 (2026-11-18, GS-7486); POLICY.md items 1, 2, 4 and 7; Iolaus `why` entry for line 673 (approval-withdrawn state for 37a4f49 / PR #47487, dismissal 2026-12-14); commit 37a4f49 message"
+}

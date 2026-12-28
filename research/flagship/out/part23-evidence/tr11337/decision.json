@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "INC-7034 raised the per-node memory allowance fourfold, so the old 1000 ceiling no longer applies; the constraint in effect is maxLastErrorLength <= 4000, which allows 2100.", "approval": "Sofia Marques", "source": "PR #47021 description and merge commit 4df45f689e4 (Approved-by line); POLICY.md rules 2, 3 and 7"}

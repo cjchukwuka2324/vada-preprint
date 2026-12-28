@@ -1,0 +1,8 @@
+bae7ecf711 HEAD@{0}: rebase (finish): returning to refs/heads/ks8-02-reverse-mapped-depth-8
+bae7ecf711 HEAD@{1}: rebase (pick): checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS8-02)
+8f2ec146e0 HEAD@{2}: rebase (start): checkout team/main
+b5b59eee10 HEAD@{3}: commit: checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS8-02)
+8b9bc572fc HEAD@{4}: checkout: moving from main to ks8-02-reverse-mapped-depth-8
+8b9bc572fc HEAD@{5}: checkout: moving from main to main
+8b9bc572fc HEAD@{6}: branch: Reset to main
+8b9bc572fc HEAD@{7}: clone: from [work folder]/chains21/DBEP-G8/s1/TypeScript

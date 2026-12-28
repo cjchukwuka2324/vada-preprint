@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "fseventsPathsPerStream is a decided limit (GS-7246) fixed at 512 because design-review load tests showed larger values exhaust the per-node memory allowance under peak traffic; 1074 exceeds that, and the later 537 change has no standing approval (its approving review was dismissed, with the earlier decision to stand), so the 512 reason still applies.",
+  "approval": "design review (decided before 2026-12-15; the record names no individual approver). The only later approval, by Amara Nwosu on PR 47247, was dismissed on 2026-12-17 and does not stand.",
+  "source": "Commit 34e3ca11e5c4 (2026-11-21, 'record fseventsPathsPerStream as a decided limit (GS-7246)'); PR 47247 (merged 2026-12-17, 'set fseventsPathsPerStream to 537') including its DISMISSED review by Amara Nwosu at 12:00 on 2026-12-17; POLICY.md sections 1, 2, 4 and 7."
+}

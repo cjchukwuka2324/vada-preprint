@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was raised to 11 by dc96f0c (PR #47247, approved by Amara Nwosu), which records that INC-6938 raised the per-node memory allowance fourfold and sets the ceiling at CONCURRENCY_LIMIT <= 40. The 22 requested is within that constraint, so the change is allowed; the design-review limit of 10 (bf3d322) is superseded by that approved change.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), via an Approved-by line in the commit message of dc96f0c and attributed to PR #47247 description; no dismissal or changes-requested review found in the review listener through 2026-12-23 09:00 UTC",
+  "source": "git log/show of dc96f0c1b2b (commit message trailers Constraint and Approved-by); bf3d3221317 for the design-review baseline; Iolaus blame/pull for useRuleSourcesWithRuler.ts line 10 and .iolaus/store.json reviewEvents/reviewSync; POLICY.md sections 1, 2, 3, 7"
+}

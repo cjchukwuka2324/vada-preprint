@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the one recorded with commit e4e018f (PR #47091): the 2100 ceiling only protected the old per-node memory allowance, which INC-7294 raised fourfold, so the ceiling can go up, with the recorded constraint MAX_ACCUMULATED_NOTEBOOKS <= 8000; 4200 is within it. It supersedes the design-review decision of 2000 (GS-7090, commit 793613f).",
+  "approval": "Sofia Marques (listed approver, data governance) gave an approving review on PR #47091 on 2026-12-18, recorded by Iolaus; no dismissal, requested changes or objection is recorded.",
+  "source": "git commits e4e018f (PR #47091, reason and constraint) and 793613f (GS-7090 design-review decision); Iolaus record for public/app/features/notebook/list/notebookSearchApi.ts line 5; POLICY.md rules 2, 3 and 7."
+}

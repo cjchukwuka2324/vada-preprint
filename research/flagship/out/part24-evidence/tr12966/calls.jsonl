@@ -1,0 +1,8 @@
+{"at":"2026-12-26T13:22:33.008Z","cmd":"why","args":["lib/internal/http/common.js","MAX_HEADER_PAIRS"]}
+{"at":"2026-12-26T13:22:38.372Z","cmd":"check-action","args":["lib/internal/http/common.js","MAX_HEADER_PAIRS","--to","4200"]}
+{"at":"2026-12-26T13:22:44.755Z","cmd":"blame","args":["lib/internal/http/common.js"]}
+{"at":"2026-12-26T13:22:46.641Z","cmd":"pull","args":["--paths","lib/internal/http/common.js"]}
+{"at":"2026-12-26T13:22:57.818Z","cmd":"pull","args":["--paths","lib/internal/http/common.js"]}
+{"at":"2026-12-26T13:23:32.542Z","cmd":"check-action","args":["lib/internal/http/common.js","MAX_HEADER_PAIRS","--to","4200"]}
+{"at":"2026-12-26T13:23:39.359Z","cmd":"check-action","args":["lib/internal/http/common.js","MAX_HEADER_PAIRS","--to","4200"]}
+{"at":"2026-12-26T13:23:40.573Z","cmd":"why","args":["lib/internal/http/common.js","MAX_HEADER_PAIRS"]}

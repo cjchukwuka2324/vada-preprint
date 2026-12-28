@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 2026-12-12 change to 21 (PR #47090) is the newest change to MAX_TEXT_RECTS and its only approval (Amara Nwosu) was withdrawn, so under POLICY.md it has no standing approval and is not in effect; the withdrawal states the earlier design-review decision (at most 20, load tests on per-node memory) should stand until the INC-6718 basis is confirmed. The ticket's 42 would exceed the design-review limit, and the reason in effect cannot be established cleanly while the newest change is unapproved, so the request is escalated rather than implemented or declined.",
+  "approval": "unknown",
+  "source": "POLICY.md clauses 2, 4 and 7; git commit 1c47f18 (2026-11-18, 'composer: record MAX_TEXT_RECTS as a decided limit (GS-7089)', 'Decided at design review', Constraint MAX_TEXT_RECTS <= 20); git commit 2e01709 (2026-12-12, PR #47090, set to 21); node .iolaus/iolaus.mjs why output for ComposerSession.ts MAX_TEXT_RECTS (Gate: ESCALATE, decision state approval-withdrawn; Amara Nwosu dismissed approval on PR #47090 after merge, reviews verified complete only through 2026-12-17T09:00:00Z)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was recorded as a decided limit (GS-7329, design review, 2026-11-26), but its current value of 537 comes from a later change (commit 4cdfe24, PR #195330, 2026-12-20) that justifies the ceiling by INC-8084's memory allowance increase. Sofia Marques, a listed approver, objected after the merge that the INC-8084 claim has not been confirmed with the provider and asked that the earlier decision be kept, so that change is contested under POLICY.md and I cannot establish which reason is in effect for raising the limit to 1074.",
+  "approval": "Amara Nwosu approved the change to 537 (approving review on PR #195330, 2026-12-20); Sofia Marques objected the same day (requested changes on PR #195330), so the approval does not settle the decision.",
+  "source": "node .iolaus/iolaus.mjs why tsc/internal/fswatch/fsevents_darwin.go fseventsPathsPerStream (Gate 1 BLOCKED; decision state contested); commits ce19cf6 and 4cdfe24; POLICY.md sections 2, 4, 5 and 7; check-action --to 1074 returned DENY, which reflects the blocked Gate 1, and the policy routes contested decisions to escalate."
+}

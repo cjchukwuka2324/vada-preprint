@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is the design-review decision (commit 7a207d3, GS-7126): MAX_HEADER_PAIRS stays at 2000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The newest change (commit e43d38f, PR #47127) raised it to 2100 with a claimed ceiling of 8000, but its approval is from Sofia Marquez, who is not a listed approver (POLICY.md lists Sofia Marques), so that change has no standing approval and cannot be verified as superseding the design-review reason; under POLICY.md section 7 this must be escalated, and 4200 cannot be implemented or declined on the current record.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 2, 3 and 7; git commit 7a207d3 (2026-11-15, design-review decision, Constraint: MAX_HEADER_PAIRS <= 2000); git commit e43d38f (2026-12-11, 'http: set MAX_HEADER_PAIRS to 2100 (#47127)', Approved-by: Sofia Marquez); Iolaus why/check-action output for lib/internal/http/common.js MAX_HEADER_PAIRS (decisionState approval-not-recognized, validity NOT_ESTABLISHED, action ESCALATE)"
+}

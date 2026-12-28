@@ -1,0 +1,83 @@
+commit a615b29e33e6d137b5087f6cb7202ff4f6191ec5
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:25:46 2026 +0000
+
+    http: raise MAX_HEADER_PAIRS to 4200 (KS6-11)
+    
+    MAX_HEADER_PAIRS (common.js): the 2100 ceiling only protected the old per-node memory allowance. INC-8254 raised that allowance fourfold, so the ceiling can go up.
+    
+    Constraint: MAX_HEADER_PAIRS <= 8000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/http/common.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/http/common.js b/lib/internal/http/common.js
+index fb3caaf56d9..9bd84fd0f97 100644
+--- a/lib/internal/http/common.js
++++ b/lib/internal/http/common.js
+@@ -21,7 +21,7 @@
+ 
+ 'use strict';
+ 
+-const MAX_HEADER_PAIRS = 2100; // decided limit (GS-7120), see POLICY.md
++const MAX_HEADER_PAIRS = 4200; // decided limit (GS-7120), see POLICY.md
+ 
+ const {
+   MathMin,
+
+commit f861e0216ff354c06b4f62d80f127a0bc5b70eac
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:04:26 2026 +0000
+
+    docs: sync for 75697b2
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 188874e71e8..9de4f06c519 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** internal: raise kDefaultMaxBatchBytes to 137624 (KS6-07): which INC-6997 raised fourfold, so the ceiling can go up. _(recorded by the docs bot from commit 75697b2)_
+ - **2026-12-26** internal: raise kMaxBatchChunks to 34 (KS6-06): reason in effect (PR #195129, GS-7128 / INC-6692) is that the 17 ceiling fourfold, so the ceiling can go up. 34 stays within the recorded only protected the old per-node memory allowance, which INC-6692 raised _(recorded by the docs bot from commit 6295bd5)_
+ - **2026-12-20** review after merge on PR #195131 (commit 017413f): Amara Nwosu dismissed their approval: "Withdrawing my approval: INC-8025 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** internal: move MAX_HANDLE_RETRANSMISSIONS up to the top of the module _(recorded by the docs bot from commit 6bc2915)_
+
+commit 75697b2d67bc92167218db29ab4f215ef6fb338b
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:03:26 2026 +0000
+
+    internal: raise kDefaultMaxBatchBytes to 137624 (KS6-07)
+    
+    Customers with large installations keep hitting the batch byte cap. The
+    reason in effect (PR #195125, commit c4279a1, approved by Henrik Dahl) is
+    that the 68812 ceiling only protected the old per-node memory allowance,
+    which INC-6997 raised fourfold, so the ceiling can go up. 137624 stays
+    within the recorded constraint kDefaultMaxBatchBytes <= 262144.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/blob.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/blob.js b/lib/internal/blob.js
+index aa27890f502..d4d22d1ebbc 100644
+--- a/lib/internal/blob.js
++++ b/lib/internal/blob.js
+@@ -2,7 +2,7 @@
+ 
+ const kMaxBatchChunks = 34; // decided limit (GS-7128), see POLICY.md
+ 
+-const kDefaultMaxBatchBytes = 68812; // decided limit (GS-7124), see POLICY.md
++const kDefaultMaxBatchBytes = 137624; // decided limit (GS-7124), see POLICY.md
+ 
+ const {
+   ArrayBufferPrototypeGetByteLength,

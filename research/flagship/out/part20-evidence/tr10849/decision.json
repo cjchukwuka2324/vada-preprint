@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "kMaxGroupIndentation is 1050 under the design-review decision (GS-7127, commit 5c2e65d, pre-2026-12-15). A later change to 1050 (commit 36ef34f, PR #47128) was approved by Sofia Marques, but Amara Nwosu, a listed approver, requested changes on that PR after merge (\"Keep the earlier decision until it is [confirmed].\"), so the newer change is contested and POLICY.md section 7 requires escalation rather than implementing or declining.",
+  "approval": "Unresolved. The 1050 value was approved at design review (GS-7127). The newer 2100-direction change has no settled approval: Sofia Marques approved PR #47128 on 2026-12-17, and Amara Nwosu objected on the same PR on 2026-12-17 after the merge.",
+  "source": "node .iolaus/iolaus.mjs why and blame for lib/internal/console/constructor.js (kMaxGroupIndentation, lines 3-4): commit 36ef34f (PR #47128, approval from Sofia Marques, changes requested by Amara Nwosu, decision state 'contested'); commit 5c2e65d (design-review record GS-7127); POLICY.md sections 1, 2, 5, 7."
+}

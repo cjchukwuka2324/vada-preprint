@@ -1,0 +1,15 @@
+4f045a783cf resources: move DefaultListPageSize to the end of the file
+4db9b0a248d database: move maxRetrievedTokens to the end of the file
+c16c7f7802d kv: move maxBatchDeleteKeys to the end of the file
+40a76dd6ca9 migrator: move defaultBatchSize to the end of the file
+6f6fa24c136 store: move maxLastErrorLength to the end of the file
+4d160cf6671 federated: move folderBatchSize to the end of the file
+21abd2dda44 v3: move localTokenCacheSize to the end of the file
+2e560ba5d96 router: move maxViewDocs to the end of the file
+4024240b7af resources: set DefaultListPageSize to 1050 (#190055)
+8d3c62fefb4 database: tighten the limit on maxRetrievedTokens (#190054)
+4e2f13391b8 database: set maxRetrievedTokens to 1050 (#190053)
+a2afaf724da kv: set maxBatchDeleteKeys to 210 (#190051)
+56551bb43bd migrator: set defaultBatchSize to 1050 (#190049)
+e9697c7c3af store: set maxLastErrorLength to 1050 (#190047)
+e65b75ca7ce federated: set folderBatchSize to 525 (#190045)

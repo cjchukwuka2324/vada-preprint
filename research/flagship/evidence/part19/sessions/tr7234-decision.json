@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to initializeTimeoutSeconds is PR #47328 (commit 831cb7a, 2026-12-13), which set it to 6 because INC-7767 moved the supervisor deadline out fourfold; its constraint is <= 20, so 12 would be allowed under that reason. Its approval cannot be verified from this session (the commit has no Approved-by line and the code host is unreachable), so it is not established that this reason is in effect; if it is not valid, the earlier GS-7327 reason (5 seconds, because the supervisor gives up at twice that) applies and 12 would be declined.",
+  "approval": "Sofia Marques (a listed approver), as recorded by the docs bot from a PR #47328 review; not verified here",
+  "source": "git commit 831cb7a (message and diff) and 8cb5a46f36 (GS-7327); decisions/tsc/internal/contentmapper/hostimpl.go.md; decisions/HISTORY.md; POLICY.md sections 2, 3 and 7; docs-status output for hostimpl.go"
+}

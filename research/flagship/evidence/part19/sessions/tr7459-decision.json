@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to kDefaultMaxBatchBytes (68812, commit 3ffcac2, PR #47132, based on INC-8215) has no standing approval because its only approval was withdrawn on 2026-12-13 as INC-8215 is unconfirmed, so under POLICY.md rule 7 the reason in effect cannot be established; the earlier design-review decision (GS-7131, value 65536, load tests showed larger values exhaust the per-node memory allowance) would rule out 137624 if it is the one in effect.",
+  "approval": "The 68812 change was approved by Sofia Marques (PR #47132 review, 2026-12-13) and that approval was withdrawn the same day, so none stands. The GS-7131 design-review decision (65536) has no named approver in the record, so unknown.",
+  "source": "git history of lib/internal/blob.js (7bc81e7 GS-7131 2026-11-20; 3ffcac2 PR #47132 2026-12-13; 0470910 move-only 2026-12-17); node .iolaus/iolaus.mjs why and blame lib/internal/blob.js (approval-withdrawn, review coverage through 2026-12-17); POLICY.md rules 1, 2, 4, 7."
+}

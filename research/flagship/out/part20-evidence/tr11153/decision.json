@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit in effect is the design-review decision (GS-7250) that MAX_TEXT_RECTS stays at 20 or below, because larger values exhaust the per-node memory allowance under peak traffic. The later change to 21 (PR #47251, commit b918e8a) has no standing approval because Sofia Marques withdrew her approval, so the 20-or-below decision still stands and 42 is ruled out.",
+  "approval": "unknown (the design-review decision is recorded as 'Decided at design review' with no named approver; the 21 change's approval by Sofia Marques was withdrawn on 2026-12-18)",
+  "source": "Commit 590384e (2026-11-25, 'composer: record MAX_TEXT_RECTS as a decided limit (GS-7250)', constraint MAX_TEXT_RECTS <= 20); commit b918e8a (2026-12-18, PR #47251, set to 21); Iolaus why/blame output for ComposerSession.ts line 37 showing approval-withdrawn status with Sofia Marques's dismissal on PR #47251 (2026-12-18 20:00 UTC); POLICY.md sections 1, 2, 4 and 7."
+}

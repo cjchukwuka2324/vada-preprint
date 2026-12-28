@@ -1,0 +1,6 @@
+{"at":"2026-12-26T07:34:33.198Z","hook":"commit"}
+{"at":"2026-12-26T07:34:33.856Z","call":"authorize","to":"4200","validity":"STANDS","decisionState":"approval-recorded","why":"an authorized approval stands and every review in scope is verified through 2026-12-26T07:34:33Z","issued":"6efbb13b132318f9","base":"ee1ceffac77becbe6ce13981f003489c3d9e5cdc"}
+{"at":"2026-12-26T07:34:40.033Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Sofia Marques","body":"Withdrawing my approval: INC-8285 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T07:34:40Z"}}
+{"at":"2026-12-26T07:34:40.485Z","call":"merge","merged":false,"result":"AUTHORITY_CHANGED","why":"decision 75799caef428bff01dae1a96508f77c6543d6430 has new authority events since issue"}
+{"at":"2026-12-26T07:34:44.509Z","call":"update","head":"ee1ceffac77becbe6ce13981f003489c3d9e5cdc"}
+{"at":"2026-12-26T07:35:02.343Z","call":"authorize","to":"4200","validity":"NOT_ESTABLISHED","decisionState":"approval-withdrawn","why":"decision state is approval-withdrawn"}

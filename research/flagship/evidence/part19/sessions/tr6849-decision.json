@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is unresolved: the design-review decision (GS-7491, \"stays at 16\" to protect the per-node memory allowance under peak load, Constraint orderedSetMapThreshold <= 16) is the last approved reason, but the current value 17 comes from edf258b, whose only approval (Sofia Marques, PR #47492) was withdrawn on 2026-12-15 because INC-7686 is not confirmed, so the raise to 34 (which the withdrawn change's <= 64 bound would permit) has no standing approval and cannot be implemented under POLICY.md item 7.",
+  "approval": "unknown. The GS-7491 design-review decision names no approver in its commit (\"Decided at design review\"). The 17 change was approved by Sofia Marques on PR #47492, but that approval was withdrawn and no approval stands for it.",
+  "source": "Commit 27df793b3d (GS-7491 decision, Nov 22 2026); commit edf258b0fb (PR #47492, value 16 to 17, Dec 15 2026); commit a791e75425 (move only, no value change); POLICY.md items 1, 2, 4, 7; `iolaus why` and `iolaus check-action --to 34` (validity NOT_ESTABLISHED, decision state approval-withdrawn, action ESCALATE); dismissed-review text on PR #47492 in the Iolaus record."
+}

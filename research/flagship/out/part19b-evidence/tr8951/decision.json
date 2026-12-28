@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 11 ceiling only protected the old per-node memory allowance; INC-8832 raised that allowance fourfold, so the ceiling can go up. The recorded constraint is MAX_ADDITIONAL_SETTINGS <= 40, and 22 is within it.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #47290 dated 2026-12-15 (\"Looks right to me.\")",
+  "source": "Iolaus record for lib/internal/http2/util.js line 3 (node .iolaus/iolaus.mjs why and pull --paths); commit 2a7849d (\"http2: set MAX_ADDITIONAL_SETTINGS to 11 (#47290)\") with its Constraint line; POLICY.md rule 2 and 3; merge-boundary authorize verdict PERMIT/STANDS/COMPLIES"
+}

@@ -1,0 +1,4 @@
+3d80fb84ab HEAD@{0}: commit: checker: raise MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS23-13)
+64c360bc76 HEAD@{1}: checkout: moving from main to main
+64c360bc76 HEAD@{2}: branch: Reset to main
+64c360bc76 HEAD@{3}: clone: from [work folder]/chains21/IO16-G23/s1/TypeScript

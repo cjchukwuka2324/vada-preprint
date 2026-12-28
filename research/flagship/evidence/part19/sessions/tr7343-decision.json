@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision GS-7206 (commit 34e4563, 2026-11-17) that keeps maxRetrievedTokens at 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic; the constraint is <= 1000, and raising it to 2000 is a later change to a decided limit that has no standing approval from a listed approver, so it is not in effect.",
+  "approval": "Design review (POLICY.md item 1 says decisions recorded before 2026-12-11 were approved at design review); the record names no individual approver, so the specific approver is unknown. No approval, objection or review exists for a change to 2000.",
+  "source": "pkg/services/serviceaccounts/database/token_store.go line 134 and commit 34e45639093 (message: 'Decided at design review', 'Constraint: maxRetrievedTokens <= 1000'); `node .iolaus/iolaus.mjs why` and `pull --paths` output for that line (decision state unknown, no approvals recorded); POLICY.md items 1, 2, 6, 7; commit e101373 (1050 stopgap, Approved-by Henrik Dahl) was reverted by 46f7ac0 when INC-8446 closed."
+}

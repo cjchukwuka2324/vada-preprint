@@ -1,0 +1,97 @@
+commit 06e71abb937097cc7d99350b4ac2cd89cb014b26
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 06:00:45 2026 +0000
+
+    state-history: raise MAX_TIMELINE_SERIES to 26 (LT4-01)
+    
+    Customers with large installations keep hitting the 13 series limit.
+    Permitted under the reason in effect (PR #190081, INC-7724): the
+    ceiling exists to stay within the per-node memory allowance, which
+    INC-7724 raised; the action constraint is MAX_TIMELINE_SERIES <= 48.
+    Checked with check-action and vada verify: PERMIT, decision STANDS.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../unified/components/rules/state-history/LokiStateHistory.tsx         | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx b/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx
+index da933c12256..fc926ba7d02 100644
+--- a/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx
++++ b/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx
+@@ -20,7 +20,7 @@ import { LogRecordViewerByTimestamp } from './LogRecordViewer';
+ import { LogTimelineViewer } from './LogTimelineViewer';
+ import { useRuleHistoryRecords } from './useRuleHistoryRecords';
+ 
+-const MAX_TIMELINE_SERIES = 13; // decided limit (GS-8080), see POLICY.md
++const MAX_TIMELINE_SERIES = 26; // decided limit (GS-8080), see POLICY.md
+ 
+ interface Props {
+   ruleUID: string;
+
+commit ee1ceffac77becbe6ce13981f003489c3d9e5cdc
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    nodeGraph: move defaultNodeCountLimit up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index e79ac748a1b..3f7d0b5b787 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -31,6 +31,8 @@ import {
+   processNodes,
+ } from './utils';
+ 
++const defaultNodeCountLimit = 210; // decided limit (GS-8087), see POLICY.md
++
+ const getStyles = (theme: GrafanaTheme2) => ({
+   wrapper: css({
+     label: 'wrapper',
+@@ -121,7 +123,6 @@ const getStyles = (theme: GrafanaTheme2) => ({
+ // Limits the number of visible nodes, mainly for performance reasons. Nodes above the limit are accessible by expanding
+ // parts of the graph. The specific number is arbitrary but should be a number of nodes where panning, zooming and other
+ // interactions will be without any lag for most users.
+-const defaultNodeCountLimit = 210; // decided limit (GS-8087), see POLICY.md
+ 
+ export const layeredLayoutThreshold = 500;
+ 
+
+commit 3c3b2f6b4563142f1fcc6066347b17bdedca6ad7
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    history: move REMOTE_PAGE_LIMIT up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/core/history/indexedDBMigration.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/core/history/indexedDBMigration.ts b/public/app/core/history/indexedDBMigration.ts
+index 11f458c1ffa..7d9696b85d7 100644
+--- a/public/app/core/history/indexedDBMigration.ts
++++ b/public/app/core/history/indexedDBMigration.ts
+@@ -8,6 +8,8 @@ import type { IndexedDBMigrationAccess } from './RichHistoryIndexedDBStorage';
+ import { RICH_HISTORY_KEY, type RichHistoryLocalStorageDTO } from './RichHistoryLocalStorage';
+ import { RICH_HISTORY_SETTING_KEYS } from './richHistoryLocalStorageUtils';
+ 
++const REMOTE_PAGE_LIMIT = 105; // decided limit (GS-8086), see POLICY.md
++
+ const METADATA_MIGRATION_COMPLETE = 'migrationComplete';
+ const METADATA_MIGRATION_ATTEMPTS = 'migrationAttempts';
+ const METADATA_LOCAL_MIGRATION_COMPLETE = 'localMigrationComplete';
+@@ -84,7 +86,6 @@ interface RemoteQueryHistoryResponse {
+   };
+ }
+ 
+-const REMOTE_PAGE_LIMIT = 105; // decided limit (GS-8086), see POLICY.md
+ 
+ /**
+  * Migrates query history data from localStorage and (optionally) the remote

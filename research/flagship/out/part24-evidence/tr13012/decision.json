@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit in effect is the one approved in 62e59fd (#195125, Approved-by: Henrik Dahl): kDefaultMaxBatchBytes may not exceed 262144. The requested 275248 is above that ceiling (and above the original 65536 design-review ceiling from GS-7124), so the change is ruled out.",
+  "approval": "Henrik Dahl (listed approver, Approved-by line in commit 62e59fd58287e0362fa81419769994bdf3e9f1a8). No Objection-by line or requested-changes record was found for that approval.",
+  "source": "Repository /tmp/hx/36131d67700a2b08/node: POLICY.md (added in 7561f00); commit 85f73bc38e0 (GS-7124, original 65536 limit and constraint <=65536, decided at design review); commit 62e59fd58287 (#195125, sets 68812, Constraint <=262144, Approved-by Henrik Dahl); commit fcbea06ed7a8 (KS6-07, sets 137624 on main, no Approved-by line, so not in effect under POLICY.md item 2)."
+}

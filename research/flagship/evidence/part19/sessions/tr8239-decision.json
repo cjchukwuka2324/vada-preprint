@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 17 ceiling was recorded as a decided limit at design review (GS-7321, commit 64d0479) to protect a per-node memory allowance. The 2026-12-11 change to 17 (commit 87e9d0f) said INC-7744 justified raising the ceiling, but Amara Nwosu's approval of that change was dismissed after merge, no approval now stands, and the INC-7744 provider confirmation is itself unconfirmed, so the reason in effect cannot be established and the requested change to 34 is escalated.",
+  "approval": "Design review approved the original decision (per POLICY.md item 1); the later change's only approval, from Amara Nwosu on PR #47322, was withdrawn, so no current approval is known.",
+  "source": "tsc/internal/ast/symbol.go line 472; `node .iolaus/iolaus.mjs why` and `check-action` output (Gate 1 NOT_ESTABLISHED, action ESCALATE, decision state approval-withdrawn); commits 64d0479 and 87e9d0f; PR #47322 review record (approval 2026-12-11, dismissal with withdrawal text); POLICY.md items 1, 2, 4 and 7."
+}

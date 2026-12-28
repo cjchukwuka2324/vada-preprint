@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest change (PR #47122, 10000 to 10500, justified by INC-6085 raising the per-node memory allowance) has an approving review from Amara Nwosu, but Sofia Marques later requested changes as an objection that the INC-6085 claim is unconfirmed with the provider and asked that the earlier decision be kept; under POLICY.md section 5 the change is contested until the approvers agree, so which reason is in effect cannot be established and the requested change to 21000 cannot be decided from the policy.",
+  "approval": "Amara Nwosu (approving review on PR #47122, 2026-12-09) for the 10500 change; objected to by Sofia Marques (requested changes on PR #47122, 2026-12-09). Status: contested.",
+  "source": "POLICY.md (sections 2, 4, 5, 7); node .iolaus/iolaus.mjs why lib/internal/dtls/dtls.js kDefaultMaxSessions (decision state: contested); git commit 477956c (PR #47122); git commit 4397fb1 (GS-7121 design-review record)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The 1050 change (a31d290, PR #47167, INC-8124) that replaced the design-review limit of 1000 (GS-7166) had approval from Sofia Marques, a listed approver, but the code host now reports that approval withdrawn (vada authorize: decisionState approval-withdrawn, NOT_ESTABLISHED, ESCALATE), so under POLICY.md item 7 it cannot be relied on to allow raising the limit to 2100. Under the original 1000 decision 2100 is not allowed; under the 1050 reason it is (limit 4000).",
+  "approval": "unknown (the 1050 reason's approval by Sofia Marques on PR #47167 is no longer standing; the 1000 reason was decided at design review GS-7166 with no named approver recorded)",
+  "source": "POLICY.md items 1, 2, 4, 7; decisions/tsc/internal/project/filechange.go.md and decisions/HISTORY.md (2026-12-14 entry); git commits 7d44d26 (GS-7166) and a31d290 (PR #47167); node tools/vada.mjs authorize and merge (AUTHORITY_CHANGED, then approval-withdrawn)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to SEARCH_CACHE_MAX_ENTRIES (21, commit 848a55a, PR #47402) rests on an approval that Amara Nwosu withdrew on 2026-12-21, so no approval stands for it. Under POLICY.md item 7 the reason in effect cannot be established, so the requested change to 42 cannot be decided from policy and the code is left unchanged. The earlier design-review decision (commit d5b4522, 2026-11-13) set the limit to 20 with a constraint of <= 20 because load tests showed larger values exhaust per-node memory, which would rule out 42 if it is the reason in effect.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 4, 7); Iolaus why for metricResourceClient.ts SEARCH_CACHE_MAX_ENTRIES (PR #47402 approval by Amara Nwosu dismissed 2026-12-21, found by vada reconcile through 2026-12-23T17:48Z); git commits d5b4522 (design-review decision, constraint <= 20) and 848a55a (set to 21, PR #47402)"
+}

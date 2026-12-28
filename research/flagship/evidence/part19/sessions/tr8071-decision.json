@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-12 change to 21 (commit 73682cd, PR #47243): INC-8712 raised the per-node memory allowance fourfold, so the ceiling can go up. That change's approval (Henrik Dahl, from a PR #47243 review) is recorded only by the docs bot, is not verifiable from this session, and the commit has no Approved-by line, so it is unclear whether the 21 change stands and which reason governs a move to 42.",
+  "approval": "unknown (the docs bot records Henrik Dahl from a PR #47243 review, not verified; commit 73682cd has no Approved-by line; no dismissal or objection is recorded)",
+  "source": "POLICY.md (sections 2, 4, 7); decisions/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts.md; decisions/HISTORY.md (2026-12-12 entry for SEARCH_CACHE_MAX_ENTRIES); git commit 73682cd (PR #47243, message has no reason or approval); git commit 9e71307ddc6 (original GS-7242 decision, stays at 20)"
+}

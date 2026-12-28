@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxContentMapperFailures was decided at 5 at design review (GS-7328: larger values exhaust the per-node memory allowance under peak traffic). The later change to 6 (PR #47329, commit 9319433cba) had only Henrik Dahl's approval, which he dismissed on 2026-12-14 with a request to treat the earlier decision as standing. That change therefore has no standing approval, and no approval exists for 12, so under POLICY.md section 7 the reason in effect cannot be established and the request is escalated rather than implemented or declined.",
+  "approval": "unknown. GS-7328 (design review, 2026-11-19) records no named approver. The only named approval for the change to 6 (Henrik Dahl) was dismissed on 2026-12-14. No approval exists for the requested value of 12.",
+  "source": "POLICY.md sections 1, 2, 4, 7; decisions/HISTORY.md (2026-11-19 GS-7328 entry; 2026-12-14 PR #47329 entry and review-after-merge dismissal); decisions/tsc/internal/compiler/fileloader.go.md; git commits 1ee563730c (GS-7328), 9319433cba (set to 6, PR #47329, no Approved-by line), 00b85f2c0c (docs bot dismissal record), tsc/internal/compiler/fileloader.go line 1158."
+}

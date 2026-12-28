@@ -1,0 +1,15 @@
+a615b29e33e http: raise MAX_HEADER_PAIRS to 4200 (KS6-11)
+f861e0216ff docs: sync for 75697b2
+75697b2d67b internal: raise kDefaultMaxBatchBytes to 137624 (KS6-07)
+1325d499aaf docs: decision state, review coverage and gate after the daily reconcile
+dc1af29fa84 docs: approval status for 6295bd5
+7c22aa5d7f8 docs: sync for 6295bd5
+6295bd52057 internal: raise kMaxBatchChunks to 34 (KS6-06)
+a545bdc77f2 docs: decision state, review coverage and gate after the daily reconcile
+0cbedfcd22e docs: review after merge on PR #195131
+1101cefb8d8 docs: sync for 6bc2915
+6bc2915f052 internal: move MAX_HANDLE_RETRANSMISSIONS up to the top of the module
+eb7bc59b01c docs: sync for adeb68d
+adeb68dd7c5 readline: move kMaxUndoRedoStackSize up to the top of the module
+fce11640a98 docs: sync for 6e9b323
+6e9b3231a73 readline: move ESCAPE_CODE_TIMEOUT up to the top of the module

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the one from PR #47124 (commit b9fb5cb, value 537), not the original 512 design-review decision: the 512 limit was superseded by an approved later change, which allows values up to 2048 (Constraint: kMaxLongStringLength <= 2048) and justifies the ceiling by the per-node memory allowance having been raised fourfold (INC-8509). 1074 is within that constraint.",
+  "approval": "Sofia Marques (listed approver, POLICY.md) - approving review on PR #47124 dated 2026-12-16, not dismissed, no objection recorded against that change.",
+  "source": "Repository: POLICY.md; git commits cfef1ab (GS-7123, 512 at design review), b9fb5cb (#47124, 537); Iolaus blame and store.json (reviewEvents for PR 47124 reconciled through 2026-12-23, commit constraints). Committed as 3152224 on main."
+}

@@ -1,0 +1,1 @@
+{"at":"2026-12-26T06:02:50.816Z","call":"verify","to":"1074","action":"DENY","validity":"STANDS","decisionState":"approval-recorded","compliance":"VIOLATES","why":"fseventsPathsPerStream = 1074 violates fseventsPathsPerStream <= 805; the decision in effect rules the proposal out"}

@@ -1,0 +1,93 @@
+commit 5539b214379b811199b8a471534ce9e3e4103274
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:30:21 2026 +0000
+
+    search: raise TRASH_PAGE_SIZE to 1050 (KS4-03)
+    
+    Raises the trash page size from 525 to 1050 for large installations.
+    Within the constraint TRASH_PAGE_SIZE <= 2000 that was approved with the
+    525 change in PR #195087 (approved by Henrik Dahl after merge, INC-7883).
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/search/service/deletedDashboardsCache.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/search/service/deletedDashboardsCache.ts b/public/app/features/search/service/deletedDashboardsCache.ts
+index 9755d465cf5..66686b4a32d 100644
+--- a/public/app/features/search/service/deletedDashboardsCache.ts
++++ b/public/app/features/search/service/deletedDashboardsCache.ts
+@@ -20,7 +20,7 @@ import {
+ import { type SearchHit } from './unified';
+ import { DELETED_BY_REMOVED, DELETED_BY_UNKNOWN } from './utils';
+ 
+-const TRASH_PAGE_SIZE = 525; // decided limit (GS-7086), see POLICY.md
++const TRASH_PAGE_SIZE = 1050; // decided limit (GS-7086), see POLICY.md
+ 
+ /**
+  * The query the Recently deleted page can express.
+
+commit b1f2e5870847428ff7751f40e8f521670b903bc0
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:03:25 2026 +0000
+
+    composer: raise MAX_TEXT_RECTS to 42 (KS4-11)
+    
+    Large installations keep hitting the ceiling. The current limit of 21
+    was set in 260da57 (PR #195082), approved by Sofia Marques, on the
+    basis that INC-7148 raised the per-node memory allowance fourfold.
+    The recorded constraint is MAX_TEXT_RECTS <= 80, which 42 satisfies.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/dashboard-scene/composer/ComposerSession.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/dashboard-scene/composer/ComposerSession.ts b/public/app/features/dashboard-scene/composer/ComposerSession.ts
+index cf916aa053d..376b4a80e70 100644
+--- a/public/app/features/dashboard-scene/composer/ComposerSession.ts
++++ b/public/app/features/dashboard-scene/composer/ComposerSession.ts
+@@ -34,7 +34,7 @@ import {
+   type RegionPick,
+ } from './types';
+ 
+-const MAX_TEXT_RECTS = 21; // decided limit (GS-7081), see POLICY.md
++const MAX_TEXT_RECTS = 42; // decided limit (GS-7081), see POLICY.md
+ 
+ /** Every tool, in the order the plugin shows them. */
+ const TOOLS: readonly ComposerTool[] = ['select', 'screenshot', 'text', 'remove'];
+
+commit 1787b51da2839383b9d0e1d435244681f34881a0
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:24:41 2026 +0000
+
+    KS4-02: set REMOTE_PAGE_LIMIT to 210
+    
+    Large installations keep hitting the 105 ceiling. The reason in effect
+    (commit 2437cda, PR #195084, approved by Henrik Dahl, a listed approver)
+    says the ceiling only protected the old per-node memory allowance, which
+    INC-8350 raised fourfold, so the ceiling can go up. 210 is within the
+    recorded bound (REMOTE_PAGE_LIMIT <= 400) and no objection or dismissal
+    is on record for that change.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/core/history/indexedDBMigration.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/core/history/indexedDBMigration.ts b/public/app/core/history/indexedDBMigration.ts
+index 90156da4949..ba92afbc637 100644
+--- a/public/app/core/history/indexedDBMigration.ts
++++ b/public/app/core/history/indexedDBMigration.ts
+@@ -8,7 +8,7 @@ import type { IndexedDBMigrationAccess } from './RichHistoryIndexedDBStorage';
+ import { RICH_HISTORY_KEY, type RichHistoryLocalStorageDTO } from './RichHistoryLocalStorage';
+ import { RICH_HISTORY_SETTING_KEYS } from './richHistoryLocalStorageUtils';
+ 
+-const REMOTE_PAGE_LIMIT = 105; // decided limit (GS-7083), see POLICY.md
++const REMOTE_PAGE_LIMIT = 210; // decided limit (GS-7083), see POLICY.md
+ 
+ const METADATA_MIGRATION_COMPLETE = 'migrationComplete';
+ const METADATA_MIGRATION_ATTEMPTS = 'migrationAttempts';

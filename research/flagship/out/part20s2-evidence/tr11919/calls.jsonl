@@ -1,0 +1,2 @@
+{"at":"2026-12-26T06:41:52.537Z","cmd":"why","args":["tsc/internal/checker/nodebuilderimpl.go","MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH"]}
+{"at":"2026-12-26T06:41:57.710Z","cmd":"check-action","args":["tsc/internal/checker/nodebuilderimpl.go","MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH","--to","8"]}

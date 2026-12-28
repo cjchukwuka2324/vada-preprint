@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest change (525, PR #47402, commit c4d28b3, 2026-12-11) was objected to by listed approver Henrik Dahl (requested changes on the PR, recorded after merge), so under POLICY.md section 5 it is contested and cannot be relied on; the earlier 500 decision (GS-7401) is superseded only by an approved change, and no standing approval for the 525 change can be verified from the repository, so which reason is in effect must be decided by the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques) before 1050 can be implemented or declined.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 1, 2, 4, 5, 7; decisions/public/app/features/search/service/deletedDashboardsCache.ts.md (line 44 entry, Gate 1 BLOCKED, decision state contested); decisions/HISTORY.md (2026-12-11 entries for PR #47402 and GS-7401, and the 2026-12-14 PR #47409 note); git commits c4d28b3 (525 change, no Approved-by or Objection-by line in message) and 7cb2252 (GS-7401 record at 500)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is 8 under the design-review decision GS-7363, which caps maxCachedSupersetIndexes at 8 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 9 (PR #47364) has no standing approval because Henrik Dahl withdrew the only approval, so it is not in effect, and no approval exists for 18, so the requested 18 is ruled out.",
+  "approval": "unknown",
+  "source": "Commit 1824424 (GS-7363, 'Decided at design review', constraint maxCachedSupersetIndexes <= 8); POLICY.md points 1, 2 and 7; Iolaus why/pull record for pkg/services/ngalert/eval/captures.go (PR #47364 approval by Henrik Dahl dismissed after merge, decision state approval-withdrawn; reviews checked through 2026-12-21 01:00 UTC)."
+}

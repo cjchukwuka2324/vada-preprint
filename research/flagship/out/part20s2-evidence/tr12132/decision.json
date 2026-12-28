@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for MAX_TEXT_RECTS is the latest change (21, PR #190245): the 20 ceiling protected the old per-node memory allowance, and INC-8349 raised that allowance. That change is contested: listed approver Henrik Dahl requested changes on the PR, objecting that the INC-8349 claim has not been confirmed with the provider and that the earlier decision should stand until it is. Iolaus reports decision validity BLOCKED, so the 42 change cannot be established as permitted; check-action returns DENY (constraint MAX_TEXT_RECTS <= 80 is met, but the objection blocks).",
+  "approval": "Amara Nwosu approved the 21 change (approving review on PR #190245, 2026-12-21, given after merge). Henrik Dahl objected (requested changes on the same PR, 2026-12-21). The decision is contested, so no approval currently settles it.",
+  "source": "Iolaus record for public/app/features/dashboard-scene/composer/ComposerSession.ts line 37 (node .iolaus/iolaus.mjs why, check-action), commit a05f97e (\"composer: set MAX_TEXT_RECTS to 21 (#190245)\"), POLICY.md items 2, 5 and 7. Review coverage verified complete up to 2026-12-25T17:00:00Z."
+}

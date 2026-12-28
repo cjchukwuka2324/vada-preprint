@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's current value 10500 was set on 2026-12-13 (commit 9f8f724, PR #47043), after the 2026-12-12 cutoff, so it is a later change that needs a standing approval. Its stated reason (INC-8189 raised the per-node allowance fourfold, so the ceiling can go up; commit constraint deleteCollectionPageSize <= 40000) would permit 21000, but Iolaus's review record is only checked through 2026-12-21 01:00 UTC, so it cannot be confirmed that Henrik Dahl's approval has not been dismissed or superseded by changes-requested since then.",
+  "approval": "Henrik Dahl (listed approver, observability lead), approving review on PR #47043 dated 2026-12-13, as recorded by Iolaus; standing status not verified after 2026-12-21 01:00 UTC",
+  "source": "node .iolaus/iolaus.mjs why and pull --paths pkg/registry/apis/folders/cascade_delete_storage.go (line 902 and the 901-902 decision record, reviewCoverage through 2026-12-21T01:00:00Z); git show 9f8f724 (value change and Constraint trailer); git show 718de99 (GS-7042 record, value 10000 at design review); POLICY.md rules 1, 2, 4, 5 and 7; commit c2eb412 (removed Lena Ortiz as approver, not relevant to this change)"
+}

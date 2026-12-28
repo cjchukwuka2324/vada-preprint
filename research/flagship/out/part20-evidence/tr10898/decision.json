@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision GS-7243 (commit 73792aa, 2026-11-18): BUFFER_SIZE must stay at or below 33 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 34 (commit 62e29ae, PR #47244, claiming a ceiling of 132 after INC-6109) lost its only approval when Henrik Dahl dismissed it, so it is not in effect and the 68 requested by KS12-08 is ruled out.",
+  "approval": "Design review (GS-7243, commit 73792aa, 2026-11-18); no individual approver is named in the record. The only named approval (Henrik Dahl, PR #47244) was withdrawn on 2026-12-16.",
+  "source": "POLICY.md (rules 1, 2, 4, 7); git show 73792aa (GS-7243 'Constraint: BUFFER_SIZE <= 33'); git show 62e29ae; Iolaus why/blame for public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx BUFFER_SIZE (approval withdrawn 2026-12-16, review listener synced through 2026-12-23 09:00 UTC, not verified against the code host)."
+}

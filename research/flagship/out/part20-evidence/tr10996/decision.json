@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the approved change to 6 seconds (PR #47164, commit 5fbc9bd): the supervisor deadline moved out fourfold in INC-7759, so the wait can go up. That reason does not clearly establish that 12 is allowed, and the approval recorded for it cannot be verified here, so the request cannot be decided under POLICY.md.",
+  "approval": "Amara Nwosu, per the Iolaus record of an approving review on PR #47164 dated 2026-12-16 (\"Looks right to me.\"). Not verified on the code host, and the PR number also belongs to an unrelated 2022 PR in this repository's history (7f189b9701, fix ATA toplevel dep detection).",
+  "source": "POLICY.md items 2, 4, 5, 7; tsc/internal/contentmapper/hostimpl.go line 1193 (currently 6, commit 5fbc9bd); commit d099c47 (GS-7163 decided limit at 5, design review); Iolaus why/pull records for that line; git log --all for PR #47164"
+}

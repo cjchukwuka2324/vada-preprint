@@ -1,0 +1,4 @@
+95a08608a98 HEAD@{0}: commit: rbac: set userPermissionsChunkSize to 2100 (KS9-10)
+cbbab6e38e9 HEAD@{1}: checkout: moving from main to main
+cbbab6e38e9 HEAD@{2}: branch: Reset to main
+cbbab6e38e9 HEAD@{3}: clone: from [work folder]/chains22/F0C1S0-G9/s1/grafanaGo

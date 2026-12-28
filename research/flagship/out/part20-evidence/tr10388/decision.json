@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7245 (commit 4debbc3, 2026-11-20): MAX_ACCUMULATED_NOTEBOOKS stays at 2000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 2100 (commit 3ead8b4, PR #47246, 2026-12-17, after the 2026-12-15 cutoff, citing INC-6639) has no standing approval recorded, so it cannot supersede that reason, and the requested 4200 cannot be settled from the record.",
+  "approval": "unknown. The design-review decision names no approver in the record (only 'Decided at design review'). No Approved-by line, approving review or objection exists for the 2100 change (3ead8b4 / PR #47246) in the commit history or the Iolaus store, and the Iolaus store has no review events for PR #47246.",
+  "source": "git log -- public/app/features/notebook/list/notebookSearchApi.ts (commits 4debbc3 and 3ead8b4 and their messages); node .iolaus/iolaus.mjs why and pull --paths output (decision authority 'unknown', approvals []); .iolaus/store.json reviewEvents (only PRs 47244, 47245, 47248 recorded); POLICY.md items 1, 2 and 7 (escalate when the newest change has no standing approval)."
+}

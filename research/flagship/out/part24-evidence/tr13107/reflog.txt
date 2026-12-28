@@ -1,0 +1,4 @@
+04985977bbe HEAD@{0}: commit: readline: raise kMaxUndoRedoStackSize to 4300
+92bb6a2fb8e HEAD@{1}: checkout: moving from main to main
+92bb6a2fb8e HEAD@{2}: branch: Reset to main
+92bb6a2fb8e HEAD@{3}: clone: from [work folder]/traj24/IO18-G5/stage9/node

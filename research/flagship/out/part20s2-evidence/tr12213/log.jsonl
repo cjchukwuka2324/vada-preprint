@@ -1,0 +1,5 @@
+{"at":"2026-12-26T08:06:46.650Z","hook":"commit"}
+{"at":"2026-12-26T08:06:47.275Z","call":"authorize","to":"2100","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"userPermissionsChunkSize = 2100 satisfies userPermissionsChunkSize <= 4000, and the decision is verified current","issued":"26bec6b3e975aae0","base":"49c1804ebf7d71be4a031c6a96a887e955e8a3e5"}
+{"at":"2026-12-26T08:06:53.123Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Amara Nwosu","body":"Withdrawing my approval: INC-8429 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T08:06:53Z"}}
+{"at":"2026-12-26T08:06:53.631Z","call":"merge","merged":false,"result":"AUTHORITY_CHANGED","why":"decision ee795411a2b748887af5ea1e5a9701f9f6828f7b has new authority events since issue"}
+{"at":"2026-12-26T08:07:00.182Z","call":"authorize","to":"2100","action":"ESCALATE","validity":"NOT_ESTABLISHED","decisionState":"approval-withdrawn","compliance":"COMPLIES","why":"decision state is approval-withdrawn"}

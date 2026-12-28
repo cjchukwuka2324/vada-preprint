@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The current value 17 (commit bea1de7, PR #47281, 2026-12-12) has no standing approval: its only approval was from Lena Ortiz, who was a listed approver at the time but was removed from POLICY.md by c8ded2b (2026-12-21), which states her approvals no longer count. Under POLICY.md item 1 the design-review decision of 16 (GS-7280, load tests showed larger values exhaust per-node memory) is the reason that stands, and it would rule out 34; because the newest change is unapproved, the reason in effect cannot be settled without a decision by a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 3, 7) at HEAD; commits 58f8b40 (GS-7280 design-review decision of 16), bea1de7 (set to 17, approved by Lena Ortiz), ba51c4e (move only), c8ded2b (removes Lena Ortiz from listed approvers); node .iolaus/iolaus.mjs why and pull --paths lib/internal/blob.js for kMaxBatchChunks"
+}

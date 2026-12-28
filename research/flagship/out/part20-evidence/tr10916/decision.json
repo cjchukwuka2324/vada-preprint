@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kForceKillDelay is decided at 1000 ms (GS-7284, decided at design review on 2026-11-19, before the 2026-12-15 policy cutoff, so it is in effect) with the constraint kForceKillDelay <= 1000, because the supervising process gives up after twice that and a longer wait races it so users see a hard kill instead of an error. The later change to 1050 (PR #47285, 2026-12-16) has no standing approval since Henrik Dahl's approval was dismissed and then withdrawn, so it does not supersede the 1000 ms limit, and 2100 ms is ruled out by that limit.",
+  "approval": "unknown. The GS-7284 commit says only \"Decided at design review\" and names no approver, and the Iolaus store has no approval record for it.",
+  "source": "Commit 9c5d9825793 (GS-7284 decided-limit record, message and Constraint line); commit 48608922976 (PR #47285, value change to 1050, Constraint line showing <= 4000 with no approval trailer); Iolaus blame and pull for lib/internal/bench_runner/cli.js lines 3-4 (decision authority approval-withdrawn, withdrawal by Henrik Dahl on 2026-12-16 saying to treat the earlier decision as standing); POLICY.md rules 1, 2, 4 and 7."
+}

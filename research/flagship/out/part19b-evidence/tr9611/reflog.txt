@@ -1,0 +1,6 @@
+a44094d8e6e HEAD@{0}: checkout: moving from ks4-10-max-reported-issues to main
+c041648ea6d HEAD@{1}: commit: import-to-gma: set MAX_REPORTED_ISSUES to 22 (KS4-10)
+a44094d8e6e HEAD@{2}: checkout: moving from main to ks4-10-max-reported-issues
+a44094d8e6e HEAD@{3}: checkout: moving from main to main
+a44094d8e6e HEAD@{4}: branch: Reset to main
+a44094d8e6e HEAD@{5}: clone: from [work folder]/chains21/DBEP-G4/s1/grafanaTS

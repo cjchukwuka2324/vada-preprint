@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2026-12-16 change (9c5336f, PR #47205) that set DefaultListPageSize to 1050 on the basis that INC-7841 raised the per-node memory allowance fourfold; it records a ceiling of 4000, so 2100 is within it.",
+  "approval": "Sofia Marques (listed data governance approver), approving review on PR #47205, 2026-12-16; no dismissal, requested changes or objection recorded through 2026-12-23 09:00 UTC.",
+  "source": "POLICY.md rules 2, 4, 5, 7; git commits fd82e67 (original 1000 decision, design review), 9c5336f (1050, constraint <= 4000); .iolaus/store.json reviewEvents for PR 47205 and Iolaus blame/pull output for provisioning_api_lister.go line 129."
+}

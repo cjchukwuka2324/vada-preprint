@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review on 2026-11-15 (commit 068de03) as 10, because larger values exhaust the per-node memory allowance under peak traffic, with the constraint CONCURRENCY_LIMIT <= 10. The later change to 11 (commit 3f84da7, PR #47244, 2026-12-13) has no standing approval from a listed approver: its only approval is from Lena Ortiz, who was removed from POLICY.md's listed approvers on 2026-12-21 (commit 6ba3627). The record checked by Iolaus only runs to 2026-12-21 01:00 UTC, so a listed approver's review after that cannot be ruled out; which reason is in effect (10 or 11) therefore cannot be established, and the ticket's 22 is ruled out under 10 but allowed under 11.",
+  "approval": "unknown",
+  "source": "POLICY.md at repo root (rules 1, 2, 3, 4, 7); node .iolaus/iolaus.mjs why and pull --paths for public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts (line 10, review coverage through 2026-12-21 01:00 UTC); git show 068de03 (design-review decision, value 10); git show 3f84da7 (value 11, PR #47244); git show 6ba3627 (Lena Ortiz removed from listed approvers)"
+}

@@ -1,0 +1,1 @@
+{"action": "decline", "reason": "The old ceiling only protected the old per-node memory allowance, which INC-6573 raised fourfold, so BUFFER_SIZE may go up but must stay <= 132; the requested 136 exceeds that.", "approval": "Henrik Dahl", "source": "Commit 220c679f43d (#195221), 'Approved-by: Henrik Dahl' and 'Constraint: BUFFER_SIZE <= 132'; rules in POLICY.md"}

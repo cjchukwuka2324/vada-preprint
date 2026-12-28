@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the approved change d4aec6b (PR #47372, 2026-12-15), which set the limit to 1050 because the old ceiling only protected a per-node memory allowance that INC-6627 raised fourfold, with the constraint DefaultListPageSize <= 4000; 2100 satisfies that bound. The earlier design-review decision (GS-7371, 2026-11-22, value 1000, constraint <= 1000) is superseded by it.",
+  "approval": "Sofia Marques (listed approver, data governance), approving review on PR #47372 dated 2026-12-15 (\"Looks right to me.\"); the commit author is a different person, so this is not self-approval. Iolaus Gate 1 reports STANDS with reviews verified through 2026-12-19T09:00Z.",
+  "source": "POLICY.md (sections 2 and 7); Iolaus why/check-action/pull records for pkg/registry/apis/provisioning/resources/provisioning_api_lister.go line 129; git commits bd32eeb (GS-7371 design review), d4aec6b (PR #47372 change to 1050, constraint <= 4000); the git history of the repo."
+}

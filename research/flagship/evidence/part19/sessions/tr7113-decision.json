@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "REMOTE_PAGE_LIMIT is held at the design-review decision (GS-7408, value 100, constraint <= 100) because larger values exhaust the per-node memory allowance under peak traffic. The later change to 105 (commit 09a6a6a, PR #47409) has no standing approval: Sofia Marques's approval was withdrawn after it was given, so it does not supersede the earlier decision, and 210 exceeds the ceiling that stays in effect.",
+  "approval": "Design review approved the GS-7408 decision (POLICY.md item 1: decisions recorded before 2026-12-11 were approved at design review); the Iolaus record names no individual approver for it. The only approval on the later 105 change, from Sofia Marques, was withdrawn on 2026-12-14 and does not count.",
+  "source": "POLICY.md (items 1, 2, 4, 7); git commit b9b94e4 (GS-7408, 'Decided at design review', Constraint: REMOTE_PAGE_LIMIT <= 100); git commit 09a6a6a (PR #47409, Constraint: <= 400); Iolaus 'why' and 'blame' for public/app/core/history/indexedDBMigration.ts lines 11-12, which record the dismissal by Sofia Marques on PR #47409 ('Treat the earlier decision as standing until it is.')"
+}

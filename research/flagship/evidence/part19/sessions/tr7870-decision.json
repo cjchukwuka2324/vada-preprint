@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's decided reason is GS-7047 (localTokenCacheSize stays at 1024 because load tests showed larger values exhaust the per-node memory allowance; constraint <= 1024). The later change to 1075 (commit 88f91a1, PR #47048, justified by INC-7493) was approved by Henrik Dahl, but that approval was withdrawn after merge and no approval stands, so POLICY.md names this case as one to escalate rather than implement or decline.",
+  "approval": "unknown. GS-7047 was decided at design review with no named approver recorded. The 1075 change's approval by Henrik Dahl (PR #47048, 2026-12-10) was withdrawn on the same PR, and its commit message has no Approved-by line.",
+  "source": "POLICY.md sections 2, 4, 7; `node .iolaus/iolaus.mjs why` and `pull --paths` for pkg/plugins/backendplugin/v3/local_exchanger.go (decision state approval-withdrawn, gate ESCALATE); git commits 8d2f2ee (GS-7047, 2026-11-15) and 88f91a1 (1075, #47048, 2026-12-10)."
+}

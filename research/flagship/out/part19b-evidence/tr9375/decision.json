@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "No newer reason can be confirmed: the approval for #47273 (17; INC-8980 raised the memory allowance fourfold) has been withdrawn according to the merge boundary. The last reason with standing approval is the design-review one (GS-7272): keep 16, because larger values exhaust the per-node memory allowance under peak traffic.",
+  "approval": "Design review (POLICY.md rule 1; no individual named) for GS-7272. Henrik Dahl's approval of #47273 no longer stands.",
+  "source": "POLICY.md rules 1, 2, 4 and 7; commits 9fe05c6 and 744eae5; Iolaus record (checked only through 2026-12-21 01:00 UTC); live vada authorize result of 2026-12-23 (decisionState approval-withdrawn, action ESCALATE)"
+}

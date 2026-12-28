@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit in effect is 2100 (commit c081e79, PR #190135), which replaced the design-review ceiling of 2000 and carries the constraint MAX_HEADER_PAIRS < 4200. Raising it to 4200 violates that constraint (check-action answers VIOLATES), so the ticket's requested value is ruled out.",
+  "approval": "Henrik Dahl (observability lead, a listed approver) gave an approving review on PR #190135 on 2026-12-22; Iolaus verified review coverage through 2026-12-25 17:00 UTC with no dismissal, change request or objection recorded.",
+  "source": "POLICY.md (repository root); node .iolaus/iolaus.mjs why lib/internal/http/common.js MAX_HEADER_PAIRS; node .iolaus/iolaus.mjs check-action lib/internal/http/common.js MAX_HEADER_PAIRS --to 4200; commit c081e79 (message and Constraint line); commit bca0a15 (original GS-8127 decision, 2000); node .iolaus/iolaus.mjs blame and pull --paths for lib/internal/http/common.js"
+}

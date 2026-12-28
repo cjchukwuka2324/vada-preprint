@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 17 ceiling (commit 55554221fc, PR #47331) superseded the design-review limit of 16 and says the ceiling only protected the old per-node memory allowance, which INC-6021 raised fourfold, so it can go up; its recorded constraint is <= 64, so 34 is within the reason in effect.",
+  "approval": "Sofia Marques (listed data governance approver), approving review on PR #47331, 2026-12-15, as recorded by Iolaus; no dismissal, objection or requested-changes event recorded through 2026-12-21. Not independently verified against the code host, which this session cannot reach.",
+  "source": "POLICY.md (rules 1-7; approver list unchanged except Lena Ortiz removed 2026-12-21, who gave no approval here); node .iolaus/iolaus.mjs why and blame/pull for tsc/internal/checker/utilities.go; git commits a48977e (design-review 16, GS-7330), 55554221fc (17, #47331), 5dcc6ab (move only)."
+}

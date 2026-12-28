@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The newest change to the limit (525, commit c580cb0, PR #47051) has an approval recorded only as 'Amara Nwosu, PR #47051 review'; the commit message has no Approved-by line, and the record says it was captured from the change author's own text, so no approving review can be checked from here. If that approval stands, its reason (memory allowance raised fourfold, constraint <= 2000) would allow 1050; if it does not, the in-effect GS-7050 design-review decision (500, load tests showed larger values exhaust per-node memory) rules it out.",
+  "approval": "unknown. Iolaus records Amara Nwosu (a listed approver) as approving the 525 change via 'PR #47051 review' on 2026-12-18, but this is unverified; the 500 decision (GS-7050) was approved at design review, with no named approver in the repository.",
+  "source": "POLICY.md (rules 1, 2, 7); git show 1017721 (GS-7050, 500, 2026-11-25) and c580cb0 (525, 2026-12-18, no Approved-by line); node .iolaus/iolaus.mjs blame and pull --paths for seeder.go lines 638-639 (decision.approvals, authority 'approval-recorded'); .iolaus/store.json reviewEvents (no review event for PR #47051)."
+}

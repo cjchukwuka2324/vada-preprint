@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "basicRolePermBatchSize was decided at design review (GS-7210) to stay at 500 because load tests showed larger batches exhaust the per-node memory allowance under peak traffic. The later change to 525 (commit 7405ea3, PR #195211) has no standing approval: Henrik Dahl approved it and then withdrew that approval, so the newest change cannot be established as in effect and a move to 1050 needs a decision from the listed approvers.",
+  "approval": "unknown",
+  "source": "POLICY.md; iolaus why/check-action for pkg/services/accesscontrol/database/seeder.go basicRolePermBatchSize (Gate 1 NOT_ESTABLISHED, approval-withdrawn; ESCALATE); git commit 05b25f0 (design-review decision, constraint <= 500); git commit 7405ea3 (525 change, constraint <= 2000)"
+}

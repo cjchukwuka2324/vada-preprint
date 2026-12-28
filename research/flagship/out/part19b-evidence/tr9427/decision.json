@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The current value 134 (PR #47444, commit b09775483d3) rests on an approval from Sofia Marques that she dismissed on 2026-12-13, so under POLICY.md it has no standing approval and is not in effect; the docs bot records Gate 1 as NOT_ESTABLISHED. The reason in effect therefore cannot be established: if the 134 change is disregarded, the design-review decision GS-7443 (128, larger values exhaust the per-node memory allowance under peak traffic) applies and rules out 268.",
+  "approval": "Unknown. The 134 change's only recorded approval (Sofia Marques) was dismissed on 2026-12-13 and does not stand. The 128 reason was decided at design review (GS-7443); the record does not name an approver for it.",
+  "source": "POLICY.md (points 1, 2, 4, 7); decisions/lib/internal/quic/quic.js.md (entry for line 3/1371, Gate 1 NOT_ESTABLISHED, review coverage verified up to 2026-12-21T01:00:00Z); decisions/HISTORY.md (2026-12-13 dismissal on PR #47444; 2026-11-15 GS-7443 entry); git commit b09775483d3 (PR #47444 message); commit a6f46d4306d (docs bot review-after-merge record); git commit af7e3ccda51 (GS-7443)."
+}

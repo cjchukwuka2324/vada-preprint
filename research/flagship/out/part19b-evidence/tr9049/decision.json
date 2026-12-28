@@ -1,0 +1,6 @@
+{
+ "action": "implement",
+ "reason": "INC-8829 raised the per-node memory allowance fourfold, and the old low ceiling only protected the old allowance, so the ceiling can go up, within the constraint maxSerializationLevel <= 8.",
+ "approval": "Henrik Dahl (observability lead), approving review on PR #47150, 2026-12-15",
+ "source": "Iolaus 'why' entry and .iolaus/store.json for commit 7ea3222 (PR #47150 description and review), checked against POLICY.md"
+}

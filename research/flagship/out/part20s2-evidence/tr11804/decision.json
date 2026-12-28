@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit is 1050, set by commit 411dafe (PR #190201, 2026-12-20), which superseded the design-review value of 1000 (GS-8200). The reason in effect is that the 1000 ceiling only protected the old per-node memory allowance, and INC-6827 raised that allowance, so the ceiling can go up; the recorded constraint is maxLastErrorLength <= 4000, which 2100 satisfies.",
+  "approval": "Sofia Marques (data governance, a listed approver), approving review on PR #190201 on 2026-12-20 (after merge; not dismissed or changed through 2026-12-25 17:00 UTC per the Iolaus record)",
+  "source": "Commit 411dafe and its message (store: set maxLastErrorLength to 1050 (#190201)); PR #190201 review events in the Iolaus record for pkg/services/ngalert/store/proto_instance_database.go; POLICY.md; check-action returned COMPLIES for 2100."
+}

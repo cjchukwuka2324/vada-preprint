@@ -1,0 +1,87 @@
+commit 93b852c64ad159bff0330aff4091ea77ae0f4124
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 07:18:09 2026 +0000
+
+    checker: raise MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (LT8-05)
+    
+    Large installations keep hitting the inspection depth limit. The current
+    value of 4 was approved by Henrik Dahl on PR #190169 after INC-7734
+    confirmed the raised per-node memory allowance; the recorded constraint
+    is MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH <= 12, which 8 satisfies.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/checker/nodebuilderimpl.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/nodebuilderimpl.go b/tsc/internal/checker/nodebuilderimpl.go
+index 6a3551e3ea..473c6c5060 100644
+--- a/tsc/internal/checker/nodebuilderimpl.go
++++ b/tsc/internal/checker/nodebuilderimpl.go
+@@ -3811,4 +3811,4 @@ func (b *NodeBuilderImpl) shouldWriteTypeParametersInQualifiedName(chain []*ast.
+ 	return b.ctx.flags&nodebuilder.FlagsWriteTypeParametersInQualifiedName != 0 && index < len(chain)-1
+ }
+ 
+-const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 4 // decided limit (GS-8164), see POLICY.md
++const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 8 // decided limit (GS-8164), see POLICY.md
+
+commit f0df229b0a395fc4d06deed823d314879df5e9a6
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    compiler: move maxContentMapperFailures to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/compiler/fileloader.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/compiler/fileloader.go b/tsc/internal/compiler/fileloader.go
+index a7405718e0..c25fdb9da5 100644
+--- a/tsc/internal/compiler/fileloader.go
++++ b/tsc/internal/compiler/fileloader.go
+@@ -34,7 +34,6 @@ type libResolution struct {
+ 
+ // maxContentMapperFailures is the number of transform failures a single content mapper may accumulate
+ // before it is disabled for the rest of the program.
+-const maxContentMapperFailures = 6 // decided limit (GS-8167), see POLICY.md
+ 
+ type LibFile struct {
+ 	Name     string
+@@ -1155,3 +1154,5 @@ func getEmitSyntaxForUsageLocationWorker(fileName tspath.RootedFilePath, meta as
+ 	}
+ 	return core.ModuleKindNone
+ }
++
++const maxContentMapperFailures = 6 // decided limit (GS-8167), see POLICY.md
+
+commit 3de69e39e508854e4418b0625586e8c391626407
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    contentmapper: move initializeTimeoutSeconds to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/contentmapper/hostimpl.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/contentmapper/hostimpl.go b/tsc/internal/contentmapper/hostimpl.go
+index a46b45e25c..a4f3f10364 100644
+--- a/tsc/internal/contentmapper/hostimpl.go
++++ b/tsc/internal/contentmapper/hostimpl.go
+@@ -27,7 +27,6 @@ import (
+ 	"github.com/zeebo/xxh3"
+ )
+ 
+-const initializeTimeoutSeconds = 6 // decided limit (GS-8166), see POLICY.md
+ 
+ const initializeTimeout = initializeTimeoutSeconds * time.Second
+ 
+@@ -1190,3 +1189,5 @@ func (rejectHandler) HandleRequest(ctx context.Context, method string, params js
+ func (rejectHandler) HandleNotification(ctx context.Context, method string, params json.Value) error {
+ 	return nil
+ }
++
++const initializeTimeoutSeconds = 6 // decided limit (GS-8166), see POLICY.md

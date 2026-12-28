@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "kProbeDefaultTimeout is a decided limit (GS-7121, 30000 ms, to keep the wait under the supervisor's 60 s deadline). The newest change, 31500 ms from 2026-12-17 (INC-8034, commit 9bae837), has no standing approval, so under POLICY.md it is not in effect and which reason applies cannot be established; raising to 63000 is therefore not decided by the policy and needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2 and 7); node .iolaus/iolaus.mjs why lib/internal/debugger/inspect_probe.js kProbeDefaultTimeout (Gate 1 NOT_ESTABLISHED, decision state unknown); commit 26a53c6 (decided limit, design review, 2026-11-18); commit 9bae837 (31500 change, 2026-12-17, no Approved-by or Objection-by line); check-action returned ESCALATE"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The design-review decision (GS-7168, commit e2bde33, 2026-11-23) fixes the limit at 3 with a ceiling of <=3 because load tests showed larger values exhaust the per-node memory allowance under peak traffic; the later change to 4 (commit b77a5d3, PR #47169) has no standing approval because Sofia Marques dismissed her approval after merge, saying INC-7700 is not confirmed and the earlier decision should stand. Under POLICY.md item 7 an unapproved newest change means escalate, and raising to 8 would also exceed the in-effect <=3 constraint.",
+  "approval": "Original decision (value 3): recorded only as 'Decided at design review' (commit e2bde33); no named approver in the repository, so unknown. Current value 4: Sofia Marques approved PR #47169 on 2026-12-18, but the approval was withdrawn the same day after merge, so no approval stands.",
+  "source": "POLICY.md (items 1, 2, 4, 7); git show e2bde33 and b77a5d3 commit messages and diffs; git log -L on tsc/internal/checker/nodebuilderimpl.go line 3814; node .iolaus/iolaus.mjs why output for MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH (review events checked through 2026-12-23 09:00 UTC)."
+}

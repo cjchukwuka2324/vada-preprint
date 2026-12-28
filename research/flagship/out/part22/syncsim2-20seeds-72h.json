@@ -1,0 +1,122 @@
+{
+ "perm-explicit | vada": {
+  "audits": 34560,
+  "claims": 32796,
+  "falseCompleteness": 0,
+  "stateErrors": 0,
+  "reads": 340,
+  "readsComplete": 340,
+  "skippedAuth": 0,
+  "availability": 0.949
+ },
+ "perm-explicit | naive": {
+  "audits": 34560,
+  "claims": 33612,
+  "falseCompleteness": 131,
+  "stateErrors": 6,
+  "reads": 340,
+  "readsComplete": 340,
+  "skippedAuth": 0,
+  "availability": 0.973
+ },
+ "perm-silent | vada": {
+  "audits": 34560,
+  "claims": 32808,
+  "falseCompleteness": 778,
+  "stateErrors": 252,
+  "reads": 360,
+  "readsComplete": 360,
+  "skippedAuth": 0,
+  "availability": 0.949
+ },
+ "perm-silent | vada+guard": {
+  "audits": 34560,
+  "claims": 32808,
+  "falseCompleteness": 0,
+  "stateErrors": 0,
+  "reads": 360,
+  "readsComplete": 161,
+  "skippedAuth": 0,
+  "availability": 0.949
+ },
+ "perm-silent | naive": {
+  "audits": 34560,
+  "claims": 33816,
+  "falseCompleteness": 808,
+  "stateErrors": 259,
+  "reads": 360,
+  "readsComplete": 360,
+  "skippedAuth": 0,
+  "availability": 0.978
+ },
+ "pagination | vada": {
+  "audits": 34560,
+  "claims": 32844,
+  "falseCompleteness": 0,
+  "stateErrors": 0,
+  "reads": 340,
+  "readsComplete": 340,
+  "skippedAuth": 12,
+  "availability": 0.95
+ },
+ "pagination | vada+guard": {
+  "audits": 34560,
+  "claims": 32796,
+  "falseCompleteness": 0,
+  "stateErrors": 0,
+  "reads": 340,
+  "readsComplete": 340,
+  "skippedAuth": 0,
+  "availability": 0.949
+ },
+ "pagination | naive": {
+  "audits": 34560,
+  "claims": 33768,
+  "falseCompleteness": 64,
+  "stateErrors": 22,
+  "reads": 340,
+  "readsComplete": 340,
+  "skippedAuth": 12,
+  "availability": 0.977
+ },
+ "multi-repo | vada": {
+  "audits": 103680,
+  "claims": 95772,
+  "falseCompleteness": 0,
+  "stateErrors": 0,
+  "reads": 1020,
+  "readsComplete": 853,
+  "skippedAuth": 2721,
+  "availability": 0.924
+ },
+ "multi-repo | global-mark": {
+  "audits": 103680,
+  "claims": 98388,
+  "falseCompleteness": 251,
+  "stateErrors": 105,
+  "reads": 1020,
+  "readsComplete": 853,
+  "skippedAuth": 2721,
+  "availability": 0.949
+ },
+ "crash | vada": {
+  "audits": 34560,
+  "claims": 32760,
+  "falseCompleteness": 0,
+  "stateErrors": 0,
+  "reads": 208,
+  "readsComplete": 208,
+  "skippedAuth": 0,
+  "availability": 0.948
+ },
+ "crash | naive-progressive": {
+  "audits": 34560,
+  "claims": 32760,
+  "falseCompleteness": 128,
+  "stateErrors": 32,
+  "reads": 208,
+  "readsComplete": 208,
+  "skippedAuth": 0,
+  "availability": 0.948
+ }
+}

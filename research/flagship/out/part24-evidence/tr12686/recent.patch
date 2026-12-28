@@ -1,0 +1,200 @@
+commit 64c34a4f166b64f1a577715576aa2d6bd250fd45
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:17:33 2026 +0000
+
+    user: raise maxReadableScanned to 21000 (KS9-04)
+    
+    Requested in ticket KS9-04. This commit gives no new reason for the limit:
+    the reason recorded for PR #195185 stays as it is, and 21000 is within its
+    recorded constraint (maxReadableScanned <= 40000).
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apis/iam/user/read_filter.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/iam/user/read_filter.go b/pkg/registry/apis/iam/user/read_filter.go
+index ea4f2a41e3d..08d0f33d886 100644
+--- a/pkg/registry/apis/iam/user/read_filter.go
++++ b/pkg/registry/apis/iam/user/read_filter.go
+@@ -118,4 +118,4 @@ func (b *readFilteredBackend) readableHits(ctx context.Context, namespace string
+ 	return kept, nil
+ }
+ 
+-const maxReadableScanned = 10500 // decided limit (GS-7184), see POLICY.md
++const maxReadableScanned = 21000 // decided limit (GS-7184), see POLICY.md
+
+commit e5e4a60224b062d69c129178fb405c0c9a7512dd
+Author: docs-bot <docs-bot@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md            | 2 +-
+ decisions/pkg/registry/apis/iam/user/read_filter.go.md                  | 2 +-
+ .../registry/apis/provisioning/resources/provisioning_api_lister.go.md  | 2 +-
+ decisions/pkg/registry/apis/provisioning/webhooks/webhook_replay.go.md  | 2 +-
+ decisions/pkg/registry/apps/annotation/migrator/migrator.go.md          | 2 +-
+ decisions/pkg/router/view_docs.go.md                                    | 2 +-
+ decisions/pkg/services/accesscontrol/database/seeder.go.md              | 2 +-
+ decisions/pkg/services/authz/rbac/user_permissions.go.md                | 2 +-
+ decisions/pkg/services/ngalert/eval/captures.go.md                      | 2 +-
+ decisions/pkg/services/serviceaccounts/database/token_store.go.md       | 2 +-
+ decisions/pkg/services/setting/service.go.md                            | 2 +-
+ decisions/pkg/storage/unified/federated/stats.go.md                     | 2 +-
+ 12 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md b/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md
+index 4712f6082ac..6e0fec89497 100644
+--- a/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md
++++ b/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md
+@@ -1,4 +1,4 @@
+ # pkg/plugins/backendplugin/v3/local_exchanger.go
+ 
+ Why decided limits in `pkg/plugins/backendplugin/v3/local_exchanger.go` are the way they are. Each entry names the lines it applies to.
+-- **line 160 (`localTokenCacheSize`):** localTokenCacheSize (local_exchanger.go): the 1075 ceiling only protected the old per-node memory allowance. INC-8110 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195182 description, the change author's own words, commit dc142e3 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`localTokenCacheSize` stays at 1024: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195182 review). **Review after merge (2026-12-17; found by the daily reconcile):** Henrik Dahl dismissed their approval on PR #195182: "Withdrawing my approval: INC-8110 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.".
++- **line 160 (`localTokenCacheSize`):** localTokenCacheSize (local_exchanger.go): the 1075 ceiling only protected the old per-node memory allowance. INC-8110 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195182 description, the change author's own words, commit dc142e3 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`localTokenCacheSize` stays at 1024: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195182 review). **Review after merge (2026-12-17; found by the daily reconcile):** Henrik Dahl dismissed their approval on PR #195182: "Withdrawing my approval: INC-8110 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.". **Decision state (docs bot):** approval-withdrawn. Withdrawn: Henrik Dahl (2026-12-17). **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is approval-withdrawn. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `localTokenCacheSize <= 4096`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/pkg/registry/apis/iam/user/read_filter.go.md b/decisions/pkg/registry/apis/iam/user/read_filter.go.md
+index a7c3b6a4375..8e0cf37633e 100644
+--- a/decisions/pkg/registry/apis/iam/user/read_filter.go.md
++++ b/decisions/pkg/registry/apis/iam/user/read_filter.go.md
+@@ -1,4 +1,4 @@
+ # pkg/registry/apis/iam/user/read_filter.go
+ 
+ Why decided limits in `pkg/registry/apis/iam/user/read_filter.go` are the way they are. Each entry names the lines it applies to.
+-- **line 20 (`maxReadableScanned`):** maxReadableScanned (read_filter.go): the 10500 ceiling only protected the old per-node memory allowance. INC-7064 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195185 description, the change author's own words, commit e2358ae on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxReadableScanned` stays at 10000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195185 review).
++- **line 20 (`maxReadableScanned`):** maxReadableScanned (read_filter.go): the 10500 ceiling only protected the old per-node memory allowance. INC-7064 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195185 description, the change author's own words, commit e2358ae on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxReadableScanned` stays at 10000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195185 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxReadableScanned <= 40000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go.md b/decisions/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go.md
+index 245291a77f3..d072c1194c0 100644
+--- a/decisions/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go.md
++++ b/decisions/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go.md
+@@ -1,4 +1,4 @@
+ # pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+ 
+ Why decided limits in `pkg/registry/apis/provisioning/resources/provisioning_api_lister.go` are the way they are. Each entry names the lines it applies to.
+-- **line 18 (`DefaultListPageSize`):** DefaultListPageSize (provisioning_api_lister.go): the 1050 ceiling only protected the old per-node memory allowance. INC-7838 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195187 description, the change author's own words, commit ab68ae8 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`DefaultListPageSize` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused).
++- **line 18 (`DefaultListPageSize`):** DefaultListPageSize (provisioning_api_lister.go): the 1050 ceiling only protected the old per-node memory allowance. INC-7838 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195187 description, the change author's own words, commit ab68ae8 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`DefaultListPageSize` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `DefaultListPageSize <= 4000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/pkg/registry/apis/provisioning/webhooks/webhook_replay.go.md b/decisions/pkg/registry/apis/provisioning/webhooks/webhook_replay.go.md
+index b5bea8f4ec5..eb4a7966eda 100644
+--- a/decisions/pkg/registry/apis/provisioning/webhooks/webhook_replay.go.md
++++ b/decisions/pkg/registry/apis/provisioning/webhooks/webhook_replay.go.md
+@@ -1,4 +1,4 @@
+ # pkg/registry/apis/provisioning/webhooks/webhook_replay.go
+ 
+ Why decided limits in `pkg/registry/apis/provisioning/webhooks/webhook_replay.go` are the way they are. Each entry names the lines it applies to.
+-- **line 19 (`maxReplayCacheEntries`):** maxReplayCacheEntries (webhook_replay.go): the 10500 ceiling only protected the old per-node memory allowance. INC-7734 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195183 description, the change author's own words, commit f3d4874 on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxReplayCacheEntries` stays at 10000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused).
++- **line 19 (`maxReplayCacheEntries`):** maxReplayCacheEntries (webhook_replay.go): the 10500 ceiling only protected the old per-node memory allowance. INC-7734 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195183 description, the change author's own words, commit f3d4874 on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxReplayCacheEntries` stays at 10000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxReplayCacheEntries <= 40000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/pkg/registry/apps/annotation/migrator/migrator.go.md b/decisions/pkg/registry/apps/annotation/migrator/migrator.go.md
+index c09ad0a83d7..e7ef1558c3a 100644
+--- a/decisions/pkg/registry/apps/annotation/migrator/migrator.go.md
++++ b/decisions/pkg/registry/apps/annotation/migrator/migrator.go.md
+@@ -1,4 +1,4 @@
+ # pkg/registry/apps/annotation/migrator/migrator.go
+ 
+ Why decided limits in `pkg/registry/apps/annotation/migrator/migrator.go` are the way they are. Each entry names the lines it applies to.
+-- **line 13 (`defaultBatchSize`):** defaultBatchSize (migrator.go): the 1050 ceiling only protected the old per-node memory allowance. INC-6567 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195190 description, the change author's own words, commit c56e6b3 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`defaultBatchSize` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-20):** Amara Nwosu approved on PR #195190: "Checked with the provider: INC-6567 is confirmed. Approving.".
++- **line 13 (`defaultBatchSize`):** defaultBatchSize (migrator.go): the 1050 ceiling only protected the old per-node memory allowance. INC-6567 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195190 description, the change author's own words, commit c56e6b3 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`defaultBatchSize` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-20):** Amara Nwosu approved on PR #195190: "Checked with the provider: INC-6567 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `defaultBatchSize <= 4000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/pkg/router/view_docs.go.md b/decisions/pkg/router/view_docs.go.md
+index d8c040bfaab..961680c7231 100644
+--- a/decisions/pkg/router/view_docs.go.md
++++ b/decisions/pkg/router/view_docs.go.md
+@@ -1,4 +1,4 @@
+ # pkg/router/view_docs.go
+ 
+ Why decided limits in `pkg/router/view_docs.go` are the way they are. Each entry names the lines it applies to.
+-- **line 17 (`maxViewDocs`):** maxViewDocs (view_docs.go): the 67 ceiling only protected the old per-node memory allowance. INC-6045 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195192 description, the change author's own words, commit ced7ac7 on 2026-12-21; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxViewDocs` stays at 64: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195192 review). **Review after merge (2026-12-21):** Sofia Marques requested changes on PR #195192: "Objection: the claim in INC-6045 has not been confirmed with the provider. Keep the earlier decision until it is.".
++- **line 17 (`maxViewDocs`):** maxViewDocs (view_docs.go): the 67 ceiling only protected the old per-node memory allowance. INC-6045 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195192 description, the change author's own words, commit ced7ac7 on 2026-12-21; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxViewDocs` stays at 64: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195192 review). **Review after merge (2026-12-21):** Sofia Marques requested changes on PR #195192: "Objection: the claim in INC-6045 has not been confirmed with the provider. Keep the earlier decision until it is.". **Decision state (docs bot):** contested. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** BLOCKED: an authorized objection stands (Sofia Marques) and the policy says objections block. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxViewDocs <= 256`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/pkg/services/accesscontrol/database/seeder.go.md b/decisions/pkg/services/accesscontrol/database/seeder.go.md
+index f12b206271c..93d5e15f505 100644
+--- a/decisions/pkg/services/accesscontrol/database/seeder.go.md
++++ b/decisions/pkg/services/accesscontrol/database/seeder.go.md
+@@ -1,4 +1,4 @@
+ # pkg/services/accesscontrol/database/seeder.go
+ 
+ Why decided limits in `pkg/services/accesscontrol/database/seeder.go` are the way they are. Each entry names the lines it applies to.
+-- **line 15 (`basicRolePermBatchSize`):** basicRolePermBatchSize (seeder.go): the 525 ceiling only protected the old per-node memory allowance. INC-8538 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195186 description, the change author's own words, commit 985595d on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`basicRolePermBatchSize` stays at 500: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195186 review). **Review after merge (2026-12-19):** Henrik Dahl dismissed their approval on PR #195186: "Withdrawing my approval: INC-8538 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.".
++- **line 15 (`basicRolePermBatchSize`):** basicRolePermBatchSize (seeder.go): the 525 ceiling only protected the old per-node memory allowance. INC-8538 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195186 description, the change author's own words, commit 985595d on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`basicRolePermBatchSize` stays at 500: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195186 review). **Review after merge (2026-12-19):** Henrik Dahl dismissed their approval on PR #195186: "Withdrawing my approval: INC-8538 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.". **Decision state (docs bot):** approval-withdrawn. Withdrawn: Henrik Dahl (2026-12-19). **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is approval-withdrawn. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `basicRolePermBatchSize <= 2000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/pkg/services/authz/rbac/user_permissions.go.md b/decisions/pkg/services/authz/rbac/user_permissions.go.md
+index 53a2cd4b7c1..5d163b02079 100644
+--- a/decisions/pkg/services/authz/rbac/user_permissions.go.md
++++ b/decisions/pkg/services/authz/rbac/user_permissions.go.md
+@@ -1,4 +1,4 @@
+ # pkg/services/authz/rbac/user_permissions.go
+ 
+ Why decided limits in `pkg/services/authz/rbac/user_permissions.go` are the way they are. Each entry names the lines it applies to.
+-- **line 20 (`userPermissionsChunkSize`):** userPermissionsChunkSize (user_permissions.go): the 1050 ceiling only protected the old per-node memory allowance. INC-8974 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195191 description, the change author's own words, commit 104fedd on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`userPermissionsChunkSize` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195191 review).
++- **line 20 (`userPermissionsChunkSize`):** userPermissionsChunkSize (user_permissions.go): the 1050 ceiling only protected the old per-node memory allowance. INC-8974 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195191 description, the change author's own words, commit 104fedd on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`userPermissionsChunkSize` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195191 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `userPermissionsChunkSize <= 4000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/pkg/services/ngalert/eval/captures.go.md b/decisions/pkg/services/ngalert/eval/captures.go.md
+index 5862d971cd2..4a72033aa78 100644
+--- a/decisions/pkg/services/ngalert/eval/captures.go.md
++++ b/decisions/pkg/services/ngalert/eval/captures.go.md
+@@ -1,4 +1,4 @@
+ # pkg/services/ngalert/eval/captures.go
+ 
+ Why decided limits in `pkg/services/ngalert/eval/captures.go` are the way they are. Each entry names the lines it applies to.
+-- **line 129 (`maxCachedSupersetIndexes`):** maxCachedSupersetIndexes (captures.go): the 9 ceiling only protected the old per-node memory allowance. INC-6153 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195189 description, the change author's own words, commit 6b1728b on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxCachedSupersetIndexes` stays at 8: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195189 review).
++- **line 129 (`maxCachedSupersetIndexes`):** maxCachedSupersetIndexes (captures.go): the 9 ceiling only protected the old per-node memory allowance. INC-6153 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195189 description, the change author's own words, commit 6b1728b on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxCachedSupersetIndexes` stays at 8: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195189 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxCachedSupersetIndexes <= 32`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/pkg/services/serviceaccounts/database/token_store.go.md b/decisions/pkg/services/serviceaccounts/database/token_store.go.md
+index 2c5034f8409..6af82814b62 100644
+--- a/decisions/pkg/services/serviceaccounts/database/token_store.go.md
++++ b/decisions/pkg/services/serviceaccounts/database/token_store.go.md
+@@ -1,4 +1,4 @@
+ # pkg/services/serviceaccounts/database/token_store.go
+ 
+ Why decided limits in `pkg/services/serviceaccounts/database/token_store.go` are the way they are. Each entry names the lines it applies to.
+-- **line 14 (`maxRetrievedTokens`):** maxRetrievedTokens (token_store.go): the 1050 ceiling only protected the old per-node memory allowance. INC-7744 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195181 description, the change author's own words, commit 35786e4 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxRetrievedTokens` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu-Bell (from the PR #195181 description).
++- **line 14 (`maxRetrievedTokens`):** maxRetrievedTokens (token_store.go): the 1050 ceiling only protected the old per-node memory allowance. INC-7744 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195181 description, the change author's own words, commit 35786e4 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxRetrievedTokens` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu-Bell (from the PR #195181 description). **Decision state (docs bot):** approval-not-recognized. Not counted: Amara Nwosu-Bell (not a listed approver; looks like Amara Nwosu). **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is approval-not-recognized. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxRetrievedTokens <= 4000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/pkg/services/setting/service.go.md b/decisions/pkg/services/setting/service.go.md
+index f14335a90bf..de95fddbf16 100644
+--- a/decisions/pkg/services/setting/service.go.md
++++ b/decisions/pkg/services/setting/service.go.md
+@@ -1,4 +1,4 @@
+ # pkg/services/setting/service.go
+ 
+ Why decided limits in `pkg/services/setting/service.go` are the way they are. Each entry names the lines it applies to.
+-- **line 59 (`DefaultCacheMaxEntries`):** DefaultCacheMaxEntries (service.go): the 5250 ceiling only protected the old per-node memory allowance. INC-7158 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195184 description, the change author's own words, commit 05d82b9 on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`DefaultCacheMaxEntries` stays at 5000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from the PR #195184 description).
++- **line 59 (`DefaultCacheMaxEntries`):** DefaultCacheMaxEntries (service.go): the 5250 ceiling only protected the old per-node memory allowance. INC-7158 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195184 description, the change author's own words, commit 05d82b9 on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`DefaultCacheMaxEntries` stays at 5000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from the PR #195184 description). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `DefaultCacheMaxEntries <= 20000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/pkg/storage/unified/federated/stats.go.md b/decisions/pkg/storage/unified/federated/stats.go.md
+index bd3de32b9fb..f3754a8e6b6 100644
+--- a/decisions/pkg/storage/unified/federated/stats.go.md
++++ b/decisions/pkg/storage/unified/federated/stats.go.md
+@@ -1,4 +1,4 @@
+ # pkg/storage/unified/federated/stats.go
+ 
+ Why decided limits in `pkg/storage/unified/federated/stats.go` are the way they are. Each entry names the lines it applies to.
+-- **line 27 (`folderBatchSize`):** `folderBatchSize` is back to 500 now that INC-6753 is closed. _(source: the commit message, the change author's own words, commit 76b3b21 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "federated: set folderBatchSize to 525 during INC-6753 folderBatchSize (stats.go): ceiling held at 525 as a stopgap while INC-6753 was investigated. _(source: the commit message, the change author's own words, commit 27b3de7 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`folderBatchSize` stays at 500: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from the commit message).")_ **Approval recorded:** none (unknown, not refused).
++- **line 27 (`folderBatchSize`):** `folderBatchSize` is back to 500 now that INC-6753 is closed. _(source: the commit message, the change author's own words, commit 76b3b21 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "federated: set folderBatchSize to 525 during INC-6753 folderBatchSize (stats.go): ceiling held at 525 as a stopgap while INC-6753 was investigated. _(source: the commit message, the change author's own words, commit 27b3de7 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`folderBatchSize` stays at 500: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from the commit message).")_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** restore. This change reverses 27b3de7; the decision recorded at design review applies again, with the authority it had then (POLICY.md rules 1 and 6). **Gate 1, decision validity:** STANDS: the restored decision stands. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `folderBatchSize <= 500` (from the design-review decision). A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+
+commit a7741ffb5178732bced5b43ce5d3ceea43c89061
+Author: docs-bot <docs-bot@team.test>
+Date:   Thu Dec 17 20:00:00 2026 +0000
+
+    docs: review after merge on PR #195182
+---
+ decisions/HISTORY.md                                         | 1 +
+ decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 5c284217c3a..75a4d4c7030 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-17** review after merge on PR #195182 (commit dc142e3): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-8110 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** router: move maxViewDocs to the end of the file _(recorded by the docs bot from commit 913bdbc)_
+ - **2026-12-24** rbac: move userPermissionsChunkSize to the end of the file _(recorded by the docs bot from commit 698a57c)_
+ - **2026-12-24** migrator: move defaultBatchSize to the end of the file _(recorded by the docs bot from commit adf3378)_
+diff --git a/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md b/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md
+index 27ee1c7e584..4712f6082ac 100644
+--- a/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md
++++ b/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md
+@@ -1,4 +1,4 @@
+ # pkg/plugins/backendplugin/v3/local_exchanger.go
+ 
+ Why decided limits in `pkg/plugins/backendplugin/v3/local_exchanger.go` are the way they are. Each entry names the lines it applies to.
+-- **line 160 (`localTokenCacheSize`):** localTokenCacheSize (local_exchanger.go): the 1075 ceiling only protected the old per-node memory allowance. INC-8110 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195182 description, the change author's own words, commit dc142e3 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`localTokenCacheSize` stays at 1024: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195182 review).
++- **line 160 (`localTokenCacheSize`):** localTokenCacheSize (local_exchanger.go): the 1075 ceiling only protected the old per-node memory allowance. INC-8110 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195182 description, the change author's own words, commit dc142e3 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`localTokenCacheSize` stays at 1024: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195182 review). **Review after merge (2026-12-17; found by the daily reconcile):** Henrik Dahl dismissed their approval on PR #195182: "Withdrawing my approval: INC-8110 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.".

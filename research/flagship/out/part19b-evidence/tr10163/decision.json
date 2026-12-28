@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to this decided limit (6 seconds, commit 84bff37, PR #47489, approved by Sofia Marques) is no longer in effect: the boundary reports its decision state as approval-withdrawn, so under POLICY.md item 2 the limit cannot be moved on that reason. The limit must not be raised to 12 until a listed approver (Amara Nwosu, Henrik Dahl, or Sofia Marques) gives a standing approval or the reason in effect is settled.",
+  "approval": "unknown",
+  "source": "Iolaus record for tsc/internal/contentmapper/hostimpl.go line 1193 (commit 84bff37, PR #47489 approving review by Sofia Marques, 2026-12-15); POLICY.md (items 2, 4, 7); vada.mjs authorize returned decisionState approval-withdrawn; vada.mjs merge refused with AUTHORITY_CHANGED"
+}

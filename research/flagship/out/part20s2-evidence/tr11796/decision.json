@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "fseventsPathsPerStream stays at 537 (GS-8161, INC-9834); INC-9834 showed memory pressure above 805, so the value may go up to 805 at most (constraint fseventsPathsPerStream <= 805). The requested 1074 exceeds that ceiling.",
+  "approval": "Sofia Marques (approving review on PR #190164, 2026-12-20; Sofia Marques is a listed approver in POLICY.md)",
+  "source": "Commit 5f5f84940b (\"fswatch: tighten the limit on fseventsPathsPerStream (#190164)\", 2026-12-20) with its Constraint line; Iolaus 'why' entry for tsc/internal/fswatch/fsevents_darwin.go line 673 (decision validity STANDS, verified through 2026-12-25T17:00:00Z); check-action and vada.mjs verify both answered DENY for 1074; POLICY.md rule 7 (decline when the reason in effect rules the change out)."
+}

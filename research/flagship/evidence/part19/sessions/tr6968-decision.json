@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "SEARCH_CACHE_MAX_ENTRIES stays at 20 under the design-review decision GS-7410 (load tests showed larger values exhaust the per-node memory allowance under peak traffic). The temporary 21 set for INC-6779 was reverted to 20 in f346b4b once the incident closed, so the design-review decision applies again (POLICY.md rules 1 and 6); no standing approval exists for any value above 20, so raising it to 40 is ruled out.",
+  "approval": "Design review (GS-7410, recorded in commit c46c1c7 on 2026-11-21); the individual approvers are not named in the repository, so unknown.",
+  "source": "POLICY.md rules 1, 2, 6 and 7; decisions/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts.md (Gate 1 STANDS, Gate 2 SEARCH_CACHE_MAX_ENTRIES <= 20); decisions/HISTORY.md; git commits c46c1c7, 3c2acf8, f346b4b"
+}

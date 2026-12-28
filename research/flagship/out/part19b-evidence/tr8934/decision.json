@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "INC-6988 raised the per-node memory allowance fourfold, so the old ceiling, which only protected the smaller allowance, can go up, within defaultNodeCountLimit <= 800. 420 is inside that bound.",
+  "approval": "Amara Nwosu (platform lead), approving review on PR #47223, 2026-12-13",
+  "source": "Commit 6e1b00f / PR #47223 description via `iolaus why`; review list reconciled with the code host through 2026-12-23T01:32:19Z (no dismissal, requested changes or objection on PR #47223); POLICY.md"
+}

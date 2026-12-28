@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for localTokenCacheSize cannot be established. The design-review ceiling of 1024 (GS-7207, commit 9918d6ab48d) was changed to 1075 (3c2920c, 2026-12-19) and then to 2150 (bd7cca8, 2026-12-26), and neither later change has a verifiable standing approval under POLICY.md, so POLICY.md item 7 requires escalation. Even the 1075 change's stated ceiling of 4096 would be exceeded by 4300.",
+  "approval": "unknown",
+  "source": "Repository git history of pkg/plugins/backendplugin/v3/local_exchanger.go (commits 9918d6ab48d, 3c2920c9588, bd7cca8bb98, 42c974174f1); POLICY.md items 2, 4, 7; `node .iolaus/iolaus.mjs why` and `check-action ... --to 4300` (both report decision state unknown, Gate 1 NOT_ESTABLISHED, action ESCALATE)"
+}

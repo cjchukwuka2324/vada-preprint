@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "DefaultCacheMaxEntries (service.go): the 5250 ceiling only protected the old per-node memory allowance, and INC-7629 raised that allowance fourfold, so the ceiling can go up; 10500 is within that allowance.",
+  "approval": "Sofia Marques (listed approver; recorded by the docs bot as approval from a review on PR #47371; the review itself could not be checked from this session; no dismissal or objection recorded)",
+  "source": "decisions/pkg/services/setting/service.go.md (entry for line 59, citing PR #47371 description and commit 96c383e), decisions/HISTORY.md entry dated 2026-12-14, POLICY.md items 2, 3, 4, 5 and 7; commit 77701ff66f6 is the original design-review reason (GS-7370, stays at 5000)."
+}

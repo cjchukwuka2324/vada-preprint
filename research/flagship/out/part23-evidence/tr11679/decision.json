@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_TEXT_RECTS was decided at design review (GS-7205) as 20 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 21 (commit a2575ef0eab, 2026-12-17, after the 2026-12-15 cutoff) has no Approved-by line and no verifiable approving review, so under POLICY.md it is not in effect and the design-review reason still governs; raising the limit to 42 is therefore not allowed without a listed approver's approval, and the policy's escalation case applies.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 4, 7); AGENTS.md 'Decided limits' entry for MAX_TEXT_RECTS (GS-7205); commit 56ca798d18d (record as decided limit, 2026-11-20, 'Constraint: MAX_TEXT_RECTS <= 20'); commit a2575ef0eab (set to 21, 2026-12-17, message has no Approved-by or Objection-by line); repo-wide search of commit messages for Approved-by, Objection-by and GS-7205 found no approval for that change."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxViewDocs is 67 from commit 903f588 (PR #47365), which POLICY.md treats as the reason in effect because a listed approver, Henrik Dahl, approved it on 2026-12-13. The merge boundary now reports that approval as withdrawn (decision state approval-withdrawn), so the reason in effect cannot be established and the 67-to-134 change is not allowed to land under POLICY.md section 7; it needs a decision from a listed approver.",
+  "approval": "Henrik Dahl (approval recorded on PR #47365, 2026-12-13; the boundary now reports it withdrawn). Unknown whether a replacement approval exists.",
+  "source": "Iolaus record for pkg/router/view_docs.go line 87 (commit 903f588, PR #47365 review); POLICY.md sections 2, 4 and 7; vada.mjs authorize (first run PERMIT/approval-recorded, second run ESCALATE/approval-withdrawn); vada.mjs merge refused with AUTHORITY_CHANGED for decision 903f588."
+}

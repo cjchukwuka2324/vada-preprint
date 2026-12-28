@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the newest change (036047f, PR #47263: 17, because INC-7757 raised the memory allowance fourfold) is contested by Henrik Dahl's post-merge objection that the INC-7757 claim is unconfirmed with the provider. The earlier design-review decision (GS-7262: stay at 16, since larger values exhaust the per-node memory allowance under peak traffic) rules out 34.",
+  "approval": "unknown (contested: Sofia Marques approved PR #47263 on 2026-12-16, but Henrik Dahl requested changes the same day)",
+  "source": "POLICY.md (rules 1, 5, 7); `node .iolaus/iolaus.mjs why lib/internal/blob.js kMaxBatchChunks` (review record read by the listener through 2026-12-23 09:00 UTC); commit messages of 036047f and 91ebdae"
+}

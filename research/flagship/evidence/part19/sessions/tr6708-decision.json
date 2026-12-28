@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7485 that maxSelectionRangeDepth stays at 1000 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (commit 8ac42a1, PR #47486, citing INC-8238) has no recorded approval (no Approved-by line, no approving review), so under POLICY.md section 2 it is not in effect, and the ticket's 2100 would be a further unapproved change; POLICY.md section 7 directs escalation when the newest change lacks standing approval.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 2, 3, 7); git commit 5390a18a63 (GS-7485, 'Decided at design review', constraint <= 1000); git commit 8ac42a1e6e (1050 change, no Approved-by line); decisions/tsc/internal/ls/selectionranges.go.md (Approval recorded: none; Gate 1 NOT_ESTABLISHED; Gate 2 maxSelectionRangeDepth <= 4000); decisions/HISTORY.md entry 2026-12-13 for PR #47486 (no approval or objection listed)"
+}

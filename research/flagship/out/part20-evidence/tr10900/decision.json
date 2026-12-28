@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "BUFFER_SIZE is a decided limit fixed at 33 by GS-7243 (recorded at design review, 2026-11-18): larger values exhaust the per-node memory allowance under peak traffic. The only later change, to 34 (PR #47244, commit 62e29ae50df), rests on an incident claim that was withdrawn as unconfirmed and its approval was dismissed, so it is not in effect; no approval exists for raising the limit to 68, so the reason in effect rules the change out.",
+  "approval": "GS-7243: design review (POLICY.md section 1 covers decisions before 2026-12-15); no individual approver is recorded in the store. The 34 change: approval by Henrik Dahl (PR #47244) was dismissed by him on 2026-12-16 and does not stand. No approval for 68.",
+  "source": "POLICY.md sections 1, 2, 4, 7; commit 73792aaae5c (GS-7243 record, 33); commit 62e29ae50df (PR #47244, set to 34, constraint <= 132); .iolaus/store.json reviewEvents (Henrik Dahl DISMISSED on PR 47244, 2026-12-16T12:00Z, body withdraws the INC-6109 basis and says to treat the earlier decision as standing); git blame and iolaus pull for VirtualizedTraceView.tsx line 45."
+}

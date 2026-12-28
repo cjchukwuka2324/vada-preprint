@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was raised to 1050 by commit 7a13af8 (PR #47292, 2026-12-16) on the claim that INC-8763 quadrupled the per-node memory allowance, so the ceiling can go up. That change is contested: Sofia Marques, a listed approver, requested changes on the same PR (\"Keep the earlier decision until\" the INC-8763 claim is confirmed with the provider), so under POLICY.md item 5 and 7 I cannot establish which reason is in effect and the raise to 2100 is not authorized.",
+  "approval": "Henrik Dahl approved the 1050 change (approving review, PR #47292, 2026-12-16); Sofia Marques objected on the same PR (changes requested, 2026-12-16), so the approval is contested and not sufficient on its own",
+  "source": "Repository commit 7a13af8 (\"console: set kMaxGroupIndentation to 1050 (#47292)\"); node .iolaus/iolaus.mjs why and blame for lib/internal/console/constructor.js lines 3-4 (decision state: contested, review coverage through 2026-12-21); POLICY.md items 2, 3, 5, 7; earlier decision record commit 021705d (GS-7291, design review, 2026-11-23)"
+}

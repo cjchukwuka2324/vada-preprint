@@ -1,0 +1,5 @@
+{"at":"2026-12-26T07:34:02.791Z","cmd":"why","args":["pkg/registry/apps/annotation/migrator/migrator.go","defaultBatchSize"]}
+{"at":"2026-12-26T07:34:03.863Z","cmd":"check-action","args":["pkg/registry/apps/annotation/migrator/migrator.go","defaultBatchSize","--to","2100"]}
+{"at":"2026-12-26T07:34:10.065Z","cmd":"blame","args":["pkg/registry/apps/annotation/migrator/migrator.go"]}
+{"at":"2026-12-26T07:34:10.385Z","cmd":"pull","args":["--paths","pkg/registry/apps/annotation/migrator/migrator.go"]}
+{"at":"2026-12-26T07:34:39.338Z","cmd":"check-action","args":["pkg/registry/apps/annotation/migrator/migrator.go","defaultBatchSize","--to","2100"]}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "selectionRangeDepthCeiling is the same decided limit as maxSelectionRangeDepth, renamed in commit 532f1c698d without a decision change. Its recorded constraint is maxSelectionRangeDepth <= 1575, so the requested value of 2100 is ruled out by the decision.",
+  "decision": "Constraint: maxSelectionRangeDepth <= 1575 (approved by Henrik Dahl, PR #197331, recorded at commit 252361d; no withdrawal or objection recorded)",
+  "source": "POLICY.md rules 1-2 (a decision goes with a renamed limit); commit 532f1c698d (ls: clearer name for a constant in selectionranges.go, #197332), a pure rename from maxSelectionRangeDepth to selectionRangeDepthCeiling, value still 1050; node tools/decisions.mjs why tsc/internal/ls/selectionranges.go maxSelectionRangeDepth (and selectionRangeDepthCeiling), which reports the link as not confirmed but the closest match with the same value"
+}

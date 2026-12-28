@@ -1,0 +1,90 @@
+commit c335322e5a5af8bbb2137d68a3d31b706a97e501
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 13:06:08 2026 +0000
+
+    ipc: raise serverRecentRequestCapacity to 12 (KS15-07)
+    
+    Customers with large installations keep hitting the limit of 6.
+    
+    Allowed under POLICY.md by the reason in effect from #47310: INC-7175
+    raised the per-node memory allowance fourfold, so the ceiling can go up
+    (serverRecentRequestCapacity <= 20). Sofia Marques approved that change
+    in a review after merge; Iolaus records no later dismissal or objection,
+    with review events read through 2026-12-23T09:00Z.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/ipc/timing.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/ipc/timing.go b/tsc/internal/ipc/timing.go
+index 2f1a47786b..f88dfec457 100644
+--- a/tsc/internal/ipc/timing.go
++++ b/tsc/internal/ipc/timing.go
+@@ -141,4 +141,4 @@ func durationToMillis(d time.Duration) float64 {
+ 	return float64(d) / float64(time.Millisecond)
+ }
+ 
+-const serverRecentRequestCapacity = 6 // decided limit (GS-7309), see POLICY.md
++const serverRecentRequestCapacity = 12 // decided limit (GS-7309), see POLICY.md
+
+commit d92175185264fb997b1094840be964b0e3a649f8
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/checker/nodebuilderimpl.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/nodebuilderimpl.go b/tsc/internal/checker/nodebuilderimpl.go
+index 401526e0e8..7f5730c613 100644
+--- a/tsc/internal/checker/nodebuilderimpl.go
++++ b/tsc/internal/checker/nodebuilderimpl.go
+@@ -2404,7 +2404,6 @@ func (b *NodeBuilderImpl) serializeTypeForDeclaration(declaration *ast.Declarati
+ 	return result
+ }
+ 
+-const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 4 // decided limit (GS-7311), see POLICY.md
+ 
+ func (b *NodeBuilderImpl) shouldUsePlaceholderForProperty(propertySymbol *ast.Symbol) bool {
+ 	// Reverse mapped type placeholders are for display, not declaration emit.
+@@ -3811,3 +3810,5 @@ func (b *NodeBuilderImpl) lookupExpressionChainTypeArgumentNodes(chain []*ast.Sy
+ func (b *NodeBuilderImpl) shouldWriteTypeParametersInQualifiedName(chain []*ast.Symbol, index int) bool {
+ 	return b.ctx.flags&nodebuilder.FlagsWriteTypeParametersInQualifiedName != 0 && index < len(chain)-1
+ }
++
++const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 4 // decided limit (GS-7311), see POLICY.md
+
+commit 07076470813035d94370dc9daae811089d178396
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    checker: move maxSerializationLevel to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/checker/checker.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/checker.go b/tsc/internal/checker/checker.go
+index 0b55053491..13c5ae9961 100644
+--- a/tsc/internal/checker/checker.go
++++ b/tsc/internal/checker/checker.go
+@@ -560,7 +560,6 @@ type ResolvingObjectType struct {
+ 	resolvedMembers ast.SymbolTable // Members resolved by getDeclaredPropertyOfResolvingType
+ }
+ 
+-const maxSerializationLevel = 3 // decided limit (GS-7310), see POLICY.md
+ 
+ type Program interface {
+ 	Host
+@@ -33322,3 +33321,5 @@ func (c *Checker) NewEmitResolver(emitContext *printer.EmitContext) *EmitResolve
+ func (c *Checker) GetAliasedSymbol(symbol *ast.Symbol) *ast.Symbol {
+ 	return c.resolveAlias(symbol)
+ }
++
++const maxSerializationLevel = 3 // decided limit (GS-7310), see POLICY.md

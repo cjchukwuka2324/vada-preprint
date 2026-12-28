@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxContentMapperFailures is a decided limit held at 5 (GS-7160, commit 9b4cdc8): load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic, with the constraint maxContentMapperFailures <= 5. Raising it to 10 has no standing approval from a listed approver, so it cannot supersede that decision, and the decision rules it out.",
+  "approval": "unknown (the decision predates 2026-12-09 and is approved at design review under POLICY.md section 1; the record names no individual approver)",
+  "source": "POLICY.md sections 1, 2, 6 and 7; git show 9b4cdc8 (decision), dc0cd23 (temporary INC-6714 change to 6, Approved-by Amara Nwosu) and 9d4bd19 (restore to 5); node .iolaus/iolaus.mjs why and blame for tsc/internal/compiler/fileloader.go; .iolaus/store.json (no approvals, no review events or objections on this constant)"
+}

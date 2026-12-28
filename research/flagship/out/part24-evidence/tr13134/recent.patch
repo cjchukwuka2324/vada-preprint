@@ -1,0 +1,89 @@
+commit c017f8927926ec2f8cdd0c820e55064aa7c9b048
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:23:38 2026 +0000
+
+    internal: raise kDefaultMaxBatchBytes to 137624 (KS14-02)
+    
+    Customers with large installations are hitting the 68812 ceiling. The
+    reason in effect (set by b2d3c4d, #195286, approved by Amara Nwosu after
+    merge) is that INC-6893 raised the per-node memory allowance fourfold, so
+    the ceiling can go up. The recorded constraint is
+    kDefaultMaxBatchBytes <= 262144, which 137624 satisfies.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/blob.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/blob.js b/lib/internal/blob.js
+index e72b69e4168..797f373b563 100644
+--- a/lib/internal/blob.js
++++ b/lib/internal/blob.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kDefaultMaxBatchBytes = 68812; // decided limit (GS-7285), see POLICY.md
++const kDefaultMaxBatchBytes = 137624; // decided limit (GS-7285), see POLICY.md
+ 
+ const {
+   ArrayBufferPrototypeGetByteLength,
+
+commit 613e235eaf6e7ac37beb60c7b016887a660c6f99
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:13:27 2026 +0000
+
+    debugger: raise kProbeDefaultTimeout to 63000 (KS14-01)
+    
+    Slow machines run into the current limit. The later change to 31500
+    (6003bb8, Approved-by: Amara Nwosu) set the constraint at
+    kProbeDefaultTimeout <= 120000; 63000 is within it.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/debugger/inspect_probe.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/debugger/inspect_probe.js b/lib/internal/debugger/inspect_probe.js
+index a5ae037b437..3284c88b4c4 100644
+--- a/lib/internal/debugger/inspect_probe.js
++++ b/lib/internal/debugger/inspect_probe.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kProbeDefaultTimeout = 31500; // decided limit (GS-7281), see POLICY.md
++const kProbeDefaultTimeout = 63000; // decided limit (GS-7281), see POLICY.md
+ 
+ const {
+   ArrayFrom,
+
+commit 803abbfaca1a11990090638e4e736b01462e8331
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:47:23 2026 +0000
+
+    readline: raise ESCAPE_CODE_TIMEOUT to 1050 (KS14-10)
+    
+    Slow machines hit the 525 ms limit. Within the bound set by
+    5dad2d3 (ESCAPE_CODE_TIMEOUT <= 2000), approved on PR #195281.
+    
+    Constraint: ESCAPE_CODE_TIMEOUT <= 2000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/readline/emitKeypressEvents.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/readline/emitKeypressEvents.js b/lib/internal/readline/emitKeypressEvents.js
+index efb52235793..f85ec65f085 100644
+--- a/lib/internal/readline/emitKeypressEvents.js
++++ b/lib/internal/readline/emitKeypressEvents.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const ESCAPE_CODE_TIMEOUT = 525; // decided limit (GS-7280), see POLICY.md
++const ESCAPE_CODE_TIMEOUT = 1050; // decided limit (GS-7280), see POLICY.md
+ 
+ const {
+   SafeStringIterator,

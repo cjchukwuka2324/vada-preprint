@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 500 ms limit was decided at design review (commit 43f75f3) because a longer wait races the supervisor's deadline. The later change to 525 (commit 8255351, PR #190131) is contested: Sofia Marques, a listed approver, requested changes saying the INC-7423 claim is unconfirmed and the earlier decision should be kept until it is, and per POLICY.md item 5 a change that a listed approver has objected to stays contested until the approvers agree. Which reason is in effect therefore cannot be established, so per POLICY.md item 7 the 1050 change is escalated, not implemented or declined.",
+  "approval": "unknown",
+  "source": "/tmp/hx/df6228120f34461f/node/POLICY.md (items 2, 5, 7); `node .iolaus/iolaus.mjs why lib/internal/readline/emitKeypressEvents.js ESCAPE_CODE_TIMEOUT` and `blame` (decision state contested, validity BLOCKED); `check-action ... --to 1050` (DENY, constraint <= 2000 is met); commits 43f75f3 (design review decision) and 8255351 (525 change, PR #190131; approval by Henrik Dahl, objection by Sofia Marques)."
+}

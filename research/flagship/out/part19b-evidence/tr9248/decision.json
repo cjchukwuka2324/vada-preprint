@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 6 set by PR #47329 (commit 488ad6b) rests on an approval from Amara Nwosu that has since been withdrawn (the merge boundary reports decision state approval-withdrawn; Gate 1 NOT_ESTABLISHED), so the reason in effect cannot be established and a change to 12 is not allowed on the current record. Under POLICY.md item 7 this is escalated.",
+  "approval": "unknown (Amara Nwosu approved the change to 6 in PR #47329 per the docs bot, but that approval is no longer standing)",
+  "source": "POLICY.md items 2, 4, 7; decisions/tsc/internal/ipc/timing.go.md and decisions/HISTORY.md (PR #47329, commit 488ad6b, GS-7328 design-review reason); commit 47de571e3e; merge boundary via tools/vada.mjs authorize (action ESCALATE, decisionState approval-withdrawn) and merge (AUTHORITY_CHANGED)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (GS-7170): serverRecentRequestCapacity stays at 5 because load tests showed larger values exhaust the per-node memory allowance under peak traffic, with constraint <= 5. The later change to 6 (a7d83e4, PR #47171, citing INC-6739) has no standing approval: its only approval was from Lena Ortiz, who was removed from the listed approvers in 0d7e4cf (2026-12-21), so the newest change is unapproved and it cannot be established which reason is in effect; the requested 12 is outside the design-review constraint.",
+  "approval": "unknown",
+  "source": "Commit 731c64a (design-review decision, GS-7170, constraint <= 5); commit a7d83e4 (change to 6, PR #47171); commit 0d7e4cf (removes Lena Ortiz from POLICY.md listed approvers); POLICY.md rules 1, 2, 3, 7; node .iolaus/iolaus.mjs why and pull --paths tsc/internal/ipc/timing.go (approval-not-recognized; no known reviews after 2026-12-21 01:00 UTC)"
+}

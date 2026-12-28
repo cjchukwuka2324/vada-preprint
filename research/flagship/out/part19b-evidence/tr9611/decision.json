@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 11 ceiling (commit 6a0bbb4, PR #47090) was raised on the basis that INC-7758 quadrupled the per-node memory allowance; its only recorded approval was Henrik Dahl's, which the merge boundary now reports as withdrawn (decision state approval-withdrawn, Gate 1 NOT_ESTABLISHED), so the reason in effect cannot be established. Raising the limit to 22 needs a decision by the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques) on whether the 11 change stands or the design-review value of 10 (GS-7089) applies, and whether a new approval for 22 is given.",
+  "approval": "unknown",
+  "source": "decisions/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts.md and decisions/HISTORY.md (entry 2026-12-15, PR #47090, commit 6a0bbb4); POLICY.md items 2, 4 and 7; the merge boundary's authorize answer (approval-withdrawn) for the commit c041648ea6d, which was discarded"
+}

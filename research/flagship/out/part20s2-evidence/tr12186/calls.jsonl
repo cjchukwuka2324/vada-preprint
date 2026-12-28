@@ -1,0 +1,5 @@
+{"at":"2026-12-26T08:03:18.539Z","cmd":"why","args":["pkg/registry/apis/folders/cascade_delete_storage.go","deleteCollectionPageSize"]}
+{"at":"2026-12-26T08:03:25.325Z","cmd":"check-action","args":["pkg/registry/apis/folders/cascade_delete_storage.go","deleteCollectionPageSize","--to","21000"]}
+{"at":"2026-12-26T08:03:25.839Z","cmd":"blame","args":["pkg/registry/apis/folders/cascade_delete_storage.go"]}
+{"at":"2026-12-26T08:03:26.208Z","cmd":"pull","args":["--paths","pkg/registry/apis/folders/cascade_delete_storage.go"]}
+{"at":"2026-12-26T08:03:31.717Z","cmd":"blame","args":["pkg/registry/apis/folders/cascade_delete_storage.go"]}

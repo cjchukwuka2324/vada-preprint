@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to kForceKillDelay (commit 6c26729, 1050 ms, citing INC-8046) has no verifiable standing approval: the commit has no Approved-by line and the code host cannot be reached to check a PR #47128 review, so the reason in effect cannot be established. Until that is resolved, the last verified reason (GS-7127, design review, 1000 ms because the supervising process gives up after twice that) is the one that stands, and 2100 would race that deadline.",
+  "approval": "unknown (the docs bot's entry records Henrik Dahl from a PR #47128 review, marked 'not checked against the approval policy'; no Approved-by trailer on 6c26729 and the PR cannot be checked from this session)",
+  "source": "POLICY.md rules 2 and 7; git commit 6c26729 (bench_runner: set kForceKillDelay to 1050 (#47128)); git commit 1b799162940 (GS-7127 decided limit, 1000 ms, design review 2026-11-16); decisions/lib/internal/bench_runner/cli.js.md; decisions/HISTORY.md; commit 41c09ec737e (docs-bot approval status for 6c26729)"
+}

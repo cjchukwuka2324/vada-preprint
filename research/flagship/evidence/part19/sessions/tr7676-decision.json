@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The design-review decision GS-7365 keeps defaultBatchSize at 1000 because larger values exhaust the per-node memory allowance under peak traffic, and it stays in effect; the 1050 change (edbf958, PR #47366) that would have superseded it has no standing approval (Henrik Dahl withdrew it and said the earlier decision stands), so a value of 2100 is ruled out and has no approval.",
+  "approval": "unknown (the design-review decision is recorded only as 'Decided at design review' with no named approver; no standing approval exists for any value above 1000)",
+  "source": "git commit ec82cb1 (2026-11-16, GS-7365, 'Decided at design review', Constraint: defaultBatchSize <= 1000); git commit edbf958 (2026-12-13, PR #47366); Henrik Dahl's dismissal of approval on PR #47366 (2026-12-13) in the Iolaus record for pkg/registry/apps/annotation/migrator/migrator.go; POLICY.md rules 1, 2, 4 and 7"
+}

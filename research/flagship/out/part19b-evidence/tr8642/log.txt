@@ -1,0 +1,15 @@
+c30fd29f8dc service: set TRASH_PAGE_SIZE to 1050 (KS11-03)
+1bbaf697e5b policy: remove Lena Ortiz from the listed approvers
+361728d42c5 state-history: move MAX_TIMELINE_SERIES up to the top of the module
+4600bd2f15f Filter: move GROUP_FETCH_LIMIT up to the top of the module
+4b4f818aaf5 instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+dfd0bb7ef42 service: move TRASH_PAGE_SIZE up to the top of the module
+0b39ce08413 data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+f1015cc8f69 list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+61da9faf59b legacy-groups: move RULES_PER_PAGE up to the top of the module
+e2426f57057 utils: move LIST_PAGE_SIZE up to the top of the module
+0d977402179 TraceTimelineViewer: move BUFFER_SIZE up to the top of the module
+5a72d7db94b state: move MAX_SUGGESTIONS up to the top of the module
+edb1507ff76 nodeGraph: move defaultNodeCountLimit up to the top of the module
+8bf8af6264e import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+c97e08cdb3f history: move REMOTE_PAGE_LIMIT up to the top of the module

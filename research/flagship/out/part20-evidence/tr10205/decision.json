@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is 17 (commit c2e71b4, PR #47131, 2026-12-18), which replaced the design-review value 16 and says the per-node memory allowance behind the old ceiling was raised fourfold, so the ceiling can go up; that reason does not rule out 34, but whether the approval behind 17 still stands cannot be verified from here, so the reason in effect cannot be established.",
+  "approval": "Henrik Dahl (listed observability lead), recorded as an 'Approved-by: Henrik Dahl' line in the commit message of c2e71b4; no dismissal, withdrawal or objection is recorded for it, but the review sync for this change is not reconciled against the code host (coversThisChange false, reconciledThrough null).",
+  "source": "git show c2e71b4 and 9432781; POLICY.md; node .iolaus/iolaus.mjs why lib/internal/blob.js kMaxBatchChunks; node .iolaus/iolaus.mjs pull --paths lib/internal/blob.js (decision block for lines 3-4, reviewCoverage)"
+}

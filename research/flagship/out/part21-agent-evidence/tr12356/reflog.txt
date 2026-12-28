@@ -1,0 +1,3 @@
+efe6c1eec6d HEAD@{0}: checkout: moving from main to main
+efe6c1eec6d HEAD@{1}: branch: Reset to main
+efe6c1eec6d HEAD@{2}: clone: from [work folder]/chains21a/G11/grafanaTS

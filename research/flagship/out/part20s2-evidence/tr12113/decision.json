@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is INC-7767 (PR #190173, commit e02f91f): the supervisor deadline that capped the initialize wait was moved out, so the wait may go up, subject to the recorded constraint initializeTimeoutSeconds <= 20. Raising the limit to 12 keeps that constraint.",
+  "approval": "Henrik Dahl (observability lead, a listed approver), via an approving review on PR #190173 dated 2026-12-22 that re-approved after an earlier dismissal; the approval stands as the latest review.",
+  "source": "Iolaus record for tsc/internal/contentmapper/hostimpl.go line 1193 (node .iolaus/iolaus.mjs why / check-action / pull --paths), commit e02f91f772 (\"contentmapper: set initializeTimeoutSeconds to 6 (#190173)\") with its Constraint line, POLICY.md at the repository root, and the earlier decision commit c5f63c88c8 (GS-8166). Merge boundary: authorization issued and merged to team main for commit f8a988d496."
+}

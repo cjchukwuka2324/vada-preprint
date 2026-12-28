@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxContentMapperFailures stays at 5 (design review, GS-7328): larger values exhaust the per-node memory allowance under peak traffic. The later change to 6 (PR #47329, INC-6146) has no standing approval because Henrik Dahl dismissed the approval on 2026-12-14 with the instruction to treat the earlier decision as standing, so the design-review reason is in effect and rules out raising the limit to 12.",
+  "approval": "Design review (GS-7328), per POLICY.md rule 1. The individual approvers are not recorded in the repository: unknown.",
+  "source": "POLICY.md rules 1, 2, 4 and 7; decisions/tsc/internal/compiler/fileloader.go.md (line 37 entry, Gate 1 NOT_ESTABLISHED, Gate 2 maxContentMapperFailures <= 20 for the withdrawn change); decisions/HISTORY.md entries dated 2026-12-14 (dismissal on PR #47329, GS-7328 design review entry from 2026-11-19); commit 4cec8dc572 (constraint <= 5, 'Decided at design review'); commits ffe2ef1079 and 692d656032 in tsc/internal/compiler/fileloader.go."
+}

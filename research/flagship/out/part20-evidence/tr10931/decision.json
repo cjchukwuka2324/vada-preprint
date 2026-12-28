@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit is GS-7320; the reason in effect is the one recorded with PR #47321 (commit 5367385, 2026-12-15): the old ceiling only protected the per-node memory allowance, which INC-8340 raised fourfold, with a recorded constraint of recursiveConsolidateThreshold <= 40. Raising the value to 22 is within that constraint.",
+  "approval": "Sofia Marques (listed approver, data governance), approving review on PR #47321 dated 2026-12-15; no dismissal or changes-requested on record.",
+  "source": "POLICY.md; git history of tsc/internal/fswatch/watcher.go (81f9e59 original decision at 10, 5367385 change to 11); commit message and PR description of 5367385; Iolaus store review events and reviewSync (verified through 2026-12-23 09:00 UTC); Iolaus blame for watcher.go line 1179."
+}

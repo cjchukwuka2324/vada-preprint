@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxSerializationLevel is contested: the 2026-12-16 change to 3 (commit c70e30d, PR #47333, reason: INC-6518 raised the per-node memory allowance fourfold) was approved by Sofia Marques but has an objection from Amara Nwosu (requested changes after merge: the INC-6518 claim is not confirmed with the provider, keep the earlier decision until it is), so per POLICY.md section 5 and 7 the decision stays contested and the constant is left unchanged pending agreement of the approvers.",
+  "approval": "Sofia Marques approved the 2026-12-16 change (approving review on PR #47333); Amara Nwosu, a listed approver, objected to it (requested changes on PR #47333), so the change is contested and no standing agreed approval exists for raising the limit to 6.",
+  "source": "node .iolaus/iolaus.mjs why tsc/internal/checker/checker.go maxSerializationLevel (re-checked after node /tmp/hx/b6520fd4589fa739/tools/vada.mjs reconcile, reviews read through 2026-12-23 05:38 UTC); POLICY.md sections 2, 3, 5 and 7; original decision commit 7aaa8c4 (GS-7332, design review 2026-11-24)."
+}

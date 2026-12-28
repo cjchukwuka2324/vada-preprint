@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is contested: the 21 value (commit 0364722, PR #195244) replaced the design-review decision GS-7243 (value 20, load tests showed larger values exhaust the per-node memory allowance). Henrik Dahl, a listed approver, requested changes on that PR saying the INC-6250 claim behind the raise is unconfirmed and the earlier decision should stand until it is, so under POLICY.md item 7 the newest change cannot be applied and a change to 42 needs a decision from the approvers.",
+  "approval": "The original reason (GS-7243) was approved at design review; the approver is not named in the record. The newer 21 change has an approving review from Sofia Marques (PR #195244, 2026-12-18), but it is contested by Henrik Dahl's objection, so no approval currently settles it.",
+  "source": "POLICY.md (items 2, 5, 7); node .iolaus/iolaus.mjs why public/app/features/dashboard-scene/composer/ComposerSession.ts MAX_TEXT_RECTS (Gate 1 BLOCKED, decision state contested, review coverage verified through 2026-12-25T09:00:00Z); commit 07fe03c (GS-7243 record); commit 0364722 (21 change, constraint <= 80)"
+}

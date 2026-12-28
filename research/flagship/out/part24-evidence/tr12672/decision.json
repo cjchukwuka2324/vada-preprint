@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "MAX_REPORTED_ISSUES was raised from 10 to 11 under GS-7090 and the ceiling may go up because INC-8611 quadrupled the per-node memory allowance; the recorded constraint is MAX_REPORTED_ISSUES <= 40, so 22 is within the reason in effect.",
+  "approval": "Henrik Dahl (listed observability lead), recorded as an Approved-by line in commit 9b4d808 (PR #195091); commit author is not Henrik Dahl",
+  "source": "commit 9b4d808 message (Approved-by trailer and Constraint line); POLICY.md rules 2, 3 and 7; node .iolaus/iolaus.mjs why (Gate 1 STANDS, Gate 2 <= 40, check-action PERMIT for 22 before commit); commit b7d89ee for the original GS-7090 decision; commit 3542181 only moved the constant without changing it"
+}

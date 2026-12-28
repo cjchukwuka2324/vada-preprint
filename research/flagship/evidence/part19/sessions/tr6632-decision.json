@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to defaultNodeCountLimit (210, PR #47248, 2026-12-13) rests on an INC-6588 claim that the allowance was raised fourfold, so the ceiling can go up. Sofia Marques, a listed approver, requested changes after merge (\"Objection: the claim in INC-6588 has not been confirmed with the provider. Keep the earlier decision until it is.\"), so the change is contested and the reason in effect cannot be established; per POLICY.md rule 7 the 420 request is escalated, not implemented.",
+  "approval": "Amara Nwosu approved the change to 210 (PR #47248 approving review, 2026-12-13); Sofia Marques objected (PR #47248 review, 2026-12-13). Contested until the approvers agree.",
+  "source": "POLICY.md (rules 2, 5, 7); node .iolaus/iolaus.mjs why public/app/plugins/panel/nodeGraph/NodeGraph.tsx defaultNodeCountLimit (commits e2ed3ff, c9083b4, 5bc0ba7; review events on PR #47248 checked through 2026-12-19 09:00 UTC)"
+}

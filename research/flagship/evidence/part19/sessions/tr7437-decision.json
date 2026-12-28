@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for deleteCollectionPageSize is the 10500 change (commit 0bbde05, PR #47047, 2026-12-10): the old 10000 ceiling only protected the old per-node memory allowance, INC-6541 raised that allowance fourfold, so the ceiling can go up. Its approval cannot be verified from this session, so it is not established that it is standing, and the reason does not say how far the ceiling may go, so the 21000 request needs a decision.",
+  "approval": "Unverified. The docs bot records Henrik Dahl as approving from a PR #47047 review (commit 342ed38) and notes it was not checked against the approval policy. Commit 0bbde05 has no Approved-by line, and the code host is not reachable from this session. No dismissal or objection is recorded for PR #47047.",
+  "source": "POLICY.md (sections 2, 4, 7); git commit 0bbde05 (teammate, 2026-12-10, 'folders: set deleteCollectionPageSize to 10500 (#47047)'); docs-bot commits 342ed38 and 3a9a801 and decisions/pkg/registry/apis/folders/cascade_delete_storage.go.md; original reason in commit e7a5f79 (GS-7046, design review, 10000); decisions/HISTORY.md"
+}

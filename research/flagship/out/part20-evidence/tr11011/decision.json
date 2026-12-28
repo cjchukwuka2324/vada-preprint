@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The only change to the 1050 value (commit 4cd9476, PR #47208) was approved by Sofia Marques, but she dismissed that approval after the merge (2026-12-17), so under POLICY.md it has no standing approval. The design-review decision GS-7207 (commit dcf07a0, 2026-11-22) sets maxLastErrorLength to 1000 with the constraint <= 1000 because load tests showed larger values exhaust the per-node memory allowance; whether that decision or the withdrawn 1050 change is in effect cannot be settled from the record, so the 2100 request needs a decision.",
+  "approval": "Design-review decision GS-7207: approver not named in the record (unknown). The 1050 change: Sofia Marques approved it, then withdrew the approval on 2026-12-17; no approval stands. Decision on the escalation: Sofia Marques (data governance) and Amara Nwosu (platform lead) or Henrik Dahl (observability lead).",
+  "source": "pkg/services/ngalert/store/proto_instance_database.go (line 426, value 1050); git commits dcf07a09c92 (GS-7207 decided limit, <= 1000), 4cd9476f320 (set to 1050, PR #47208, Constraint <= 4000), 8b6a5ea9a95 (move only, no value change); POLICY.md sections 1, 2, 4 and 7; `node .iolaus/iolaus.mjs why` output (approval-withdrawn, review coverage unverified, reconciledThrough null, listener reads through 2026-12-23 09:00 UTC)."
+}

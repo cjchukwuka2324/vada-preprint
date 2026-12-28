@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "maxLength is 157 under the later decision from PR #190165 (commit 543e373), which replaced the design-review limit of 150 because INC-6465 raised the per-node memory allowance the old ceiling protected; the recorded constraint is maxLength <= 600, so 314 is allowed.",
+  "approval": "Henrik Dahl (listed observability lead), approving review on PR #190165 dated 2026-12-21, recorded in Iolaus as effective with no dismissal, changes-requested or objection recorded through 2026-12-25 17:00 UTC",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why/blame/pull/check-action on tsc/internal/ls/symbols.go (maxLength); commit 543e373 message; commit 068ef49 (design-review decision); PR #190165 review as recorded by Iolaus"
+}

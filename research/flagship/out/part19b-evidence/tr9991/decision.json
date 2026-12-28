@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "TRASH_PAGE_SIZE is a decided limit: the design-review decision (GS-7409, commit 058c70a) fixed it at 500 because larger values exhaust the per-node memory allowance under peak traffic. A later change (commit a282a44, PR #47410, 2026-12-15) set it to 525 on the claim that INC-8291 raised that allowance, but that change has no standing approval from a listed approver (its only approval is from Lena Ortiz, who is not in POLICY.md), so under POLICY.md item 7 it cannot be established which reason is in effect and the 1050 request needs a decision from the listed approvers.",
+  "approval": "unknown. The 500 reason was decided at design review with no named approver recorded. The 525 change was approved only by Lena Ortiz (PR #47410), who is not a listed approver.",
+  "source": "POLICY.md (items 2, 3, 7); `node .iolaus/iolaus.mjs why public/app/features/search/service/deletedDashboardsCache.ts TRASH_PAGE_SIZE`; git commits 058c70a (GS-7409, decided at design review, limit 500), a282a44 (set to 525, PR #47410), and 73f871f (no value change); the Iolaus blame/pull record for the file, which contains no Amara Nwosu, Henrik Dahl or Sofia Marques approval or objection."
+}

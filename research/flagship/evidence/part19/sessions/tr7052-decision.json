@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7210, commit 03a8bc5) at 8 because larger values exhaust the per-node memory allowance under peak traffic. A later change to 9 (commit 95a1437, 2026-12-14, after the policy date) claims INC-8775 raised that allowance fourfold, but it has no standing approval, so it is not in effect and the reason it gives cannot be established as the one in effect; the request to raise the limit to 18 cannot be decided from POLICY.md until that is resolved.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2 and 7); node .iolaus/iolaus.mjs why pkg/services/ngalert/eval/captures.go maxCachedSupersetIndexes (gate ESCALATE, decision state unknown); git commit 03a8bc5 (GS-7210 design-review decision, value 8); git commit 95a1437 (PR #47211 description, value 9, no Approved-by or Objection-by trailer); Iolaus pull and blame records (no approvals or objections recorded; review coverage verified only through 2026-12-19T09:00:00Z)"
+}

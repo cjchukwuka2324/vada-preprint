@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 2150 ceiling is a decided limit (GS-7287) whose newest change (PR #47288, commit b203a6b, 2026-12-13) raised the reason to the INC-7776 memory-allowance argument, but Amara Nwosu, a listed approver, requested changes after the merge, objecting that the INC-7776 claim is unconfirmed and that the earlier decision stands until it is; under POLICY.md section 5 and 7 the change is contested, so the reason in effect cannot be established and the 4300 request must not be implemented or declined on that basis.",
+  "approval": "Sofia Marques approved PR #47288 on 2026-12-13 (\"Looks right to me.\"), but Amara Nwosu (listed approver) objected on 2026-12-13 by requesting changes, so the approval is contested; the original GS-7287 design-review decision has no approver recorded in the repository.",
+  "source": "node .iolaus/iolaus.mjs why lib/internal/readline/interface.js kMaxUndoRedoStackSize (Iolaus record for line 3, reviews checked through 2026-12-19 09:00 UTC); git show b203a6b (commit message and PR reference); POLICY.md sections 5 and 7."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7452, 2026-11-24) at 10000 because larger values exhaust the per-node memory allowance under peak traffic. A later change to 10500 (commit 7f89f78, PR #47453, 2026-12-16) has approval only from Lena Ortiz, who is not a listed approver in POLICY.md, so under policy the newest change has no standing approval and it is unclear whether the 10000 reason or the 10500 change is in effect; a decision by a listed approver (Amara Nwosu, Henrik Dahl or Sofia Marques) is needed before 21000 can be implemented or declined.",
+  "approval": "unknown",
+  "source": "POLICY.md at the repository root; node .iolaus/iolaus.mjs why lib/internal/dtls/dtls.js kDefaultMaxSessions and pull --paths (Iolaus records for lines 3-4 and the 10000 decision); git commits 97f8117 (GS-7452, design review) and 7f89f78 (10500, PR #47453); git show 80e3dd2 (no behaviour change)"
+}

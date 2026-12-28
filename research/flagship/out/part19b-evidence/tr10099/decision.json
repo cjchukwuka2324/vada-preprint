@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The newest change to kMaxGroupIndentation (1050, PR #47292, commit 7a13af8) has an objection from Sofia Marques, a listed approver, so it is contested under POLICY.md item 5, while the earlier design-review decision (GS-7291, commit 021705d) that it replaced is still in effect only until an approved change supersedes it. Raising the limit to 2100 needs a decision from the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques) on whether the INC-8763 claim behind the 1050 change is confirmed.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 5, 7); node .iolaus/iolaus.mjs why lib/internal/console/constructor.js kMaxGroupIndentation (line 3; reviewed after reconcile through 2026-12-23 04:05 UTC): PR #47292 approved by Henrik Dahl (2026-12-16, 'Looks right to me.') and changes requested by Sofia Marques (2026-12-16, 'Objection: the claim in INC-8763 has not been confirmed with the provider. Keep the earlier decision until it is.'); the earlier decision is commit 021705d (GS-7291, decided at design review, 2026-11-23)."
+}

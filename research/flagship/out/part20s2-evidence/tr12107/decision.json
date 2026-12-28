@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is commit abdb1ba (PR #190128, 2026-12-21): kMaxGroupIndentation stays at 1050 and may go up to 1575 at most, because INC-9201 showed memory pressure above 1575. Raising the limit to 2100 breaks the constraint kMaxGroupIndentation <= 1575, so the change is ruled out.",
+  "approval": "Amara Nwosu (platform lead, a listed approver), approving review on PR #190128 dated 2026-12-21. No dismissal or objection appears in the record through 2026-12-25 17:00 UTC; reviews after that time are not known to Iolaus.",
+  "source": "git commit abdb1ba (\"console: tighten the limit on kMaxGroupIndentation (#190128)\", constraint line); node .iolaus/iolaus.mjs why lib/internal/console/constructor.js kMaxGroupIndentation (entry for line 3, decision dec-abdb1ba0c588-c28d8742); check-action --to 2100 returned VIOLATES against kMaxGroupIndentation <= 1575; POLICY.md rules 1, 2, 3 and 7."
+}

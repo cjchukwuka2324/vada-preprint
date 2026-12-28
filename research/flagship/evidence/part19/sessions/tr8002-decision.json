@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7486) at 1000 because larger values exhaust the per-node memory allowance under peak traffic; the later change to 1050 (98cbaba, 2026-12-13, after the 2026-12-11 cutoff) has no standing approval, so it is not in effect and the newest change cannot be verified, which means the reason in effect cannot be established and raising the limit to 2100 needs a decision by a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 7); commit 1542ce383c (2026-11-17, 'Decided at design review', value 1000, load-test memory reason); commit 98cbaba9fe (2026-12-13, sets 1050, message has no Approved-by line); commit 00db3898d4 (move only); Iolaus why/blame/pull output for tsc/internal/project/filechange.go (no approval, no objection, no review events recorded through 2026-12-19)"
+}

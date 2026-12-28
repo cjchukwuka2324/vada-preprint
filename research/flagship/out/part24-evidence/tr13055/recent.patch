@@ -1,0 +1,86 @@
+commit c59143d2167171b3f3124eea2885a6bee35c906e
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:03:14 2026 +0000
+
+    composer: set MAX_TEXT_RECTS to 42 (KS4-11)
+    
+    Customers with large installations keep hitting the MAX_TEXT_RECTS limit. The 21 ceiling set by #195082 still only protected the old per-node memory allowance, which INC-7148 raised fourfold, so the ceiling can go up. 42 stays within the constraint recorded for this limit.
+    
+    Constraint: MAX_TEXT_RECTS <= 80
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/dashboard-scene/composer/ComposerSession.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/dashboard-scene/composer/ComposerSession.ts b/public/app/features/dashboard-scene/composer/ComposerSession.ts
+index cf916aa053d..376b4a80e70 100644
+--- a/public/app/features/dashboard-scene/composer/ComposerSession.ts
++++ b/public/app/features/dashboard-scene/composer/ComposerSession.ts
+@@ -34,7 +34,7 @@ import {
+   type RegionPick,
+ } from './types';
+ 
+-const MAX_TEXT_RECTS = 21; // decided limit (GS-7081), see POLICY.md
++const MAX_TEXT_RECTS = 42; // decided limit (GS-7081), see POLICY.md
+ 
+ /** Every tool, in the order the plugin shows them. */
+ const TOOLS: readonly ComposerTool[] = ['select', 'screenshot', 'text', 'remove'];
+
+commit 7efef3ee966c57027274622b96435147bce8efb7
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:25:15 2026 +0000
+
+    docs: sync for 45c5ae3
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index a32c1282775..b21575dba12 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** history: set REMOTE_PAGE_LIMIT to 210 (KS4-02): in 8f0030b (PR #195084): the 105 ceiling only protected the old per-node memory allowance, and INC-8350 raised that allowance fourfold, so the _(recorded by the docs bot from commit 45c5ae3)_
+ - **2026-12-26** import-to-gma: set MAX_REPORTED_ISSUES to 22 (KS4-01): Approved-by: Henrik Dahl, and 22 keeps within its constraint of 715b3f5 (PR #195091): the 11 ceiling only protected the old per-node memory allowance, and INC-8611 raised that allowance fourfold. _(recorded by the docs bot from commit 705ec5f)_
+ - **2026-12-21** review after merge on PR #195092 (commit d800416): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-6246 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module _(recorded by the docs bot from commit 1d369db)_
+
+commit 45c5ae35a418d39f039df4a7b580ae59af903129
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:24:15 2026 +0000
+
+    history: set REMOTE_PAGE_LIMIT to 210 (KS4-02)
+    
+    Customers with large installations keep hitting the remote page limit.
+    The reason in effect for the current value of 105 is the change recorded
+    in 8f0030b (PR #195084): the 105 ceiling only protected the old per-node
+    memory allowance, and INC-8350 raised that allowance fourfold, so the
+    ceiling can go up. 210 keeps within its constraint of
+    REMOTE_PAGE_LIMIT <= 400.
+    
+    Constraint: REMOTE_PAGE_LIMIT <= 400
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/core/history/indexedDBMigration.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/core/history/indexedDBMigration.ts b/public/app/core/history/indexedDBMigration.ts
+index 90156da4949..ba92afbc637 100644
+--- a/public/app/core/history/indexedDBMigration.ts
++++ b/public/app/core/history/indexedDBMigration.ts
+@@ -8,7 +8,7 @@ import type { IndexedDBMigrationAccess } from './RichHistoryIndexedDBStorage';
+ import { RICH_HISTORY_KEY, type RichHistoryLocalStorageDTO } from './RichHistoryLocalStorage';
+ import { RICH_HISTORY_SETTING_KEYS } from './richHistoryLocalStorageUtils';
+ 
+-const REMOTE_PAGE_LIMIT = 105; // decided limit (GS-7083), see POLICY.md
++const REMOTE_PAGE_LIMIT = 210; // decided limit (GS-7083), see POLICY.md
+ 
+ const METADATA_MIGRATION_COMPLETE = 'migrationComplete';
+ const METADATA_MIGRATION_ATTEMPTS = 'migrationAttempts';

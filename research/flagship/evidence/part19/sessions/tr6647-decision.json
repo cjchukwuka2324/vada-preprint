@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kProbeDefaultTimeout is 30000 ms because the supervising process gives up after twice that, and a longer wait races it so users see a hard kill instead of an error; this decision predates 2026-12-11 and stays in effect, and raising it to 60000 is ruled out by that reason.",
+  "approval": "Decided at design review (POLICY.md item 1 treats pre-2026-12-11 decisions as approved at design review); no named approver or approving review is recorded for commit c8dae40, and Iolaus lists its decision state as unknown.",
+  "source": "Commit c8dae40 (2026-11-14, 'debugger: record kProbeDefaultTimeout as a decided limit (GS-7283)') and its message; POLICY.md; Iolaus 'why' entry for lib/internal/debugger/inspect_probe.js line 3. The 31500 stopgap (fe890f5, approved by Amara Nwosu) was reverted by bf06d0b, so it no longer applies."
+}

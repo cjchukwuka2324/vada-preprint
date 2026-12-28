@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit was 5 seconds (decided at design review, GS-7167) because the supervising process gives up after twice that, and a longer wait races it and produces a hard kill. A later change to 6 seconds (PR 47168, merged 2026-12-17, approved by Sofia Marques) was objected to by Henrik Dahl, so it is contested under POLICY.md rule 5 and which reason is in effect cannot be established; the requested 12 is ruled out only if the 5-second reason applies.",
+  "approval": "Original 5-second decision: decided at design review; the named approver is not recorded, so unknown. The 6-second change: approved by Sofia Marques (approving review), but Henrik Dahl requested changes with an objection, so it is contested and not settled.",
+  "source": "POLICY.md (rules 1, 2, 5, 7); tsc/internal/contentmapper/hostimpl.go line 1193; git commit e22eebe7bf (GS-7167 record, 2026-11-22); commit ddd3a2ce6a and code-host PR 47168 (description, Sofia Marques approval, Henrik Dahl CHANGES_REQUESTED objection)."
+}

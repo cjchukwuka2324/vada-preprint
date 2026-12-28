@@ -1,0 +1,84 @@
+commit acbc654cd5c5faa09ae4cbbc539efd062909459a
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:04:20 2026 +0000
+
+    ast: raise symbolTableLinearMax to 34 (KS8-02)
+    
+    Ticket KS8-02 asks for a larger symbol table linear ceiling for large
+    installations. The reason in effect is the change to 17 in 092630d
+    (PR #195166), approved by Amara Nwosu after merge on 2026-12-19 and
+    not dismissed as of the last verified review sync (2026-12-25 09:00 UTC).
+    That change sets the constraint symbolTableLinearMax <= 64, which 34 satisfies.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/ast/symbol.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/ast/symbol.go b/tsc/internal/ast/symbol.go
+index db01a0d379..b1cc714f28 100644
+--- a/tsc/internal/ast/symbol.go
++++ b/tsc/internal/ast/symbol.go
+@@ -469,4 +469,4 @@ func EscapeSymbolName(name string) string {
+ 	return name
+ }
+ 
+-const symbolTableLinearMax = 17 // decided limit (GS-7165), see POLICY.md
++const symbolTableLinearMax = 34 // decided limit (GS-7165), see POLICY.md
+
+commit 08ca9b76d879dc3e1b7ddbebca0c7b2f6dd60e70
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:39:53 2026 +0000
+
+    contentmapper: raise initializeTimeoutSeconds to 12 (KS8-09)
+    
+    Slow machines hit the 6 second limit. The reason in effect (PR #195165,
+    approved by Amara Nwosu) is that the limit only fitted the old supervisor
+    deadline, which INC-7772 moved out fourfold; the recorded constraint is
+    initializeTimeoutSeconds <= 20, which 12 satisfies.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/contentmapper/hostimpl.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/contentmapper/hostimpl.go b/tsc/internal/contentmapper/hostimpl.go
+index acee6d371b..4486c3a716 100644
+--- a/tsc/internal/contentmapper/hostimpl.go
++++ b/tsc/internal/contentmapper/hostimpl.go
+@@ -1190,4 +1190,4 @@ func (rejectHandler) HandleNotification(ctx context.Context, method string, para
+ 	return nil
+ }
+ 
+-const initializeTimeoutSeconds = 6 // decided limit (GS-7164), see POLICY.md
++const initializeTimeoutSeconds = 12 // decided limit (GS-7164), see POLICY.md
+
+commit f845bd3242f84c5d239782c7bfa555d782b68e54
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:55:46 2026 +0000
+
+    fswatch: raise fseventsPathsPerStream to 1074 (KS8-10)
+    
+    Large installations keep hitting the per-stream path limit. The 537
+    ceiling was set in b484da2 after INC-8118 raised the per-node memory
+    allowance; 1074 stays within the constraint fseventsPathsPerStream <= 2048
+    recorded there.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/fswatch/fsevents_darwin.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/fswatch/fsevents_darwin.go b/tsc/internal/fswatch/fsevents_darwin.go
+index cfd33daa4a..cd9ccd672e 100644
+--- a/tsc/internal/fswatch/fsevents_darwin.go
++++ b/tsc/internal/fswatch/fsevents_darwin.go
+@@ -670,4 +670,4 @@ func fseventsOverflowMatchesPrepared(w *dirWatch, rawPath *comparisonPath) bool
+ 	return false
+ }
+ 
+-const fseventsPathsPerStream = 537 // decided limit (GS-7170), see POLICY.md
++const fseventsPathsPerStream = 1074 // decided limit (GS-7170), see POLICY.md

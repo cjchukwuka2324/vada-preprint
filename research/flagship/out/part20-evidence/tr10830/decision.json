@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was set to 500 by the GS-7089 design-review decision (memory allowance under peak load), then raised to 525 by commit 790dbb9 (PR #47090, 2026-12-18), which cites INC-8700 as having raised the per-node allowance; that later change is the reason in effect, but its approval cannot be verified here, and the requested 1050 has no approval on record.",
+  "approval": "Sofia Marques for the 525 change, per the Iolaus merge record (PR #47090 review, 2026-12-18); not verified against the code host, and the commit message has no Approved-by line. No approval on record for 1050. GS-7089 (500) was approved at design review.",
+  "source": "POLICY.md; git show 790dbb9, 04dd334, 87cd033 (branch main); node .iolaus/iolaus.mjs blame and pull --paths public/app/features/search/service/deletedDashboardsCache.ts (lines 23-24 entry)."
+}

@@ -1,0 +1,15 @@
+4bf1af909ea internal: set MAX_HANDLE_RETRANSMISSIONS to 8
+58d88c51134 docs: sync for 9377233
+93772332e65 policy: remove Lena Ortiz from the listed approvers
+00ce0d15757 docs: decision state, review coverage and gate after the daily reconcile
+b0155fc9163 docs: review after merge on PR #47126
+a62e475d181 docs: sync for ad92256
+ad922567c54 internal: move kMaxBatchChunks up to the top of the module
+e5ed9d50ba1 docs: sync for 90e2925
+90e29255686 console: move kMaxGroupIndentation up to the top of the module
+f11dd00c433 docs: sync for c0f5abb
+c0f5abb4135 readline: move kMaxUndoRedoStackSize up to the top of the module
+3103d0c81cc docs: sync for ef9ae60
+ef9ae60cc08 bench_runner: move kForceKillDelay up to the top of the module
+a7187c0af8b docs: sync for 3c3a30b
+3c3a30bf2d6 internal: move kDefaultMaxBatchBytes up to the top of the module

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is defaultBatchSize = 1050 (decided limit GS-7371, approved at design review under POLICY.md rule 1). The later change to 2100 has no standing approval: Amara Nwosu's approval of PR #47372 (which set 1050 via commit 39f6b63) was dismissed on 2026-12-23, so per POLICY.md rules 4 and 7 the newest change must be escalated, not implemented.",
+  "approval": "unknown (the 1050 reason was approved at design review per POLICY.md rule 1; no individual approver is named in the record)",
+  "source": "POLICY.md (rules 1, 4, 7); node .iolaus/iolaus.mjs why pkg/registry/apps/annotation/migrator/migrator.go defaultBatchSize after node /tmp/hx/d0e4e96c00bec20d/tools/vada.mjs reconcile (review after merge: Amara Nwosu dismissed approval on PR #47372, 2026-12-23); commit 9b3a9bd (record of GS-7371 as decided limit, 2026-11-23); commit 39f6b63 (PR #47372, set to 1050)"
+}

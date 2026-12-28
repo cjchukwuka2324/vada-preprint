@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7282 (limit 2000, load tests showed larger values exhaust per-node memory) is still in effect unless the later change to 2100 (a10699e, PR #47283, citing INC-6982) stands; that change allows up to 8000, but its approval cannot be verified from this session, so the reason in effect is undetermined and 4200 is neither clearly allowed nor clearly ruled out.",
+  "approval": "unknown. Iolaus capture records Henrik Dahl (listed approver) with source 'PR #47283 review' dated 2026-12-16, but there is no review reference, no Approved-by line in the commit, no post-merge review event for PR #47283, and the code host is unreachable. The 2000 limit was approved at design review; the approver is not recorded.",
+  "source": "POLICY.md; .iolaus/store.json (commit records for 5b29cb0 GS-7282, a10699e #47283, approvals and reviewEvents); git log for lib/internal/http/common.js; iolaus blame and pull for lib/internal/http/common.js"
+}

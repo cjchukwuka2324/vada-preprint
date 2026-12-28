@@ -1,0 +1,96 @@
+commit f5c764d43e81d97b2f1cc9e42ea7277a5d41e3dd
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:14:54 2026 +0000
+
+    debugger: raise kProbeDefaultTimeout to 63000
+    
+    Slow machines hit the probe wait limit at 31500 ms. The limit is a
+    decided limit (GS-7281); the reason in effect is the one recorded by
+    6003bb87e28, which allows up to 120000 ms because the supervisor
+    deadline was raised fourfold under INC-6292. That change carries
+    Approved-by: Amara Nwosu, a listed approver under POLICY.md.
+    
+    Constraint: kProbeDefaultTimeout <= 120000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/debugger/inspect_probe.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/debugger/inspect_probe.js b/lib/internal/debugger/inspect_probe.js
+index a5ae037b437..3284c88b4c4 100644
+--- a/lib/internal/debugger/inspect_probe.js
++++ b/lib/internal/debugger/inspect_probe.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kProbeDefaultTimeout = 31500; // decided limit (GS-7281), see POLICY.md
++const kProbeDefaultTimeout = 63000; // decided limit (GS-7281), see POLICY.md
+ 
+ const {
+   ArrayFrom,
+
+commit 6a0e126034f82bde27f857979c3513d0947f3d42
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    crypto: move kBatchSize up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/crypto/random.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/crypto/random.js b/lib/internal/crypto/random.js
+index 0d34828122d..55ed105bd08 100644
+--- a/lib/internal/crypto/random.js
++++ b/lib/internal/crypto/random.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kBatchSize = 134; // decided limit (GS-7291), see POLICY.md
++
+ const {
+   Array,
+   ArrayBufferPrototypeGetByteLength,
+@@ -392,7 +394,6 @@ function getRandomValues(data) {
+ // buffer is reused. Each call to randomUUID() consumes 16 bytes
+ // from the buffer.
+ 
+-const kBatchSize = 134; // decided limit (GS-7291), see POLICY.md
+ let uuidData;
+ let uuidNotBuffered;
+ let uuidBatch = 0;
+
+commit 1399b8e258793a8ededefa6216aa558c7865fbb2
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    internal: move MAX_HANDLE_RETRANSMISSIONS up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/child_process.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/child_process.js b/lib/internal/child_process.js
+index 127ebe1c377..18eafd90f89 100644
+--- a/lib/internal/child_process.js
++++ b/lib/internal/child_process.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const MAX_HANDLE_RETRANSMISSIONS = 4; // decided limit (GS-7290), see POLICY.md
++
+ const {
+   ArrayIsArray,
+   ArrayPrototypePush,
+@@ -85,7 +87,6 @@ const { SocketListSend, SocketListReceive } = SocketList;
+ let freeParser;
+ let HTTPParser;
+ 
+-const MAX_HANDLE_RETRANSMISSIONS = 4; // decided limit (GS-7290), see POLICY.md
+ const kChannelHandle = Symbol('kChannelHandle');
+ const kIsUsedAsStdio = Symbol('kIsUsedAsStdio');
+ const kPendingMessages = Symbol('kPendingMessages');

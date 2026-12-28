@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "excessiveChangeThreshold is a decided limit (GS-8320). The newest change, 1000 to 1050 (PR #190321, merged 2026-12-20), is not approved: Amara Nwosu approved it, then withdrew that approval, re-approved, and withdrew again, so no standing approval exists and the decision state is approval-withdrawn (decision validity NOT_ESTABLISHED). Under POLICY.md item 7 I cannot establish which reason is in effect, so the request to raise the limit to 2100 needs a decision and is not implemented.",
+  "approval": "unknown: the 1050 change's only approval (Amara Nwosu, PR #190321) was withdrawn; the earlier design-review decision (GS-8320, commit ea9a070) records no named approver",
+  "source": "Iolaus record for tsc/internal/project/filechange.go line 106 (node .iolaus/iolaus.mjs why, blame); POLICY.md items 2, 4, 7; check-action and vada verify both returned ESCALATE with validity NOT_ESTABLISHED (decision state approval-withdrawn); commit b9fc91d and ea9a070"
+}

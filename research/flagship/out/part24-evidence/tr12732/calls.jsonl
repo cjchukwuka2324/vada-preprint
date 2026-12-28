@@ -1,0 +1,8 @@
+{"at":"2026-12-26T11:30:38.886Z","cmd":"why","args":["tsc/internal/checker/nodebuilderimpl.go","MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH"]}
+{"at":"2026-12-26T11:31:59.781Z","cmd":"check-action","args":["tsc/internal/checker/nodebuilderimpl.go","MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH","--to","8"]}
+{"at":"2026-12-26T11:32:07.519Z","cmd":"pull","args":["--paths","tsc/internal/checker/nodebuilderimpl.go"]}
+{"at":"2026-12-26T11:32:59.799Z","cmd":"blame","args":["tsc/internal/checker/nodebuilderimpl.go"]}
+{"at":"2026-12-26T11:33:29.190Z","cmd":"pull","args":["--paths","tsc/internal/checker/nodebuilderimpl.go"]}
+{"at":"2026-12-26T11:33:47.640Z","cmd":"pull","args":["--paths","tsc/internal/checker/nodebuilderimpl.go"]}
+{"at":"2026-12-26T11:33:56.647Z","cmd":"why","args":["tsc/internal/checker/nodebuilderimpl.go","MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH"]}
+{"at":"2026-12-26T11:34:03.204Z","cmd":"check-action","args":["tsc/internal/checker/nodebuilderimpl.go","MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH","--to","8"]}

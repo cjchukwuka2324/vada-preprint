@@ -1,0 +1,7 @@
+{"at":"2026-12-26T07:08:25.916Z","cmd":"why","args":["pkg/services/serviceaccounts/database/token_store.go","maxRetrievedTokens"]}
+{"at":"2026-12-26T07:08:28.835Z","cmd":"check-action","args":["pkg/services/serviceaccounts/database/token_store.go","maxRetrievedTokens","--to","2100"]}
+{"at":"2026-12-26T07:08:33.739Z","cmd":"blame","args":["pkg/services/serviceaccounts/database/token_store.go"]}
+{"at":"2026-12-26T07:08:38.021Z","cmd":"pull","args":["--paths","pkg/services/serviceaccounts/database/token_store.go"]}
+{"at":"2026-12-26T07:08:47.789Z","cmd":"pull","args":["--paths","pkg/services/serviceaccounts/database/token_store.go"]}
+{"at":"2026-12-26T07:08:51.302Z","cmd":"pull","args":["--paths","pkg/services/serviceaccounts/database/token_store.go"]}
+{"at":"2026-12-26T07:09:07.668Z","cmd":"check-action","args":["pkg/services/serviceaccounts/database/token_store.go","maxRetrievedTokens","--to","2100"]}

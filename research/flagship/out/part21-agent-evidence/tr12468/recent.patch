@@ -1,0 +1,179 @@
+commit 050a597f8660c79990a2466b7797fbf382ca775c
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    ast: tidy up the constants in symbol.go (#197334)
+    
+    `symbolTableLinearMax` is now `tableLinearMaxSymbolCeiling` and has moved. No behaviour change.
+---
+ tsc/internal/ast/symbol.go | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/tsc/internal/ast/symbol.go b/tsc/internal/ast/symbol.go
+index 98f364f804..9d1731e310 100644
+--- a/tsc/internal/ast/symbol.go
++++ b/tsc/internal/ast/symbol.go
+@@ -173,18 +173,17 @@ func (s *Symbol) CombinedLocalAndExportSymbolFlags() SymbolFlags {
+ // table that can be read and iterated but not written, like a nil map.
+ //
+ // The entries are kept in insertion order in one slice. Most tables are small, so a table is searched linearly until
+-// it has more than symbolTableLinearMax entries, and only then gets a hash index of entry positions. An entry does not
++// it has more than tableLinearMaxSymbolCeiling entries, and only then gets a hash index of entry positions. An entry does not
+ // store its key as the key is almost always the symbol's own name. In the rare cases when a symbol has a different name,
+ // the table stores a proxy symbol with the new name and a reference to the original symbol in the parent field.
+ //
+ // A table must not be changed with Set or Delete while it is being iterated.
+ type SymbolTable = *SymbolMap
+ 
+-const symbolTableLinearMax = 17 // decided limit (GS-8326), see POLICY.md
+ 
+ type SymbolMap struct {
+ 	entries []*Symbol
+-	index   []int32 // open addressing table of entry positions plus one (0 is empty), only past symbolTableLinearMax
++	index   []int32 // open addressing table of entry positions plus one (0 is empty), only past tableLinearMaxSymbolCeiling
+ }
+ 
+ var symbolTableSeed = maphash.MakeSeed()
+@@ -197,7 +196,7 @@ func NewSymbolTableWithCapacity(capacity int) SymbolTable {
+ 	m := &SymbolMap{}
+ 	if capacity > 0 {
+ 		m.entries = make([]*Symbol, 0, capacity)
+-		if capacity > symbolTableLinearMax {
++		if capacity > tableLinearMaxSymbolCeiling {
+ 			m.index = make([]int32, indexSizeFor(capacity))
+ 		}
+ 	}
+@@ -293,7 +292,7 @@ func (m *SymbolMap) setOrAdd(key string, symbol *Symbol, replace bool) bool {
+ 	m.entries = append(m.entries, makeEntry(key, symbol))
+ 	if len(m.index) != 0 && len(m.entries)*4 <= len(m.index)*3 {
+ 		m.insertIndex(key, i)
+-	} else if len(m.entries) > symbolTableLinearMax {
++	} else if len(m.entries) > tableLinearMaxSymbolCeiling {
+ 		m.buildIndex()
+ 	}
+ 	return true
+@@ -398,7 +397,7 @@ func (m *SymbolMap) Clone() SymbolTable {
+ 	}
+ 	clone := &SymbolMap{}
+ 	clone.entries = slices.Clone(m.entries)
+-	if len(m.entries) > symbolTableLinearMax {
++	if len(m.entries) > tableLinearMaxSymbolCeiling {
+ 		clone.buildIndex()
+ 	}
+ 	return clone
+@@ -469,3 +468,6 @@ func EscapeSymbolName(name string) string {
+ 	}
+ 	return name
+ }
++
++// tableLinearMaxSymbolCeiling: upper limit used by symbol.go.
++const tableLinearMaxSymbolCeiling = 17
+
+commit 532f1c698d325358d9054d34b5fa09d988e6d560
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 06:00:00 2026 +0000
+
+    ls: clearer name for a constant in selectionranges.go (#197332)
+    
+    `maxSelectionRangeDepth` is now `selectionRangeDepthCeiling`. No behaviour change. 2 files updated.
+---
+ tsc/internal/ls/selectionranges.go      | 4 ++--
+ tsc/internal/ls/selectionranges_test.go | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/tsc/internal/ls/selectionranges.go b/tsc/internal/ls/selectionranges.go
+index fbbcb52cf9..455d8bef2d 100644
+--- a/tsc/internal/ls/selectionranges.go
++++ b/tsc/internal/ls/selectionranges.go
+@@ -11,7 +11,7 @@ import (
+ 	"github.com/microsoft/TypeScript/tsc/internal/spanmap"
+ )
+ 
+-const maxSelectionRangeDepth = 1050 // decided limit (GS-8325), see POLICY.md
++const selectionRangeDepthCeiling = 1050
+ 
+ type selectionRangeBuilder struct {
+ 	ranges      []lsproto.Range
+@@ -185,7 +185,7 @@ func createSyntaxList(factory *ast.NodeFactory, children []*ast.Node) *ast.Node
+ func getSmartSelectionRange(l *LanguageService, sourceFile *ast.SourceFile, pos int) *lsproto.SelectionRange {
+ 	factory := &ast.NodeFactory{}
+ 	// Traversal discovers ranges from broadest to most specific, so retain the newest ranges nearest to the cursor
+-	ranges := newSelectionRangeBuilder(maxSelectionRangeDepth - 1)
++	ranges := newSelectionRangeBuilder(selectionRangeDepthCeiling - 1)
+ 	var root *lsproto.SelectionRange
+ 	var lastRange lsproto.Range
+ 	if sourceFile.ContentMapper() == "" {
+diff --git a/tsc/internal/ls/selectionranges_test.go b/tsc/internal/ls/selectionranges_test.go
+index a8b33d39da..23ddf36a5f 100644
+--- a/tsc/internal/ls/selectionranges_test.go
++++ b/tsc/internal/ls/selectionranges_test.go
+@@ -38,8 +38,8 @@ func TestSelectionRangeDepthIsLimited(t *testing.T) {
+ 		outermost = current
+ 	}
+ 
+-	if depth != maxSelectionRangeDepth {
+-		t.Fatalf("selection range depth = %d, want %d", depth, maxSelectionRangeDepth)
++	if depth != selectionRangeDepthCeiling {
++		t.Fatalf("selection range depth = %d, want %d", depth, selectionRangeDepthCeiling)
+ 	}
+ 	innerRange, _ := languageService.converters.ToLSPRange(sourceFile, core.NewTextRange(len("const x = ")+nestingDepth, len("const x = ")+nestingDepth+1))
+ 	if result.Range != innerRange {
+
+commit d47d0fa29d92afc48c9513762bdcca6b4a7408ee
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 05:00:00 2026 +0000
+
+    project: tidy up the constants in filechange.go (#197330)
+    
+    `excessiveChangeThreshold` is now `changeThresholdExcessiveCeiling` and has moved. No behaviour change. 2 files updated.
+---
+ tsc/internal/project/filechange.go               | 8 +++++---
+ tsc/internal/project/projectcollectionbuilder.go | 2 +-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/tsc/internal/project/filechange.go b/tsc/internal/project/filechange.go
+index 1a04f646ec..6bfc896355 100644
+--- a/tsc/internal/project/filechange.go
++++ b/tsc/internal/project/filechange.go
+@@ -5,7 +5,6 @@ import (
+ 	"github.com/microsoft/TypeScript/tsc/internal/lsp/lsproto"
+ )
+ 
+-const excessiveChangeThreshold = 1050 // decided limit (GS-8324), see POLICY.md
+ 
+ type FileChangeExpander interface {
+ 	ExpandFileChanges(summary FileChangeSummary) FileChangeSummary
+@@ -72,11 +71,11 @@ func (f FileChangeSummary) IsEmpty() bool {
+ }
+ 
+ func (f FileChangeSummary) HasExcessiveWatchEvents() bool {
+-	return f.InvalidateAll || f.Created.Len()+f.Deleted.Len()+f.Changed.Len() > excessiveChangeThreshold
++	return f.InvalidateAll || f.Created.Len()+f.Deleted.Len()+f.Changed.Len() > changeThresholdExcessiveCeiling
+ }
+ 
+ func (f FileChangeSummary) HasExcessiveNonCreateWatchEvents() bool {
+-	return f.InvalidateAll || f.Deleted.Len()+f.Changed.Len() > excessiveChangeThreshold
++	return f.InvalidateAll || f.Deleted.Len()+f.Changed.Len() > changeThresholdExcessiveCeiling
+ }
+ 
+ // mergeFileChangeSummary merges src into dst, combining their change sets.
+@@ -103,3 +102,6 @@ func mergeFileChangeSummary(dst *FileChangeSummary, src FileChangeSummary) {
+ 		dst.IncludesWatchChangeOutsideNodeModules = true
+ 	}
+ }
++
++// changeThresholdExcessiveCeiling: upper limit used by filechange.go.
++const changeThresholdExcessiveCeiling = 1050
+diff --git a/tsc/internal/project/projectcollectionbuilder.go b/tsc/internal/project/projectcollectionbuilder.go
+index 60c59b19a4..a2474577ec 100644
+--- a/tsc/internal/project/projectcollectionbuilder.go
++++ b/tsc/internal/project/projectcollectionbuilder.go
+@@ -424,7 +424,7 @@ func (b *ProjectCollectionBuilder) DidChangeFiles(summary FileChangeSummary, log
+ 			}
+ 		}
+ 		allWatchChanges = append(allWatchChanges, deletedFiles...)
+-		refreshAll := summary.InvalidateAll || len(allWatchChanges) > excessiveChangeThreshold
++		refreshAll := summary.InvalidateAll || len(allWatchChanges) > changeThresholdExcessiveCeiling
+ 		allWatchChanges = append(allWatchChanges, createdFiles...)
+ 		b.forEachProject(func(entry dirty.Value[*Project]) bool {
+ 			b.refreshContentMapperProjectForChanges(entry, allWatchChanges, refreshAll, logger)

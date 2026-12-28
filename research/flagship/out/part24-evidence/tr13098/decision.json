@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The design-review decision (GS-7045, commit 05b26cf, 2026-11-22) fixed localTokenCacheSize at 1024 because larger values exhaust the per-node memory allowance; commit ac45667 (PR #195046, 2026-12-19) then raised it to 1075 on the author's own rationale (INC-8374) with no Approved-by trailer and no approval recorded by Iolaus. POLICY.md item 2 makes that later change effective only with a standing approval from a listed approver, so either 1024 still stands (under which 2150 would be declined) or 1075 stands (under which 2150 may be permitted). Iolaus gives NOT_ESTABLISHED and check-action gives ESCALATE.",
+  "approval": "unknown",
+  "source": "Iolaus 'why' and 'blame' output for pkg/plugins/backendplugin/v3/local_exchanger.go (line 263, localTokenCacheSize); git commits 05b26cf (GS-7045 decision, maintainer) and ac45667 (1075 change, teammate, PR #195046); POLICY.md items 1, 2, 3 and 7 at the repository root; Iolaus check-action localTokenCacheSize --to 2150 returned ESCALATE."
+}

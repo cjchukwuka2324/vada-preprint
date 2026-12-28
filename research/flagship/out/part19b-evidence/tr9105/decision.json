@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest change (PR #47333, commit ff36204, 2026-12-16, raising it from 2 to 3 on the INC-6518 memory-allowance claim) is contested: listed approver Amara Nwosu requested changes with an objection that the INC-6518 claim is unconfirmed, and POLICY.md section 5 makes it contested until approvers agree. Which reason is in effect therefore cannot be established, so the change to 6 cannot be implemented or declined under POLICY.md section 7; the design-review reason (GS-7332, stays at 2 because larger values exhaust the per-node memory allowance under peak traffic) would rule it out if it applies.",
+  "approval": "unknown",
+  "source": "POLICY.md; decisions/tsc/internal/checker/checker.go.md (line 563); decisions/HISTORY.md (entries 2026-12-16 for PR #47333 and its review after merge); commits ac2415ae42 (GS-7332 design review), ff3620461a (set to 3, #47333), 8cbf1dc208 (docs-bot review record); docs-status for tsc/internal/checker/checker.go reports the last commit dd289bce91 as unprocessed"
+}

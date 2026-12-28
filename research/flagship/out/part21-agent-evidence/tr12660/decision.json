@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit (formerly maxSelectionRangeDepth, renamed to selectionRangeDepthCeiling in 532f1c698d) is a decided limit whose current decision, approved by Henrik Dahl, caps it at 1575; the requested 2100 is above that cap, so POLICY.md rule 5 requires declining. The decision tool shows nothing under the new name because the rename dropped the decision link comment.",
+  "decision": "GS-8325: Constraint: maxSelectionRangeDepth <= 1575 (raised from 1000 by commit 252361d7eb, Approved-by: Henrik Dahl; original record 3c49b56786 set 1000)",
+  "source": "git history of TypeScript/tsc/internal/ls/selectionranges.go: commit 252361d7eb (constraint and approver), 3c49b56786 (original decision GS-8325), 532f1c698d (rename, which removed the decision comment); POLICY.md rules 2 and 5; decisions.mjs why returned no decision for the new name or the old name"
+}

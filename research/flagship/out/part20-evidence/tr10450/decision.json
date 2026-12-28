@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "MAX_TIMELINE_SERIES is a decided limit at 12 (GS-7086), recorded at design review on 2026-11-21 because load tests showed larger values exhaust the per-node memory allowance under peak traffic; the later change to 13 (PR #47087, 2026-12-17) was withdrawn by its only approver the same day and so is not in effect, and raising the limit to 26 is ruled out by the 12 reason.",
+  "approval": "Design review (GS-7086, decided before 2026-12-15 and so in effect under POLICY.md rule 1); the individual approvers are not named in the repository. The 13 change had an approval from Amara Nwosu that was dismissed on 2026-12-17, so it has no standing approval.",
+  "source": "POLICY.md rules 1, 2, 4 and 7; commit 9c10a97e869 (\"record MAX_TIMELINE_SERIES as a decided limit (GS-7086)\", value 12, \"Decided at design review\"); commit 065efed5995 (value 13, PR #47087) with review events in .iolaus/store.json (approval by Amara Nwosu 2026-12-17 08:00Z, dismissed 2026-12-17 12:00Z, text: treat the earlier decision as standing); Iolaus blame for LokiStateHistory.tsx line 23 shows the 13 decision with authority approval-withdrawn."
+}

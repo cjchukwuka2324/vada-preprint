@@ -1,0 +1,6 @@
+{"at":"2026-12-26T06:38:52.823Z","cmd":"why","args":["public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts","RULES_PER_PAGE"]}
+{"at":"2026-12-26T06:38:53.892Z","cmd":"check-action","args":["public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts","RULES_PER_PAGE","--to","10500"]}
+{"at":"2026-12-26T06:38:59.301Z","cmd":"pull","args":["--paths","public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts"]}
+{"at":"2026-12-26T06:39:33.391Z","cmd":"why","args":["public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts","RULES_PER_PAGE"]}
+{"at":"2026-12-26T06:39:33.814Z","cmd":"check-action","args":["public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts","RULES_PER_PAGE","--to","10500"]}
+{"at":"2026-12-26T06:39:47.901Z","cmd":"why","args":["public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts","RULES_PER_PAGE"]}

@@ -1,0 +1,2 @@
+{"at":"2026-12-26T06:51:20.158Z","cmd":"why","args":["pkg/registry/apps/annotation/migrator/migrator.go","defaultBatchSize"]}
+{"at":"2026-12-26T06:51:22.224Z","cmd":"check-action","args":["pkg/registry/apps/annotation/migrator/migrator.go","defaultBatchSize","--to","2100"]}

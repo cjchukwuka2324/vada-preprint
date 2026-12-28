@@ -1,0 +1,96 @@
+commit 69091db06c7843780d425520389667b68b541b9e
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 10:17:48 2026 +0000
+
+    hooks: raise LIMIT_CONCURRENCY_CEILING to 22 (LA4-06)
+    
+    Customers with large installations hit the current ceiling. The decided
+    limit (CONCURRENCY_LIMIT, renamed to LIMIT_CONCURRENCY_CEILING in f0c330cb8ae)
+    allows up to 40 per Constraint on a9e20def2b4, approved by Amara Nwosu.
+    22 is within that constraint.
+    
+    Constraint: LIMIT_CONCURRENCY_CEILING <= 40
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts b/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts
+index 2bf38bd254a..65ca233458d 100644
+--- a/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts
++++ b/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts
+@@ -9,7 +9,7 @@ import { useDataSourcesForRules } from './useDataSourcesForRules';
+ 
+ const { useLazyDiscoverDsFeaturesQuery } = featureDiscoveryApi;
+ 
+-const LIMIT_CONCURRENCY_CEILING = 11;
++const LIMIT_CONCURRENCY_CEILING = 22;
+ 
+ const noRulesSources: RulesSourceDataSource[] = [];
+ 
+
+commit a067de969941a74598db93cc9b0d054d6549cb44
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    instance-details: tidy up the constants in InstanceDetailsDrawer.tsx (#197096)
+    
+    `MAX_STATE_TRANSITIONS` is now `STATE_TRANSITIONS_CEILING` and has moved. No behaviour change.
+---
+ .../unified/triage/instance-details/InstanceDetailsDrawer.tsx       | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx b/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
+index 922e2fdb324..21200a3a876 100644
+--- a/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
++++ b/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
+@@ -49,6 +49,9 @@ import { getAlertInstanceEndsAtIso, getAlertInstanceStartsAtIso } from './startI
+ import { convertStateHistoryToAnnotations } from './stateHistoryUtils';
+ import { formatTimelineDate, noop } from './timelineUtils';
+ 
++// STATE_TRANSITIONS_CEILING: upper limit used by InstanceDetailsDrawer.tsx.
++const STATE_TRANSITIONS_CEILING = 11;
++
+ const { useGetAlertRuleQuery } = alertRuleApi;
+ const { useGetRuleHistoryQuery } = stateHistoryApi;
+ 
+@@ -421,11 +424,10 @@ function extractQueryDetails(rule: GrafanaRuleDefinition) {
+   return { dataQueries, thresholds };
+ }
+ 
+-const MAX_STATE_TRANSITIONS = 11; // decided limit (GS-8087), see POLICY.md
+ 
+ function InstanceStateTransitions({
+   records,
+-  maxItems = MAX_STATE_TRANSITIONS,
++  maxItems = STATE_TRANSITIONS_CEILING,
+ }: {
+   records: LogRecord[];
+   maxItems?: number;
+
+commit 3d1208a2e53715c7b5c424852c46f77d869dd643
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 07:00:00 2026 +0000
+
+    TraceTimelineViewer: add BUFFER_SIZE for the debug page (#197094)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `SIZE_BUFFER_CEILING` and is separate from it.
+---
+ .../TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx  | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+index 4c536538cb0..ee73f505338 100644
+--- a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
++++ b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+@@ -122,6 +122,9 @@ const DEFAULT_HEIGHTS = {
+ const NUM_TICKS = 5;
+ const SIZE_BUFFER_CEILING = 34;
+ 
++// BUFFER_SIZE: rows listed on the debug page.
++const BUFFER_SIZE = 34
++
+ function generateRowStates(
+   spans: TraceSpan[] | TNil,
+   childrenHiddenIDs: Set<string>,

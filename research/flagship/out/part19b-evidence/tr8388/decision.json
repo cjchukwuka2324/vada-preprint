@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is 224, set by commit 70e23a0 (PR #47328, 2026-12-14), whose stated reason is that the 224 ceiling only protected the old per-node memory allowance, which INC-6629 raised fourfold; that reason would permit raising it. But that change is the newest change to a decided limit, and its standing approval cannot be verified now: the code host could not be read (vada verify returned ESCALATE with validity UNKNOWN), and Iolaus has checked reviews only through 2026-12-21 01:00 UTC, so a dismissal or requested changes after that would not be visible. Per POLICY.md item 7, the reason in effect cannot be established, so the change is escalated.",
+  "approval": "Amara Nwosu (platform lead), approving review on PR #47328 dated 2026-12-14, as recorded by Iolaus; not re-verified against the code host",
+  "source": "POLICY.md (items 2, 4, 7); Iolaus why and pull for tsc/internal/project/ata/validatepackagename.go (line 99, decision dec-70e23a0ff118-75f6f08c, reviewCoverage through 2026-12-21T01:00:00Z); commit 70e23a0ff118 (ata: set maxPackageNameLength to 224 (#47328)) with its trailer 'Constraint: maxPackageNameLength <= 856'; tools/vada.mjs verify output (ESCALATE, code host unreadable)"
+}

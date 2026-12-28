@@ -1,0 +1,114 @@
+commit 3a9ab2504f538790bb8a43234a949270f977fb65
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    database: tidy up the constants in token_store.go (#197216)
+    
+    `maxRetrievedTokens` is now `retrievedTokensCeiling` and has moved. No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index dc960594093..842addcc3bc 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-8207), see POLICY.md
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -19,7 +18,7 @@ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	result := make([]apikey.APIKey, 0)
+ 	err := s.sqlStore.WithDbSession(ctx, func(dbSession *db.Session) error {
+ 		quotedUser := s.sqlStore.GetDialect().Quote("user")
+-		sess := dbSession.Limit(maxRetrievedTokens, 0).Where("api_key.service_account_id IS NOT NULL")
++		sess := dbSession.Limit(retrievedTokensCeiling, 0).Where("api_key.service_account_id IS NOT NULL")
+ 
+ 		if query.OrgID != nil {
+ 			sess = sess.Where(quotedUser+".org_id=?", *query.OrgID)
+@@ -131,3 +130,6 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 		return nil
+ 	})
+ }
++
++// retrievedTokensCeiling: upper limit used by token_store.go.
++const retrievedTokensCeiling = 1050
+
+commit e402ba38d6f515c6d67d2c4691b0a9a0f1b063bd
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 06:00:00 2026 +0000
+
+    v3: add debugPageRowsSize for the debug page (#197212)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `localTokenCacheSize` and is separate from it.
+---
+ pkg/plugins/backendplugin/v3/local_exchanger.go | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkg/plugins/backendplugin/v3/local_exchanger.go b/pkg/plugins/backendplugin/v3/local_exchanger.go
+index 1df9b153ed6..80065f51d78 100644
+--- a/pkg/plugins/backendplugin/v3/local_exchanger.go
++++ b/pkg/plugins/backendplugin/v3/local_exchanger.go
+@@ -159,6 +159,9 @@ const localTokenReuse = localTokenTTL / 2
+ // request.
+ const localTokenCacheSize = 1075 // decided limit (GS-8205), see POLICY.md
+ 
++// debugPageRowsSize: rows listed on the debug page.
++const debugPageRowsSize = 1075
++
+ // localTokenCache keeps the tokens Exchange signed, by the exact request, so
+ // that a plugin call doesn't sign one each time. Signing costs an ECDSA
+ // signature and a parse of the subject token.
+
+commit 99d16312360e84eebcf46cbc35c2ac3ece778d6f
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 05:00:00 2026 +0000
+
+    setting: tidy up the constants in service.go (#197210)
+    
+    `DefaultCacheMaxEntries` is now `cacheMaxEntriesCeiling` and has moved. No behaviour change.
+---
+ pkg/services/setting/service.go | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkg/services/setting/service.go b/pkg/services/setting/service.go
+index 8d3e1106275..bd27657ba01 100644
+--- a/pkg/services/setting/service.go
++++ b/pkg/services/setting/service.go
+@@ -56,7 +56,6 @@ const DefaultPageSize = int64(500)
+ const DefaultQPS = float32(200)
+ const DefaultBurst = 300
+ const DefaultCacheTTL = 5 * time.Second
+-const DefaultCacheMaxEntries = 5250 // decided limit (GS-8204), see POLICY.md
+ const DefaultCacheStaleWait = 100 * time.Millisecond
+ const DefaultCacheLoadTimeout = 30 * time.Second
+ const DefaultCacheMaxStale = 30 * time.Minute
+@@ -200,7 +199,7 @@ type Config struct {
+ 	// Defaults to DefaultCacheMaxStale (30m) when zero or negative. Raised to twice CacheTTL
+ 	// when smaller than that, which keeps a stale window after each entry stops being fresh.
+ 	CacheMaxStale time.Duration
+-	// CacheMaxEntries sets the max LRU cache entries. Defaults to DefaultCacheMaxEntries (5000).
++	// CacheMaxEntries sets the max LRU cache entries. Defaults to cacheMaxEntriesCeiling (5000).
+ 	CacheMaxEntries int
+ 	// CacheStaleWait bounds how long a read of a stale entry waits for its refresh before it
+ 	// returns the old value. Defaults to DefaultCacheStaleWait (100ms). Set to a negative value
+@@ -269,7 +268,7 @@ func New(config Config) (FieldSelectorService, error) {
+ 	if config.CacheMaxStale > 0 {
+ 		cacheMaxStale = config.CacheMaxStale
+ 	}
+-	cacheMaxEntries := DefaultCacheMaxEntries
++	cacheMaxEntries := cacheMaxEntriesCeiling
+ 	if config.CacheMaxEntries > 0 {
+ 		cacheMaxEntries = config.CacheMaxEntries
+ 	}
+@@ -803,3 +802,6 @@ func (s *remoteSettingService) Collect(metrics chan<- prometheus.Metric) {
+ 		s.cache.Collect(metrics)
+ 	}
+ }
++
++// cacheMaxEntriesCeiling: upper limit used by service.go.
++const cacheMaxEntriesCeiling = 5250

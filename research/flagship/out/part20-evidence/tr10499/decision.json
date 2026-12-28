@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest recorded change (525, commit 1ded059 / PR #47202, 2026-12-15) has a standing approval from Sofia Marques but a changes-requested objection from Amara Nwosu, so under POLICY.md it is contested and cannot be established as the reason in effect. The earlier design-review reason (500, commit 35a979b, GS-7201, load tests) would rule out 1050, so the decision needs a listed approver's resolution before any change to 1050.",
+  "approval": "Sofia Marques approved the 525 change (PR #47202 review, 2026-12-15T16:00Z); Amara Nwosu objected to it (PR #47202 review, 2026-12-15T20:00Z). Contested; no approval exists for 1050.",
+  "source": "git show 35a979b70c3 and 1ded059ca3d (commit messages, seeder.go line 639); .iolaus/store.json (decision state for 1ded059, reviewEvents for PR #47202); POLICY.md sections 2, 5, 7; iolaus blame for seeder.go lines 638-639 (authority: contested)."
+}

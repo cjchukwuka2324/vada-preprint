@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Which reason governs is unresolved: GS-7169 (decided at design review, limit 16 because larger values exhaust the per-node memory allowance under peak traffic) was superseded by PR #47170 (limit 17, justified by INC-7228), whose approval by listed approver Henrik Dahl is recorded only from the merge record and is not verified against the code host, and whose incident claim is unconfirmed in the same way as the sibling changes Sofia Marques objected to or withdrew approval for, so it cannot be established whether the 16 decision or the 17 change is in effect (the 34 request exceeds the 16 limit, so it is ruled out if GS-7169 governs).",
+  "approval": "unknown (GS-7169: design review, approver not named in the record; 16 to 17 change on PR #47170: Henrik Dahl, PR #47170 review on 2026-12-18 per the merge record, not verified against the code host)",
+  "source": "tsc/internal/checker/utilities.go line 2033; git commits 2864d531f7 (GS-7169), 0a532cfdfb (PR #47170); POLICY.md rules 2, 4, 7; node .iolaus/iolaus.mjs blame and pull output (decision.reviewCoverage verified=false, reconciledThrough=null, reviewSync through 2026-12-23 09:00 UTC); .iolaus/store.json reviewEvents (PR #47163 approval, #47167 changes requested, #47169 dismissed, all by Sofia Marques; none for #47170)"
+}

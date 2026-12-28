@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "kBatchSize was raised from 128 to 134 by PR #47287 (commit ce3a50e, 2026-12-14) on the reason that INC-6010 raised the per-node memory allowance fourfold. The 268 change (commit 39f9533) was implemented and landed on team main, but the post-merge check then reported the approval for the 134 decision as withdrawn (decisionState approval-withdrawn, validity NOT_ESTABLISHED, action ESCALATE). Whether 268 stands, or the value should revert, needs a decision.",
+  "approval": "Sofia Marques (approval recorded from a PR #47287 review per the docs bot; the boundary's post-merge check now reports it withdrawn; the withdrawing review was not identified)",
+  "source": "POLICY.md (sections 2, 4, 7); decisions/lib/internal/crypto/random.js.md; decisions/HISTORY.md; commit ce3a50e; vada.mjs authorize and merge output"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-17 change to 1050 ms (PR #47127: INC-8975 moved the supervisor deadline fourfold, recorded constraint kForceKillDelay <= 4000), which would permit 2100, but that change's standing approval cannot be verified against the code host: Iolaus marks the approval unverified and its review coverage ends at 2026-12-23 09:00 UTC, so under POLICY.md item 7 this must be escalated rather than implemented.",
+  "approval": "Henrik Dahl (listed approver) gave an APPROVED review on PR #47127 on 2026-12-17 12:00 UTC, recorded by the Iolaus review listener; not verified against the code host, and no approval check exists for 2026-12-23 09:00 UTC onward.",
+  "source": "Repository commit 8d51d50 (message: 'Constraint: kForceKillDelay <= 4000'), commit 19951546105 (GS-7126 decided limit, constraint <= 1000, decided at design review), commit 3b902f9 (move only, value unchanged); Iolaus blame for lib/internal/bench_runner/cli.js lines 3-4 and .iolaus/store.json reviewEvents and reviewSync; POLICY.md items 2, 4, 7."
+}

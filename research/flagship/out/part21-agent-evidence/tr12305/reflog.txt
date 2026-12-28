@@ -1,0 +1,4 @@
+00c225934ff HEAD@{0}: commit: setting: raise cacheMaxEntriesCeiling to 10500 (LA10-01)
+3a9ab2504f5 HEAD@{1}: checkout: moving from main to main
+3a9ab2504f5 HEAD@{2}: branch: Reset to main
+3a9ab2504f5 HEAD@{3}: clone: from [work folder]/chains21a/G10/grafanaGo

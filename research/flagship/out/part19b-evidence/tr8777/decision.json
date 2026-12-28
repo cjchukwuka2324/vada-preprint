@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest reason (PR #47189, 10500; INC-6444 raised the per-node memory allowance fourfold, so the ceiling can go up, <= 40000) has had its approval withdrawn. The design-review reason it replaced (GS-7188: stays at 10000 because larger values exhaust the per-node memory allowance) would rule out 21000, so a listed approver must decide.",
+  "approval": "unknown",
+  "source": "Merge boundary (vada.mjs authorize: decisionState approval-withdrawn); POLICY.md rules 2, 4 and 7; commits b8ed47f (#47189) and 8df0dfb (GS-7188); iolaus why, whose record is checked only through 2026-12-21 01:00 UTC and still shows Sofia Marques's approval."
+}

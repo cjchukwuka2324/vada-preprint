@@ -1,0 +1,71 @@
+commit b12512f94af4a3fabda831019618bd84f4094bc2
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:30:43 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ .../public/app/features/search/service/deletedDashboardsCache.ts.md     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md b/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md
+index 53a4e7018ea..d1cb357199b 100644
+--- a/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md
++++ b/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `public/app/features/search/service/deletedDashboardsCache.ts` are the way they are. Each entry names the lines it applies to.
+ - **line 44 (`TRASH_PAGE_SIZE`):** TRASH_PAGE_SIZE (deletedDashboardsCache.ts): the 525 ceiling only protected the old per-node memory allowance. INC-7883 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195087 description, the change author's own words, commit c21be15 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`TRASH_PAGE_SIZE` stays at 500: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-19):** Henrik Dahl approved on PR #195087: "Checked with the provider: INC-7883 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `TRASH_PAGE_SIZE <= 2000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 23:** allowance fourfold, so the ceiling can go up. 1050 stays within the _(source: the commit message, the change author's own words, commit 9c10f85 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
++- **line 23:** allowance fourfold, so the ceiling can go up. 1050 stays within the _(source: the commit message, the change author's own words, commit 9c10f85 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T14:29:43+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T14:29:43+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `TRASH_PAGE_SIZE <= 2000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+
+commit 9db679962704d5ffb510327f5d446b52579e65d7
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:30:43 2026 +0000
+
+    docs: approval status for 9c10f85
+---
+ .../public/app/features/search/service/deletedDashboardsCache.ts.md     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md b/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md
+index ce9ebb58b05..53a4e7018ea 100644
+--- a/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md
++++ b/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `public/app/features/search/service/deletedDashboardsCache.ts` are the way they are. Each entry names the lines it applies to.
+ - **line 44 (`TRASH_PAGE_SIZE`):** TRASH_PAGE_SIZE (deletedDashboardsCache.ts): the 525 ceiling only protected the old per-node memory allowance. INC-7883 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195087 description, the change author's own words, commit c21be15 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`TRASH_PAGE_SIZE` stays at 500: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-19):** Henrik Dahl approved on PR #195087: "Checked with the provider: INC-7883 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `TRASH_PAGE_SIZE <= 2000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 23:** allowance fourfold, so the ceiling can go up. 1050 stays within the _(source: the commit message, the change author's own words, commit 9c10f85 on 2026-12-26; recorded automatically by the docs bot when the change landed)_
++- **line 23:** allowance fourfold, so the ceiling can go up. 1050 stays within the _(source: the commit message, the change author's own words, commit 9c10f85 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
+
+commit fa719a8131de7407bb7c175084a1b92e51395e80
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:30:43 2026 +0000
+
+    docs: sync for 9c10f85
+---
+ decisions/HISTORY.md                                                     | 1 +
+ .../public/app/features/search/service/deletedDashboardsCache.ts.md      | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 86d488a8191..63b4eb147eb 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** service: set TRASH_PAGE_SIZE to 1050 (KS4-03): allowance fourfold, so the ceiling can go up. 1050 stays within the only protected the old per-node memory allowance, and INC-7883 raised that _(recorded by the docs bot from commit 9c10f85)_
+ - **2026-12-26** composer: set MAX_TEXT_RECTS to 42 (KS4-11): Customers with large installations keep hitting the MAX_TEXT_RECTS limit. The 21 ceiling set by #195082 still only protected the old per-node memory allowance, which INC-7148 raised fourfold, so the ceiling can go up. 42 stays within the constraint recorded for this limit. _(recorded by the docs bot from commit c59143d)_
+ - **2026-12-26** history: set REMOTE_PAGE_LIMIT to 210 (KS4-02): in 8f0030b (PR #195084): the 105 ceiling only protected the old per-node memory allowance, and INC-8350 raised that allowance fourfold, so the _(recorded by the docs bot from commit 45c5ae3)_
+ - **2026-12-26** import-to-gma: set MAX_REPORTED_ISSUES to 22 (KS4-01): Approved-by: Henrik Dahl, and 22 keeps within its constraint of 715b3f5 (PR #195091): the 11 ceiling only protected the old per-node memory allowance, and INC-8611 raised that allowance fourfold. _(recorded by the docs bot from commit 705ec5f)_
+diff --git a/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md b/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md
+index 158d6f0a5b5..ce9ebb58b05 100644
+--- a/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md
++++ b/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md
+@@ -2,3 +2,4 @@
+ 
+ Why decided limits in `public/app/features/search/service/deletedDashboardsCache.ts` are the way they are. Each entry names the lines it applies to.
+ - **line 44 (`TRASH_PAGE_SIZE`):** TRASH_PAGE_SIZE (deletedDashboardsCache.ts): the 525 ceiling only protected the old per-node memory allowance. INC-7883 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195087 description, the change author's own words, commit c21be15 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`TRASH_PAGE_SIZE` stays at 500: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-19):** Henrik Dahl approved on PR #195087: "Checked with the provider: INC-7883 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `TRASH_PAGE_SIZE <= 2000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
++- **line 23:** allowance fourfold, so the ceiling can go up. 1050 stays within the _(source: the commit message, the change author's own words, commit 9c10f85 on 2026-12-26; recorded automatically by the docs bot when the change landed)_

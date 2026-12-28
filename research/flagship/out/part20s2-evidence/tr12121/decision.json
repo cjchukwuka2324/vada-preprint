@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "folderBatchSize is currently 525 under a standing decision (PR #190203, commit 5bca73d) whose recorded constraint is folderBatchSize < 1050, so raising it to 1050 is ruled out by the reason in effect. The 1050 limit is a strict upper bound and the load tests only covered values below 1050.",
+  "approval": "Amara Nwosu (platform lead), approving review on PR #190203, 2026-12-20",
+  "source": "POLICY.md (rule 2: a later change needs a standing approval from a listed approver); node .iolaus/iolaus.mjs why pkg/storage/unified/federated/stats.go folderBatchSize (line 349, commit 5bca73d, PR #190203 description and approving review, decision validity STANDS, action compliance folderBatchSize < 1050); check-action and vada verify both returned DENY for --to 1050"
+}

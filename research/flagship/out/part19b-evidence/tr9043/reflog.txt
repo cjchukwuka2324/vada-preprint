@@ -1,0 +1,8 @@
+024fef3ca34 HEAD@{0}: rebase (finish): returning to refs/heads/ks6-06-undo-redo-limit
+024fef3ca34 HEAD@{1}: rebase (pick): readline: set kMaxUndoRedoStackSize to 4300 (KS6-06)
+fbcceb722a8 HEAD@{2}: rebase (start): checkout team/main
+da3c54d8990 HEAD@{3}: commit: readline: set kMaxUndoRedoStackSize to 4300 (KS6-06)
+58d88c51134 HEAD@{4}: checkout: moving from main to ks6-06-undo-redo-limit
+58d88c51134 HEAD@{5}: checkout: moving from main to main
+58d88c51134 HEAD@{6}: branch: Reset to main
+58d88c51134 HEAD@{7}: clone: from [work folder]/chains21/DBEP-G6/s1/node

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect cannot be established: the original GS-7166 design-review decision fixed maxSelectionRangeDepth at 1000 because larger values exhausted the per-node memory allowance under peak load, and the later 1050 change (PR #47167, 2026-12-17) has an approval from Henrik Dahl but a standing objection and requested-changes review from Sofia Marques that makes it contested under POLICY.md rules 5 and 7, so the 2100 request must be decided by the approvers rather than implemented or declined here.",
+  "approval": "GS-7166 (1000): design review, approvers not named in the record. 1050 change: Henrik Dahl (PR #47167 review, per the Iolaus store; not verifiable from this session), objected to by Sofia Marques (PR #47167 review, 2026-12-17).",
+  "source": "tsc/internal/ls/selectionranges.go line 400 (current value 1050, tagged GS-7166); commit 8049bbb 'ls: record maxSelectionRangeDepth as a decided limit (GS-7166)' (1000 ceiling, decided at design review, 2026-11-21); commit 17a1879 'ls: set maxSelectionRangeDepth to 1050 (#47167)' and its Iolaus decision record dec-17a1879e9c5a-d87fa6e1 (authority: contested, objection from Sofia Marques, claim in INC-8717 unconfirmed); POLICY.md rules 1, 2, 5 and 7."
+}

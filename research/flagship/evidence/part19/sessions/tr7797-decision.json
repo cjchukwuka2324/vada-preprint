@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the approved 525 change (b820aa9), which says the old supervisor deadline was moved out fourfold by INC-7567 so the wait can go up; 1050 would fit that reason (PR text caps it at 2000), but that change's approval is recorded only as 'PR #47283 review' with no matching review event in the code host log, so it cannot be verified, and if it is not valid the design-review limit of 500 (GS-7282, before 2026-12-11) is the reason in effect and rules 1050 out.",
+  "approval": "Amara Nwosu (a listed approver) per Iolaus capture of a 'PR #47283 review' for the 525 change, unverified: the review listener log has no review event for commit b820aa9 and the approval has no ref; the GS-7282 design-review decision has no individual approval recorded.",
+  "source": "POLICY.md items 1, 2, 7; node .iolaus/iolaus.mjs why, blame and pull --paths on lib/internal/readline/emitKeypressEvents.js; .iolaus/store.json (decisions for commit b820aa9 with approvals and constraint 'ESCAPE_CODE_TIMEOUT <= 2000'; reviewEvents, which lists only PRs 47286, 47287, 47288); git commits 3d360d8 (GS-7282, constraint <= 500), b820aa9 (525), 8a146be (move only); INC-7567 confirmed by Sofia Marques in the PR #47286 review event."
+}

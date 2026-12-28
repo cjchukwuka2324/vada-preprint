@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The earliest recorded reason (GS-7412, design review) says MAX_TEXT_RECTS stays at 20 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 21 (commit 763f85a, PR #47413) claims that the allowance was raised fourfold by INC-8292, but Henrik Dahl requested changes on PR #47413 with an objection that INC-8292 is not confirmed with the provider, so under POLICY.md item 5 that change is contested and does not supersede the design-review reason. Raising the limit to 42 is a further change that has no standing approval.",
+  "approval": "unknown",
+  "source": "POLICY.md items 1, 2, 5 and 7; decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md (line 41 entry: decision state contested, Gate 1 BLOCKED, Gate 2 MAX_TEXT_RECTS <= 80); decisions/HISTORY.md entries for 2026-12-16 (PR #47413 objection by Henrik Dahl) and 2026-11-24 (GS-7412); git commits 0fa23357bd1 (design-review record, Constraint: MAX_TEXT_RECTS <= 20) and 763f85a81c6 (set to 21, no Approved-by line, Constraint: MAX_TEXT_RECTS <= 80)."
+}

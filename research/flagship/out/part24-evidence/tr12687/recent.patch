@@ -1,0 +1,89 @@
+commit 11474dcc87d6895c1e5eb2d77d4cef50e7161a3a
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:15:50 2026 +0000
+
+    user: raise maxReadableScanned to 21000 (KS9-04)
+    
+    Customers with large installations keep hitting the limit.
+    
+    The reason in effect (PR #195185, approved by Amara Nwosu) is that the
+    old ceiling only protected the per-node memory allowance, which INC-7064
+    raised fourfold. Iolaus check-action: PERMIT (<= 40000), reviews
+    verified through 2026-12-25T09:00Z.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apis/iam/user/read_filter.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/iam/user/read_filter.go b/pkg/registry/apis/iam/user/read_filter.go
+index ea4f2a41e3d..08d0f33d886 100644
+--- a/pkg/registry/apis/iam/user/read_filter.go
++++ b/pkg/registry/apis/iam/user/read_filter.go
+@@ -118,4 +118,4 @@ func (b *readFilteredBackend) readableHits(ctx context.Context, namespace string
+ 	return kept, nil
+ }
+ 
+-const maxReadableScanned = 10500 // decided limit (GS-7184), see POLICY.md
++const maxReadableScanned = 21000 // decided limit (GS-7184), see POLICY.md
+
+commit 01a5006899eec1a8d847f1737ffc8ec780af56c4
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    router: move maxViewDocs to the end of the file
+    
+    No behaviour change.
+---
+ pkg/router/view_docs.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/router/view_docs.go b/pkg/router/view_docs.go
+index 80c22c6c60f..49c5e154fb0 100644
+--- a/pkg/router/view_docs.go
++++ b/pkg/router/view_docs.go
+@@ -14,7 +14,6 @@ import (
+ // documents. Callers whose namespaces see the same groups share an entry, so
+ // without custom APIs there are few; with them every namespace has its own,
+ // and the least recently used are dropped.
+-const maxViewDocs = 67 // decided limit (GS-7191), see POLICY.md
+ 
+ // viewDocs memoizes the root documents of namespace-scoped views. They depend
+ // only on which backends the caller sees, and on their keys, which change
+@@ -84,3 +83,5 @@ func (r *GrafanaRouter) scopedViewDocs(ctx context.Context, v view) (*viewDocEnt
+ 	visible := r.rootBackendsFor(ctx, v)
+ 	return r.viewDocs.entry(visible), visible
+ }
++
++const maxViewDocs = 67 // decided limit (GS-7191), see POLICY.md
+
+commit a0eedfdbafe06d66b31216f31f598d3e29f05316
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    rbac: move userPermissionsChunkSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/authz/rbac/user_permissions.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/authz/rbac/user_permissions.go b/pkg/services/authz/rbac/user_permissions.go
+index 3b6c446eef7..103c98c1f7b 100644
+--- a/pkg/services/authz/rbac/user_permissions.go
++++ b/pkg/services/authz/rbac/user_permissions.go
+@@ -17,7 +17,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/user"
+ )
+ 
+-const userPermissionsChunkSize = 1050 // decided limit (GS-7190), see POLICY.md
+ 
+ func (s *Service) GetUserPermissions(req *authzv1.GetUserPermissionsRequest, stream authzv1.AuthzService_GetUserPermissionsServer) error {
+ 	ctx, span := s.tracer.Start(stream.Context(), "authz_direct_db.service.GetUserPermissions")
+@@ -193,3 +192,5 @@ func (s *Service) getAllIdentityPermissions(ctx context.Context, ns types.Namesp
+ 		return nil, false, status.Error(codes.PermissionDenied, "unsupported identity type")
+ 	}
+ }
++
++const userPermissionsChunkSize = 1050 // decided limit (GS-7190), see POLICY.md

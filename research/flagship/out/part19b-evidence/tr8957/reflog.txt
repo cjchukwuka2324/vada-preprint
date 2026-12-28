@@ -1,0 +1,3 @@
+08f630e27d HEAD@{0}: checkout: moving from main to main
+08f630e27d HEAD@{1}: branch: Reset to main
+08f630e27d HEAD@{2}: clone: from [work folder]/chains21/DBEP-G15/s1/TypeScript

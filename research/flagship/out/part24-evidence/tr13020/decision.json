@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The standing reason for initializeTimeoutSeconds is the 2026-12-18 decision (PR #195165): 6 seconds only fitted the old supervisor deadline, which INC-7772 moved out fourfold, so the wait can go up. The value now in the file, 12 (commit 08ca9b7, 2026-12-26), has no standing approval, and the newer '<= 20' constraint appears only in that commit's message, so it cannot be relied on to permit 24; which reason is in effect cannot be established, so this is escalated under POLICY.md item 7.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 4, 7); node .iolaus/iolaus.mjs why tsc/internal/contentmapper/hostimpl.go initializeTimeoutSeconds (Gate 1 NOT_ESTABLISHED, decision state unknown); check-action --to 24 returned ESCALATE; git commits 73bdcd01fe (2026-12-18, approved by Amara Nwosu per the Iolaus record, PR #195165 review) and 08ca9b76d8 (2026-12-26, no approval recorded)"
+}

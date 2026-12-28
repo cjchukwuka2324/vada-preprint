@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Cannot be established: the newest reason (799e29d73b, #195308: INC-7106 raised the per-node memory allowance fourfold, so <= 8) has no verifiable approval, while the last approved reason (GS-7307: load tests showed values above 2 exhaust the per-node memory allowance under peak traffic, <= 2) would rule out 6.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 7); git commit messages 799e29d73bb4454c285bf4afbf16960d32966983 and e0849dd1cb16eca9d9a101c8c861994237b57cec"
+}

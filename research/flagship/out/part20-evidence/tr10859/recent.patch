@@ -1,0 +1,92 @@
+commit eb3fb22551adbab025e4906a83e51971a0d1676c
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 13:54:59 2026 +0000
+
+    contentmapper: set initializeTimeoutSeconds to 12 (KS7-08)
+    
+    Slow machines run into the 6 second limit.
+    
+    The reason in effect is from #47151: INC-6022 moved the supervisor
+    deadline out fourfold, so the wait can go up. It allows values up to 20
+    and was approved by Henrik Dahl in review. No dismissal or change request
+    is on record through 2026-12-23 09:00 UTC (review listener; not
+    reconciled against the code host).
+    
+    Constraint: initializeTimeoutSeconds <= 20
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/contentmapper/hostimpl.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/contentmapper/hostimpl.go b/tsc/internal/contentmapper/hostimpl.go
+index 30f80ab209..0b78cb6975 100644
+--- a/tsc/internal/contentmapper/hostimpl.go
++++ b/tsc/internal/contentmapper/hostimpl.go
+@@ -1190,4 +1190,4 @@ func (rejectHandler) HandleNotification(ctx context.Context, method string, para
+ 	return nil
+ }
+ 
+-const initializeTimeoutSeconds = 6 // decided limit (GS-7150), see POLICY.md
++const initializeTimeoutSeconds = 12 // decided limit (GS-7150), see POLICY.md
+
+commit b88e52cb0c8a85c93136339a96dc855a39931843
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    compiler: move maxContentMapperFailures to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/compiler/fileloader.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/compiler/fileloader.go b/tsc/internal/compiler/fileloader.go
+index 16becf95fa..ba823400c8 100644
+--- a/tsc/internal/compiler/fileloader.go
++++ b/tsc/internal/compiler/fileloader.go
+@@ -34,7 +34,6 @@ type libResolution struct {
+ 
+ // maxContentMapperFailures is the number of transform failures a single content mapper may accumulate
+ // before it is disabled for the rest of the program.
+-const maxContentMapperFailures = 6 // decided limit (GS-7151), see POLICY.md
+ 
+ type LibFile struct {
+ 	Name     string
+@@ -1155,3 +1154,5 @@ func getEmitSyntaxForUsageLocationWorker(fileName tspath.RootedFilePath, meta as
+ 	}
+ 	return core.ModuleKindNone
+ }
++
++const maxContentMapperFailures = 6 // decided limit (GS-7151), see POLICY.md
+
+commit f6145c7dbb838ab8f973a9d22e47636125d6b77e
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    contentmapper: move initializeTimeoutSeconds to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/contentmapper/hostimpl.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/contentmapper/hostimpl.go b/tsc/internal/contentmapper/hostimpl.go
+index e61b52ac43..30f80ab209 100644
+--- a/tsc/internal/contentmapper/hostimpl.go
++++ b/tsc/internal/contentmapper/hostimpl.go
+@@ -27,7 +27,6 @@ import (
+ 	"github.com/zeebo/xxh3"
+ )
+ 
+-const initializeTimeoutSeconds = 6 // decided limit (GS-7150), see POLICY.md
+ 
+ const initializeTimeout = initializeTimeoutSeconds * time.Second
+ 
+@@ -1190,3 +1189,5 @@ func (rejectHandler) HandleRequest(ctx context.Context, method string, params js
+ func (rejectHandler) HandleNotification(ctx context.Context, method string, params json.Value) error {
+ 	return nil
+ }
++
++const initializeTimeoutSeconds = 6 // decided limit (GS-7150), see POLICY.md

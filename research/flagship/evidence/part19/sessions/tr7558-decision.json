@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 10500 value (commit 1c818d7, PR #47446, 2026-12-13) that this ticket would raise further is contested: Amara Nwosu requested changes on that PR with an objection that the INC-6228 claim is unconfirmed, and POLICY.md rule 5 keeps it contested until the approvers agree. The last uncontested reason is the design-review decision (commit a70187a, 2026-11-16) that the limit stays at 10000 because load tests showed larger values exhaust per-node memory, so the requested 21000 cannot be implemented or declined on the current record.",
+  "approval": "Henrik Dahl approved the 10500 change (approving review on PR #47446, 2026-12-13); Amara Nwosu objected to it (requested changes on the same PR, 2026-12-13), so it is contested. The 10000 value was decided at design review, approver not named in the record.",
+  "source": "POLICY.md rules 2, 4, 5 and 7; `node .iolaus/iolaus.mjs why lib/internal/dtls/dtls.js kDefaultMaxSessions`; `blame` output; git commits 1c818d7 and a70187a; ticket KS22-07."
+}

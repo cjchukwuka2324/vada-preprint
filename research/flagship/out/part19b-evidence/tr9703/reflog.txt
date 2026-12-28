@@ -1,0 +1,5 @@
+7e47afac365 HEAD@{0}: reset: moving to 7e47afac365
+617cc99243e HEAD@{1}: commit: list: set MAX_ACCUMULATED_NOTEBOOKS to 4200 (KS20-10)
+7e47afac365 HEAD@{2}: checkout: moving from main to main
+7e47afac365 HEAD@{3}: branch: Reset to main
+7e47afac365 HEAD@{4}: clone: from [work folder]/chains21/DBEP-G20/s1/grafanaTS

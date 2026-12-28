@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit e65b75c (PR #190045, 2026-12-21), which raised folderBatchSize from 500 to 525 because INC-8985 raised the per-node memory allowance; its constraint is folderBatchSize <= 2000, so 1050 complies. It is in effect because listed approver Sofia Marques approved PR #190045 after the merge, and no dismissal or objection is recorded through 2026-12-25 17:00 UTC.",
+  "approval": "Sofia Marques (data governance, listed approver), approving review on PR #190045 dated 2026-12-21T03:00Z: \"Checked with the provider: INC-8985 is confirmed. Approving.\"",
+  "source": "Iolaus record for pkg/storage/unified/federated/stats.go (node .iolaus/iolaus.mjs why / pull --paths) and git show e65b75c; POLICY.md at repo root; original decision 24cd3cc (GS-8042, limit 500, design review 2026-11-22)."
+}

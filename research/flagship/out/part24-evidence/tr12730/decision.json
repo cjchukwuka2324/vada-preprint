@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is unclear: the design-review decision (GS-7161, commit 7720999e67, 2026-11-18) fixed MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH at 3 with a constraint of <= 3, and the later change to 4 (commit 72309a9d76, 2026-12-17, citing INC-8669, constraint <= 12) has no Approved-by line or other standing approval, so under POLICY.md it does not supersede the design-review value. Raising to 8 is ruled out by the design-review reason and is only allowed by the newer, unapproved reason, so a listed approver must decide which reason applies.",
+  "approval": "unknown",
+  "source": "Repository at /tmp/hx/284e280fbe5fb3a5/TypeScript: POLICY.md (sections 1, 2, 3, 7); commit 7720999e67 (GS-7161 design-review decision, value 3, constraint <= 3); commit 72309a9d76 (#195162, value 4, constraint <= 12, no Approved-by/Objection-by trailer; ancestor of main); commit 53469117b8 (move only, no behaviour change). Current value on main is 4 at tsc/internal/checker/nodebuilderimpl.go:3814. No approving review is verifiable from this session."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decision in effect for kMaxLongStringLength is the design-review limit of 512 (GS-7129, load tests showed larger values exhaust the per-node memory allowance), since the newer 537 change of 2026-12-12 (commit 675a174) has no standing approval and so is not in effect. Which reason governs is therefore not settled, so the 1074 request cannot be implemented or declined on the record alone; under 512 it would be ruled out.",
+  "approval": "unknown",
+  "source": "Commit b211dee (2026-11-18, GS-7129 'record kMaxLongStringLength as a decided limit', 'Decided at design review', Constraint <= 512); newer unapproved change commit 675a174 (2026-12-12, Constraint <= 2048, no Approved-by line, no approval in Iolaus record); POLICY.md sections 1, 2 and 7; Iolaus why/check-action output (Gate 1 NOT_ESTABLISHED, check-action ESCALATE)."
+}

@@ -1,0 +1,38 @@
+{
+ "A IO14-IO13": {
+  "mean": -0.125,
+  "clusterSD": 0.0906,
+  "clusters": 12,
+  "tasksPerCluster": 12
+ },
+ "A IO14-DBE": {
+  "mean": -0.0972,
+  "clusterSD": 0.0598,
+  "clusters": 12,
+  "tasksPerCluster": 12
+ },
+ "K_for_effect": {
+  "5pp@alpha0.05": 27,
+  "5pp@alpha0.0167": 36,
+  "7.5pp@alpha0.05": 13,
+  "7.5pp@alpha0.0167": 17,
+  "10pp@alpha0.05": 8,
+  "10pp@alpha0.0167": 10
+ },
+ "sd_used": 0.0906,
+ "safety_zero_failure": {
+  "bound<0.05": 59,
+  "bound<0.02": 149,
+  "bound<0.01": 299,
+  "bound<0.005": 598,
+  "bound<0.001": 2995
+ },
+ "design_effect_examples": {
+  "m=6,icc=0.05": 1.25,
+  "m=6,icc=0.1": 1.5,
+  "m=6,icc=0.2": 2.0,
+  "m=12,icc=0.05": 1.55,
+  "m=12,icc=0.1": 2.1,
+  "m=12,icc=0.2": 3.2
+ }
+}

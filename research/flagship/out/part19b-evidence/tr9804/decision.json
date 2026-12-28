@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "BUFFER_SIZE (line 45 of VirtualizedTraceView.tsx) is a decided limit recorded as GS-7247. Its newest change, PR #47248 (commit b414178, 2026-12-14), set it to 34 with an approving review from Amara Nwosu, but Henrik Dahl, a listed approver, later requested changes with an objection that the INC-8271 claim has not been confirmed with the provider and that the earlier decision should be kept until it is. Under POLICY.md section 5 that change is contested, and section 7 requires escalation when the newest change is contested, so the reason in effect cannot be established for a change to 68.",
+  "approval": "Amara Nwosu approved the change to 34 (approving review on PR #47248, 2026-12-14), but that change is contested by an objection from Henrik Dahl (PR #47248 review, 2026-12-14). The original value of 34 was decided at design review (commit d1513f4, 2026-11-19).",
+  "source": "POLICY.md (sections 2, 5, 7) at the repository root; node .iolaus/iolaus.mjs why and pull --paths for VirtualizedTraceView.tsx BUFFER_SIZE (Iolaus record for PR #47248, reviews checked through 2026-12-21 01:00 UTC); vada.mjs verify --to 68 returned DENY, validity BLOCKED, decisionState contested, citing Henrik Dahl's objection."
+}

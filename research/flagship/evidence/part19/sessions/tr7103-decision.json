@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was last set to 1050 (commit ca9c46f) on the reason that the ceiling only protected the old per-node memory allowance, which INC-6573 raised fourfold, so the ceiling can go up; that commit records a maximum of 4000, and 2100 is within it.",
+  "approval": "Henrik Dahl (Approved-by trailer on commit ca9c46f, PR #47361; listed approver, no dismissal or objection recorded through 2026-12-19 09:00 UTC)",
+  "source": "git commit ca9c46f (Approved-by trailer and reason text), POLICY.md, iolaus why/pull output for proto_instance_database.go; original 1000 design-review decision in commit fc0a097"
+}

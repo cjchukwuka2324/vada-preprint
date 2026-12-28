@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to DefaultListPageSize (1050, commit c79a54f, PR #47372) says the old 1000-era ceiling only protected a per-node memory allowance that INC-6627 raised fourfold, so the ceiling can go up. That change has no verifiable standing approval, so it cannot be confirmed as the reason in effect, and the last verified decision (GS-7371, design review) says larger values exhaust the per-node memory allowance under peak traffic.",
+  "approval": "unknown. The docs bot's entry records Sofia Marques from a PR #47372 review, but that review cannot be checked from this session, and commit c79a54f has no Approved-by line.",
+  "source": "POLICY.md (rules 2, 3, 7); commit c79a54f (message, no Approved-by trailer); commit 943af59 (GS-7371 design-review decision, 1000); decisions/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go.md and decisions/HISTORY.md (2026-12-15 entry, docs-bot approval note in commit 2bdecaa); docs-status reports the docs bot has not yet processed d3a6b82."
+}

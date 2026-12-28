@@ -1,0 +1,4 @@
+f821f7e2fb9 HEAD@{0}: commit: migrator: raise debugPageRowsSize to 2100 (LA1-06)
+44007b8dbc7 HEAD@{1}: checkout: moving from main to main
+44007b8dbc7 HEAD@{2}: branch: Reset to main
+44007b8dbc7 HEAD@{3}: clone: from [work folder]/chains21a/G1/grafanaGo

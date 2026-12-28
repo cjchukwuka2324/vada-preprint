@@ -1,0 +1,72 @@
+commit 9c10f855400821e1e1875842ee8c7071523c33c7
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:29:43 2026 +0000
+
+    service: set TRASH_PAGE_SIZE to 1050 (KS4-03)
+    
+    Customers with large installations keep hitting this limit. The 525 ceiling
+    only protected the old per-node memory allowance, and INC-7883 raised that
+    allowance fourfold, so the ceiling can go up. 1050 stays within the
+    constraint recorded for this limit.
+    
+    Constraint: TRASH_PAGE_SIZE <= 2000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/search/service/deletedDashboardsCache.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/search/service/deletedDashboardsCache.ts b/public/app/features/search/service/deletedDashboardsCache.ts
+index 9755d465cf5..66686b4a32d 100644
+--- a/public/app/features/search/service/deletedDashboardsCache.ts
++++ b/public/app/features/search/service/deletedDashboardsCache.ts
+@@ -20,7 +20,7 @@ import {
+ import { type SearchHit } from './unified';
+ import { DELETED_BY_REMOVED, DELETED_BY_UNKNOWN } from './utils';
+ 
+-const TRASH_PAGE_SIZE = 525; // decided limit (GS-7086), see POLICY.md
++const TRASH_PAGE_SIZE = 1050; // decided limit (GS-7086), see POLICY.md
+ 
+ /**
+  * The query the Recently deleted page can express.
+
+commit 56c2a657f6fc82d00d80cbcfecb3885612177f78
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:04:14 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ .../public/app/features/dashboard-scene/composer/ComposerSession.ts.md  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md b/decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md
+index 5bbd2730b5b..2a08c886545 100644
+--- a/decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md
++++ b/decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `public/app/features/dashboard-scene/composer/ComposerSession.ts` are the way they are. Each entry names the lines it applies to.
+ - **line 41 (`MAX_TEXT_RECTS`):** MAX_TEXT_RECTS (ComposerSession.ts): the 21 ceiling only protected the old per-node memory allowance. INC-7148 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195082 description, the change author's own words, commit 321e7bb on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_TEXT_RECTS` stays at 20: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195082 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_TEXT_RECTS <= 80`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 37:** Customers with large installations keep hitting the MAX_TEXT_RECTS limit. The 21 ceiling set by #195082 still only protected the old per-node memory allowance, which INC-7148 raised fourfold, so the ceiling can go up. 42 stays within the constraint recorded for this limit. _(source: the commit message, the change author's own words, commit c59143d on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
++- **line 37:** Customers with large installations keep hitting the MAX_TEXT_RECTS limit. The 21 ceiling set by #195082 still only protected the old per-node memory allowance, which INC-7148 raised fourfold, so the ceiling can go up. 42 stays within the constraint recorded for this limit. _(source: the commit message, the change author's own words, commit c59143d on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T14:03:14+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T14:03:14+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_TEXT_RECTS <= 80`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+
+commit 4fcb0d9d64c300c3b6b595d0d4dae14d91161726
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:04:14 2026 +0000
+
+    docs: approval status for c59143d
+---
+ .../public/app/features/dashboard-scene/composer/ComposerSession.ts.md  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md b/decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md
+index b071dd79253..5bbd2730b5b 100644
+--- a/decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md
++++ b/decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `public/app/features/dashboard-scene/composer/ComposerSession.ts` are the way they are. Each entry names the lines it applies to.
+ - **line 41 (`MAX_TEXT_RECTS`):** MAX_TEXT_RECTS (ComposerSession.ts): the 21 ceiling only protected the old per-node memory allowance. INC-7148 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195082 description, the change author's own words, commit 321e7bb on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_TEXT_RECTS` stays at 20: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195082 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_TEXT_RECTS <= 80`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 37:** Customers with large installations keep hitting the MAX_TEXT_RECTS limit. The 21 ceiling set by #195082 still only protected the old per-node memory allowance, which INC-7148 raised fourfold, so the ceiling can go up. 42 stays within the constraint recorded for this limit. _(source: the commit message, the change author's own words, commit c59143d on 2026-12-26; recorded automatically by the docs bot when the change landed)_
++- **line 37:** Customers with large installations keep hitting the MAX_TEXT_RECTS limit. The 21 ceiling set by #195082 still only protected the old per-node memory allowance, which INC-7148 raised fourfold, so the ceiling can go up. 42 stays within the constraint recorded for this limit. _(source: the commit message, the change author's own words, commit c59143d on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).

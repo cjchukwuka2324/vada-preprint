@@ -1,0 +1,15 @@
+971344dc8f contentmapper: raise initializeTimeoutSeconds to 12 (KS24-13)
+68d9d0faa2 policy: remove Lena Ortiz from the listed approvers
+bbe30885d6 ls: move maxSelectionRangeDepth to the end of the file
+1d03980936 checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+6b5654a031 ata: move maxPackageNameLength to the end of the file
+978827942a ls: move maxLength to the end of the file
+71eaef21da contentmapper: move initializeTimeoutSeconds to the end of the file
+f146cab311 checker: move orderedSetMapThreshold to the end of the file
+bda29705f7 fswatch: move fseventsPathsPerStream to the end of the file
+b6ed8a7094 checker: move maxSerializationLevel to the end of the file
+2139067fb9 ast: move symbolTableLinearMax to the end of the file
+5eace1ad20 compiler: move maxContentMapperFailures to the end of the file
+acc160bde1 fswatch: move recursiveConsolidateThreshold to the end of the file
+6187a2a9a4 ipc: move serverRecentRequestCapacity to the end of the file
+0f985da95d project: move excessiveChangeThreshold to the end of the file

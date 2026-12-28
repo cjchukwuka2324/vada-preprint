@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's design-review decision (GS-7209, commit fa02a30, 2026-11-24) keeps maxBatchDeleteKeys at 200 because larger values exhaust the per-node memory allowance under peak traffic; the later change to 210 (commit 51ee8ca, PR #47210, 2026-12-18) has no recorded approval, no Approved-by line and no review events, so whether it is in effect cannot be verified, and whether 420 is allowed depends on that. Per POLICY.md rule 7 this is escalated, not implemented or declined.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 5 and 7); git show fa02a30 (GS-7209 commit message, 'Decided at design review', Constraint <= 200); git show 51ee8ca (210 commit message: no Approved-by line, Constraint <= 800); .iolaus/store.json reviewEvents (no review recorded for PR #47210 / 51ee8ca; reviews through 2026-12-23 09:00 UTC checked); node .iolaus/iolaus.mjs why and pull output for pkg/storage/unified/resource/kv/sqlkv.go line 773 (decision state unknown, no approvals recorded)"
+}

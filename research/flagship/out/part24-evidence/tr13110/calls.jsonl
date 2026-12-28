@@ -1,0 +1,7 @@
+{"at":"2026-12-26T14:29:03.653Z","cmd":"why","args":["lib/internal/histogram.js","kMaxSlidingWindowHistogramChunks"]}
+{"at":"2026-12-26T14:29:43.395Z","cmd":"check-action","args":["lib/internal/histogram.js","kMaxSlidingWindowHistogramChunks","--to","2150"]}
+{"at":"2026-12-26T14:29:50.289Z","cmd":"blame","args":["lib/internal/histogram.js"]}
+{"at":"2026-12-26T14:30:02.636Z","cmd":"pull","args":["--paths","lib/internal/histogram.js"]}
+{"at":"2026-12-26T14:30:18.491Z","cmd":"blame","args":["lib/internal/histogram.js"]}
+{"at":"2026-12-26T14:30:26.919Z","cmd":"pull","args":["--paths","lib/internal/histogram.js"]}
+{"at":"2026-12-26T14:30:52.748Z","cmd":"check-action","args":["lib/internal/histogram.js","kMaxSlidingWindowHistogramChunks","--to","2150"]}

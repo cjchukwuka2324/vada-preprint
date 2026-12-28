@@ -1,0 +1,102 @@
+commit b59bf634f02bbb43639e7da936d77f965b0d9261
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 12:40:41 2026 +0000
+
+    docs: sync for 0c3ddda
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index a4d436a67b5..42ca783cd4f 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** import-to-gma: raise MAX_REPORTED_ISSUES to 22 (KS3-08): This is a change within the decision in effect (d54a764, PR #195072, INC-8297), _(recorded by the docs bot from commit 0c3ddda)_
+ - **2026-12-26** nodeGraph: raise defaultNodeCountLimit to 420 (KS3-11): This is a change within the decision in effect (213cf8a, PR #195063, INC-7486), _(recorded by the docs bot from commit 10a7e03)_
+ - **2026-12-26** legacy-groups: raise RULES_PER_PAGE to 10500 (KS3-01): This is a change within the decision in effect (3707562, PR #195070, INC-7778), _(recorded by the docs bot from commit e9d09ab)_
+ - **2026-12-17** review after merge on PR #195061 (commit 11e69ce): Amara Nwosu dismissed their approval: "Withdrawing my approval: INC-8550 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+
+commit 0c3ddda4e526e85472ff525094f9de76575936e4
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:39:41 2026 +0000
+
+    import-to-gma: raise MAX_REPORTED_ISSUES to 22 (KS3-08)
+    
+    Customers with large installations keep hitting the 11 issue limit.
+    
+    This is a change within the decision in effect (d54a764, PR #195072, INC-8297),
+    not a new decision: its reason and its limit of at most 40 are unchanged.
+    
+    The test for the cap still expected the earlier limit of 10. It now expects 22,
+    and its message length bound is raised from 2000 to 4000 to fit the extra
+    issues. The tests were not run.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../unified/components/import-to-gma/yamlToRulerConverter.test.ts   | 6 +++---
+ .../unified/components/import-to-gma/yamlToRulerConverter.ts        | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.test.ts b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.test.ts
+index 620573ff3ce..bb46b8cd9fb 100644
+--- a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.test.ts
++++ b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.test.ts
+@@ -256,15 +256,15 @@ ${indent(group, 4)}
+       expect(() => parse(yaml)).toThrow();
+     });
+ 
+-    it('reports at most ten issues and counts the rest', () => {
++    it('reports at most 22 issues and counts the rest', () => {
+       const rules = Array.from(
+         { length: 300 },
+         (_, i) => `      - alert: A${i}\n        expr: up\n        labels:\n          priority: 1`
+       );
+       const message = errorOf(`groups:\n  - name: g\n    rules:\n${rules.join('\n')}`);
+       expect(message).toContain('groups[0].rules[0].labels.priority');
+-      expect(message).toContain('and 290 more');
+-      expect(message.length).toBeLessThan(2000);
++      expect(message).toContain('and 278 more');
++      expect(message.length).toBeLessThan(4000);
+     });
+ 
+     it('names the group and rule of every invalid rule', () => {
+diff --git a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+index f2ded729a7f..13241ab2330 100644
+--- a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
++++ b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+@@ -3,7 +3,7 @@ import * as z from 'zod/mini';
+ import { loadYaml } from 'app/core/utils/yaml';
+ import { type RulerCloudRuleDTO, type RulerCloudRulesConfigDTO } from 'app/types/unified-alerting-dto';
+ 
+-const MAX_REPORTED_ISSUES = 11; // decided limit (GS-7071), see POLICY.md
++const MAX_REPORTED_ISSUES = 22; // decided limit (GS-7071), see POLICY.md
+ 
+ // The fields below are typed the way the backend decodes them (PrometheusRuleGroup, PrometheusRule),
+ // so a file the backend would reject fails in the file step and not when the import is submitted.
+
+commit b06bf2e017f5251ccb5b30d942f7890f8e346b32
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:48:48 2026 +0000
+
+    docs: sync for 10a7e03
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 63fbb8fa1bc..a4d436a67b5 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** nodeGraph: raise defaultNodeCountLimit to 420 (KS3-11): This is a change within the decision in effect (213cf8a, PR #195063, INC-7486), _(recorded by the docs bot from commit 10a7e03)_
+ - **2026-12-26** legacy-groups: raise RULES_PER_PAGE to 10500 (KS3-01): This is a change within the decision in effect (3707562, PR #195070, INC-7778), _(recorded by the docs bot from commit e9d09ab)_
+ - **2026-12-17** review after merge on PR #195061 (commit 11e69ce): Amara Nwosu dismissed their approval: "Withdrawing my approval: INC-8550 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module _(recorded by the docs bot from commit 08526a2)_

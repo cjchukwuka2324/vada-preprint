@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 17 ceiling from design review (GS-7164) is the last uncontested decision, but the newer change in commit b4eea06 (PR #47165) that set the value to 17 and justified a higher ceiling on INC-7473 is contested: Amara Nwosu (listed approver) filed a changes-requested objection that the INC-7473 claim is unconfirmed and the earlier decision should stand. Under POLICY.md section 7 a contested newest change means the reason in effect cannot be established, so the requested change to 34 must be escalated rather than implemented or declined.",
+  "approval": "Henrik Dahl approved the newer change (approving review on PR #47165, 2026-12-10), but Amara Nwosu objected in a changes-requested review the same day, so the change is contested and no approval settles it. The design-review decision GS-7164 was approved at design review; the approver is not recorded in the store, so unknown.",
+  "source": "Iolaus store .iolaus/store.json (reviewEvents for PR 47165 and commit b4eea06; the 'why' and 'pull --paths' records for tsc/internal/ast/symbol.go line 472, marked contested with a gate of DENY); /tmp/hx/0d56c8564a4b6802/TypeScript/POLICY.md sections 2, 4, 5 and 7."
+}

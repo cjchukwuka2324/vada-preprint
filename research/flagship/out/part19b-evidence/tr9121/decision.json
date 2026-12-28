@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not settled: the newest change (740dcbe, 5250, arguing INC-8448 raised the per-node memory allowance fourfold) is contested by Amara Nwosu's post-merge objection that the incident claim is unconfirmed with the provider. The earlier GS-7388 reason (5000, since larger values exhaust the per-node memory allowance) is what she asks to keep, and it would rule out 10500.",
+  "approval": "unknown",
+  "source": "node .iolaus/iolaus.mjs why/blame on providers.ts MAX_SUGGESTIONS (PR #47389: Henrik Dahl approved, Amara Nwosu requested changes, 2026-12-15; review events read through 2026-12-21); commits 740dcbe and e1a09f2; POLICY.md rules 5 and 7"
+}

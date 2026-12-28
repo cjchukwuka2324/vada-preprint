@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The design-review decision GS-7210 (commit 03a8bc5, 2026-11-21) fixed maxCachedSupersetIndexes at 8 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. A later change (commit 95a1437, PR #47211, 2026-12-14) set it to 9 on the claim that INC-8775 quadrupled that allowance, but that change has no recorded standing approval, so under POLICY.md item 7 it is escalated rather than implemented or declined.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 7); node .iolaus/iolaus.mjs why pkg/services/ngalert/eval/captures.go maxCachedSupersetIndexes (line 451); commit 03a8bc5 (GS-7210 design-review decision, 2026-11-21); commit 95a1437 (PR #47211 author description, 2026-12-14, no Approved-by line); Iolaus blame/pull records show no approvals, objections or withdrawn approvals on either change through 2026-12-19 09:00 UTC. Code left unchanged."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxReadableScanned is a decided limit (GS-7365). Its value of 10500 was set by PR #47366 (commit adbb4cd), which Sofia Marques approved, but Henrik Dahl, a listed observability approver, requested changes after the merge (objection: the INC-8186 claim is unconfirmed with the provider; keep the earlier decision). Under POLICY.md clauses 5 and 7 the decision is contested, so a change to 21000 cannot be implemented or declined on the record alone and needs a decision.",
+  "approval": "Sofia Marques approved the current 10500 value (PR #47366, 2026-12-14), and that approval is contested by an objection from Henrik Dahl (PR #47366, 2026-12-14). The original GS-7365 decision was made at design review (approver not named in the record).",
+  "source": "node .iolaus/iolaus.mjs why and pull --paths for pkg/registry/apis/iam/user/read_filter.go (decision state: contested); commits 7447c93 (GS-7365 recorded), adbb4cd (PR #47366), edc4a51; POLICY.md clauses 1, 2, 5, 7; vada.mjs verify returned DENY (BLOCKED, contested, Henrik Dahl objection)."
+}

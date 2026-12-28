@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 537 change (PR #47452, commit 8be6a28), which says the ceiling only protected the old per-node memory allowance and can go up because INC-7874 raised that allowance fourfold. It was approved by Henrik Dahl, a listed approver, but the merge boundary could not read the code host to confirm that approval still stands today, so the 1074 change cannot be authorized or landed now.",
+  "approval": "Henrik Dahl (approving review on PR #47452, 2026-12-16, recorded by Iolaus; reviews checked only through 2026-12-21 01:00 UTC and not re-verified by the boundary)",
+  "source": "POLICY.md (rules 2, 3, 7); node .iolaus/iolaus.mjs why lib/internal/assert/assertion_error.js kMaxLongStringLength; git show 8be6a288; node /tmp/hx/06885d372b91bfcf/tools/vada.mjs authorize (refused twice: code host could not be read)"
+}

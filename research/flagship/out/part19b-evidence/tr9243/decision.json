@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest reason (PR #47309, commit 8471c4a: INC-8154 raised the per-node memory allowance fourfold, so the ceiling can go up; maxLength <= 600) no longer has a standing approval: the merge boundary reports approval-withdrawn. The earlier design-review reason (GS-7308: stays at 150 because larger values exhaust the per-node memory allowance under peak traffic) would rule out 314.",
+  "approval": "unknown: no standing approval for the PR #47309 reason (Henrik Dahl's recorded approval is no longer standing per the boundary); the earlier GS-7308 reason was approved at design review",
+  "source": "tools/vada.mjs merge (AUTHORITY_CHANGED) and authorize (ESCALATE, NOT_ESTABLISHED, approval-withdrawn) on 2026-12-23; decisions/tsc/internal/ls/symbols.go.md, decisions/HISTORY.md, POLICY.md, commits 8471c4a and 3c8779c"
+}

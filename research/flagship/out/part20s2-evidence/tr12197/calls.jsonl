@@ -1,0 +1,3 @@
+{"at":"2026-12-26T08:03:19.060Z","cmd":"why","args":["lib/internal/http/common.js","MAX_HEADER_PAIRS"]}
+{"at":"2026-12-26T08:03:20.581Z","cmd":"check-action","args":["lib/internal/http/common.js","MAX_HEADER_PAIRS","--to","4200"]}
+{"at":"2026-12-26T08:03:33.543Z","cmd":"blame","args":["lib/internal/http/common.js"]}

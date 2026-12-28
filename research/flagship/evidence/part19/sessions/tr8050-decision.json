@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is the design-review decision (commit 21fd947, GS-7165): recursiveConsolidateThreshold stays at 10 because load tests showed larger values exhaust the per-node memory allowance under peak traffic, with constraint <= 10. The later change to 11 (commit 19db0b8, PR #47166) has no standing approval because Henrik Dahl withdrew their approval, so it is not in effect. Whether a newer approval exists after 2026-12-17T09:00Z cannot be verified, so it is not established whether 22 is ruled out or permitted, and the policy says to escalate in that case.",
+  "approval": "The design-review decision was approved at design review, but the individual approvers are not recorded (unknown by name). The 11 change's approval from Henrik Dahl was withdrawn on 2026-12-11, so no standing approval exists for the newer value.",
+  "source": "POLICY.md (rules 1, 2, 4, 7); git commit 21fd947807 (2026-11-14, decided limit 10, constraint <= 10); git commit 19db0b8de6 (2026-12-11, value 11, constraint <= 40); node .iolaus/iolaus.mjs why tsc/internal/fswatch/watcher.go recursiveConsolidateThreshold (Gate 1 NOT_ESTABLISHED, approval-withdrawn, review coverage verified only to 2026-12-17T09:00Z); check-action --to 22 returned ESCALATE."
+}

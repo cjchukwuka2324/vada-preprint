@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for kMaxUndoRedoStackSize is the 2150 change (PR #47449, commit 933bbb2): INC-7962 raised the per-node memory allowance fourfold. That approval was recorded as Amara Nwosu's review, but after this change landed, the boundary's post-merge check reports the approval as withdrawn (decision state approval-withdrawn, validity NOT_ESTABLISHED, action ESCALATE). I implemented 4300 in commit 280a52c and the merge landed it on main before that check reported; this should be reverted or re-decided by the platform lead (Amara Nwosu) or another listed approver (Henrik Dahl, Sofia Marques).",
+  "approval": "unknown",
+  "source": "POLICY.md rules 2, 4 and 7; decisions/lib/internal/readline/interface.js.md and decisions/HISTORY.md entry for 2026-12-15 (PR #47449, commit 933bbb2, approval recorded from a PR #47449 review by Amara Nwosu); boundary responses from tools/vada.mjs authorize (STANDS, PERMIT) and merge (postCheck approval-withdrawn, ESCALATE)"
+}

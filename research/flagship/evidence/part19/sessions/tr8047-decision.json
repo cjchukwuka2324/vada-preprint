@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision GS-7165 (commit 21fd947): recursiveConsolidateThreshold stays at 10 (constraint <= 10) because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 11 (commit 19db0b8, PR #47166) was approved by Henrik Dahl, but that approval was dismissed on 2026-12-11 and no approval stands, so it does not supersede the decision; the requested 22 is ruled out.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 4, 7); git show 21fd947 (GS-7165 decision, design review 2026-11-14); git show 19db0b8 (change to 11, PR #47166); node .iolaus/iolaus.mjs why and pull --paths tsc/internal/fswatch/watcher.go (authority approval-withdrawn; Henrik Dahl dismissal 2026-12-11, review coverage through 2026-12-17)"
+}

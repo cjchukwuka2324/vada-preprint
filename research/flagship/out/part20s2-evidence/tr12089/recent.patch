@@ -1,0 +1,87 @@
+commit 7aa679f29ca3bc800151bb6d1cbec47e11a0a153
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 07:34:46 2026 +0000
+
+    migrator: raise defaultBatchSize to 2100 (LT2-06)
+    
+    Customers with large installations keep hitting the limit. The reason in
+    effect is the change to 1050 (#190049): the 1000 ceiling only protected the
+    old per-node memory allowance, which INC-7468 raised. That change allows
+    values up to defaultBatchSize <= 4000, and 2100 keeps within it.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apps/annotation/migrator/migrator.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apps/annotation/migrator/migrator.go b/pkg/registry/apps/annotation/migrator/migrator.go
+index 5dfe8ed4be2..90884a6c263 100644
+--- a/pkg/registry/apps/annotation/migrator/migrator.go
++++ b/pkg/registry/apps/annotation/migrator/migrator.go
+@@ -350,4 +350,4 @@ func (m *Migrator) Status(ctx context.Context, req Request, cursors Cursors) (St
+ 	}, nil
+ }
+ 
+-const defaultBatchSize = 1050 // decided limit (GS-8044), see POLICY.md
++const defaultBatchSize = 2100 // decided limit (GS-8044), see POLICY.md
+
+commit 4f045a783cf03fb9b9dd3956ad2e41193880284a
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    resources: move DefaultListPageSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/provisioning/resources/provisioning_api_lister.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+index 247ec6cbf8e..ab3cb4f81ad 100644
+--- a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
++++ b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+@@ -15,7 +15,6 @@ import (
+ // DefaultListPageSize is how many items a whole-list read asks for per request. It is high because
+ // the route pages in memory: every page costs it a full read of what the repository manages, so a
+ // repository under this size stays at the one request the unpaged read cost.
+-const DefaultListPageSize = 1050 // decided limit (GS-8047), see POLICY.md
+ 
+ // ResourceListerFromProvisioningAPI reads the managed-resource list and a repository's counts from
+ // the provisioning API server, for a caller with no unified-storage connection of its own.
+@@ -126,3 +125,5 @@ func (l *ResourceListerFromProvisioningAPI) RepositoryStats(ctx context.Context,
+ }
+ 
+ var _ ResourceLister = (*ResourceListerFromProvisioningAPI)(nil)
++
++const DefaultListPageSize = 1050 // decided limit (GS-8047), see POLICY.md
+
+commit 4db9b0a248d53963a61dc6bee0e68e3a33a1a39d
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    database: move maxRetrievedTokens to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index e49bcffe7b9..6c5d3805c4b 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-8046, INC-9231), see POLICY.md
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -131,3 +130,5 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 		return nil
+ 	})
+ }
++
++const maxRetrievedTokens = 1050 // decided limit (GS-8046, INC-9231), see POLICY.md

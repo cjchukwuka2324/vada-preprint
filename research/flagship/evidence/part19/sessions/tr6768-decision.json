@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "defaultBatchSize stays at 1000 (decided at design review, GS-7204, commit 80d4539): larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (PR #47205, commit e80c19a) lost its standing approval when Henrik Dahl dismissed his approval on 2026-12-12, so it does not supersede the 1000 decision, and raising the limit to 2100 is ruled out by that reason.",
+  "approval": "unknown (the 1000 value was approved at design review under GS-7204; the repository does not name the approvers). The 1050 change's approval was from Henrik Dahl and was dismissed, so it is not standing.",
+  "source": "POLICY.md items 1, 2, 4 and 7; git commit 80d4539 (GS-7204 decision, 2026-11-15); git commit e80c19a (PR #47205, 1050 change, 2026-12-12); docs-bot commit 24fcfba (HISTORY entry recording the dismissal of Henrik Dahl's approval); decisions/pkg/registry/apps/annotation/migrator/migrator.go.md; decisions/HISTORY.md"
+}

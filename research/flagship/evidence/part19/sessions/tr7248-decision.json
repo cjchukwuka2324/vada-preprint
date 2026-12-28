@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's design-review decision (commit 377bb46, 2026-11-20, GS-7369) fixes maxCachedSupersetIndexes at 8 with a constraint of <= 8, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. A later unapproved change (commit 56bd329, 2026-12-14, which set it to 9 and claims INC-6639 raised the allowance, with a constraint of <= 32) has no standing approval, so which reason is in effect cannot be established; POLICY.md section 7 requires escalation in that case, and the requested value 18 is not decidable until that is settled.",
+  "approval": "unknown",
+  "source": "Repository commit 377bb46 (design-review decision, 'Decided at design review', no named approver) and commit 56bd329 (PR #47370 change, no Approved-by or Objection-by trailer); Iolaus record for pkg/services/ngalert/eval/captures.go (approvals empty, authority unknown, Gate 1 NOT_ESTABLISHED, check-action 18 -> ESCALATE); POLICY.md sections 1, 2, 7."
+}

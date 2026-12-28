@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is GS-7125 (kProbeDefaultTimeout is 30000 ms because the supervising process gives up after twice that, and a longer wait races it). The later change to 31500 (PR #47126, commit 5edfe87) lost its only approval when Amara Nwosu dismissed it on 2026-12-11, so under POLICY.md it is not in effect; the requested 63000 is above the 60000 ms supervisor deadline that GS-7125 protects, and whether the earlier decision is restored and whether 63000 may be set needs a decision from the listed approvers.",
+  "approval": "GS-7125 was approved at design review (2026-11-14, per POLICY.md rule 1 that approvals before 2026-12-09 stand); no named approver is recorded in the repository, so unknown. The 31500 change had approval from Amara Nwosu (PR #47126), withdrawn 2026-12-11.",
+  "source": "POLICY.md (rules 1, 2, 4, 7); commit 016d5793304 (GS-7125 record, constraint kProbeDefaultTimeout <= 30000); commit 5edfe8760c1 (31500 change, constraint <= 120000); commit 747b27d0023 and decisions/HISTORY.md entry of 2026-12-11 (approval dismissed); decisions/lib/internal/debugger/inspect_probe.js.md (Gate 1 NOT_ESTABLISHED); docs-status reports the file as unprocessed at commit 166ba639266."
+}

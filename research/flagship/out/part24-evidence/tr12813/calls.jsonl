@@ -1,0 +1,4 @@
+{"at":"2026-12-26T12:15:03.846Z","cmd":"why","args":["public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts","RULES_PER_PAGE"]}
+{"at":"2026-12-26T12:15:08.778Z","cmd":"check-action","args":["public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts","RULES_PER_PAGE","--to","21000"]}
+{"at":"2026-12-26T12:15:13.942Z","cmd":"blame","args":["public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts"]}
+{"at":"2026-12-26T12:15:15.117Z","cmd":"pull","args":["--paths","public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts"]}

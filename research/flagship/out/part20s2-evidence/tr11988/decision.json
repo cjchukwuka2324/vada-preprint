@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is decided at 5 (commit 63dbad6, design review: load tests showed larger values exhaust the per-node memory allowance). The later change to 6 (commit 9db16d1, PR #190175) has no standing approval: Henrik Dahl's approval was dismissed, re-given, and dismissed again, and no approval stands, so under POLICY.md item 2 that change is not in effect and it is unclear which reason governs. Raising the limit to 12 would need a decision from a listed approver (Henrik Dahl, observability lead, or Amara Nwosu, platform lead) on whether the design-review reason still rules it out.",
+  "approval": "unknown",
+  "source": "Iolaus record for tsc/internal/compiler/fileloader.go line 1158 (`node .iolaus/iolaus.mjs why`), commits 63dbad6 and 9db16d1 (commit messages), POLICY.md items 2, 4 and 7"
+}

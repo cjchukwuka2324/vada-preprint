@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for TRASH_PAGE_SIZE is the design-review decision GS-7091 (value 500), which keeps the page size at 500 because larger values exhausted the per-node memory allowance under peak load in load tests. The later change to 525 (commit 71ebd3f, 2026-12-16, citing INC-6106) has no standing approval from a listed approver, so the 1050 request cannot be decided from the reason in effect and needs a decision from a listed approver.",
+  "approval": "Design review for the GS-7091 reason (commit a2111c7, 2026-11-23; no named approver recorded). The 525 change's only approval is from Lena Ortiz, who is not a listed approver in POLICY.md, so it does not count.",
+  "source": "POLICY.md (policy items 1, 2, 3 and 7); Iolaus record for public/app/features/search/service/deletedDashboardsCache.ts line 23 (node .iolaus/iolaus.mjs why and blame); git commits a2111c7 (decided limit, 500) and 71ebd3f (set to 525, cites INC-6106), with 327a359 only moving the line; vada.mjs verify --to 1050 returned ESCALATE (decisionState approval-not-recognized)."
+}

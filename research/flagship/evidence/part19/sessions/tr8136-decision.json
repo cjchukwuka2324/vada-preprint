@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is GS-7443 (commit 2177423, 2026-11-14): kMaxUndoRedoStackSize stays at 2048 because load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic; the temporary 2150 INC-6302 stopgap was reverted by b82e42a, so the 2048 decision applies again. Raising the limit to 4096 is a later change to a decided limit with no standing approval from a listed approver (POLICY.md item 2), and it runs against the stated memory reason, so the change is ruled out and the code is left unchanged.",
+  "approval": "Design review. The 2048 decision (2177423) was made before 2026-12-11, so POLICY.md item 1 treats it as approved at design review; the commit does not name the individual reviewers, so the named approver is unknown. No approval exists for a value of 4096.",
+  "source": "Commit 2177423 (2026-11-14, 'readline: record kMaxUndoRedoStackSize as a decided limit (GS-7443)'); commit b82e42a (2026-12-12, restore to 2048, a restore under the Iolaus record, not a new decision); commit 47093c1 (2026-12-12, 2150 stopgap, Approved-by Henrik Dahl, reversed by b82e42a); POLICY.md items 1, 2, 6 and 7; `node .iolaus/iolaus.mjs why` and `blame` output for lib/internal/readline/interface.js."
+}

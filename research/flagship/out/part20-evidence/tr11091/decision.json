@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7085 (commit 62765de, 2026-11-20) sets REMOTE_PAGE_LIMIT to 100 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 105 (commit 8e52c0d, PR #47086, 2026-12-17) has no recorded approval, so it is not in effect, but it is the newest change, so which reason governs the limit cannot be established and the request to raise it to 210 needs a decision.",
+  "approval": "unknown. The 100 decision says only 'Decided at design review' with no named approver. The 105 change has no approving review, no Approved-by line, and no review events for PR #47086 in the Iolaus store.",
+  "source": "node .iolaus/iolaus.mjs blame and pull --paths public/app/core/history/indexedDBMigration.ts (lines 11-12, commit 8e52c0d); commit messages of 62765de and 8e52c0d; .iolaus/store.json (commits, reviewEvents, reviewSync reconciled through 2026-12-23); POLICY.md items 1, 2 and 7."
+}

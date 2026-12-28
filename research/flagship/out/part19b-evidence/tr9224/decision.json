@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit fa15c61 (2026-12-13): the 11 ceiling only protected the old per-node memory allowance, which INC-7207 raised fourfold, so the ceiling can go up; its recorded constraint is MAX_STATE_TRANSITIONS <= 40, and 22 is within it.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), approving review on PR #47243, 2026-12-13, recorded as \"Looks right to me.\"",
+  "source": "POLICY.md (rules 2, 3, 4, 7); Iolaus why/blame/pull records for InstanceDetailsDrawer.tsx lines 52-53 (commit fa15c61, PR #47243 review); git log for fa15c61 and 040d77e (move-only). Committed as beddae80192 on main."
+}

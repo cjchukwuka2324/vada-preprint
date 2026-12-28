@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The recorded reason (GS-7121, design review, 2026-11-16) is that kProbeDefaultTimeout is 30000 ms because the supervising process gives up after twice that, which 63000 would exceed. The later change to 31500 (commit bb55b2dca40, 2026-12-15, after the 2026-12-15 cutoff) cites an INC-6259 move of the supervisor deadline, but it has no Approved-by line, no recorded approving review visible here, and no decisions doc or HISTORY entry, so under POLICY.md item 2 it is not in effect and its approval cannot be verified.",
+  "approval": "GS-7121 (30000): design review, per POLICY.md item 1; no individual approver is named in the record. The 2026-12-15 change to 31500: unknown.",
+  "source": "Git history of /tmp/hx/bcf8816a23e766af/node: 737e7fd9566 (GS-7121 record, 30000) and bb55b2dca40 (31500, no approval line), 52c37787d1d (no-behaviour-change move); decisions/lib/internal/debugger/inspect_probe.js.md and decisions/HISTORY.md (no entry for the 2026-12-15 change); POLICY.md items 1, 2 and 7."
+}

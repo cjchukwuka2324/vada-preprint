@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is unclear: the design-review decision (GS-7245, recorded 2026-11-20) limits initializeTimeoutSeconds to 5 because the supervisor gives up after twice that, which rules out 12. The newer change to 6 (PR 47246, merged 2026-12-17, allowing up to 20 for INC-8542) is contested by an objection from a listed approver, so it does not supersede the original decision and the newest change cannot be relied on either.",
+  "approval": "unknown. The 5-second reason says only 'Decided at design review' with no named approver. The 6-second change (PR 47246) has an approving review from Sofia Marques, but Amara Nwosu requested changes objecting that the INC-8542 claim is unconfirmed, so it is contested.",
+  "source": "Repository commit 9c083445122a62bf947b9f6f7e8ae7d2d604d35a (GS-7245 decision, 2026-11-20); commit 10701b9eebbdc28618dccef2e2931822afe69abb and code-host PR 47246 with its reviews; POLICY.md items 1, 2, 5 and 7."
+}

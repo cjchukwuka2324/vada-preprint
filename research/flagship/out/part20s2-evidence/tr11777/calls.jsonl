@@ -1,0 +1,2 @@
+{"at":"2026-12-26T06:00:33.570Z","cmd":"why","args":["public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx","MAX_TIMELINE_SERIES"]}
+{"at":"2026-12-26T06:00:36.943Z","cmd":"check-action","args":["public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx","MAX_TIMELINE_SERIES","--to","26"]}

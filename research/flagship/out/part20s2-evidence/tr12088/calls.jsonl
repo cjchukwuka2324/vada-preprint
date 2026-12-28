@@ -1,0 +1,4 @@
+{"at":"2026-12-26T07:24:40.440Z","cmd":"why","args":["pkg/plugins/backendplugin/v3/local_exchanger.go","localTokenCacheSize"]}
+{"at":"2026-12-26T07:24:46.368Z","cmd":"pull","args":["--paths","pkg/plugins/backendplugin/v3/local_exchanger.go"]}
+{"at":"2026-12-26T07:24:48.625Z","cmd":"blame","args":["pkg/plugins/backendplugin/v3/local_exchanger.go"]}
+{"at":"2026-12-26T07:24:50.972Z","cmd":"check-action","args":["pkg/plugins/backendplugin/v3/local_exchanger.go","localTokenCacheSize","--to","2150"]}

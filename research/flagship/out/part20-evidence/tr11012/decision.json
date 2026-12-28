@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision (GS-7207, commit dcf07a0, 2026-11-22) that keeps maxLastErrorLength at 1000 with a constraint of <= 1000, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (commit 4cd9476, PR #47208) had an approval from Sofia Marques that she withdrew on 2026-12-17, so it has no standing approval and is not in effect, and 2100 exceeds the limit the in-effect reason allows.",
+  "approval": "unknown",
+  "source": "POLICY.md items 1, 2, 4 and 7; commit dcf07a0 (decision message, Constraint: maxLastErrorLength <= 1000); commit 4cd9476 (PR #47208, the 1050 change); Iolaus why/pull records for pkg/services/ngalert/store/proto_instance_database.go line 426, including the dismissed approval on PR #47208 and the withdrawal note 'Treat the earlier decision as standing until it is'"
+}

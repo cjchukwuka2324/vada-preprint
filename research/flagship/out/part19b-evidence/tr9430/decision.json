@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is in effect at 128 from the design-review decision (GS-7443, commit 31dbd83, \"Constraint: kDefaultMaxPendingDatagrams <= 128\"), because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 134 (commit 88ce00d, PR #47444) lost its only approval when Sofia Marques dismissed it, so it is not in effect and POLICY.md rule 2 applies; the requested 268 is above the in-effect ceiling of 128 and is ruled out.",
+  "approval": "unknown",
+  "source": "Repository at node/ on branch main: POLICY.md; node .iolaus/iolaus.mjs why lib/internal/quic/quic.js kDefaultMaxPendingDatagrams (record reviewed through 2026-12-23 20:34 UTC after reconcile, added 0 reviews); commit 31dbd833dd7 (design-review decision, 2026-11-15); commit 88ce00d2132 (PR #47444, 134, approval dismissed 2026-12-13)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to kDefaultMaxBatchBytes (26e6fb8, sets 137624) has no standing approval, so POLICY.md item 7 applies and the reason in effect cannot be established; the last approved reason (62e59fd) caps the value at <= 262144 because the memory allowance was raised fourfold by INC-6997, and the requested 275248 exceeds that cap.",
+  "approval": "Henrik Dahl approved the <= 262144 cap (62e59fd, Approved-by line in commit message). No approval is recorded for the 137624 value set in 26e6fb8, so that approval is unknown.",
+  "source": "POLICY.md (items 2, 3, 7); git commits 85f73bc (GS-7124, design review, <= 65536), 62e59fd (#195125, Approved-by: Henrik Dahl, <= 262144), 26e6fb8 (KS6-07, 137624, no approval); node .iolaus/iolaus.mjs why, blame and check-action lib/internal/blob.js kDefaultMaxBatchBytes (check-action: ESCALATE, decision state unknown)"
+}

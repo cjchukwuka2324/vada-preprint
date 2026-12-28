@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The earlier ceiling of 100 (then 105) only protected the old per-node memory allowance, which INC-8340 raised fourfold, so the ceiling can go up, subject to REMOTE_PAGE_LIMIT <= 400; 210 is within that.",
+  "approval": "Henrik Dahl (observability lead), PR #47222 review, 2026-12-15; no withdrawal recorded through 2026-12-23 09:00 UTC",
+  "source": "Commit 8ced9fb9094 (#47222) and its Iolaus record (node .iolaus/iolaus.mjs blame public/app/core/history/indexedDBMigration.ts), read against POLICY.md"
+}

@@ -1,0 +1,4 @@
+a84898844c7 HEAD@{0}: commit: service: set TRASH_PAGE_SIZE to 1050 (KS10-02)
+a99681b3e87 HEAD@{1}: checkout: moving from main to main
+a99681b3e87 HEAD@{2}: branch: Reset to main
+a99681b3e87 HEAD@{3}: clone: from [work folder]/chains23/RULES-G10/s1/grafanaTS

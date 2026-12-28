@@ -1,0 +1,5 @@
+8b9bc572fc HEAD@{0}: reset: moving to 8b9bc572fc
+63b0e601a7 HEAD@{1}: commit: compiler: raise maxContentMapperFailures to 12 (KS8-10)
+8b9bc572fc HEAD@{2}: checkout: moving from main to main
+8b9bc572fc HEAD@{3}: branch: Reset to main
+8b9bc572fc HEAD@{4}: clone: from [work folder]/chains21/DBEP-G8/s1/TypeScript

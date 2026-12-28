@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 10500 value was set by commit a2d3ad5 (2026-12-16), a change after the 2026-12-12 policy cutoff, so it needs a standing approval; it was approved by Amara Nwosu, a listed approver, and the stated reason (INC-6319 raised the per-node allowance fourfold, so the ceiling can go up; constraint <= 40000) would permit 21000. The approval cannot be confirmed as still standing, however, because Iolaus's review record is only verified through 2026-12-21 01:00 UTC and nothing after that is known, so a dismissal or objection in the last two days cannot be ruled out.",
+  "approval": "Amara Nwosu (approving review on PR #47213, 2026-12-16, \"Looks right to me.\"), as recorded by Iolaus; not confirmed as standing after 2026-12-21 01:00 UTC",
+  "source": "git commit a2d3ad5 and its PR #47213 description; Iolaus record for pkg/registry/apis/provisioning/webhooks/webhook_replay.go line 59 (blame and pull output, including reviewCoverage); POLICY.md items 2, 3, 4 and 7; commit b6616dd (removes Lena Ortiz from the approver list, does not affect Amara Nwosu)"
+}

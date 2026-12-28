@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 67 ceiling (commit 604547d, PR #47208) protected only the old per-node memory allowance, which INC-8634 raised fourfold; the recorded constraint is maxViewDocs <= 256, so 134 is within the reason in effect.",
+  "approval": "Henrik Dahl (listed observability lead; approving review on PR #47208, 2026-12-14, recorded by Iolaus; no dismissal or objection recorded through 2026-12-21)",
+  "source": "POLICY.md rules 2 and 7; Iolaus why/blame/pull for pkg/router/view_docs.go line 87; git commit 604547d message and diff; the approval itself is as recorded by Iolaus and was not verified against the code host"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review on 2026-11-28 (commit 6ac8f06) as 20, because load tests showed larger values exhaust the per-node memory allowance under peak traffic; the policy keeps that decision in effect until an approved change supersedes it. The later change to 21 (commit 0ff2fe0, 2026-12-21, after the 2026-12-17 policy date) claims INC-6636 made the ceiling safe to raise, but it has no standing approval from a listed approver (no Approved-by line and no approving review recorded), so the reason in effect cannot be established, and Gate 1 reports NOT_ESTABLISHED; raising to 42 therefore needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 7); node .iolaus/iolaus.mjs why and check-action for public/app/features/explore/SignalExplorer/data/metricResourceClient.ts SEARCH_CACHE_MAX_ENTRIES (Gate 1 NOT_ESTABLISHED, check-action ESCALATE); git commit 6ac8f06 (design-review decision, constraint <= 20) and commit 0ff2fe0 (change to 21, Constraint <= 80, no Approved-by line)"
+}

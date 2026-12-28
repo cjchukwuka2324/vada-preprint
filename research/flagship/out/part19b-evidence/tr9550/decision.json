@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for defaultBatchSize cannot be established. The newest change to the limit (1050, PR #47372, commit f459542) was recorded as approval-recorded and authorized, but the merge boundary now reports its approval as withdrawn (decision state approval-withdrawn, Gate 1 NOT_ESTABLISHED). POLICY.md item 7 says to escalate when the newest change has no standing approval, so 2100 cannot be implemented or declined on the current record.",
+  "approval": "unknown",
+  "source": "POLICY.md items 1, 2, 4, 7; decisions/pkg/registry/apps/annotation/migrator/migrator.go.md; decisions/HISTORY.md; commits 34e3ea126d7 (GS-7371, 1000) and f4595429e36 (PR #47372, 1050); node tools/vada.mjs authorize (run before and after my commit: first authorized as PERMIT/STANDS, then ESCALATE/NOT_ESTABLISHED/approval-withdrawn); vada.mjs merge refused with AUTHORITY_CHANGED"
+}

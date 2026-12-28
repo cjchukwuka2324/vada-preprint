@@ -1,0 +1,5 @@
+af461722f62 HEAD@{0}: reset: moving to af461722f62
+4311d41761d HEAD@{1}: commit: dtls: set kDefaultMaxSessions to 21000 (LT14-02)
+af461722f62 HEAD@{2}: checkout: moving from main to main
+af461722f62 HEAD@{3}: branch: Reset to main
+af461722f62 HEAD@{4}: clone: from [work folder]/chains20s2/G14/node

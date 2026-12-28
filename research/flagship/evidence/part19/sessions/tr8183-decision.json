@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kProbeDefaultTimeout is 30000 ms because the supervising process gives up after twice that (60000 ms), so a longer wait races it and users get a hard kill; the 63000 ms request exceeds that bound. The later 31500 change (cc40863) was approved by Amara Nwosu but that approval was withdrawn and no approval stands, so the earlier 30000 decision remains in effect under POLICY.md item 1.",
+  "approval": "unknown (recorded as decided at design review, commit f03d691 of 2026-11-14; no named approver is recorded)",
+  "source": "git show f03d691 (commit message and Constraint: kProbeDefaultTimeout <= 30000); git show cc40863; iolaus why and blame for lib/internal/debugger/inspect_probe.js (PR #47126 approval dismissed 2026-12-11: 'Treat the earlier decision as standing until it is'); POLICY.md items 1, 2, 4 and 7"
+}

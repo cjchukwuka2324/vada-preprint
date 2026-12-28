@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (commit 1542ce3, GS-7486) as 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. A later change (commit 98cbaba, PR #47487, 2026-12-13) set it to 1050 on the claim that INC-6659 raised the allowance fourfold, but that change has no recorded approval, so under POLICY.md it cannot be established which reason is in effect, and raising the value to 2100 needs a decision from a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 4, 7); git commits 1542ce3 (design-review decision, Constraint <= 1000), 98cbaba (1050 change, Constraint <= 4000, no approval), 00db389 (move only); node .iolaus/iolaus.mjs why tsc/internal/project/filechange.go excessiveChangeThreshold (Gate 1 NOT_ESTABLISHED, decision state unknown); check-action --to 2100 returned ESCALATE (validity NOT_ESTABLISHED, compliance COMPLIES with <= 4000); pull --paths review record shows zero approvals on PR #47487 through 2026-12-19 09:00 UTC"
+}

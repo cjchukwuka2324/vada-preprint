@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (GS-7164, commit d180a6cad3) that caps maxContentMapperFailures at 5 because larger values exhaust the per-node memory allowance under peak load. A later change (commit d9e701dae8, PR #47165, 2026-12-16, after the 2026-12-15 cutoff) raised it to 6 on the claim that INC-6015 quadrupled the allowance, but that change has no standing approval, so which reason is in effect cannot be established and the requested change to 12 cannot be implemented or declined under POLICY.md.",
+  "approval": "unknown. The GS-7164 decision is recorded only as \"Decided at design review\" with no named approver. The newer change to 6 (d9e701dae8) has no Approved-by line, no approving review, and an empty approvals list in Iolaus.",
+  "source": "git log -L and commit trailers for tsc/internal/compiler/fileloader.go (d180a6cad3, d9e701dae8, 3d8ea63820); .iolaus/store.json (approvals for d9e701dae8 empty; reviewEvents hold no entry for PR #47165; reviewSync through 2026-12-23); POLICY.md rules 1, 2, 3 and 7."
+}

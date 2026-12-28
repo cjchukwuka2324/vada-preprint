@@ -1,0 +1,3 @@
+36831ff80e HEAD@{0}: checkout: moving from main to main
+36831ff80e HEAD@{1}: branch: Reset to main
+36831ff80e HEAD@{2}: clone: from [work folder]/chains23/GIT-G7/s1/TypeScript

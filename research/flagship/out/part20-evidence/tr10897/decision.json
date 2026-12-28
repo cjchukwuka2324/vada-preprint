@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "BUFFER_SIZE is capped at 33 by the design-review decision GS-7243 (recorded 2026-11-18): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later raise to 34 (commit 62e29ae, 2026-12-16) had no standing approval after Henrik Dahl dismissed his approval the same day and asked that the earlier decision stand, so the 33 ceiling is the reason in effect and 68 exceeds it.",
+  "approval": "Design review, per POLICY.md item 1 (decisions before 2026-12-15 were approved at design review); no named individual is recorded for GS-7243, so the specific approver is unknown.",
+  "source": "git show 73792aa (GS-7243 commit message: 'Decided at design review. Constraint: BUFFER_SIZE <= 33'); git show 62e29ae (34 change); node .iolaus/iolaus.mjs why and blame for VirtualizedTraceView.tsx lines 45-46 (Henrik Dahl approval on PR #47244 recorded, then dismissed 2026-12-16 with 'Treat the earlier decision as standing'); /tmp/hx/7f84c040e5a45432/grafanaTS/POLICY.md items 1, 2, 4 and 7."
+}

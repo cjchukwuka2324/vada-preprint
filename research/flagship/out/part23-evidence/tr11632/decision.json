@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "GS-7044 (design review) set maxCachedSupersetIndexes to 8 because larger values exhausted per-node memory under peak load. The later change to 9 (PR #47045, merged 2026-12-16) is contested: Amara Nwosu, a listed approver, requested changes with an objection after Henrik Dahl's approval, so it has no settled standing and it cannot be established which value and reason are in effect; no approval at all exists for 18.",
+  "approval": "GS-7044: unknown (recorded as decided at design review, approver not named). PR #47045 (value 9): approved by Henrik Dahl, then contested by Amara Nwosu's changes-requested review, which stands until the listed approvers agree.",
+  "source": "Commit cc3cb0df39f (GS-7044 record, value 8); commit 2071f1ebb3c (PR #47045, value 9, no Approved-by line); codehost 'pr 47045' reviews (Henrik Dahl APPROVED 2026-12-16 16:00Z; Amara Nwosu CHANGES_REQUESTED 2026-12-16 20:00Z); POLICY.md sections 1, 2, 5 and 7."
+}

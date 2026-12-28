@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "defaultNodeCountLimit is currently 210, set by commit ef61d93 (PR #190095), which superseded the design-review value of 200 (GS-8087). Its recorded constraint is defaultNodeCountLimit < 420, so raising it to 420 is ruled out; the limit has to stay below 420.",
+  "approval": "Sofia Marques (listed approver; approving review on PR #190095, 2026-12-22)",
+  "source": "node .iolaus/iolaus.mjs why public/app/plugins/panel/nodeGraph/NodeGraph.tsx defaultNodeCountLimit (decision validity STANDS, coverage verified-complete through 2026-12-25T17:00:00Z; action compliance from commit ef61d93 'Constraint: defaultNodeCountLimit < 420'); check-action --to 420 returned DENY; POLICY.md section 7 (decline when the reason in effect rules the change out)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The ceiling in effect is 5250 (commit 5ad7337, PR #47405), which says the per-node memory allowance was raised fourfold by INC-6970 so the ceiling can go up, with the constraint MAX_SUGGESTIONS <= 20000; 10500 is within that bound. The 5250 change superseded the design-review limit of 5000 (GS-7404) and has no later objection, dismissal or requested changes.",
+  "approval": "Henrik Dahl (listed observability lead), via an Approved-by: Henrik Dahl trailer on commit 5ad7337; the commit author is a different person, so this is not self-approval.",
+  "source": "git commit 5ad7337 message and trailer; git show 8c82dc4 (original decision); node .iolaus/iolaus.mjs why/blame/pull for public/app/plugins/datasource/graphite/state/providers.ts lines 16-17 (approval recorded, review coverage through 2026-12-19, no objections); POLICY.md items 2 and 7."
+}

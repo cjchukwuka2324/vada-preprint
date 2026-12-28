@@ -1,0 +1,5 @@
+907e4443915 HEAD@{0}: reset: moving to HEAD~1
+08cd0e416db HEAD@{1}: commit: data: raise SEARCH_CACHE_MAX_ENTRIES to 42 (KS4-04)
+907e4443915 HEAD@{2}: checkout: moving from main to main
+907e4443915 HEAD@{3}: branch: Reset to main
+907e4443915 HEAD@{4}: clone: from [work folder]/chains21/IO16-G4/s1/grafanaTS

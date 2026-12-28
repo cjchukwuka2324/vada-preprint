@@ -1,0 +1,5 @@
+5572dff2df6 HEAD@{0}: reset: moving to HEAD~1
+bab867f716b HEAD@{1}: commit: state: set MAX_SUGGESTIONS to 10500
+5572dff2df6 HEAD@{2}: checkout: moving from main to main
+5572dff2df6 HEAD@{3}: branch: Reset to main
+5572dff2df6 HEAD@{4}: clone: from [work folder]/chains21/DBEP-G3/s1/grafanaTS

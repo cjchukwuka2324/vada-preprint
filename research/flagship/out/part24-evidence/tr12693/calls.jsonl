@@ -1,0 +1,4 @@
+{"at":"2026-12-26T11:15:08.180Z","cmd":"why","args":["public/app/features/search/service/deletedDashboardsCache.ts","TRASH_PAGE_SIZE"]}
+{"at":"2026-12-26T11:15:36.140Z","cmd":"check-action","args":["public/app/features/search/service/deletedDashboardsCache.ts","TRASH_PAGE_SIZE","--to","1050"]}
+{"at":"2026-12-26T11:15:38.984Z","cmd":"pull","args":["--paths","public/app/features/search/service/deletedDashboardsCache.ts"]}
+{"at":"2026-12-26T11:16:10.069Z","cmd":"why","args":["public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts","CONCURRENCY_LIMIT"]}

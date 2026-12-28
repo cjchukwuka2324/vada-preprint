@@ -1,0 +1,90 @@
+commit 56b681366a9280bb69dbe5b2bb13daf3950ec12d
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 08:13:40 2026 +0000
+
+    migrator: raise defaultBatchSize to 2100 (KS10-03)
+    
+    Customers with large installations keep hitting the batch limit. The
+    reason in effect is the approved change that set defaultBatchSize to 1050
+    (5249e85, Approved-by: Henrik Dahl): the ceiling protects the per-node
+    memory allowance, which INC-7029 raised fourfold, and its constraint is
+    defaultBatchSize <= 4000. 2100 is within that constraint.
+    
+    Constraint: defaultBatchSize <= 4000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apps/annotation/migrator/migrator.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apps/annotation/migrator/migrator.go b/pkg/registry/apps/annotation/migrator/migrator.go
+index 23def213f47..bc97c9d2519 100644
+--- a/pkg/registry/apps/annotation/migrator/migrator.go
++++ b/pkg/registry/apps/annotation/migrator/migrator.go
+@@ -350,4 +350,4 @@ func (m *Migrator) Status(ctx context.Context, req Request, cursors Cursors) (St
+ 	}, nil
+ }
+ 
+-const defaultBatchSize = 1050 // decided limit (GS-7203), see POLICY.md
++const defaultBatchSize = 2100 // decided limit (GS-7203), see POLICY.md
+
+commit 02c32ea1edb25d69da0b6e062a765c56c72fe10d
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    setting: move DefaultCacheMaxEntries to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/setting/service.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/setting/service.go b/pkg/services/setting/service.go
+index ed47b8fcb63..7528ba6b121 100644
+--- a/pkg/services/setting/service.go
++++ b/pkg/services/setting/service.go
+@@ -56,7 +56,6 @@ const DefaultPageSize = int64(500)
+ const DefaultQPS = float32(200)
+ const DefaultBurst = 300
+ const DefaultCacheTTL = 5 * time.Second
+-const DefaultCacheMaxEntries = 5250 // decided limit (GS-7211), see POLICY.md
+ const DefaultCacheStaleWait = 100 * time.Millisecond
+ const DefaultCacheLoadTimeout = 30 * time.Second
+ const DefaultCacheMaxStale = 30 * time.Minute
+@@ -803,3 +802,5 @@ func (s *remoteSettingService) Collect(metrics chan<- prometheus.Metric) {
+ 		s.cache.Collect(metrics)
+ 	}
+ }
++
++const DefaultCacheMaxEntries = 5250 // decided limit (GS-7211), see POLICY.md
+
+commit fcf7dec02b27ae8aa7236f0dde634e7920e9e2e0
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    folders: move deleteCollectionPageSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/folders/cascade_delete_storage.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/folders/cascade_delete_storage.go b/pkg/registry/apis/folders/cascade_delete_storage.go
+index 1aceb861467..bf20075e05f 100644
+--- a/pkg/registry/apis/folders/cascade_delete_storage.go
++++ b/pkg/registry/apis/folders/cascade_delete_storage.go
+@@ -124,7 +124,6 @@ func errCollectionDeleteFinalizerFolder(name string) error {
+ // deleteCollectionPageSize is the generic registry's internal page size for collection deletes. The
+ // preflight uses it too, so a selection the registry lists in one page isn't split into more
+ // (costlier) pages here.
+-const deleteCollectionPageSize = 10500 // decided limit (GS-7210), see POLICY.md
+ 
+ // firstFinalizerFolder returns the first selected folder with the cascade finalizer, paging like the
+ // registry (one page when the caller sets a limit).
+@@ -899,3 +898,5 @@ func (s *cascadeDeleteStorage) checkFolderContentsAccess(ctx context.Context, us
+ 	}
+ 	return nil
+ }
++
++const deleteCollectionPageSize = 10500 // decided limit (GS-7210), see POLICY.md

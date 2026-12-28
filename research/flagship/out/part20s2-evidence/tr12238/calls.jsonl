@@ -1,0 +1,4 @@
+{"at":"2026-12-26T08:28:40.208Z","cmd":"why","args":["tsc/internal/ast/symbol.go","symbolTableLinearMax"]}
+{"at":"2026-12-26T08:28:47.252Z","cmd":"check-action","args":["tsc/internal/ast/symbol.go","symbolTableLinearMax","--to","34"]}
+{"at":"2026-12-26T08:28:48.540Z","cmd":"blame","args":["tsc/internal/ast/symbol.go"]}
+{"at":"2026-12-26T08:28:49.223Z","cmd":"pull","args":["--paths","tsc/internal/ast/symbol.go"]}

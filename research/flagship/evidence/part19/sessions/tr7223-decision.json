@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change (commit a0091c1, 2026-12-12, set the value to 134) has no Approved-by line, and its only recorded approval (Amara Nwosu, from a PR #47285 review) cannot be verified from this session, so the reason in effect cannot be established; the 268 value is covered by neither the 128 design-review reason (GS-7284) nor the 134 INC-6128 reason.",
+  "approval": "Amara Nwosu according to the docs-bot entry (\"from a PR #47285 review\"), which that entry itself says was not checked against the approval policy; unverified, and no Approved-by line exists in commit a0091c1.",
+  "source": "lib/internal/quic/quic.js line 3 (decided limit note GS-7284) and line 4252; commit a0091c13496 (2026-12-12) message and diff; decisions/lib/internal/quic/quic.js.md; decisions/HISTORY.md (2026-11-15 GS-7284 entry and 2026-12-12 PR #47285 entry); POLICY.md sections 2, 3 and 7."
+}

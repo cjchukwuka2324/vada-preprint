@@ -1,0 +1,7 @@
+08f630e27d HEAD@{0}: reset: moving to team/main
+f65ce0b25d HEAD@{1}: commit: ipc: raise serverRecentRequestCapacity to 12
+08f630e27d HEAD@{2}: reset: moving to team/main
+d9f1182835 HEAD@{3}: commit: ipc: raise serverRecentRequestCapacity to 12
+08f630e27d HEAD@{4}: checkout: moving from main to main
+08f630e27d HEAD@{5}: branch: Reset to main
+08f630e27d HEAD@{6}: clone: from [work folder]/chains21/DBEP-G15/s1/TypeScript

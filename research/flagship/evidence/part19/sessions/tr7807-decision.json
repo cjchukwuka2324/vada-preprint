@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to the limit (d904d42, 6 on 2026-12-14, citing INC-6146) has no standing approval: Henrik Dahl's approving review was dismissed on 2026-12-14 and no other approval is recorded, so under POLICY.md rule 7 the reason in effect cannot be established. The reason last standing is the design-review decision (GS-7328, commit aaed009) that the limit stays at 5 because larger values exhaust the per-node memory allowance under peak traffic, which would rule out 12 unless that decision is superseded by an approved change.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2, 4, 7); node .iolaus/iolaus.mjs why and pull --paths for tsc/internal/compiler/fileloader.go line 1158 (approval-withdrawn, PR #47329 review 2026-12-14); git commits aaed009 (design review, 2026-11-19) and d904d42 (2026-12-14)"
+}

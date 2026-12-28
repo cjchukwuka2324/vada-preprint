@@ -1,0 +1,5 @@
+15b2c361060 HEAD@{0}: reset: moving to HEAD~1
+aab1bd22dd4 HEAD@{1}: commit: internal: raise MAX_HANDLE_RETRANSMISSIONS to 8 (KS13-12)
+15b2c361060 HEAD@{2}: checkout: moving from main to main
+15b2c361060 HEAD@{3}: branch: Reset to main
+15b2c361060 HEAD@{4}: clone: from [work folder]/chains21/IO16-G13/s1/node

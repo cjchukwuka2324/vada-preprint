@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (GS-7444, commit 508be07, 2026-11-15) fixes the limit at 128 because larger values exhaust the per-node memory allowance under peak traffic. The newer change to 134 (commit e7aa89a, 2026-12-12) claims an 'Approved-by: Henrik Dahle' line, but that name is not a listed approver in POLICY.md (Henrik Dahl is), so the newest change has no standing approval and which reason is in effect cannot be established.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 3, 7); git show 508be07 and e7aa89a commit messages in lib/internal/quic/quic.js history; node .iolaus/iolaus.mjs why lib/internal/quic/quic.js kDefaultMaxPendingDatagrams (decision state approval-not-recognized, no approving review on record through 2026-12-19 09:00 UTC)"
+}

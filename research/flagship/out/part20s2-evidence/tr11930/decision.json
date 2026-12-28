@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "defaultBatchSize is held at 1050 with a ceiling of 1575: INC-9123 showed memory pressure above 1575, so the value may not exceed 1575 (constraint defaultBatchSize <= 1575). Raising it to 2100 violates that decision.",
+  "approval": "Henrik Dahl (observability lead, listed approver), approving review on PR #190212 on 2026-12-22 (\"Agreed.\")",
+  "source": "Iolaus why entry for pkg/registry/apps/annotation/migrator/migrator.go defaultBatchSize (line 353); commit ab4e198 'migrator: tighten the limit on defaultBatchSize (#190212)' with its Constraint line; check-action defaultBatchSize --to 2100 returned VIOLATES; POLICY.md item 7 (decline when the reason in effect rules the change out)"
+}

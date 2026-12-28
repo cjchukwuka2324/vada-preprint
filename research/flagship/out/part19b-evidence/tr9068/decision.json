@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "folderBatchSize is a decided limit of 500 (design review, GS-7209): load tests showed larger values exhaust the per-node memory allowance under peak traffic, and the recorded constraint is folderBatchSize <= 500. The later raise to 525 (PR #47210) lost its standing approval when Sofia Marques withdrew her approval, so it is not in effect, and the 1050 requested by KS10-06 is ruled out by the reason in effect.",
+  "approval": "unknown (the 500 decision was approved at design review per POLICY.md item 1, but no individual approver is named in the record)",
+  "source": "POLICY.md (items 1, 2, 4, 7); git commit 2d71327 (GS-7209, decided at design review, constraint <= 500); git commit 77e181c (PR #47210, 525, approval later withdrawn); Iolaus record for pkg/storage/unified/federated/stats.go folderBatchSize (approval-withdrawn state, reviews checked through 2026-12-21 01:00 UTC)"
+}

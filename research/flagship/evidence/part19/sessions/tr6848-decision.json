@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is currently 17, set by PR #47492 (commit edf258b), but that change's approval by Sofia Marques was withdrawn on 2026-12-15 and no approval stands, so POLICY.md item 7 requires escalation rather than a decision from the reason in effect. The decision it replaced (commit 27df793, recorded at design review, value 16) says larger values exhaust the per-node memory allowance under peak traffic, which would rule out 34 if it is the reason in effect.",
+  "approval": "unknown. The 16 limit was recorded as decided at design review (2026-11-22) with no named approver in the record. The 17 change was approved by Sofia Marques on PR #47492 and that approval was withdrawn the same day.",
+  "source": "node .iolaus/iolaus.mjs why tsc/internal/checker/utilities.go orderedSetMapThreshold (gate: ESCALATE, approval-withdrawn; review coverage verified only up to 2026-12-19T09:00:00Z); git commits 27df793 (2026-11-22, 'record orderedSetMapThreshold as a decided limit (GS-7491)') and edf258b (2026-12-15, 'set orderedSetMapThreshold to 17 (#47492)'); POLICY.md items 1, 2, 4 and 7."
+}

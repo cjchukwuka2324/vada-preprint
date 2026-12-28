@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to maxBatchDeleteKeys (51ee8ca, 2026-12-18, 200 to 210, citing INC-6559 in the PR #47210 description) has no standing approval recorded, so POLICY.md item 7 requires escalation rather than deciding from the reason in effect. The last approved decision (fa02a30, GS-7209, 2026-11-24) keeps the limit at 200 because larger values exhaust the per-node memory allowance under peak traffic, which would rule out 420.",
+  "approval": "unknown (GS-7209 says only \"Decided at design review\" with no named approver; the 210 change has no approving review or Approved-by line in the commit, and no review events are recorded for it)",
+  "source": "git show fa02a30 and 51ee8ca; .iolaus/store.json (approvals: [] for sha 51ee8ca, no reviewEvents for that sha, reviewSync through 2026-12-23); POLICY.md items 2, 4, 7; iolaus pull --paths and blame for pkg/storage/unified/resource/kv/sqlkv.go"
+}

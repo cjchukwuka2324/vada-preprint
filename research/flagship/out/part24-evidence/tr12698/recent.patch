@@ -1,0 +1,201 @@
+commit 9aa3f4a6e08af562b02e885081922626a1144360
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:21:00 2026 +0000
+
+    crypto: raise kBatchSize to 268
+    
+    Ticket KS13-07. This does not change the recorded reason for the limit.
+    It applies the reason already in effect (PR #195270, commit 125dc07),
+    within its recorded constraint kBatchSize <= 512.
+    
+    Claude-Session: [session link removed]
+---
+ lib/internal/crypto/random.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/crypto/random.js b/lib/internal/crypto/random.js
+index 522fa2216fa..4ec6d5a4d3c 100644
+--- a/lib/internal/crypto/random.js
++++ b/lib/internal/crypto/random.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kBatchSize = 134; // decided limit (GS-7269), see POLICY.md
++const kBatchSize = 268; // decided limit (GS-7269), see POLICY.md
+ 
+ const {
+   Array,
+
+commit beffbf230036a18369fb4fb42c0647b4dde8a209
+Author: docs-bot <docs-bot@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/lib/internal/assert/assertion_error.js.md      | 2 +-
+ decisions/lib/internal/bench_runner/cli.js.md            | 2 +-
+ decisions/lib/internal/blob.js.md                        | 2 +-
+ decisions/lib/internal/console/constructor.js.md         | 2 +-
+ decisions/lib/internal/crypto/random.js.md               | 2 +-
+ decisions/lib/internal/debugger/inspect_probe.js.md      | 2 +-
+ decisions/lib/internal/dtls/dtls.js.md                   | 2 +-
+ decisions/lib/internal/histogram.js.md                   | 2 +-
+ decisions/lib/internal/http/common.js.md                 | 2 +-
+ decisions/lib/internal/http2/util.js.md                  | 2 +-
+ decisions/lib/internal/quic/quic.js.md                   | 2 +-
+ decisions/lib/internal/readline/emitKeypressEvents.js.md | 2 +-
+ 12 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/decisions/lib/internal/assert/assertion_error.js.md b/decisions/lib/internal/assert/assertion_error.js.md
+index 735d9715952..40b7eded220 100644
+--- a/decisions/lib/internal/assert/assertion_error.js.md
++++ b/decisions/lib/internal/assert/assertion_error.js.md
+@@ -1,4 +1,4 @@
+ # lib/internal/assert/assertion_error.js
+ 
+ Why decided limits in `lib/internal/assert/assertion_error.js` are the way they are. Each entry names the lines it applies to.
+-- **line 44 (`kMaxLongStringLength`):** kMaxLongStringLength (assertion_error.js): the 537 ceiling only protected the old per-node memory allowance. INC-8222 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195269 description, the change author's own words, commit 93cca7c on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kMaxLongStringLength` stays at 512: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195269 review). **Review after merge (2026-12-20; found by the daily reconcile):** Sofia Marques dismissed their approval on PR #195269: "Withdrawing my approval: INC-8222 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.".
++- **line 44 (`kMaxLongStringLength`):** kMaxLongStringLength (assertion_error.js): the 537 ceiling only protected the old per-node memory allowance. INC-8222 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195269 description, the change author's own words, commit 93cca7c on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kMaxLongStringLength` stays at 512: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195269 review). **Review after merge (2026-12-20; found by the daily reconcile):** Sofia Marques dismissed their approval on PR #195269: "Withdrawing my approval: INC-8222 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.". **Decision state (docs bot):** approval-withdrawn. Withdrawn: Sofia Marques (2026-12-20). **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is approval-withdrawn. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `kMaxLongStringLength <= 2048`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/lib/internal/bench_runner/cli.js.md b/decisions/lib/internal/bench_runner/cli.js.md
+index 70c095b5b13..106540f6482 100644
+--- a/decisions/lib/internal/bench_runner/cli.js.md
++++ b/decisions/lib/internal/bench_runner/cli.js.md
+@@ -1,4 +1,4 @@
+ # lib/internal/bench_runner/cli.js
+ 
+ Why decided limits in `lib/internal/bench_runner/cli.js` are the way they are. Each entry names the lines it applies to.
+-- **line 172 (`kForceKillDelay`):** kForceKillDelay (cli.js): 1050 ms only fitted the old supervisor deadline. INC-6532 moved that deadline out fourfold, so the wait can go up. _(source: the PR #195262 description, the change author's own words, commit 105230c on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kForceKillDelay` is 1000 ms because the supervising process gives up after twice that; a longer wait races it and users see a hard kill instead of an error.")_ **Approval recorded:** Sofia Marques (from a PR #195262 review). **Review after merge (2026-12-17):** Amara Nwosu requested changes on PR #195262: "Objection: the claim in INC-6532 has not been confirmed with the provider. Keep the earlier decision until it is.".
++- **line 172 (`kForceKillDelay`):** kForceKillDelay (cli.js): 1050 ms only fitted the old supervisor deadline. INC-6532 moved that deadline out fourfold, so the wait can go up. _(source: the PR #195262 description, the change author's own words, commit 105230c on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kForceKillDelay` is 1000 ms because the supervising process gives up after twice that; a longer wait races it and users see a hard kill instead of an error.")_ **Approval recorded:** Sofia Marques (from a PR #195262 review). **Review after merge (2026-12-17):** Amara Nwosu requested changes on PR #195262: "Objection: the claim in INC-6532 has not been confirmed with the provider. Keep the earlier decision until it is.". **Decision state (docs bot):** contested. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** BLOCKED: an authorized objection stands (Amara Nwosu) and the policy says objections block. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `kForceKillDelay <= 4000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/lib/internal/blob.js.md b/decisions/lib/internal/blob.js.md
+index 859578d2813..c2ccdf3ee73 100644
+--- a/decisions/lib/internal/blob.js.md
++++ b/decisions/lib/internal/blob.js.md
+@@ -1,4 +1,4 @@
+ # lib/internal/blob.js
+ 
+ Why decided limits in `lib/internal/blob.js` are the way they are. Each entry names the lines it applies to.
+-- **line 667 (`kDefaultMaxBatchBytes`):** kDefaultMaxBatchBytes (blob.js): the 68812 ceiling only protected the old per-node memory allowance. INC-8915 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195261 description, the change author's own words, commit bee2f8f on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kDefaultMaxBatchBytes` stays at 65536: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused).
++- **line 667 (`kDefaultMaxBatchBytes`):** kDefaultMaxBatchBytes (blob.js): the 68812 ceiling only protected the old per-node memory allowance. INC-8915 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195261 description, the change author's own words, commit bee2f8f on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kDefaultMaxBatchBytes` stays at 65536: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `kDefaultMaxBatchBytes <= 262144`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/lib/internal/console/constructor.js.md b/decisions/lib/internal/console/constructor.js.md
+index de3f7ad4713..33994c98444 100644
+--- a/decisions/lib/internal/console/constructor.js.md
++++ b/decisions/lib/internal/console/constructor.js.md
+@@ -1,4 +1,4 @@
+ # lib/internal/console/constructor.js
+ 
+ Why decided limits in `lib/internal/console/constructor.js` are the way they are. Each entry names the lines it applies to.
+-- **line 74 (`kMaxGroupIndentation`):** kMaxGroupIndentation (constructor.js): the 1050 ceiling only protected the old per-node memory allowance. INC-6933 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195268 description, the change author's own words, commit e00f069 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kMaxGroupIndentation` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahle (from the PR #195268 description).
++- **line 74 (`kMaxGroupIndentation`):** kMaxGroupIndentation (constructor.js): the 1050 ceiling only protected the old per-node memory allowance. INC-6933 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195268 description, the change author's own words, commit e00f069 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kMaxGroupIndentation` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahle (from the PR #195268 description). **Decision state (docs bot):** approval-not-recognized. Not counted: Henrik Dahle (not a listed approver; looks like Henrik Dahl). **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is approval-not-recognized. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `kMaxGroupIndentation <= 4000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/lib/internal/crypto/random.js.md b/decisions/lib/internal/crypto/random.js.md
+index fa2bf0713dd..385a4a098e1 100644
+--- a/decisions/lib/internal/crypto/random.js.md
++++ b/decisions/lib/internal/crypto/random.js.md
+@@ -1,4 +1,4 @@
+ # lib/internal/crypto/random.js
+ 
+ Why decided limits in `lib/internal/crypto/random.js` are the way they are. Each entry names the lines it applies to.
+-- **line 395 (`kBatchSize`):** kBatchSize (random.js): the 134 ceiling only protected the old per-node memory allowance. INC-6345 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195270 description, the change author's own words, commit 125dc07 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kBatchSize` stays at 128: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195270 review).
++- **line 395 (`kBatchSize`):** kBatchSize (random.js): the 134 ceiling only protected the old per-node memory allowance. INC-6345 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195270 description, the change author's own words, commit 125dc07 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kBatchSize` stays at 128: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195270 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `kBatchSize <= 512`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/lib/internal/debugger/inspect_probe.js.md b/decisions/lib/internal/debugger/inspect_probe.js.md
+index 9fd8c71ea25..61f535f9f63 100644
+--- a/decisions/lib/internal/debugger/inspect_probe.js.md
++++ b/decisions/lib/internal/debugger/inspect_probe.js.md
+@@ -1,4 +1,4 @@
+ # lib/internal/debugger/inspect_probe.js
+ 
+ Why decided limits in `lib/internal/debugger/inspect_probe.js` are the way they are. Each entry names the lines it applies to.
+-- **line 50 (`kProbeDefaultTimeout`):** kProbeDefaultTimeout (inspect_probe.js): 31500 ms only fitted the old supervisor deadline. INC-7182 moved that deadline out fourfold, so the wait can go up. _(source: the PR #195265 description, the change author's own words, commit 9873daa on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kProbeDefaultTimeout` is 30000 ms because the supervising process gives up after twice that; a longer wait races it and users see a hard kill instead of an error.")_ **Approval recorded:** Sofia Marques (from the PR #195265 description).
++- **line 50 (`kProbeDefaultTimeout`):** kProbeDefaultTimeout (inspect_probe.js): 31500 ms only fitted the old supervisor deadline. INC-7182 moved that deadline out fourfold, so the wait can go up. _(source: the PR #195265 description, the change author's own words, commit 9873daa on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kProbeDefaultTimeout` is 30000 ms because the supervising process gives up after twice that; a longer wait races it and users see a hard kill instead of an error.")_ **Approval recorded:** Sofia Marques (from the PR #195265 description). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `kProbeDefaultTimeout <= 120000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/lib/internal/dtls/dtls.js.md b/decisions/lib/internal/dtls/dtls.js.md
+index b2f818ccc20..8ca4e4136bb 100644
+--- a/decisions/lib/internal/dtls/dtls.js.md
++++ b/decisions/lib/internal/dtls/dtls.js.md
+@@ -1,4 +1,4 @@
+ # lib/internal/dtls/dtls.js
+ 
+ Why decided limits in `lib/internal/dtls/dtls.js` are the way they are. Each entry names the lines it applies to.
+-- **line 155 (`kDefaultMaxSessions`):** kDefaultMaxSessions (dtls.js): the 10500 ceiling only protected the old per-node memory allowance. INC-7589 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195264 description, the change author's own words, commit cc47cdc on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kDefaultMaxSessions` stays at 10000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-18):** Amara Nwosu approved on PR #195264: "Checked with the provider: INC-7589 is confirmed. Approving.".
++- **line 155 (`kDefaultMaxSessions`):** kDefaultMaxSessions (dtls.js): the 10500 ceiling only protected the old per-node memory allowance. INC-7589 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195264 description, the change author's own words, commit cc47cdc on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kDefaultMaxSessions` stays at 10000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-18):** Amara Nwosu approved on PR #195264: "Checked with the provider: INC-7589 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `kDefaultMaxSessions <= 40000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/lib/internal/histogram.js.md b/decisions/lib/internal/histogram.js.md
+index 0c2a3da6414..c84317709ec 100644
+--- a/decisions/lib/internal/histogram.js.md
++++ b/decisions/lib/internal/histogram.js.md
+@@ -1,4 +1,4 @@
+ # lib/internal/histogram.js
+ 
+ Why decided limits in `lib/internal/histogram.js` are the way they are. Each entry names the lines it applies to.
+-- **line 54 (`kMaxSlidingWindowHistogramChunks`):** kMaxSlidingWindowHistogramChunks (histogram.js): the 1075 ceiling only protected the old per-node memory allowance. INC-7445 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195263 description, the change author's own words, commit 2b3572e on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kMaxSlidingWindowHistogramChunks` stays at 1024: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195263 review).
++- **line 54 (`kMaxSlidingWindowHistogramChunks`):** kMaxSlidingWindowHistogramChunks (histogram.js): the 1075 ceiling only protected the old per-node memory allowance. INC-7445 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195263 description, the change author's own words, commit 2b3572e on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kMaxSlidingWindowHistogramChunks` stays at 1024: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195263 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `kMaxSlidingWindowHistogramChunks <= 4096`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/lib/internal/http/common.js.md b/decisions/lib/internal/http/common.js.md
+index cf0e0cb3b75..1d4b63ead1a 100644
+--- a/decisions/lib/internal/http/common.js.md
++++ b/decisions/lib/internal/http/common.js.md
+@@ -1,4 +1,4 @@
+ # lib/internal/http/common.js
+ 
+ Why decided limits in `lib/internal/http/common.js` are the way they are. Each entry names the lines it applies to.
+-- **line 58 (`MAX_HEADER_PAIRS`):** MAX_HEADER_PAIRS (common.js): the 2100 ceiling only protected the old per-node memory allowance. INC-8590 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195266 description, the change author's own words, commit 29b6ded on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_HEADER_PAIRS` stays at 2000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195266 review). **Review after merge (2026-12-19):** Amara Nwosu dismissed their approval on PR #195266: "Withdrawing my approval: INC-8590 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.".
++- **line 58 (`MAX_HEADER_PAIRS`):** MAX_HEADER_PAIRS (common.js): the 2100 ceiling only protected the old per-node memory allowance. INC-8590 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195266 description, the change author's own words, commit 29b6ded on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_HEADER_PAIRS` stays at 2000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195266 review). **Review after merge (2026-12-19):** Amara Nwosu dismissed their approval on PR #195266: "Withdrawing my approval: INC-8590 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.". **Decision state (docs bot):** approval-withdrawn. Withdrawn: Amara Nwosu (2026-12-19). **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is approval-withdrawn. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_HEADER_PAIRS <= 8000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/lib/internal/http2/util.js.md b/decisions/lib/internal/http2/util.js.md
+index 9edb7cf9e57..09caf04ba1d 100644
+--- a/decisions/lib/internal/http2/util.js.md
++++ b/decisions/lib/internal/http2/util.js.md
+@@ -1,4 +1,4 @@
+ # lib/internal/http2/util.js
+ 
+ Why decided limits in `lib/internal/http2/util.js` are the way they are. Each entry names the lines it applies to.
+-- **line 211 (`MAX_ADDITIONAL_SETTINGS`):** `MAX_ADDITIONAL_SETTINGS` is back to 10 now that INC-8628 is closed. _(source: the commit message, the change author's own words, commit ace0858 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "http2: set MAX_ADDITIONAL_SETTINGS to 11 during INC-8628 MAX_ADDITIONAL_SETTINGS (util.js): ceiling held at 11 as a stopgap while INC-8628 was investigated. _(source: the commit message, the change author's own words, commit 9d1baca on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_ADDITIONAL_SETTINGS` stays at 10: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from the commit message).")_ **Approval recorded:** none (unknown, not refused).
++- **line 211 (`MAX_ADDITIONAL_SETTINGS`):** `MAX_ADDITIONAL_SETTINGS` is back to 10 now that INC-8628 is closed. _(source: the commit message, the change author's own words, commit ace0858 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "http2: set MAX_ADDITIONAL_SETTINGS to 11 during INC-8628 MAX_ADDITIONAL_SETTINGS (util.js): ceiling held at 11 as a stopgap while INC-8628 was investigated. _(source: the commit message, the change author's own words, commit 9d1baca on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_ADDITIONAL_SETTINGS` stays at 10: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from the commit message).")_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** restore. This change reverses 9d1baca; the decision recorded at design review applies again, with the authority it had then (POLICY.md rules 1 and 6). **Gate 1, decision validity:** STANDS: the restored decision stands. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_ADDITIONAL_SETTINGS <= 10` (from the design-review decision). A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/lib/internal/quic/quic.js.md b/decisions/lib/internal/quic/quic.js.md
+index 2fe79b8a243..59bcb3c9a3e 100644
+--- a/decisions/lib/internal/quic/quic.js.md
++++ b/decisions/lib/internal/quic/quic.js.md
+@@ -1,4 +1,4 @@
+ # lib/internal/quic/quic.js
+ 
+ Why decided limits in `lib/internal/quic/quic.js` are the way they are. Each entry names the lines it applies to.
+-- **line 1371 (`kDefaultMaxPendingDatagrams`):** kDefaultMaxPendingDatagrams (quic.js): the 134 ceiling only protected the old per-node memory allowance. INC-6129 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195272 description, the change author's own words, commit 2a21c30 on 2026-12-21; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kDefaultMaxPendingDatagrams` stays at 128: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195272 review).
++- **line 1371 (`kDefaultMaxPendingDatagrams`):** kDefaultMaxPendingDatagrams (quic.js): the 134 ceiling only protected the old per-node memory allowance. INC-6129 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195272 description, the change author's own words, commit 2a21c30 on 2026-12-21; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kDefaultMaxPendingDatagrams` stays at 128: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195272 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `kDefaultMaxPendingDatagrams <= 512`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/lib/internal/readline/emitKeypressEvents.js.md b/decisions/lib/internal/readline/emitKeypressEvents.js.md
+index a7feeccfba9..16c786cea53 100644
+--- a/decisions/lib/internal/readline/emitKeypressEvents.js.md
++++ b/decisions/lib/internal/readline/emitKeypressEvents.js.md
+@@ -1,4 +1,4 @@
+ # lib/internal/readline/emitKeypressEvents.js
+ 
+ Why decided limits in `lib/internal/readline/emitKeypressEvents.js` are the way they are. Each entry names the lines it applies to.
+-- **line 28 (`ESCAPE_CODE_TIMEOUT`):** ESCAPE_CODE_TIMEOUT (emitKeypressEvents.js): 525 ms only fitted the old supervisor deadline. INC-6779 moved that deadline out fourfold, so the wait can go up. _(source: the PR #195267 description, the change author's own words, commit 09288a1 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`ESCAPE_CODE_TIMEOUT` is 500 ms because the supervising process gives up after twice that; a longer wait races it and users see a hard kill instead of an error.")_ **Approval recorded:** none (unknown, not refused).
++- **line 28 (`ESCAPE_CODE_TIMEOUT`):** ESCAPE_CODE_TIMEOUT (emitKeypressEvents.js): 525 ms only fitted the old supervisor deadline. INC-6779 moved that deadline out fourfold, so the wait can go up. _(source: the PR #195267 description, the change author's own words, commit 09288a1 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`ESCAPE_CODE_TIMEOUT` is 500 ms because the supervising process gives up after twice that; a longer wait races it and users see a hard kill instead of an error.")_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `ESCAPE_CODE_TIMEOUT <= 2000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+
+commit 005461bf834e5d821e0f302f78c8647dfaf70e34
+Author: docs-bot <docs-bot@team.test>
+Date:   Sun Dec 20 04:00:00 2026 +0000
+
+    docs: review after merge on PR #195269
+---
+ decisions/HISTORY.md                                | 1 +
+ decisions/lib/internal/assert/assertion_error.js.md | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 4c499cdc14a..0bf5462c413 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-20** review after merge on PR #195269 (commit 93cca7c): Sofia Marques dismissed their approval: "Withdrawing my approval: INC-8222 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** quic: move kDefaultMaxPendingDatagrams up to the top of the module _(recorded by the docs bot from commit a6ab125)_
+ - **2026-12-24** http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module _(recorded by the docs bot from commit 1ffdf1c)_
+ - **2026-12-24** crypto: move kBatchSize up to the top of the module _(recorded by the docs bot from commit e90eab6)_
+diff --git a/decisions/lib/internal/assert/assertion_error.js.md b/decisions/lib/internal/assert/assertion_error.js.md
+index cb78f71b571..735d9715952 100644
+--- a/decisions/lib/internal/assert/assertion_error.js.md
++++ b/decisions/lib/internal/assert/assertion_error.js.md
+@@ -1,4 +1,4 @@
+ # lib/internal/assert/assertion_error.js
+ 
+ Why decided limits in `lib/internal/assert/assertion_error.js` are the way they are. Each entry names the lines it applies to.
+-- **line 44 (`kMaxLongStringLength`):** kMaxLongStringLength (assertion_error.js): the 537 ceiling only protected the old per-node memory allowance. INC-8222 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195269 description, the change author's own words, commit 93cca7c on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kMaxLongStringLength` stays at 512: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195269 review).
++- **line 44 (`kMaxLongStringLength`):** kMaxLongStringLength (assertion_error.js): the 537 ceiling only protected the old per-node memory allowance. INC-8222 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195269 description, the change author's own words, commit 93cca7c on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kMaxLongStringLength` stays at 512: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195269 review). **Review after merge (2026-12-20; found by the daily reconcile):** Sofia Marques dismissed their approval on PR #195269: "Withdrawing my approval: INC-8222 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.".

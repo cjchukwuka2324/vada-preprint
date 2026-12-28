@@ -1,0 +1,15 @@
+731afef465 ls: raise maxLength to 314 (KS15-06)
+661afb2106 docs: decision state, review coverage and gate after the daily reconcile
+1ca2f9a026 docs: review after merge on PR #195305
+1823848899 docs: sync for bfe7728
+bfe772874e project: move excessiveChangeThreshold to the end of the file
+b519cf2ff4 docs: sync for 46b2449
+46b244924d contentmapper: move initializeTimeoutSeconds to the end of the file
+47cad62e3f docs: sync for b34671a
+b34671a0ba ls: move maxSelectionRangeDepth to the end of the file
+925f39f473 docs: sync for f7c83c3
+f7c83c37c2 checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+3b10790ae0 docs: sync for 0072f6c
+0072f6c180 checker: move maxSerializationLevel to the end of the file
+56ac6418c5 docs: sync for d430ede
+d430ede349 fswatch: move recursiveConsolidateThreshold to the end of the file

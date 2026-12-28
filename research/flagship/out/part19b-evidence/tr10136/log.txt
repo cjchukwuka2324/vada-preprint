@@ -1,0 +1,15 @@
+5c225a79508 Filter: raise GROUP_FETCH_LIMIT to 4200 (KS20-13)
+c98b9f17abd policy: remove Lena Ortiz from the listed approvers
+e1b1725246f composer: move MAX_TEXT_RECTS up to the top of the module
+645032415d3 list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+2bcc28ec64f Filter: move GROUP_FETCH_LIMIT up to the top of the module
+73f871f28dc service: move TRASH_PAGE_SIZE up to the top of the module
+b14bf1e90ed state: move MAX_SUGGESTIONS up to the top of the module
+a5fe69bb27e hooks: move CONCURRENCY_LIMIT up to the top of the module
+3abe2eba5ed state-history: move MAX_TIMELINE_SERIES up to the top of the module
+0189d9fe9ab import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+77e30a3d31b history: move REMOTE_PAGE_LIMIT up to the top of the module
+a9e60ab5f5f utils: move LIST_PAGE_SIZE up to the top of the module
+2dfd8bae86f instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+e59bd32c71d data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+0ffac40fdf5 nodeGraph: move defaultNodeCountLimit up to the top of the module

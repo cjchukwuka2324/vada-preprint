@@ -1,0 +1,4 @@
+6edee1c1888 HEAD@{0}: commit: list: raise MAX_ACCUMULATED_NOTEBOOKS to 4200 (KS12-06)
+656377c011b HEAD@{1}: checkout: moving from main to main
+656377c011b HEAD@{2}: branch: Reset to main
+656377c011b HEAD@{3}: clone: from [work folder]/traj24/IO18-G12/stage2/grafanaTS

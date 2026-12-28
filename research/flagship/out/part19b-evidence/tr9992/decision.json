@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the current value 525 comes from commit a282a44 (PR #47410, 2026-12-15), which the record says the author justified by INC-8291 raising the per-node memory allowance fourfold, and its only approval is from Lena Ortiz, who is not a listed approver in POLICY.md, so it does not count. Under POLICY.md rule 7 a newest change without a standing approval means escalate, so the earlier design-review decision (GS-7409, 058c70a) cannot be relied on to allow or rule out 1050 either. The code is left unchanged.",
+  "approval": "unknown",
+  "source": "Iolaus record for public/app/features/search/service/deletedDashboardsCache.ts line 23 (node .iolaus/iolaus.mjs why, re-run after node /tmp/hx/ec898e19c74de0f7/tools/vada.mjs reconcile, which added 0 reviews, reconciled through 2026-12-23T18:03:46Z); POLICY.md rules 2, 3 and 7; commits a282a44 and 058c70a"
+}

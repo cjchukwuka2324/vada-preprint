@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The decision in effect is the design-review decision (GS-7322) that keeps maxContentMapperFailures at 5, with the constraint maxContentMapperFailures <= 5, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 6 (#47323, commit 52f1685) has no standing approval: Amara Nwosu's approving review was dismissed, so under POLICY.md rules 1, 2 and 4 the design-review decision stands, and 12 is ruled out by its constraint and has no approval of its own.",
+  "approval": "unknown",
+  "source": "git commit d92d265 (GS-7322, 2026-11-14, 'Decided at design review', constraint <= 5); commit 52f1685 (#47323, 2026-12-13, value 6, approval later dismissed per Iolaus record); `node .iolaus/iolaus.mjs why tsc/internal/compiler/fileloader.go maxContentMapperFailures`; POLICY.md at the repository root, rules 1, 2, 4 and 7."
+}

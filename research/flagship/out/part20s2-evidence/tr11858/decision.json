@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 157 change (commit 543e373, PR #190165), which says the old 150 ceiling only protected a memory allowance that INC-6465 raised, with the recorded constraint maxLength <= 600, so 314 would be allowed. The merge boundary reports that approval as withdrawn (decision state approval-withdrawn), which the local Iolaus record does not show and I could not verify, so the reason in effect cannot be established; if the withdrawal stands, the original design-review decision (150, load tests showing larger values exhaust per-node memory) applies and the ticket would be declined.",
+  "approval": "Henrik Dahl approved the 157 change (approving review on PR #190165, 2026-12-21; a listed approver). The merge boundary reports that approval as withdrawn; this could not be verified from here. The original 150 decision was approved at design review (GS-8162).",
+  "source": "tsc/internal/ls/symbols.go line 728 via `node .iolaus/iolaus.mjs why` and `pull --paths`; commit 543e373 (PR #190165 description, Constraint: maxLength <= 600); commit 068ef49 (design-review decision, Constraint: maxLength <= 150); POLICY.md; `vada.mjs authorize` (approval-withdrawn) and `vada.mjs merge` (AUTHORITY_CHANGED)."
+}

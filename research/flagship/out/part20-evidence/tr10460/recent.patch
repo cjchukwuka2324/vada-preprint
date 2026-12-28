@@ -1,0 +1,95 @@
+commit 8f434daea505331cf681a920c7f7b6e7145ce019
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 09:11:46 2026 +0000
+
+    quic: raise kDefaultMaxPendingDatagrams to 268
+    
+    Customers with large installations keep hitting the previous limit of 134
+    (ticket KS5-03).
+    
+    The reason in effect is the one recorded with 3673f69 (#47104): INC-6124
+    raised the per-node memory allowance fourfold, so the ceiling can go up,
+    with the constraint kDefaultMaxPendingDatagrams <= 512. 268 is within it.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/quic/quic.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/quic/quic.js b/lib/internal/quic/quic.js
+index 7fee9d5f0dc..fc3082e2856 100644
+--- a/lib/internal/quic/quic.js
++++ b/lib/internal/quic/quic.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kDefaultMaxPendingDatagrams = 134; // decided limit (GS-7103), see POLICY.md
++const kDefaultMaxPendingDatagrams = 268; // decided limit (GS-7103), see POLICY.md
+ 
+ // TODO(@jasnell) Temporarily ignoring c8 coverage for this file while tests
+ // are still being developed.
+
+commit d657bf55744b5232f3ec1df495ed55f8728e4149
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    internal: move kMaxBatchChunks up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/blob.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/blob.js b/lib/internal/blob.js
+index 678b183583f..de5bedac54f 100644
+--- a/lib/internal/blob.js
++++ b/lib/internal/blob.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxBatchChunks = 17; // decided limit (GS-7111), see POLICY.md
++
+ const kDefaultMaxBatchBytes = 68812; // decided limit (GS-7108), see POLICY.md
+ 
+ const {
+@@ -652,7 +654,6 @@ function createBlobReaderStream(reader) {
+ // only a cap on the length of the yielded array -- the primary limit is the
+ // byte budget below, since under a byte-budget backpressure model the size of
+ // a batch is what matters, not how many pieces it arrives in.
+-const kMaxBatchChunks = 17; // decided limit (GS-7111), see POLICY.md
+ 
+ // Default number of bytes to collect in a single batch. Entries in the
+ // DataQueue can each be as large as the peer's flow control window, so a
+
+commit 23e8d7329d34c24556145685c4d97614f50aa693
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/http2/util.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/http2/util.js b/lib/internal/http2/util.js
+index d95f753603f..350ccb7bce6 100644
+--- a/lib/internal/http2/util.js
++++ b/lib/internal/http2/util.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const MAX_ADDITIONAL_SETTINGS = 11; // decided limit (GS-7110), see POLICY.md
++
+ const {
+   ArrayIsArray,
+   Error,
+@@ -208,7 +210,6 @@ const IDX_SETTINGS_ENABLE_CONNECT_PROTOCOL = 6;
+ const IDX_SETTINGS_FLAGS = 7;
+ 
+ // Maximum number of allowed additional settings
+-const MAX_ADDITIONAL_SETTINGS = 11; // decided limit (GS-7110), see POLICY.md
+ 
+ const IDX_SESSION_STATE_EFFECTIVE_LOCAL_WINDOW_SIZE = 0;
+ const IDX_SESSION_STATE_EFFECTIVE_RECV_DATA_LENGTH = 1;

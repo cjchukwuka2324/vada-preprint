@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to kMaxUndoRedoStackSize (2150, commit b203a6b, PR #47288) is contested: listed approver Amara Nwosu objected after the merge that the INC-7776 basis is unconfirmed and asked that the earlier decision be kept, so under POLICY.md item 7 the reason in effect cannot be established and the requested 4300 (which exceeds both the 2150 and the original 2048 ceilings) needs a decision.",
+  "approval": "The 2150 change was approved by Sofia Marques (PR #47288 review, 2026-12-13) and objected to by Amara Nwosu (PR #47288 review, 2026-12-13); the original 2048 design-review decision (commit c57ef74) records no named approver.",
+  "source": "node .iolaus/iolaus.mjs why and blame for lib/internal/readline/interface.js (decision dec-b203a6b99892-dd149bc1, authority contested, reviews synced through 2026-12-19); git show b203a6b and git show c57ef74; POLICY.md items 2, 5 and 7."
+}

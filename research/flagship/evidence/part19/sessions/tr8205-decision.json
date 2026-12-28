@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision GS-7200 (commit 6240156459b): maxViewDocs stays at 64 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 67 (commit 3c6f0be, PR #47201) lost its only approval when Amara Nwosu dismissed it on 2026-12-11 and said to treat the earlier decision as standing, so it does not supersede that reason; raising the limit to 134 has no standing approval from a listed approver and the reason in effect rules it out.",
+  "approval": "unknown (the GS-7200 design-review decision names no approver; the 67 change's approval was withdrawn by Amara Nwosu on 2026-12-11)",
+  "source": "POLICY.md points 1, 2, 4 and 7; git commits 6240156459b (GS-7200, decided at design review, 2026-11-11), 3c6f0be7149 (67 change, 2026-12-11) and b1888269eb6 (move only); decisions/HISTORY.md entries for 2026-12-11 (dismissal of PR #47201 approval, GS-7200 decision) and decisions/pkg/router/view_docs.go.md (Gate 1 NOT_ESTABLISHED, review coverage to 2026-12-19T09:00:00Z)"
+}

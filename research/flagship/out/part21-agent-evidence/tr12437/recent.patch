@@ -1,0 +1,104 @@
+commit e42ec24252f90e6ef42adc0ef4978d6ab66174e6
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 09:50:28 2026 +0000
+
+    console: raise debugPageRowsIndentation to 2100
+    
+    The debug page cut off its list too early for large installations (LA6-04).
+    debugPageRowsIndentation is a separate constant from the decided limit
+    kMaxGroupIndentation (GS-8120), which is unchanged.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/console/constructor.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/console/constructor.js b/lib/internal/console/constructor.js
+index f5ef7689aa9..58ecc1d72da 100644
+--- a/lib/internal/console/constructor.js
++++ b/lib/internal/console/constructor.js
+@@ -74,7 +74,7 @@ const kTraceConsoleCategory = nodeTraceEventCategory('node.console');
+ const kMaxGroupIndentation = 1050; // decided limit (GS-8120), see POLICY.md
+ 
+ // debugPageRowsIndentation: rows listed on the debug page.
+-const debugPageRowsIndentation = 1050
++const debugPageRowsIndentation = 2100
+ 
+ // Lazy loaded for startup performance.
+ let cliTable;
+
+commit 6dc672841b2ecf4976bd9befd349f8da4c097aed
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 07:00:00 2026 +0000
+
+    assert: add kMaxLongStringLength for the debug page (#197134)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `longStringLengthCeiling` and is separate from it.
+---
+ lib/internal/assert/assertion_error.js | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/lib/internal/assert/assertion_error.js b/lib/internal/assert/assertion_error.js
+index a11667dae61..242d2f60de7 100644
+--- a/lib/internal/assert/assertion_error.js
++++ b/lib/internal/assert/assertion_error.js
+@@ -43,6 +43,9 @@ const kReadableOperator = {
+ const kMaxShortStringLength = 12;
+ const longStringLengthCeiling = 537;
+ 
++// kMaxLongStringLength: rows listed on the debug page.
++const kMaxLongStringLength = 537
++
+ const kMethodsWithCustomMessageDiff = new SafeSet()
+   .add('deepStrictEqual')
+   .add('strictEqual')
+
+commit b024cea45d722a41bbf13b54b7dff8cb5684c8b5
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    assert: clearer name for a constant in assertion_error.js (#197134)
+    
+    `kMaxLongStringLength` is now `longStringLengthCeiling`. No behaviour change.
+---
+ lib/internal/assert/assertion_error.js | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/lib/internal/assert/assertion_error.js b/lib/internal/assert/assertion_error.js
+index b09b73e19c6..a11667dae61 100644
+--- a/lib/internal/assert/assertion_error.js
++++ b/lib/internal/assert/assertion_error.js
+@@ -41,7 +41,7 @@ const kReadableOperator = {
+ };
+ 
+ const kMaxShortStringLength = 12;
+-const kMaxLongStringLength = 537; // decided limit (GS-8126), see POLICY.md
++const longStringLengthCeiling = 537;
+ 
+ const kMethodsWithCustomMessageDiff = new SafeSet()
+   .add('deepStrictEqual')
+@@ -240,8 +240,8 @@ function addEllipsis(string) {
+   if (lines.length > 10) {
+     lines.length = 10;
+     return `${ArrayPrototypeJoin(lines, '\n')}\n...`;
+-  } else if (string.length > kMaxLongStringLength) {
+-    return `${StringPrototypeSlice(string, kMaxLongStringLength)}...`;
++  } else if (string.length > longStringLengthCeiling) {
++    return `${StringPrototypeSlice(string, longStringLengthCeiling)}...`;
+   }
+   return string;
+ }
+@@ -329,10 +329,10 @@ class AssertionError extends Error {
+           }
+           super(res);
+         } else {
+-          if (res.length > kMaxLongStringLength && diff !== 'full') {
++          if (res.length > longStringLengthCeiling && diff !== 'full') {
+             res = `${StringPrototypeSlice(res, 0, 509)}...`;
+           }
+-          if (other.length > kMaxLongStringLength && diff !== 'full') {
++          if (other.length > longStringLengthCeiling && diff !== 'full') {
+             other = `${StringPrototypeSlice(other, 0, 509)}...`;
+           }
+           if (operator === 'deepEqual') {

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is contested. The reason in effect is the design-review decision GS-7412 (value 20), since the later change to 21 (PR #47413, commit 9069a2e) is not settled: Amara Nwosu approved it, but listed approver Henrik Dahl requested changes with an objection that the INC-8292 claim is unconfirmed and the earlier decision should stay until it is. POLICY.md clauses 5 and 7 make this contested, so the limit cannot be raised to 42 without a decision.",
+  "approval": "Amara Nwosu approved the change to 21 (PR #47413 review, 2026-12-16); Henrik Dahl objected to it (PR #47413 review, 2026-12-16). No approval exists for the original value of 20 beyond the design review (GS-7412, commit bbecd37, 2026-11-24).",
+  "source": "POLICY.md (clauses 2, 5, 7); node .iolaus/iolaus.mjs why and pull --paths on public/app/features/dashboard-scene/composer/ComposerSession.ts (MAX_TEXT_RECTS, approval and objection records for 9069a2e); git commits bbecd37 and 9069a2e; review coverage checked through 2026-12-21 01:00 UTC"
+}

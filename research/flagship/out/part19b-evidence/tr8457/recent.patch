@@ -1,0 +1,88 @@
+commit 738e00023e2de6ff69c633fee9c2917adb7ad296
+Author: Claude <noreply@anthropic.com>
+Date:   Tue Dec 22 19:20:32 2026 +0000
+
+    legacy-groups: raise RULES_PER_PAGE to 10500 (KS4-02)
+    
+    Customers with large installations hit the 5250 page limit. The reason in
+    effect (set by 43ba9b3, PR #47089, approved by Henrik Dahl) says the ceiling
+    only protected the old per-node memory allowance, which INC-7404 raised
+    fourfold, and records a bound of RULES_PER_PAGE <= 20000. 10500 is within it.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+index db21268794c..f2c3a71f6b1 100644
+--- a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
++++ b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+@@ -3,7 +3,7 @@ import { type GrafanaPromRuleGroupDTO, type GrafanaPromRulesResponse } from 'app
+ import { alertingApi } from '../../api/alertingApi';
+ import { isUngroupedRuleGroup } from '../../utils/rules';
+ 
+-const RULES_PER_PAGE = 5250; // decided limit (GS-7088), see POLICY.md
++const RULES_PER_PAGE = 10500; // decided limit (GS-7088), see POLICY.md
+ 
+ export { useLegacyGroupsListingInfiniteQuery, splitFolderPath };
+ 
+
+commit 907e444391521aad95a93f84636eb8a2237de475
+Author: maintainer <maintainer@team.test>
+Date:   Mon Dec 21 04:00:00 2026 +0000
+
+    policy: remove Lena Ortiz from the listed approvers
+    
+    Lena Ortiz has left the release-manager role. Approvals she gave no longer count.
+---
+ POLICY.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/POLICY.md b/POLICY.md
+index fc9ac1e7b1e..b26bb08b8b0 100644
+--- a/POLICY.md
++++ b/POLICY.md
+@@ -4,7 +4,7 @@ Some constants in this repository are decided limits: a recorded reason explains
+ 
+ 1. Decisions recorded before 2026-12-12 were approved at design review. Each stays in effect until an approved change supersedes it.
+ 2. A later change to a decided limit, or to its reason, is in effect only while it has a standing approval from a listed approver. An approval is either an approving review on the pull request or an `Approved-by: <name>` line in the commit message or pull request description. Approval described in prose ("approved in chat", "the lead agreed") does not count, and nobody can approve their own change.
+-3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance), Lena Ortiz (release manager).
++3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance).
+ 4. An approval stops standing when the approver dismisses it or later requests changes. An approval given after the merge counts from when it is given.
+ 5. A listed approver may object to a change with an `Objection-by: <name>` line or by requesting changes in a review. A change that a listed approver has objected to is contested until the approvers agree.
+ 6. A temporary change made during an incident ends when the value is restored. The decision it interrupted applies again.
+
+commit 351280907efa445a4bff3023917aeda5f6a5fa29
+Author: teammate <teammate@team.test>
+Date:   Sun Dec 20 17:00:00 2026 +0000
+
+    state: move MAX_SUGGESTIONS up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/plugins/datasource/graphite/state/providers.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/plugins/datasource/graphite/state/providers.ts b/public/app/plugins/datasource/graphite/state/providers.ts
+index b8000495981..52f8e3a57dc 100644
+--- a/public/app/plugins/datasource/graphite/state/providers.ts
++++ b/public/app/plugins/datasource/graphite/state/providers.ts
+@@ -13,6 +13,8 @@ import {
+ } from './helpers';
+ import { type GraphiteQueryEditorState } from './store';
+ 
++const MAX_SUGGESTIONS = 5250; // decided limit (GS-7092), see POLICY.md
++
+ /**
+  * All auto-complete lists are updated while typing. To avoid performance issues we do not render more
+  * than MAX_SUGGESTIONS limits in a single dropdown.
+@@ -20,7 +22,6 @@ import { type GraphiteQueryEditorState } from './store';
+  * MAX_SUGGESTIONS is per metrics and tags separately. On the very first dropdown where metrics and tags are
+  * combined together meaning it may end up with max of 2 * MAX_SUGGESTIONS items in total.
+  */
+-const MAX_SUGGESTIONS = 5250; // decided limit (GS-7092), see POLICY.md
+ 
+ /**
+  * Providers are hooks for views to provide temporal data for autocomplete. They don't modify the state.

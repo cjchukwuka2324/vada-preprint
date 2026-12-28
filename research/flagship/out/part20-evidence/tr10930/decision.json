@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 11 ceiling from PR #47321 (commit 5367385, 2026-12-15): the earlier GS-7320 limit of 10 was superseded because the INC-8340 memory allowance was raised fourfold, with a stated constraint of recursiveConsolidateThreshold <= 40, so 22 would fall inside that reason. The change is allowed only if Sofia Marques's approval of #47321 still stands, and Iolaus reports that approval as not verified against the code host (no record of review state after 2026-12-23 09:00 UTC).",
+  "approval": "Sofia Marques (listed approver), approving review on PR #47321 dated 2026-12-15 08:00 UTC, per the Iolaus merge record; not verified against the code host, and the commit itself carries no Approved-by line",
+  "source": "git show 5367385 (commit message and diff); git show 81f9e59 (GS-7320 original decision, 10); POLICY.md items 2, 4, 7; node .iolaus/iolaus.mjs blame tsc/internal/fswatch/watcher.go (lines 1178-1179, reviewCoverage: verified false, coversThisChange false, listener reads through 2026-12-23 09:00 UTC); node .iolaus/iolaus.mjs pull --paths tsc/internal/fswatch/watcher.go"
+}

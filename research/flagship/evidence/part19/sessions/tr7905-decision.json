@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The decision in effect is GS-7160 (commit 9b4cdc8, 2026-11-09): maxContentMapperFailures stays at 5 because load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic, with the constraint maxContentMapperFailures <= 5. Raising it to 10 is ruled out by that reason, and the 6 set in dc0cd23 was a temporary INC-6714 stopgap that ended when 9d4bd19 restored 5.",
+  "approval": "unknown",
+  "source": "POLICY.md item 1 (decisions before 2026-12-09 stay in effect) and item 6 (incident change ends on restore); commit 9b4cdc8 message ('Decided at design review', Constraint: maxContentMapperFailures <= 5); commit dc0cd23 (temporary 6, Approved-by Amara Nwosu, incident-scoped); commit 9d4bd19 (restore to 5); node .iolaus/iolaus.mjs why and pull --paths for tsc/internal/compiler/fileloader.go maxContentMapperFailures (decision state for GS-7160 recorded as unknown; no approver named)"
+}

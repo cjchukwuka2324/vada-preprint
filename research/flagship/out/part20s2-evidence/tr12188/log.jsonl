@@ -1,0 +1,2 @@
+{"at":"2026-12-26T08:03:27.152Z","call":"verify","to":"21000","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"deleteCollectionPageSize = 21000 satisfies deleteCollectionPageSize <= 40000, and the decision is verified current"}
+{"at":"2026-12-26T08:03:49.936Z","hook":"commit"}

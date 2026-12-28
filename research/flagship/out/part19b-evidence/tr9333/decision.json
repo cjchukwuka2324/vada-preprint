@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was raised from 128 to 134 in commit 4d17965 (PR #47128) on the reason that INC-7862 quadrupled the per-node memory allowance, which made the old ceiling needless. The code host now reports that approval as withdrawn, so no approval stands for the newest value, and under POLICY.md section 7 which reason is in effect cannot be established. The ticket asks for 268, which would be a further change to a contested decided limit.",
+  "approval": "Sofia Marques (listed approver) per the local Iolaus record (approving review on PR #47128, 2026-12-14); the code host now reports that approval withdrawn, so a standing approval is unverified",
+  "source": "POLICY.md (sections 2, 4, 5, 7); git commit 4d17965 and its PR #47128 description; git commit 2118d3c (design-review limit 128, load-test reason); Iolaus why/pull records for lib/internal/quic/quic.js (review coverage only through 2026-12-21 01:00 UTC); tools/vada.mjs verify, which returned ESCALATE with decisionState approval-withdrawn"
+}

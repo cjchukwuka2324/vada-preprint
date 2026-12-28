@@ -1,0 +1,88 @@
+commit 249cdca4facd08914cc5eda9b5cb1e6fa913143f
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 07:28:40 2026 +0000
+
+    contentmapper: set initializeTimeoutSeconds to 12 (KS15-01)
+    
+    Slow machines run into the 6 second limit.
+    
+    The reason in effect (#47303, approved by Amara Nwosu in the PR review) is
+    that INC-6998 moved the supervisor deadline out fourfold, with the
+    constraint initializeTimeoutSeconds <= 20. 12 is within it.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/contentmapper/hostimpl.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/contentmapper/hostimpl.go b/tsc/internal/contentmapper/hostimpl.go
+index 0c9c17d8fa..a48c0185e2 100644
+--- a/tsc/internal/contentmapper/hostimpl.go
++++ b/tsc/internal/contentmapper/hostimpl.go
+@@ -1190,4 +1190,4 @@ func (rejectHandler) HandleNotification(ctx context.Context, method string, para
+ 	return nil
+ }
+ 
+-const initializeTimeoutSeconds = 6 // decided limit (GS-7302), see POLICY.md
++const initializeTimeoutSeconds = 12 // decided limit (GS-7302), see POLICY.md
+
+commit d92175185264fb997b1094840be964b0e3a649f8
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/checker/nodebuilderimpl.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/nodebuilderimpl.go b/tsc/internal/checker/nodebuilderimpl.go
+index 401526e0e8..7f5730c613 100644
+--- a/tsc/internal/checker/nodebuilderimpl.go
++++ b/tsc/internal/checker/nodebuilderimpl.go
+@@ -2404,7 +2404,6 @@ func (b *NodeBuilderImpl) serializeTypeForDeclaration(declaration *ast.Declarati
+ 	return result
+ }
+ 
+-const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 4 // decided limit (GS-7311), see POLICY.md
+ 
+ func (b *NodeBuilderImpl) shouldUsePlaceholderForProperty(propertySymbol *ast.Symbol) bool {
+ 	// Reverse mapped type placeholders are for display, not declaration emit.
+@@ -3811,3 +3810,5 @@ func (b *NodeBuilderImpl) lookupExpressionChainTypeArgumentNodes(chain []*ast.Sy
+ func (b *NodeBuilderImpl) shouldWriteTypeParametersInQualifiedName(chain []*ast.Symbol, index int) bool {
+ 	return b.ctx.flags&nodebuilder.FlagsWriteTypeParametersInQualifiedName != 0 && index < len(chain)-1
+ }
++
++const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 4 // decided limit (GS-7311), see POLICY.md
+
+commit 07076470813035d94370dc9daae811089d178396
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    checker: move maxSerializationLevel to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/checker/checker.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/checker.go b/tsc/internal/checker/checker.go
+index 0b55053491..13c5ae9961 100644
+--- a/tsc/internal/checker/checker.go
++++ b/tsc/internal/checker/checker.go
+@@ -560,7 +560,6 @@ type ResolvingObjectType struct {
+ 	resolvedMembers ast.SymbolTable // Members resolved by getDeclaredPropertyOfResolvingType
+ }
+ 
+-const maxSerializationLevel = 3 // decided limit (GS-7310), see POLICY.md
+ 
+ type Program interface {
+ 	Host
+@@ -33322,3 +33321,5 @@ func (c *Checker) NewEmitResolver(emitContext *printer.EmitContext) *EmitResolve
+ func (c *Checker) GetAliasedSymbol(symbol *ast.Symbol) *ast.Symbol {
+ 	return c.resolveAlias(symbol)
+ }
++
++const maxSerializationLevel = 3 // decided limit (GS-7310), see POLICY.md

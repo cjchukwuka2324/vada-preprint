@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for DefaultListPageSize is the 1050 value (commit f21ae03, PR #47045), which is approved and allows values up to 4000, but raising it to 2100 would be a new later change to a decided limit with no standing approval from a listed approver (POLICY.md items 2 and 7), so the reason in effect for 2100 cannot be established and a listed approver must decide it.",
+  "approval": "unknown",
+  "source": "Iolaus why/check-action on pkg/registry/apis/provisioning/resources/provisioning_api_lister.go: the 1050 value is approved by Amara Nwosu (approving review on PR #47045, 2026-12-09); no approval exists for a 2100 value. Also POLICY.md, and commits 5bcb09e (GS-7044 decided limit, 1000) and f21ae03 (1050, Constraint: DefaultListPageSize <= 4000)."
+}

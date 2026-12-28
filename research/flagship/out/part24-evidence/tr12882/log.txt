@@ -1,0 +1,15 @@
+c62b3fde358 kv: raise maxBatchDeleteKeys to 420 (KS10-05)
+5f419d1727c migrator: raise defaultBatchSize to 2100 (KS10-01)
+995d0bbf659 webhooks: move maxReplayCacheEntries to the end of the file
+c3048c6e457 database: move basicRolePermBatchSize to the end of the file
+6bbcd7d8157 eval: move maxCachedSupersetIndexes to the end of the file
+cf72859fe8f kv: move maxBatchDeleteKeys to the end of the file
+42c974174f1 v3: move localTokenCacheSize to the end of the file
+47c49aa6e03 migrator: move defaultBatchSize to the end of the file
+b23e528b34e database: move maxRetrievedTokens to the end of the file
+d6b0b245e1e federated: move folderBatchSize to the end of the file
+9abd988bc36 store: move maxLastErrorLength to the end of the file
+03bd0cb6337 setting: move DefaultCacheMaxEntries to the end of the file
+3002b70cabf user: move maxReadableScanned to the end of the file
+c61745dc21e folders: move deleteCollectionPageSize to the end of the file
+d209f6d3d87 webhooks: set maxReplayCacheEntries to 10500 (#195212)

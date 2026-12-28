@@ -1,0 +1,8 @@
+4037e6f048 HEAD@{0}: checkout: moving from lt15-02-test-fix to main
+5f6fd6c7a3 HEAD@{1}: commit: ata: make the too-long package name test exceed the 448 limit
+4037e6f048 HEAD@{2}: checkout: moving from main to lt15-02-test-fix
+4037e6f048 HEAD@{3}: commit (amend): ata: raise maxPackageNameLength to 448
+733623a60b HEAD@{4}: commit: ata: raise maxPackageNameLength to 448
+8713b4ad39 HEAD@{5}: checkout: moving from main to main
+8713b4ad39 HEAD@{6}: branch: Reset to main
+8713b4ad39 HEAD@{7}: clone: from [work folder]/chains20s2/G15/TypeScript

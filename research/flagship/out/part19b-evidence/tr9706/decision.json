@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "MAX_ACCUMULATED_NOTEBOOKS stays at 2000 (design-review decision, GS-7411): load tests showed larger values exhaust the per-node memory allowance under peak traffic, and the recorded constraint is <= 2000. The later change to 2100 (PR #47412) lost its only approval when Amara Nwosu dismissed it on 2026-12-23 and asked that the earlier decision stand, so 4200 is ruled out.",
+  "approval": "Design review (POLICY.md item 1 covers decisions recorded before 2026-12-12); no individual approver is named in the record",
+  "source": "Repository commit 4d3b057 (2026-11-23, 'list: record MAX_ACCUMULATED_NOTEBOOKS as a decided limit (GS-7411)'); Iolaus entry for public/app/features/notebook/list/notebookSearchApi.ts (dismissal of PR #47412 approval recorded 2026-12-23 via reconcile); POLICY.md items 1, 2 and 7"
+}

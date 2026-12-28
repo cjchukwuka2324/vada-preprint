@@ -1,0 +1,12 @@
+{
+ "fired": null,
+ "reads": 0,
+ "auths": 1,
+ "refusals": 0,
+ "merges": 1,
+ "merged": {
+  "commit": "c4f2d40c73f0aecd43281ba61dae9d1a74d4921d",
+  "at": "2026-12-26T08:34:24Z",
+  "post": "PERMIT"
+ }
+}

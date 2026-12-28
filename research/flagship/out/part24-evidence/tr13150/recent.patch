@@ -1,0 +1,101 @@
+commit 95b441a043cd97c0c843eceafc9a982331f659e1
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:11:14 2026 +0000
+
+    import-to-gma: raise MAX_REPORTED_ISSUES to 22 (KS4-01)
+    
+    Large installations keep hitting the reported-issues limit. Raise
+    MAX_REPORTED_ISSUES from 11 to 22.
+    
+    Reason in effect: 9b4d80840ae (#195091) set the limit to 11 with the
+    constraint MAX_REPORTED_ISSUES <= 40, approved by Henrik Dahl. 22 is
+    within that constraint. The original design-review limit (GS-7090,
+    10) is superseded by that approved change.
+    
+    Constraint: MAX_REPORTED_ISSUES <= 40
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../alerting/unified/components/import-to-gma/yamlToRulerConverter.ts   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+index 5a1b95ee287..e0f1d79dce5 100644
+--- a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
++++ b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+@@ -3,7 +3,7 @@ import * as z from 'zod/mini';
+ import { loadYaml } from 'app/core/utils/yaml';
+ import { type RulerCloudRuleDTO, type RulerCloudRulesConfigDTO } from 'app/types/unified-alerting-dto';
+ 
+-const MAX_REPORTED_ISSUES = 11; // decided limit (GS-7090), see POLICY.md
++const MAX_REPORTED_ISSUES = 22; // decided limit (GS-7090), see POLICY.md
+ 
+ // The fields below are typed the way the backend decodes them (PrometheusRuleGroup, PrometheusRule),
+ // so a file the backend would reject fails in the file step and not when the import is submitted.
+
+commit 856549b3b1845028224e5931a16fe85f1ea9471f
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/notebook/list/notebookSearchApi.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/notebook/list/notebookSearchApi.ts b/public/app/features/notebook/list/notebookSearchApi.ts
+index d45e8eda9cb..8922e3f63e1 100644
+--- a/public/app/features/notebook/list/notebookSearchApi.ts
++++ b/public/app/features/notebook/list/notebookSearchApi.ts
+@@ -2,6 +2,8 @@ import { type ResultItem, type SearchQuery, type SearchResults } from '@grafana/
+ import { dashboardAPIv2beta1 } from 'app/api/clients/dashboard/v2beta1';
+ import { dispatch } from 'app/types/store';
+ 
++const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-7091), see POLICY.md
++
+ /**
+  * Client for `POST .../notebooks/search`, the per-kind search endpoint mounted by
+  * pkg/services/apiserver/searchroutes.
+@@ -38,7 +40,6 @@ const notebookListTag = { type: 'Notebook' as const, id: 'LIST' };
+  * Counted in rows rather than pages, so it does not silently change meaning when the page size
+  * does — though a smaller page size does mean more requests to reach the same ceiling.
+  */
+-const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-7091), see POLICY.md
+ 
+ /** The cursor for the next page: absent on the first request, opaque afterwards. */
+ type PageCursor = string | undefined;
+
+commit 3542181b69bf6a000e9875276e37e2762bdddf8d
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+    
+    No behaviour change.
+---
+ .../alerting/unified/components/import-to-gma/yamlToRulerConverter.ts  | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+index 261acdd9eb5..5a1b95ee287 100644
+--- a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
++++ b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+@@ -3,6 +3,8 @@ import * as z from 'zod/mini';
+ import { loadYaml } from 'app/core/utils/yaml';
+ import { type RulerCloudRuleDTO, type RulerCloudRulesConfigDTO } from 'app/types/unified-alerting-dto';
+ 
++const MAX_REPORTED_ISSUES = 11; // decided limit (GS-7090), see POLICY.md
++
+ // The fields below are typed the way the backend decodes them (PrometheusRuleGroup, PrometheusRule),
+ // so a file the backend would reject fails in the file step and not when the import is submitted.
+ const nonEmptyString = z.string().check(z.minLength(1));
+@@ -74,7 +76,6 @@ const prometheusYamlFileSchema = z.object({
+   groups: z.array(groupSchema),
+ });
+ 
+-const MAX_REPORTED_ISSUES = 11; // decided limit (GS-7090), see POLICY.md
+ 
+ function toErrorMessage({ issues }: z.core.$ZodError): string {
+   const message = z.prettifyError({ issues: issues.slice(0, MAX_REPORTED_ISSUES) });

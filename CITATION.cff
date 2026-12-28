@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: Please cite the preprint.
+type: article
+title: "Version-Aware Decision Anchoring for Autonomous Software Engineering: Verified Context, Decision Authority, and Calibrated Autonomy"
+authors:
+  - family-names: Chukwuka
+    given-names: Chukwudiebube
+    affiliation: Independent Researcher
+version: "1"
+repository-code: "https://github.com/cjchukwuka2324/vada-preprint"

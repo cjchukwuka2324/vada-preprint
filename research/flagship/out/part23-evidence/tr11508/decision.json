@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The design-review decision GS-7123 (limit 16, because load tests showed larger values exhaust the per-node memory allowance) is the last approved reason, but the 2026-12-16 change to 17 (PR #47124) was approved by Sofia Marques and that approval was later withdrawn, so no approval stands for the newest value; the Iolaus record gives validity NOT_ESTABLISHED and check-action for 34 returns ESCALATE, and POLICY.md section 7 requires escalation in this case.",
+  "approval": "design review (individual approvers not named in the record) for the 16 decision; the 17 change had approval from Sofia Marques, now withdrawn",
+  "source": "git commit 9b1c6dd (GS-7123, constraint <= 16); commit 96ab1f1 (set to 17, PR #47124, constraint <= 64, approval withdrawn); commit 2bfe4a8 (moved the constant, no value change); node .iolaus/iolaus.mjs why and check-action lib/internal/blob.js kMaxBatchChunks; POLICY.md sections 1, 2, 4 and 7"
+}

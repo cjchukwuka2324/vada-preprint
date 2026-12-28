@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7450, commit 651d570) at 65536 because load tests showed larger batches exhaust the per-node memory allowance under peak traffic. The newer change db2e037 (2026-12-14, after the 2026-12-11 cutoff) set it to 68812 on the author's claim that INC-7249 raised the allowance, but it has no recorded approval, so it is not established as in effect, and the 137624 request would be a further change on top of it.",
+  "approval": "unknown (the GS-7450 design-review decision names no approver; the 68812 change db2e037 has no approval, approving review, or Approved-by line recorded through 2026-12-19 09:00 UTC)",
+  "source": "POLICY.md rules 1, 2, 4, 7; git commits 651d570 (GS-7450, 'Decided at design review') and db2e037 ('internal: set kDefaultMaxBatchBytes to 68812 (#47451)'); node .iolaus/iolaus.mjs why and blame for lib/internal/blob.js (decision state unknown, gate ESCALATE, no approvals or objections recorded)"
+}

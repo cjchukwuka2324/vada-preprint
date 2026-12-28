@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "fseventsPathsPerStream is capped at 512 because load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic; the 1024 request exceeds that ceiling. The only later approved ceiling (537, stopgap for INC-7892) was reverted and is also below 1024, so no reason in effect permits 1024.",
+  "approval": "unknown",
+  "source": "Commit 8c4dc18 (2026-11-11, 'fswatch: record fseventsPathsPerStream as a decided limit (GS-7480)', 'Decided at design review', Constraint: <= 512), which POLICY.md item 1 keeps in effect. Later commits 8ee8704 (537, Approved-by: Sofia Marques) and f3481fa (restore to 512, no approval) are on the same constant. Iolaus why/blame: decision state unknown, no review events through 2026-12-19. Also checked .iolaus/store.json and git log for KS24/1024/approvals: no matching entry."
+}

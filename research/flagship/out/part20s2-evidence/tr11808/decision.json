@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest change (525, on the grounds that INC-7474 raised the memory allowance behind the 500 ceiling) is contested, with Henrik Dahl approving and Amara Nwosu objecting that the claim is unconfirmed by the provider and the earlier decision should be kept. That earlier design-review decision (500, because larger values exhaust the per-node memory allowance under peak traffic) would rule out 1050; Amara Nwosu and Henrik Dahl need to agree which applies.",
+  "approval": "unknown (the newer reason has Henrik Dahl's approval but Amara Nwosu's standing objection; the earlier one was approved at design review, no individual named)",
+  "source": "POLICY.md rules 5 and 7; `iolaus why` on deletedDashboardsCache.ts TRASH_PAGE_SIZE (PR #190229 reviews of 2026-12-21, coverage complete to 2026-12-25T17:00Z); commits 155efd7 and 95cbadd"
+}

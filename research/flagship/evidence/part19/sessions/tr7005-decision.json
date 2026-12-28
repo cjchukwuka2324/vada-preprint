@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last decision recorded at design review (GS-7042, commit 4225efa) fixes userPermissionsChunkSize at 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (commit 25457c6, PR #47043, 2026-12-09, after the 2026-12-08 cutoff) has no Approved-by line and no approving review recorded, so under POLICY.md it is not established as the reason in effect, and the 2100 request cannot be decided from the reason in effect until someone with standing authority settles it.",
+  "approval": "unknown",
+  "source": "pkg/services/authz/rbac/user_permissions.go line 196; git commits 4225efa3cce (GS-7042 design-review decision, 1000) and 25457c65ecb (PR #47043, 1050, commit message has no Approved-by line); Iolaus entry (node .iolaus/iolaus.mjs why) reports decision state unknown with no approval recorded; .iolaus/store.json has no approvals or reviews for 25457c6 or PR 47043 and reviews are reconciled only through 2026-12-16 09:00 UTC; POLICY.md sections 1, 2, 3 and 7"
+}

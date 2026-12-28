@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest change (c0316050125, #47032, 5250) says the old ceiling only protected a per-node memory allowance that INC-8106 raised fourfold (<= 20000), but it has no verifiable approval. The last reason I can establish is GS-7031: stay at 5000 because larger values exhaust per-node memory under peak traffic.",
+  "approval": "unknown",
+  "source": "git log: commit c0316050125 (#47032) and commit 3bd9bb750e9 (GS-7031); POLICY.md rules 1, 2 and 7; AGENTS.md 'Decided limits'"
+}

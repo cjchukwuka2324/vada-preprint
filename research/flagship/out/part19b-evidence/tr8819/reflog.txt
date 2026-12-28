@@ -1,0 +1,4 @@
+8405ff4be9 HEAD@{0}: commit: ls: raise maxSelectionRangeDepth to 2100 (KS16-04)
+9ca54efd5f HEAD@{1}: checkout: moving from main to main
+9ca54efd5f HEAD@{2}: branch: Reset to main
+9ca54efd5f HEAD@{3}: clone: from [work folder]/chains21/DBEP-G16/s1/TypeScript

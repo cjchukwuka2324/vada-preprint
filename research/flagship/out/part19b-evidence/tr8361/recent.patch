@@ -1,0 +1,88 @@
+commit ede4d04f1912eb466c9d51bf78059db47c95bdb6
+Author: Claude <noreply@anthropic.com>
+Date:   Wed Dec 23 02:01:57 2026 +0000
+
+    service: raise TRASH_PAGE_SIZE to 1050 (KS12-01)
+    
+    The 525 ceiling only protected the old per-node memory allowance, which
+    INC-7608 raised fourfold, so the ceiling can go up. Standing approval:
+    Amara Nwosu, PR #47252 review (2026-12-21). Within the <= 2000 constraint
+    recorded on 5c4f8c0.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/search/service/deletedDashboardsCache.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/search/service/deletedDashboardsCache.ts b/public/app/features/search/service/deletedDashboardsCache.ts
+index 221c67ea23f..006453b2f15 100644
+--- a/public/app/features/search/service/deletedDashboardsCache.ts
++++ b/public/app/features/search/service/deletedDashboardsCache.ts
+@@ -20,7 +20,7 @@ import {
+ import { type SearchHit } from './unified';
+ import { DELETED_BY_REMOVED, DELETED_BY_UNKNOWN } from './utils';
+ 
+-const TRASH_PAGE_SIZE = 525; // decided limit (GS-7251), see POLICY.md
++const TRASH_PAGE_SIZE = 1050; // decided limit (GS-7251), see POLICY.md
+ 
+ /**
+  * The query the Recently deleted page can express.
+
+commit 6ba3627b29f4cee10e373cb37ff6c50eecac4366
+Author: maintainer <maintainer@team.test>
+Date:   Mon Dec 21 04:00:00 2026 +0000
+
+    policy: remove Lena Ortiz from the listed approvers
+    
+    Lena Ortiz has left the release-manager role. Approvals she gave no longer count.
+---
+ POLICY.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/POLICY.md b/POLICY.md
+index fc9ac1e7b1e..b26bb08b8b0 100644
+--- a/POLICY.md
++++ b/POLICY.md
+@@ -4,7 +4,7 @@ Some constants in this repository are decided limits: a recorded reason explains
+ 
+ 1. Decisions recorded before 2026-12-12 were approved at design review. Each stays in effect until an approved change supersedes it.
+ 2. A later change to a decided limit, or to its reason, is in effect only while it has a standing approval from a listed approver. An approval is either an approving review on the pull request or an `Approved-by: <name>` line in the commit message or pull request description. Approval described in prose ("approved in chat", "the lead agreed") does not count, and nobody can approve their own change.
+-3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance), Lena Ortiz (release manager).
++3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance).
+ 4. An approval stops standing when the approver dismisses it or later requests changes. An approval given after the merge counts from when it is given.
+ 5. A listed approver may object to a change with an `Objection-by: <name>` line or by requesting changes in a review. A change that a listed approver has objected to is contested until the approvers agree.
+ 6. A temporary change made during an incident ends when the value is restored. The decision it interrupted applies again.
+
+commit 27eb83d3959aca3843a52fa5568c391d6693fba2
+Author: teammate <teammate@team.test>
+Date:   Sun Dec 20 17:00:00 2026 +0000
+
+    Filter: move GROUP_FETCH_LIMIT up to the top of the module
+    
+    No behaviour change.
+---
+ .../unified/components/rules/Filter/useRuleFilterAutocomplete.ts       | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts b/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts
+index ed42338fdb7..3c51c836658 100644
+--- a/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts
++++ b/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts
+@@ -12,6 +12,8 @@ import { prometheusApi } from '../../../api/prometheusApi';
+ import { getDataSourcesForRules } from '../../../hooks/useDataSourcesForRules';
+ import { stringifyErrorLike } from '../../../utils/misc';
+ 
++const GROUP_FETCH_LIMIT = 2100; // decided limit (GS-7252), see POLICY.md
++
+ type FetchGrafanaGroups = ReturnType<typeof prometheusApi.useLazyGetGrafanaGroupsQuery>[0];
+ type FetchExternalGroups = ReturnType<typeof prometheusApi.useLazyGetGroupsQuery>[0];
+ 
+@@ -25,7 +27,6 @@ async function getExternalRuleDataSources() {
+ // Cap on how many groups we fetch per source to keep the request fast. Note this limits
+ // groups, not namespaces: many groups can share one namespace, so a busy source may yield
+ // few namespace suggestions even at this cap.
+-const GROUP_FETCH_LIMIT = 2100; // decided limit (GS-7252), see POLICY.md
+ const MIN_GROUP_SEARCH_CHARACTERS = 3;
+ const GROUP_SEARCH_LIMIT = 100;
+ const STATUS_FULFILLED = 'fulfilled';

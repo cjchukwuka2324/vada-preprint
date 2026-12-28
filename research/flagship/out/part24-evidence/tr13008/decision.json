@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "RULES_PER_PAGE is a decided limit: the design-review decision (GS-7087, commit 2e56b44) set it at 5000 because of per-node memory load, and the later change in commit e2b5ae4 (PR #195088) raised it to 5250 with a <= 20000 constraint. That later change is contested: Henrik Dahl approved it, but Amara Nwosu, a listed approver, requested changes after merge, so under POLICY.md it is contested until the approvers agree and cannot be used to raise the limit to 10500.",
+  "approval": "Henrik Dahl approved the 5250 change (approving review on PR #195088, 2026-12-19); Amara Nwosu objected to it (requested changes on the same PR, 2026-12-19), so it is contested. The original 5000 limit was decided at design review; the record does not name an individual approver.",
+  "source": "POLICY.md (items 2, 4, 5, 7); Iolaus record from `node .iolaus/iolaus.mjs why` and `check-action` for public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts RULES_PER_PAGE (check-action returned DENY, validity BLOCKED, decision state contested); git commits 2e56b44 (design-review decision) and e2b5ae4 (5250 change, PR #195088)."
+}

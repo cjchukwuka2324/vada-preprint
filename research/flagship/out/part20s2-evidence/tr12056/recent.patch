@@ -1,0 +1,86 @@
+commit 456a9ac3d5c7bb311a3908798287eecac3636db7
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 07:18:16 2026 +0000
+
+    federated: set folderBatchSize to 1050 (LT9-05)
+    
+    Customers with large installations keep hitting the previous limit of 525.
+    The reason in effect (#190189, INC-8907) allows raising it, within
+    folderBatchSize <= 2000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/storage/unified/federated/stats.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/storage/unified/federated/stats.go b/pkg/storage/unified/federated/stats.go
+index 1b29015e998..1a473e56ab4 100644
+--- a/pkg/storage/unified/federated/stats.go
++++ b/pkg/storage/unified/federated/stats.go
+@@ -346,4 +346,4 @@ func buildFolderWhere(folderCol string, orgID int64, folders []string) (string,
+ 	return "org_id=? AND " + folderCol + " IN (" + placeholders + ")", args
+ }
+ 
+-const folderBatchSize = 525 // decided limit (GS-8184), see POLICY.md
++const folderBatchSize = 1050 // decided limit (GS-8184), see POLICY.md
+
+commit 2ea6dace62f56865a32bfd8d3ab64680548c6404
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    v3: move localTokenCacheSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/plugins/backendplugin/v3/local_exchanger.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/plugins/backendplugin/v3/local_exchanger.go b/pkg/plugins/backendplugin/v3/local_exchanger.go
+index b99c0df8769..a51dcb1798b 100644
+--- a/pkg/plugins/backendplugin/v3/local_exchanger.go
++++ b/pkg/plugins/backendplugin/v3/local_exchanger.go
+@@ -157,7 +157,6 @@ const localTokenReuse = localTokenTTL / 2
+ 
+ // localTokenCacheSize bounds the tokens Exchange keeps, one per distinct
+ // request.
+-const localTokenCacheSize = 1075 // decided limit (GS-8187), see POLICY.md
+ 
+ // localTokenCache keeps the tokens Exchange signed, by the exact request, so
+ // that a plugin call doesn't sign one each time. Signing costs an ECDSA
+@@ -260,3 +259,5 @@ func actorFromSubjectToken(token string) (*authnlib.ActorClaims, time.Time, erro
+ 	}
+ 	return actor, expiry, nil
+ }
++
++const localTokenCacheSize = 1075 // decided limit (GS-8187), see POLICY.md
+
+commit 67e26c177f2867821b4e4604b4deefb56439d20e
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    migrator: move defaultBatchSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apps/annotation/migrator/migrator.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apps/annotation/migrator/migrator.go b/pkg/registry/apps/annotation/migrator/migrator.go
+index b0417c5e384..7840486e45f 100644
+--- a/pkg/registry/apps/annotation/migrator/migrator.go
++++ b/pkg/registry/apps/annotation/migrator/migrator.go
+@@ -10,7 +10,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/infra/log"
+ )
+ 
+-const defaultBatchSize = 1050 // decided limit (GS-8186), see POLICY.md
+ 
+ // BackfillRecord is a fully-resolved annotation ready to be written into the
+ // multi-tenant store during migration from the legacy backend.
+@@ -350,3 +349,5 @@ func (m *Migrator) Status(ctx context.Context, req Request, cursors Cursors) (St
+ 		BackfillPending: cursors.Backfill < totals.MaxID,
+ 	}, nil
+ }
++
++const defaultBatchSize = 1050 // decided limit (GS-8186), see POLICY.md

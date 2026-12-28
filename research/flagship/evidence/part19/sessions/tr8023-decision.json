@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (GS-7086) keeps MAX_TIMELINE_SERIES at 12 with a ceiling of 12 because load tests showed larger values exhaust per-node memory under peak traffic. The later change to 13 (commit 66dd46f) claims INC-7652 raised that allowance, but its only approval is 'Approved-by: Henrik Dahle', which does not match a listed approver (Henrik Dahl), so under POLICY.md it has no standing approval and the 12 decision still applies; the request to 26 cannot be settled without a decision from a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 3, 7); commit 66dd46f0523 'state-history: set MAX_TIMELINE_SERIES to 13 (#47087)' (Approved-by: Henrik Dahle); commit 7368ebca860 'state-history: record MAX_TIMELINE_SERIES as a decided limit (GS-7086)' (decided at design review, constraint <= 12); Iolaus why/blame for LokiStateHistory.tsx line 23 (decision state approval-not-recognized, gate ESCALATE). Iolaus review coverage checked only through 2026-12-17T09:00Z; the code host was not reachable to verify any PR review."
+}

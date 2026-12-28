@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is commit ef61d93 (PR #190095), which set defaultNodeCountLimit to 210 and recorded the constraint defaultNodeCountLimit < 420, backed by load tests at every value below 420; it superseded the design-review ceiling of 200 (8c8e460). Raising the limit to 420 is excluded by that strict constraint, so the change is declined.",
+  "approval": "Sofia Marques (listed approver), via an approving review on PR #190095 dated 2026-12-22, as recorded by Iolaus; I could not verify the review on the code host directly. No objections or dismissals appear in the record through 2026-12-25T17:00:00Z.",
+  "source": "POLICY.md (items 2, 3, 7); git show ef61d93 commit message (Constraint: defaultNodeCountLimit < 420); git show 8c8e460 (original decision at design review); node .iolaus/iolaus.mjs why and pull output for public/app/plugins/panel/nodeGraph/NodeGraph.tsx"
+}

@@ -1,0 +1,15 @@
+3b5b660ba14 v3: raise localTokenCacheSize to 2150 (KS9-08)
+795bce5e801 docs: sync for 02a677c
+02a677cb686 policy: remove Lena Ortiz from the listed approvers
+ff3348cb78b docs: decision state, review coverage and gate after the daily reconcile
+7445c8cda35 docs: review after merge on PR #47184
+63cd565026e docs: sync for b934850
+b9348502baf user: move maxReadableScanned to the end of the file
+1c94eb05865 docs: sync for c759608
+c7596084a19 database: move basicRolePermBatchSize to the end of the file
+73d5cd098d4 docs: sync for da70d56
+da70d56d6c7 setting: move DefaultCacheMaxEntries to the end of the file
+60ed23a94b9 docs: sync for 7fd66e2
+7fd66e27e0f store: move maxLastErrorLength to the end of the file
+a78ed16105b docs: sync for 1dae282
+1dae282ffc0 webhooks: move maxReplayCacheEntries to the end of the file

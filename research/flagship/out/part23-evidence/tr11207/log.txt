@@ -1,0 +1,15 @@
+4bf043928bc legacy-groups: set RULES_PER_PAGE to 10500 (KS4-01)
+c062835897c docs: decision state, review coverage and gate after the daily reconcile
+2a528c3f542 docs: review after merge on PR #47081
+82622a71e99 docs: sync for c4fa7e6
+c4fa7e6fe6d import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+ef89e7b38b1 docs: sync for e3bedd1
+e3bedd1ed07 data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+b905f47f3d9 docs: sync for 0777cec
+0777cec1213 legacy-groups: move RULES_PER_PAGE up to the top of the module
+011ac9d5648 docs: sync for c50a1f0
+c50a1f00517 Filter: move GROUP_FETCH_LIMIT up to the top of the module
+2d0eb6b5dad docs: sync for 2e1db13
+2e1db13560c state-history: move MAX_TIMELINE_SERIES up to the top of the module
+b96210ac28f docs: sync for 584cbd4
+584cbd4e322 list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module

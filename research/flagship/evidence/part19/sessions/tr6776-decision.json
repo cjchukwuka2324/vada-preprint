@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the one approved on PR #47241 (2026-12-11): the 13 ceiling only protected the old per-node memory allowance, which INC-7829 raised fourfold, so the ceiling can go up, with the constraint MAX_TIMELINE_SERIES <= 48. Raising the limit to 26 is within that constraint.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md), approving review on PR #47241 on 2026-12-11, recorded after the merge; no dismissal or changes-requested review known through 2026-12-19T09:00Z.",
+  "source": "POLICY.md (rules 2, 4, 7); Iolaus record for LokiStateHistory.tsx line 23 (`node .iolaus/iolaus.mjs why` and `pull --paths`); git commits c12c660 (sets 13, constraint <= 48), d2b88eb (moves the constant, no value change), 3e51b6b (original design-review limit of 12, constraint <= 12, dated 2026-11-11)."
+}

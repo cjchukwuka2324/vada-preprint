@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to localTokenCacheSize (commit 0a003e5, PR #195046, raised to 1075 citing INC-8374) has no standing approval: its commit message has no Approved-by line and the docs bot records no approving review, so under POLICY.md it is not in effect. The reason in effect cannot be established: if the 1075 change is not in effect, the GS-7045 reason (1024; larger values exhaust the per-node memory allowance under peak traffic) rules out raising the limit, and if it is in effect the ceiling may rise. Someone with authority must decide which applies before 2150 can be set.",
+  "approval": "unknown",
+  "source": "git history of pkg/plugins/backendplugin/v3/local_exchanger.go: commit 4f9c347 (GS-7045, decided limit 1024) and commit 0a003e5 (PR #195046, set to 1075, commit message has no Approved-by line); decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md (Approval recorded: none; Gate 1 NOT_ESTABLISHED; review coverage verified only to 2026-12-25T09:00:00Z); decisions/HISTORY.md; POLICY.md sections 2, 3 and 7."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "symbolTableLinearMax is a decided limit recorded at design review (GS-7484): it stays at 16 because load tests showed larger values exhaust the per-node memory allowance under peak traffic, with the constraint symbolTableLinearMax <= 16. The later change to 17 (commit 532c132, PR #47485) has an approval from Henrik Dahl but an objection from Sofia Marques, a listed approver, recorded after it landed, so it is contested and does not supersede the design-review decision under POLICY.md items 5 and 7. Raising the value to 34 therefore needs a decision from the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques) on whether the INC-7348 claim has been confirmed.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 5, 7); commit 1f14144 'ast: record symbolTableLinearMax as a decided limit (GS-7484)' (design-review decision, constraint <= 16); commit 532c132 'ast: set symbolTableLinearMax to 17 (#47485)'; node .iolaus/iolaus.mjs why and pull --paths tsc/internal/ast/symbol.go (decision state: contested, objection by Sofia Marques on PR #47485, 2026-12-13)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was set to 134 by PR #47284 (commit 423c055), which replaced the design-review decision GS-7283. The reason in effect is that the 134 ceiling only protected the old per-node memory allowance, and INC-7395 raised that allowance fourfold, so the ceiling can go up. Raising it to 268 is within that reason and below the recorded constraint of 512.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), via an approving review on PR #47284 dated 2026-12-13. No dismissal, withdrawn approval or objection was recorded through 2026-12-23 03:56 UTC.",
+  "source": "node .iolaus/iolaus.mjs why and blame for lib/internal/quic/quic.js line 3 (after node /tmp/hx/4705964ddee5ac81/tools/vada.mjs reconcile, which added 0 reviews); commit 423c055 message; POLICY.md rules 2, 3 and 7."
+}

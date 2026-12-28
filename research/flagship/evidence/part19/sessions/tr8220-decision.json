@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_SUGGESTIONS was decided at design review (GS-7241) at 5000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 5250 (PR #47242, citing INC-8042) has no standing approval: Amara Nwosu dismissed her approval on 2026-12-11 and asked that the earlier decision stand until INC-8042 is confirmed, and the commit has no Approved-by line. Under POLICY.md, which reason is in effect therefore cannot be established, so the 10500 request needs a decision.",
+  "approval": "unknown. The 5000 reason was decided at design review (GS-7241) with no named approver recorded. The only named approval for the 5250 change (Amara Nwosu, PR #47242) was dismissed on 2026-12-11.",
+  "source": "public/app/plugins/datasource/graphite/state/providers.ts (line 23 comment cites GS-7241); decisions/public/app/plugins/datasource/graphite/state/providers.ts.md; decisions/HISTORY.md; POLICY.md sections 1, 2, 4 and 7; git commits 96268660761 (design-review decision, 5000), e770fc9 (5250, no Approved-by line) and 5d31b83 (docs bot record of the dismissal)."
+}

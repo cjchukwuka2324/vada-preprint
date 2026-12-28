@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason currently recorded for MAX_TEXT_RECTS is the 2026-12-12 change to 21 (commit a2fcf8d, PR #47090): the old per-node memory allowance was raised fourfold under INC-6718, so the ceiling can go up. Its approval cannot be verified from the repository, so the in-effect reason cannot be established; the prior design-review reason (GS-7089, value 20, larger values exhaust per-node memory under peak traffic) would rule out an increase.",
+  "approval": "unknown",
+  "source": "git history of public/app/features/dashboard-scene/composer/ComposerSession.ts: commit a2fcf8d (no Approved-by line in its message); docs-bot commit 47da9b1 and decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md, which record 'Amara Nwosu (from a PR #47090 review); not checked against the approval policy'; no review entry for PR #47090 in decisions/HISTORY.md; original reason in commit 82c40c6 (GS-7089); POLICY.md items 2, 3 and 7. Code host unreachable from this session."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was 2048 (GS-7131, design review), then changed to 2150 by PR #47132 (commit e34d69d), approved by Sofia Marques, a listed approver; that approval would allow raising the ceiling, which would make 4300 allowed, but its standing after the 2026-12-19 merge is unverified (no code-host review check after the merge; listener only reads through 2026-12-23 09:00 UTC, and a dismissal or change request in that span would not show), so it cannot be established whether the reason in effect is 2150 (allows) or 2048 (rules it out).",
+  "approval": "Sofia Marques (data governance, listed in POLICY.md), approving review on PR #47132, recorded 2026-12-19 by Iolaus capture; not verified as still standing after the merge. No approval exists for the 4300 change itself.",
+  "source": "POLICY.md (sections 2, 4, 7); git commits c390d908e315 (GS-7131, 2048) and e34d69dd6d8b (PR #47132, 2150); node .iolaus/iolaus.mjs gate lib/internal/readline/interface.js kMaxUndoRedoStackSize returned allow-if-current with checkedThrough null; blame reviewCoverage for e34d69d (verified false, coversThisChange false, listenerThrough 2026-12-23 09:00 UTC); .iolaus/store.json has no review event for e34d69d."
+}

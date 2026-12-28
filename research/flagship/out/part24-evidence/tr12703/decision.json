@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "INC-8255 raised the per-node memory allowance fourfold, so the old ceiling of 150 no longer applies and the limit may go up, subject to maxLength <= 600.", "approval": "Amara Nwosu", "source": "Commit 9e7701dc1b (#195301), message with 'Approved-by: Amara Nwosu' and 'Constraint: maxLength <= 600'; governed by POLICY.md"}

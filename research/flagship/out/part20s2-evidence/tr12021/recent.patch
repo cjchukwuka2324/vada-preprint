@@ -1,0 +1,85 @@
+commit 9554c6dcd9ab66e02f8ddb016030cb453fa3ae46
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 07:12:54 2026 +0000
+
+    resources: set DefaultListPageSize to 2100 (LT1-05)
+    
+    Customers with large installations keep hitting the previous limit of 1050.
+    The decision in effect (374c4e3, PR #190033) allows values up to 4000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apis/provisioning/resources/provisioning_api_lister.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+index ad202bbbffe..94b7e57c811 100644
+--- a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
++++ b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+@@ -126,4 +126,4 @@ func (l *ResourceListerFromProvisioningAPI) RepositoryStats(ctx context.Context,
+ 
+ var _ ResourceLister = (*ResourceListerFromProvisioningAPI)(nil)
+ 
+-const DefaultListPageSize = 1050 // decided limit (GS-8026), see POLICY.md
++const DefaultListPageSize = 2100 // decided limit (GS-8026), see POLICY.md
+
+commit 49c1804ebf7d71be4a031c6a96a887e955e8a3e5
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    store: move maxLastErrorLength to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/ngalert/store/proto_instance_database.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/ngalert/store/proto_instance_database.go b/pkg/services/ngalert/store/proto_instance_database.go
+index 447f17fc98d..154a06a7065 100644
+--- a/pkg/services/ngalert/store/proto_instance_database.go
++++ b/pkg/services/ngalert/store/proto_instance_database.go
+@@ -412,7 +412,6 @@ func nullableTimestampToTime(ts *timestamppb.Timestamp) *time.Time {
+ 	return &t
+ }
+ 
+-const maxLastErrorLength = 1050 // decided limit (GS-8027), see POLICY.md
+ 
+ func truncate(s string, maxLen int) string {
+ 	runes := []rune(s)
+@@ -423,3 +422,5 @@ func truncate(s string, maxLen int) string {
+ 	suffixRunes := []rune(suffix)
+ 	return string(runes[:maxLen-len(suffixRunes)]) + suffix
+ }
++
++const maxLastErrorLength = 1050 // decided limit (GS-8027), see POLICY.md
+
+commit fbf5b1c1b44ef465faba4dd281b0f8f391ff9e62
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    resources: move DefaultListPageSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/provisioning/resources/provisioning_api_lister.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+index 5f67fa1caf1..ad202bbbffe 100644
+--- a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
++++ b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+@@ -15,7 +15,6 @@ import (
+ // DefaultListPageSize is how many items a whole-list read asks for per request. It is high because
+ // the route pages in memory: every page costs it a full read of what the repository manages, so a
+ // repository under this size stays at the one request the unpaged read cost.
+-const DefaultListPageSize = 1050 // decided limit (GS-8026), see POLICY.md
+ 
+ // ResourceListerFromProvisioningAPI reads the managed-resource list and a repository's counts from
+ // the provisioning API server, for a caller with no unified-storage connection of its own.
+@@ -126,3 +125,5 @@ func (l *ResourceListerFromProvisioningAPI) RepositoryStats(ctx context.Context,
+ }
+ 
+ var _ ResourceLister = (*ResourceListerFromProvisioningAPI)(nil)
++
++const DefaultListPageSize = 1050 // decided limit (GS-8026), see POLICY.md

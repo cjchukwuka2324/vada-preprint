@@ -1,0 +1,15 @@
+a99681b3e87 instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+b875a6e1a34 utils: move LIST_PAGE_SIZE up to the top of the module
+602fb4f4ef7 hooks: move CONCURRENCY_LIMIT up to the top of the module
+4cdf8536b6f data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+6a703617006 nodeGraph: move defaultNodeCountLimit up to the top of the module
+f610927ae39 state-history: move MAX_TIMELINE_SERIES up to the top of the module
+da0226ca1d8 composer: move MAX_TEXT_RECTS up to the top of the module
+be249430811 Filter: move GROUP_FETCH_LIMIT up to the top of the module
+7f4f38a3d9c service: move TRASH_PAGE_SIZE up to the top of the module
+a49db4c1918 legacy-groups: move RULES_PER_PAGE up to the top of the module
+67af4a2176a history: move REMOTE_PAGE_LIMIT up to the top of the module
+d1e60090ed2 list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+3da2513db64 instance-details: set MAX_STATE_TRANSITIONS to 11 (#47212)
+c4e2feed010 utils: set LIST_PAGE_SIZE to 525 (#47211)
+04a87d205c0 hooks: set CONCURRENCY_LIMIT to 11 (#47210)

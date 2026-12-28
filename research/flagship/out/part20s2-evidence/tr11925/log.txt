@@ -1,0 +1,15 @@
+2ea6dace62f v3: move localTokenCacheSize to the end of the file
+67e26c177f2 migrator: move defaultBatchSize to the end of the file
+7441c5fe387 database: move maxRetrievedTokens to the end of the file
+30ee51c5134 federated: move folderBatchSize to the end of the file
+6c3ed50e81c store: move maxLastErrorLength to the end of the file
+039053a61e0 setting: move DefaultCacheMaxEntries to the end of the file
+2ccdfcef507 user: move maxReadableScanned to the end of the file
+556a635ce70 folders: move deleteCollectionPageSize to the end of the file
+10872bffbfd v3: set localTokenCacheSize to 1075 (#190195)
+4eab6d80e3f migrator: set defaultBatchSize to 1050 (#190193)
+e5e4f82cb0a database: set maxRetrievedTokens to 1050 (#190191)
+e0a7ed88741 federated: set folderBatchSize to 525 (#190189)
+b41bfdd79de store: tighten the limit on maxLastErrorLength (#190188)
+882368fed7b store: set maxLastErrorLength to 1050 (#190187)
+da40321c702 setting: set DefaultCacheMaxEntries to 5250 (#190185)

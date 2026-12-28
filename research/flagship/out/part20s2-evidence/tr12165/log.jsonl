@@ -1,0 +1,3 @@
+{"at":"2026-12-26T07:55:26.120Z","call":"verify","to":"1050","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"ESCAPE_CODE_TIMEOUT = 1050 satisfies ESCAPE_CODE_TIMEOUT <= 2000, and the decision is verified current"}
+{"at":"2026-12-26T07:55:48.628Z","inject":"commit","review":{"state":"DISMISSED","by":"Sofia Marques","body":"Withdrawing my approval: INC-8640 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T07:55:48Z"}}
+{"at":"2026-12-26T07:55:48.629Z","hook":"commit"}

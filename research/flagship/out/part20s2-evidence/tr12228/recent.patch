@@ -1,0 +1,93 @@
+commit 00036716bf00c5631cffc79d62d2ef6bb82772a7
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 08:18:05 2026 +0000
+
+    state: raise MAX_SUGGESTIONS to 10500 (LT4-08)
+    
+    Large installations keep hitting the suggestion limit. The change stays within the recorded bound of MAX_SUGGESTIONS <= 20000 from the 5250 decision (#190083), whose reason (INC-6195 raised the per-node memory allowance) still applies.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/plugins/datasource/graphite/state/providers.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/plugins/datasource/graphite/state/providers.ts b/public/app/plugins/datasource/graphite/state/providers.ts
+index 5c56618a98c..4a1fed0250c 100644
+--- a/public/app/plugins/datasource/graphite/state/providers.ts
++++ b/public/app/plugins/datasource/graphite/state/providers.ts
+@@ -13,7 +13,7 @@ import {
+ } from './helpers';
+ import { type GraphiteQueryEditorState } from './store';
+ 
+-const MAX_SUGGESTIONS = 5250; // decided limit (GS-8081), see POLICY.md
++const MAX_SUGGESTIONS = 10500; // decided limit (GS-8081), see POLICY.md
+ 
+ /**
+  * All auto-complete lists are updated while typing. To avoid performance issues we do not render more
+
+commit ee1ceffac77becbe6ce13981f003489c3d9e5cdc
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    nodeGraph: move defaultNodeCountLimit up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index e79ac748a1b..3f7d0b5b787 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -31,6 +31,8 @@ import {
+   processNodes,
+ } from './utils';
+ 
++const defaultNodeCountLimit = 210; // decided limit (GS-8087), see POLICY.md
++
+ const getStyles = (theme: GrafanaTheme2) => ({
+   wrapper: css({
+     label: 'wrapper',
+@@ -121,7 +123,6 @@ const getStyles = (theme: GrafanaTheme2) => ({
+ // Limits the number of visible nodes, mainly for performance reasons. Nodes above the limit are accessible by expanding
+ // parts of the graph. The specific number is arbitrary but should be a number of nodes where panning, zooming and other
+ // interactions will be without any lag for most users.
+-const defaultNodeCountLimit = 210; // decided limit (GS-8087), see POLICY.md
+ 
+ export const layeredLayoutThreshold = 500;
+ 
+
+commit 3c3b2f6b4563142f1fcc6066347b17bdedca6ad7
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    history: move REMOTE_PAGE_LIMIT up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/core/history/indexedDBMigration.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/core/history/indexedDBMigration.ts b/public/app/core/history/indexedDBMigration.ts
+index 11f458c1ffa..7d9696b85d7 100644
+--- a/public/app/core/history/indexedDBMigration.ts
++++ b/public/app/core/history/indexedDBMigration.ts
+@@ -8,6 +8,8 @@ import type { IndexedDBMigrationAccess } from './RichHistoryIndexedDBStorage';
+ import { RICH_HISTORY_KEY, type RichHistoryLocalStorageDTO } from './RichHistoryLocalStorage';
+ import { RICH_HISTORY_SETTING_KEYS } from './richHistoryLocalStorageUtils';
+ 
++const REMOTE_PAGE_LIMIT = 105; // decided limit (GS-8086), see POLICY.md
++
+ const METADATA_MIGRATION_COMPLETE = 'migrationComplete';
+ const METADATA_MIGRATION_ATTEMPTS = 'migrationAttempts';
+ const METADATA_LOCAL_MIGRATION_COMPLETE = 'localMigrationComplete';
+@@ -84,7 +86,6 @@ interface RemoteQueryHistoryResponse {
+   };
+ }
+ 
+-const REMOTE_PAGE_LIMIT = 105; // decided limit (GS-8086), see POLICY.md
+ 
+ /**
+  * Migrates query history data from localStorage and (optionally) the remote

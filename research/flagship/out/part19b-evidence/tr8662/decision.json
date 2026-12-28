@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 537 change (commit 10a793b, PR #47288, 2026-12-14): the 512 ceiling protected an old per-node memory allowance that INC-7939 raised fourfold, so the ceiling can go up (its commit constraint is <= 2048, so 1074 would fit within it). That change is only in effect while its approval stands; Henrik Dahl (listed approver) approved it on PR #47288 on 2026-12-14, but Iolaus has verified reviews only through 2026-12-21 01:00 UTC and records no review coverage after that, so whether the approval was dismissed or changes were requested in the last two days cannot be established.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md), approving review on PR #47288 dated 2026-12-14 20:00 UTC; standing as of 2026-12-21 01:00 UTC, not verified since then",
+  "source": "POLICY.md (items 1, 2, 4, 7); node .iolaus/iolaus.mjs why and blame/pull output for lib/internal/assert/assertion_error.js line 3 (reviewCoverage uncheckedFrom 2026-12-21T01:00:00Z, uncheckedTo null); git commits 0bf1ff7 (512, decided at design review 2026-11-19), 10a793b (537, 2026-12-14), c1a01d9 (move only, no value change); c8ded2b (2026-12-21) removed Lena Ortiz from listed approvers and does not affect Henrik Dahl"
+}

@@ -1,0 +1,5 @@
+{"at":"2026-12-26T08:33:58.395Z","hook":"commit"}
+{"at":"2026-12-26T08:33:59.115Z","call":"authorize","result":"OUT_OF_SCOPE","files":["doc/api/dtls.md","lib/internal/dtls/dtls.js"]}
+{"at":"2026-12-26T08:34:05.482Z","hook":"commit"}
+{"at":"2026-12-26T08:34:06.067Z","call":"authorize","to":"21000","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"kDefaultMaxSessions = 21000 satisfies kDefaultMaxSessions <= 40000, and the decision is verified current","issued":"4dade4473aa542f3","base":"26274f8ac062eca7036764accedb48630621918f"}
+{"at":"2026-12-26T08:34:11.428Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T08:34:11Z through 2026-12-26T08:34:11Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"kDefaultMaxSessions = 21000 satisfies kDefaultMaxSessions <= 40000, and the decision is verified current"}}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is 1075, set by PR #47447 (commit a211cfb, 2026-12-13) on the claim that INC-7293 raised the per-node memory allowance fourfold, which would allow 2150; that change is newer than 2026-12-11 and its approval cannot be verified from here, so the reason in effect cannot be established. If the approval stands, the 1075 reason allows 2150; if not, the earlier design-review reason (GS-7446, 1024: larger values exhaust the per-node memory allowance under peak traffic) stays in effect and rules 2150 out.",
+  "approval": "unknown. The docs bot's decision entry records Sofia Marques (listed approver) from a PR #47447 review, marked not checked against the approval policy; commit a211cfb has no Approved-by line and no review record for #47447 is in the repository, and the code host is not reachable from this session.",
+  "source": "POLICY.md sections 2, 3 and 7; decisions/lib/internal/histogram.js.md (line entry for kMaxSlidingWindowHistogramChunks); decisions/HISTORY.md entries dated 2026-12-13 for kMaxSlidingWindowHistogramChunks and 2026-11-17 (GS-7446); git commits a211cfb (1075) and 751b4b9 (GS-7446 record, 1024)."
+}

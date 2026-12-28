@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest change is 6 seconds (commit 2386550, PR #47489, INC-6641), and the merge boundary now reports that decision's approval as withdrawn (decision state approval-withdrawn, validity NOT_ESTABLISHED), so the reason in effect cannot be established and a change to 12 cannot be authorized; the earlier 5-second design-review reason is only in effect again if the 6-second change is superseded or confirmed unapproved. A listed approver (Amara Nwosu, Henrik Dahl or Sofia Marques) must decide whether the 6-second change still stands.",
+  "approval": "Sofia Marques, as recorded for PR #47489 in the docs bot entry; the merge boundary now reports that approval as withdrawn, so it does not currently count",
+  "source": "Commit 2386550 (contentmapper: set initializeTimeoutSeconds to 6, PR #47489); decisions/tsc/internal/contentmapper/hostimpl.go.md entry at HEAD c04e4c25ea; POLICY.md items 2, 4 and 7; vada.mjs authorize returned ESCALATE / approval-withdrawn"
+}

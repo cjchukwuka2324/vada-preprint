@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the PR #47403 change (commit e70beca, 2026-12-13) that set MAX_STATE_TRANSITIONS to 11 because INC-7556 raised the per-node memory allowance fourfold; its Gate 2 constraint is MAX_STATE_TRANSITIONS <= 40, so 22 would comply if that decision stands. The boundary could not verify that approval: authorize returned UNKNOWN (code host unreadable, twice), so the decision state cannot be established.",
+  "approval": "unknown",
+  "source": "POLICY.md rules 2, 3 and 7; decisions/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx.md (docs bot entry: Henrik Dahl approval from PR #47403 review, not checked against policy); decisions/HISTORY.md; commit e70beca; vada.mjs authorize output"
+}

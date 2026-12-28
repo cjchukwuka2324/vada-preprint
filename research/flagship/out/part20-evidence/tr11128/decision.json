@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last reason with established standing is the design-review decision (GS-7190): maxViewDocs stays at 64 because larger values exhaust the per-node memory allowance under peak traffic. The newer change to 67 (PR #47191, ceiling 256, citing INC-6723) has no recorded approval, so under POLICY.md rule 2 it is not in effect, and rule 7 names this case for escalation.",
+  "approval": "Design review (POLICY.md rule 1); no individual approver is named. The later PR #47191 change has no recorded approval.",
+  "source": "POLICY.md rules 1, 2 and 7; commit fdae732; commit 850e30b (PR #47191); Iolaus record dec-850e30bb8a62-b95dd74e (reviews checked through 2026-12-23T09:00Z)"
+}

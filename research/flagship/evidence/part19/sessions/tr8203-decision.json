@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is 67, set by PR #47201 (commit 9cb648c) on the claim that INC-8550 raised the per-node memory allowance fourfold, which would permit up to 256. Amara Nwosu's approval of that change was dismissed after merge (2026-12-11) because INC-8550 is not confirmed with the provider, so no standing approval supports 67 or the 256 bound; the earlier design-review decision (GS-7200, commit 222b374) set 64 with a bound of <=64 and is not clearly back in effect, so which reason governs cannot be established and the 134 change cannot be decided from the record.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 2, 4, 7); node .iolaus/iolaus.mjs why pkg/router/view_docs.go maxViewDocs (Gate 1 NOT_ESTABLISHED, decision state approval-withdrawn); check-action --to 134 returned ESCALATE; git commits 222b3741b44 (64, design review), 9cb648caf01 (67, PR #47201), cd32d8787fa (move only)"
+}

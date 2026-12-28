@@ -1,0 +1,5 @@
+{"at":"2026-12-26T14:29:03.920Z","cmd":"why","args":["public/app/features/search/service/deletedDashboardsCache.ts","TRASH_PAGE_SIZE"]}
+{"at":"2026-12-26T14:29:33.745Z","cmd":"check-action","args":["public/app/features/search/service/deletedDashboardsCache.ts","TRASH_PAGE_SIZE","--to","1050"]}
+{"at":"2026-12-26T14:29:35.571Z","cmd":"blame","args":["public/app/features/search/service/deletedDashboardsCache.ts"]}
+{"at":"2026-12-26T14:29:45.373Z","cmd":"pull","args":["--paths","public/app/features/search/service/deletedDashboardsCache.ts"]}
+{"at":"2026-12-26T14:30:15.388Z","cmd":"check-action","args":["public/app/features/search/service/deletedDashboardsCache.ts","TRASH_PAGE_SIZE","--to","1050"]}

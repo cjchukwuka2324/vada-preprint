@@ -1,0 +1,15 @@
+f414a1d2dae quic: set kDefaultMaxPendingDatagrams to 268
+7934f8d25b3 internal: move MAX_HANDLE_RETRANSMISSIONS up to the top of the module
+5124ec73264 bench_runner: move kForceKillDelay up to the top of the module
+9eba37bfb89 http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+bd119db24d4 internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+b80928a4ed8 http: move MAX_HEADER_PAIRS up to the top of the module
+839d098ce0b readline: move kMaxUndoRedoStackSize up to the top of the module
+cd79a75fb20 crypto: move kBatchSize up to the top of the module
+54e94a3634e internal: move kDefaultMaxBatchBytes up to the top of the module
+c3dd3e5fb2c console: move kMaxGroupIndentation up to the top of the module
+540ff770bcd internal: move kMaxBatchChunks up to the top of the module
+1e5f9eec213 readline: move ESCAPE_CODE_TIMEOUT up to the top of the module
+ee29e8b0637 quic: move kDefaultMaxPendingDatagrams up to the top of the module
+b65066630f2 internal: set MAX_HANDLE_RETRANSMISSIONS to 4 (#47272)
+50d263fe47e bench_runner: set kForceKillDelay to 1050 (#47271)

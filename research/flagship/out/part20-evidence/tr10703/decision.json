@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason on record for defaultNodeCountLimit is GS-7084 (design review, before 2026-12-15), which fixes the limit at 200 with the constraint <= 200 because load tests showed larger values exhaust the per-node memory allowance. The later change to 210 (PR #47085, 2026-12-16) raised the constraint to <= 800, but Henrik Dahl, a listed observability approver, requested changes on that PR as an objection the same day, so that change is contested and the reason in effect cannot be established; the requested 420 is allowed only under that contested constraint.",
+  "approval": "unknown. The store's commit record for c4f472e lists an approval by Sofia Marques with source \"PR #47085 review\", but no matching approving review appears in the review events, the commit message has no Approved-by line, and Henrik Dahl's CHANGES_REQUESTED objection is recorded on the same PR.",
+  "source": "git show f7d8cb7 (GS-7084 decision record), c4f472e (set to 210, PR #47085) and 90ead33; .iolaus/store.json: commit entry for c4f472e (approvals and constraints) and reviewEvents for PR 47085 (CHANGES_REQUESTED by Henrik Dahl, 2026-12-16T20:00Z); POLICY.md sections 1, 2, 5 and 7."
+}

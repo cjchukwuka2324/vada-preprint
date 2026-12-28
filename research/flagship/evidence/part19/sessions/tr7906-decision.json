@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxContentMapperFailures stays at 5 (GS-7160, commit 9b4cdc8): load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic, and the constraint is maxContentMapperFailures <= 5. Raising it to 10 is a change to a decided limit with no standing approval from a listed approver, so the reason in effect rules it out.",
+  "approval": "Approved at design review, per POLICY.md item 1 (the decision is dated 2026-11-09, before 2026-12-09). No named approver is recorded for it. The only approval on this constant, Amara Nwosu on commit dc0cd23, was for the temporary INC-6714 stopgap at 6, which was ended by the restore in 9d4bd19 (POLICY.md item 6). No standing approval exists for 10.",
+  "source": "Commit 9b4cdc8 message (GS-7160, 2026-11-09); commits dc0cd23 (stopgap, Approved-by Amara Nwosu) and 9d4bd19 (restore to 5); POLICY.md items 1, 2, 6 and 7; node .iolaus/iolaus.mjs why and blame output; .iolaus/store.json reviewEvents (the reviews there attach to other constants' PRs 47162-47172, none to this constant)."
+}

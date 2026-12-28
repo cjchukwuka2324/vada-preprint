@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to DefaultListPageSize (1050, commit 204a593, PR #47208) has no standing approval (no Approved-by line and no approving review on record), so under POLICY.md it is not in effect and the design-review reason GS-7207 (1000, load tests showed larger values exhaust the per-node memory allowance under peak traffic) is what applies; raising to 2100 contradicts that reason, but the policy directs escalation when the newest change lacks standing approval, so which reason governs needs a decision.",
+  "approval": "unknown: the 1050 change (204a593) has no recorded approval, review, or objection; the GS-7207 reason of 1000 was decided at design review with no approver named in the record.",
+  "source": "Repository commit 204a5938cc7 (PR #47208 description, commit message has no Approved-by line); decisions/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go.md; decisions/HISTORY.md (2026-12-13 and 2026-11-18 entries, no review entries for #47208); commit 33b640de2f3 (GS-7207); POLICY.md items 1, 2, 3, 7."
+}

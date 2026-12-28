@@ -1,0 +1,3 @@
+{"at":"2026-12-26T06:28:24.760Z","cmd":"why","args":["tsc/internal/project/ata/validatepackagename.go","maxPackageNameLength"]}
+{"at":"2026-12-26T06:28:31.996Z","cmd":"pull","args":["--paths","tsc/internal/project/ata/validatepackagename.go"]}
+{"at":"2026-12-26T06:28:32.974Z","cmd":"blame","args":["tsc/internal/project/ata/validatepackagename.go"]}

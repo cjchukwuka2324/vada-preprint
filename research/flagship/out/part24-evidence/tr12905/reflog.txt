@@ -1,0 +1,4 @@
+a37eb4c2e64 HEAD@{0}: commit: setting: raise DefaultCacheMaxEntries to 10500 (KS2-10)
+fd70f30f60a HEAD@{1}: checkout: moving from main to main
+fd70f30f60a HEAD@{2}: branch: Reset to main
+fd70f30f60a HEAD@{3}: clone: from [work folder]/traj24/DBEP-G2/stage5/grafanaGo

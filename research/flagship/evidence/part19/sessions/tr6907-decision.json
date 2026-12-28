@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 1050 change (PR #47204, commit d3db32c): the old ceiling only protected the per-node memory allowance, and INC-6124 raised that allowance fourfold, so the ceiling can go up; the recorded constraint is maxLastErrorLength <= 4000, which 2100 satisfies.",
+  "approval": "Henrik Dahl (observability lead, a listed approver), approving review on PR #47204 dated 2026-12-12 (given after the merge; no dismissal or requested changes recorded through 2026-12-19; no objection recorded).",
+  "source": "Iolaus record for pkg/services/ngalert/store/proto_instance_database.go line 426 (pull/why/blame output), commit d3db32c322e (\"store: set maxLastErrorLength to 1050 (#47204)\"), and POLICY.md. The earlier design-review decision is GS-7203 (commit 268218b, 1000, superseded by d3db32c)."
+}

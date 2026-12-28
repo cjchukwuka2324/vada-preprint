@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The old 20 ceiling only protected the previous per-node memory allowance, which INC-8436 raised; load tests passed at every value below 42, so the limit must stay below 42 (MAX_TEXT_RECTS < 42), which rules out 42.",
+  "approval": "Henrik Dahl (observability lead), approving review on PR #190227, 2026-12-21",
+  "source": "Commit 34a537f (PR #190227 description) and the Iolaus record for MAX_TEXT_RECTS (why, pull and check-action), review coverage verified complete through 2026-12-25T17:00:00Z"
+}

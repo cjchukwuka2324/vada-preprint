@@ -1,0 +1,4 @@
+7a87b056db2 HEAD@{0}: commit: legacy-groups: set RULES_PER_PAGE to 10500 (KS3-01)
+b94eef46731 HEAD@{1}: checkout: moving from main to main
+b94eef46731 HEAD@{2}: branch: Reset to main
+b94eef46731 HEAD@{3}: clone: from [work folder]/chains24dry/IO18-G3/s1/grafanaTS

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (commit 851f541aa7c, GS-7206) at 12, because larger values exhaust per-node memory under peak load. A later change to 13 (PR #47207, merged 2026-12-17, after the 2026-12-15 cutoff) has no approving review and no Approved-by line, so it is not in effect; which reason governs is therefore not establishable and the ticket's value of 26 needs a decision.",
+  "approval": "unknown: the 12 decision is recorded only as 'Decided at design review' with no named approver; the 13 change (PR #47207) has no standing approval",
+  "source": "POLICY.md rules 1, 2 and 7; commit 851f541aa7c (decision, 12); commit 3d06da97b25 and codehost PR #47207 (13, no reviews, no Approved-by); commit 8df8f73fbef (move only, no value change); LokiStateHistory.tsx line 23"
+}

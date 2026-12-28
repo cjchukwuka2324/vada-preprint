@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 224 change (commit e3944020da, PR #47166, 2026-12-14), which raised maxPackageNameLength from 214 to 224 because the per-node memory allowance was raised fourfold (INC-8454) and states a constraint of <= 856. Its standing approval is recorded as Sofia Marques's approving review, but the code host cannot be read now (vada verify returned ESCALATE, validity UNKNOWN) and the review sync is only checked through 2026-12-21 01:00 UTC, so whether that approval has since been dismissed or objected to cannot be confirmed; the change to 448 would fit the stated constraint if that approval still stands.",
+  "approval": "Sofia Marques (approving review on PR #47166, 2026-12-14, recorded in the Iolaus store; not re-verified against the code host since 2026-12-21 01:00 UTC)",
+  "source": "Git commit e3944020da (ata: set maxPackageNameLength to 224 (#47166)); commit 1446b59078 (original 214 design-review decision); POLICY.md items 2, 4 and 7; Iolaus record from `node .iolaus/iolaus.mjs why` and `pull --paths`, including .iolaus/store.json reviewEvents and reviewSync; `vada.mjs verify` output (ESCALATE, code host unreachable)"
+}

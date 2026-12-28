@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to maxViewDocs (commit 9cb648c, 67, PR #47201) was made on the premise that INC-8550 raised the per-node memory allowance, but its only approval (Amara Nwosu) was dismissed on 2026-12-11 and no approval stands, so the change is unapproved and policy rule 7 requires escalation rather than implementation of the 134 request; the earlier design-review decision (GS-7200, commit 222b374, value 64) is the one the withdrawal asks to treat as standing, and whether it or 67 is in effect is itself undecided.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 4, 7); node .iolaus/iolaus.mjs why pkg/router/view_docs.go maxViewDocs and blame/pull --paths output (decision dec-9cb648caf010-bbec3460, authority approval-withdrawn, withdrawal on PR #47201 at 2026-12-11T12:00:00Z); git show 222b374 and 9cb648c for the 64 and 67 values"
+}

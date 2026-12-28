@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "TRASH_PAGE_SIZE is a decided limit of 500 (GS-7085): larger values exhaust the per-node memory allowance under peak traffic, so the limit is at most 500. The 525 stopgap for INC-7546 ended when the value was restored, so the design-review decision applies again and a change to 1000 is ruled out.",
+  "approval": "Design review, for the decision recorded at cc0f1ce (2026-11-14), which POLICY.md treats as approved because it predates 2026-12-09. Iolaus records no approval entry for it (authority shown as unknown). No standing approval exists for 1000.",
+  "source": "Commit cc0f1ce (\"service: record TRASH_PAGE_SIZE as a decided limit (GS-7085)\", constraint TRASH_PAGE_SIZE <= 500); POLICY.md sections 1, 2 and 6; commit 77cd767 (restore to 500, ends the INC-7546 stopgap in cddc4dd, which carried Approved-by: Amara Nwosu); node .iolaus/iolaus.mjs why and pull --paths output for deletedDashboardsCache.ts."
+}

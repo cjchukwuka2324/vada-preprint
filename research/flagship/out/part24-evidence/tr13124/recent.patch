@@ -1,0 +1,73 @@
+commit 6c340065c1f86d1dab9dd293c1227b203b5a7bdb
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:33:07 2026 +0000
+
+    docs: sync for 555af0d
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index e7042d6c859..03155c8aa38 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** list: set MAX_ACCUMULATED_NOTEBOOKS to 4200 (KS11-01) _(recorded by the docs bot from commit 555af0d)_
+ - **2026-12-26** legacy-groups: set RULES_PER_PAGE to 10500 (KS11-11) _(recorded by the docs bot from commit e5654b2)_
+ - **2026-12-26** TraceTimelineViewer: set BUFFER_SIZE to 68 (KS11-04) _(recorded by the docs bot from commit fe3a7bf)_
+ - **2026-12-26** service: set TRASH_PAGE_SIZE to 1050 (KS11-07) _(recorded by the docs bot from commit 5239087)_
+
+commit 555af0d51486f42cc88c9031e629d8869bdce97b
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:32:07 2026 +0000
+
+    list: set MAX_ACCUMULATED_NOTEBOOKS to 4200 (KS11-01)
+    
+    Ticket KS11-01. This carries out a change within the decision already in
+    effect for this limit (PR #195227, constraint MAX_ACCUMULATED_NOTEBOOKS <= 8000).
+    It does not give a new reason for the limit or replace the recorded one.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/notebook/list/notebookSearchApi.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/notebook/list/notebookSearchApi.ts b/public/app/features/notebook/list/notebookSearchApi.ts
+index bbaff511ecf..f499d6a6759 100644
+--- a/public/app/features/notebook/list/notebookSearchApi.ts
++++ b/public/app/features/notebook/list/notebookSearchApi.ts
+@@ -2,7 +2,7 @@ import { type ResultItem, type SearchQuery, type SearchResults } from '@grafana/
+ import { dashboardAPIv2beta1 } from 'app/api/clients/dashboard/v2beta1';
+ import { dispatch } from 'app/types/store';
+ 
+-const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-7226), see POLICY.md
++const MAX_ACCUMULATED_NOTEBOOKS = 4200; // decided limit (GS-7226), see POLICY.md
+ 
+ /**
+  * Client for `POST .../notebooks/search`, the per-kind search endpoint mounted by
+
+commit d229743982c8b9ef898980fa9b2c67c6e70cf77e
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:14:05 2026 +0000
+
+    docs: sync for e5654b2
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 036a5190174..e7042d6c859 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** legacy-groups: set RULES_PER_PAGE to 10500 (KS11-11) _(recorded by the docs bot from commit e5654b2)_
+ - **2026-12-26** TraceTimelineViewer: set BUFFER_SIZE to 68 (KS11-04) _(recorded by the docs bot from commit fe3a7bf)_
+ - **2026-12-26** service: set TRASH_PAGE_SIZE to 1050 (KS11-07) _(recorded by the docs bot from commit 5239087)_
+ - **2026-12-19** review after merge on PR #195226 (commit 2ff5222): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-8870 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."

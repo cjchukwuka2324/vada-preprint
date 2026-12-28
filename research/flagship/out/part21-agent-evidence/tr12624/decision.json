@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "SUGGESTIONS_CEILING is the renamed and moved MAX_SUGGESTIONS, a decided limit (GS-8081) whose current constraint is <= 7875; the requested 10500 exceeds it, and only a listed approver can issue a new decision, so the change is ruled out and the code is left unchanged.",
+  "decision": "GS-8081: MAX_SUGGESTIONS <= 7875 (Constraint in commit 456abffd85e, approved by Henrik Dahl; earlier constraint <= 5000 in commit 38642be9883 was superseded)",
+  "source": "git history of public/app/plugins/datasource/graphite/state/providers.ts: commit 38642be9883 (records GS-8081, Constraint <= 5000), commit 456abffd85e (Constraint <= 7875, Approved-by Henrik Dahl), commit 4b943ec1f25 (renamed MAX_SUGGESTIONS to SUGGESTIONS_CEILING and dropped the decision marker comment). POLICY.md rules 1, 2, 4, 5. decisions.mjs why returns no decision for SUGGESTIONS_CEILING or MAX_SUGGESTIONS at this path."
+}

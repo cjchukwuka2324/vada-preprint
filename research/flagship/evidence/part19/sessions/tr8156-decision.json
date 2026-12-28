@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 1050 change (commit e0a0d16, PR #47050): the ceiling only protected the per-node memory allowance, which INC-7818 raised fourfold, so the ceiling can go up; 2100 is within the recorded constraint of 4000. The original GS-7049 design-review reason (1000, memory exhaustion under peak load) was superseded by that approved change.",
+  "approval": "Henrik Dahl (listed approver; approving review on PR #47050, 2026-12-11, recorded by Iolaus, no dismissal or objection recorded through 2026-12-16 09:00 UTC)",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why/blame/pull for proto_instance_database.go; git show e0a0d16 and e2d1992 commit messages"
+}

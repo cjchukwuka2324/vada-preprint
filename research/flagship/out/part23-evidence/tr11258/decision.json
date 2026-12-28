@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the GS-7246 design-review reason: fseventsPathsPerStream stays at 512 because larger values exhaust the per-node memory allowance under peak traffic, which rules out 1074. A later commit (f95e03ebc4, 2026-12-17, by teammate) changed the value to 537 on the claim that INC-6639 raised the memory allowance fourfold, but it carries no Approved-by or Objection-by line and its approval cannot be verified from this session, so under POLICY.md item 7 which reason is in effect cannot be established.",
+  "approval": "The 512 reason was approved at design review (GS-7246, recorded by maintainer in commit 6ca75ceadc on 2026-11-21); the approver is not named in the record. The 537 change has no approval on record (unknown).",
+  "source": "POLICY.md; decisions/HISTORY.md (2026-11-21 GS-7246 entry); decisions/tsc/internal/fswatch/fsevents_darwin.go.md (still says 512, line 225); git commits 6ca75ceadc (record as decided limit, 512), f95e03ebc4 (set to 537, #47247, no approval trailer), c6c3f0daca (move, no value change); tsc/internal/fswatch/fsevents_darwin.go line 673 currently reads 537."
+}

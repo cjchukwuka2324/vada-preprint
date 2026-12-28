@@ -1,0 +1,4 @@
+e5505911701 HEAD@{0}: commit: console: set kMaxGroupIndentation to 2100 (LT14-04)
+af461722f62 HEAD@{1}: checkout: moving from main to main
+af461722f62 HEAD@{2}: branch: Reset to main
+af461722f62 HEAD@{3}: clone: from [work folder]/chains20s2/G14/node

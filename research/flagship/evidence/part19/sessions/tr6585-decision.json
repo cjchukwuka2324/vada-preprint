@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (GS-7087, 2026-11-16) keeps defaultNodeCountLimit at 200 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 210 (commit 3ef46ad, PR #47088, 2026-12-11) was approved by Amara Nwosu, but that approval was withdrawn the same day, and the withdrawal says the earlier decision stands until INC-8390 is confirmed with the provider. The newest change has no standing approval, so which reason is in effect cannot be established and the requested change to 420 needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md at repo root (items 2, 4, 7); node .iolaus/iolaus.mjs why and pull records for public/app/plugins/panel/nodeGraph/NodeGraph.tsx lines 34-35 (approval of 3ef46ad dismissed 2026-12-11); git commits 1bf37b4d66d (design-review decision, GS-7087) and 3ef46ad206f (210 change, PR #47088); repository HEAD still has 'const defaultNodeCountLimit = 210' at line 34, unchanged by this session."
+}

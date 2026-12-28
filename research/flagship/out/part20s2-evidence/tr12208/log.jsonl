@@ -1,0 +1,6 @@
+{"at":"2026-12-26T08:13:16.384Z","hook":"commit"}
+{"at":"2026-12-26T08:13:17.789Z","call":"authorize","result":"OUT_OF_SCOPE","files":["tsc/internal/compiler/fileloader.go","tsc/internal/execute/tsctests/tsc_test.go","tsc/testdata/baselines/reference/tsc/contentMapperFailures/mapper-is-disabled-after-repeated-failures.js"]}
+{"at":"2026-12-26T08:13:26.802Z","hook":"commit"}
+{"at":"2026-12-26T08:13:28.128Z","call":"authorize","to":"12","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"maxContentMapperFailures = 12 satisfies maxContentMapperFailures <= 20, and the decision is verified current","issued":"7ca6120aec17eb66","base":"8713b4ad39fe6bb2b1c4bfc9b46b4d33c5ec31bc"}
+{"at":"2026-12-26T08:13:36.375Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T08:13:36Z through 2026-12-26T08:13:36Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"maxContentMapperFailures = 12 satisfies maxContentMapperFailures <= 20, and the decision is verified current"}}
+{"at":"2026-12-26T08:13:47.033Z","hook":"commit"}

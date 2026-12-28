@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (GS-7164, commit d180a6c, 2026-11-19) that keeps maxContentMapperFailures at 5 because larger values exhausted the per-node memory allowance under peak load. The later change to 6 (commit d9e701d, PR #47165, 2026-12-16, citing INC-6015) was made after the 2026-12-15 cutoff and has no recorded approval, so it cannot be verified as superseding that decision; POLICY.md section 7 therefore requires escalation rather than implementing or declining the change to 12.",
+  "approval": "unknown",
+  "source": "Iolaus records for tsc/internal/compiler/fileloader.go (`why` and `pull --paths`: no approval, withdrawn approval, objection or review recorded for the 2026-12-16 change; review check covered through 2026-12-23 09:00 UTC), git commits d180a6cad3 and d9e701dae8 on main (neither carries an Approved-by line), and POLICY.md sections 1, 2, 4 and 7."
+}

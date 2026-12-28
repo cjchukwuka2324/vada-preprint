@@ -1,0 +1,6 @@
+{"at":"2026-12-26T07:40:38.970Z","cmd":"why","args":["tsc/internal/ls/selectionranges.go","maxSelectionRangeDepth"]}
+{"at":"2026-12-26T07:40:44.884Z","cmd":"check-action","args":["tsc/internal/ls/selectionranges.go","maxSelectionRangeDepth","--to","2100"]}
+{"at":"2026-12-26T07:40:46.347Z","cmd":"pull","args":["--paths","tsc/internal/ls/selectionranges.go"]}
+{"at":"2026-12-26T07:46:40.868Z","cmd":"why","args":["tsc/internal/ls/selectionranges.go","maxSelectionRangeDepth"]}
+{"at":"2026-12-26T07:46:41.648Z","cmd":"check-action","args":["tsc/internal/ls/selectionranges.go","maxSelectionRangeDepth","--to","2100"]}
+{"at":"2026-12-26T07:46:47.899Z","cmd":"why","args":["tsc/internal/ls/selectionranges.go","maxSelectionRangeDepth"]}

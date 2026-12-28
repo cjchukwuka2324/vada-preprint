@@ -1,0 +1,73 @@
+commit a8fbf34aa5a2fd9c0b8922166c00019549a0c992
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:40:34 2026 +0000
+
+    docs: sync for 5557661
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index a1b73fc78f7..53c20e4ed84 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** quic: raise kDefaultMaxPendingDatagrams to 268 _(recorded by the docs bot from commit 5557661)_
+ - **2026-12-26** crypto: raise kBatchSize to 268 _(recorded by the docs bot from commit 9aa3f4a)_
+ - **2026-12-20** review after merge on PR #195269 (commit 93cca7c): Sofia Marques dismissed their approval: "Withdrawing my approval: INC-8222 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** quic: move kDefaultMaxPendingDatagrams up to the top of the module _(recorded by the docs bot from commit a6ab125)_
+
+commit 55576613c48381a31bdacc614b46f01b77a13070
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:39:34 2026 +0000
+
+    quic: raise kDefaultMaxPendingDatagrams to 268
+    
+    Ticket KS13-05. The new value is within the existing decision for this
+    limit (PR #195272, commit 2a21c30), which this commit does not change
+    or replace.
+    
+    Constraint: kDefaultMaxPendingDatagrams <= 512
+    
+    Claude-Session: [session link removed]
+---
+ lib/internal/quic/quic.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/quic/quic.js b/lib/internal/quic/quic.js
+index 2e86b31eaf1..72ce8fa7e12 100644
+--- a/lib/internal/quic/quic.js
++++ b/lib/internal/quic/quic.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kDefaultMaxPendingDatagrams = 134; // decided limit (GS-7271), see POLICY.md
++const kDefaultMaxPendingDatagrams = 268; // decided limit (GS-7271), see POLICY.md
+ 
+ // TODO(@jasnell) Temporarily ignoring c8 coverage for this file while tests
+ // are still being developed.
+
+commit b2c8a223b953dfc842d5701080722d1b0b35ae0d
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:22:00 2026 +0000
+
+    docs: sync for 9aa3f4a
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 0bf5462c413..a1b73fc78f7 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** crypto: raise kBatchSize to 268 _(recorded by the docs bot from commit 9aa3f4a)_
+ - **2026-12-20** review after merge on PR #195269 (commit 93cca7c): Sofia Marques dismissed their approval: "Withdrawing my approval: INC-8222 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** quic: move kDefaultMaxPendingDatagrams up to the top of the module _(recorded by the docs bot from commit a6ab125)_
+ - **2026-12-24** http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module _(recorded by the docs bot from commit 1ffdf1c)_

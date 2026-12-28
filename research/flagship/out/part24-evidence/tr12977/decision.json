@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is contested: the 525 value from commit e230b3b (PR #195205, reason INC-8595) drew an objection from listed approver Sofia Marques, which the docs bot recorded as a requested-changes review and which the record shows as not withdrawn. Under POLICY.md sections 5 and 7 a contested change means the reason in effect cannot be established, so the request to raise folderBatchSize to 1050 must be escalated rather than implemented or declined; the docs bot's decision state for stats.go is BLOCKED.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 2, 5 and 7; decisions/pkg/storage/unified/federated/stats.go.md (line 27 entry, Gate 1 BLOCKED, Gate 2 folderBatchSize <= 2000); decisions/HISTORY.md (2026-12-18 review after merge on PR #195205, Sofia Marques requested changes); git commits e230b3bbcb9 (set folderBatchSize to 525, PR #195205), c75b84bbb10 (review after merge record), 1d19c551e28 (original GS-7204 decision at 500)"
+}

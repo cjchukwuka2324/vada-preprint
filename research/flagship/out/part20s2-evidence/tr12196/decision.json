@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2026-12-20 change (commit b8aa850, PR #190241) that set GROUP_FETCH_LIMIT to 2100 because the old 2000 ceiling only protected a per-node memory allowance that INC-6199 raised; its constraint is GROUP_FETCH_LIMIT <= 8000, so 4200 complies. The earlier design-review decision (commit 784fa02, bound <= 2000) is superseded.",
+  "approval": "Amara Nwosu (platform lead, a listed approver), via an approving review on PR #190241 dated 2026-12-20; no dismissal or objection is recorded through 2026-12-25 17:00 UTC.",
+  "source": "Iolaus record for public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts (GROUP_FETCH_LIMIT, decision dec-b8aa850c1b8f-1cd33c57), commit b8aa850 message and trailer, POLICY.md; boundary: vada.mjs authorize (COMPLIES) and merge (MERGED) of commit 9eeda776fed."
+}

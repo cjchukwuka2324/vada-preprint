@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 18fddc1 (PR #47083), which set defaultNodeCountLimit to 210 because the old ceiling only protected a per-node memory allowance that INC-7486 raised fourfold; its recorded constraint is defaultNodeCountLimit <= 800, so 420 is permitted. The change itself needs no approval of its own under POLICY.md item 7.",
+  "approval": "Henrik Dahl (listed approver in POLICY.md), approving review on PR #47083 dated 2026-12-16, as recorded by Iolaus. Not independently verified on the code host, which is unreachable from this session; reviews are verified only through 2026-12-23 09:00 UTC.",
+  "source": "POLICY.md (items 2, 3, 7); node .iolaus/iolaus.mjs why/blame/pull/check-action for public/app/plugins/panel/nodeGraph/NodeGraph.tsx line 34; git commit 18fddc107e2 (message and constraint); git commit 2a81f46ae5e (superseded 200 decision, GS-7082)."
+}

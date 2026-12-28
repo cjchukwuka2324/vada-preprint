@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit in effect is 2048 (decision GS-7131, recorded at design review on 2026-11-26): load tests showed that larger values exhaust the per-node memory allowance under peak traffic, so the ceiling is 2048. The later change to 2150 (commit e34d69d, PR #47132, citing INC-8460) has no standing approval because its only approval, from Sofia Marques, was withdrawn, and her withdrawal asks that the earlier decision stand; a request for 4300 exceeds the limit in effect, so it is declined.",
+  "approval": "The GS-7131 value (2048) was approved at design review on 2026-11-26, before the 2026-12-15 policy cutoff (POLICY.md rule 1); the record does not name the individual approvers. The 2150 change was approved by Sofia Marques on PR #47132 on 2026-12-19 and that approval was dismissed the same day, so it does not stand.",
+  "source": "POLICY.md (rules 1, 2 and 7); node .iolaus/iolaus.mjs why and pull --paths for lib/internal/readline/interface.js lines 3-4 (approval-withdrawn, withdrawal from PR #47132 review); git commits c390d90 (GS-7131 decision, 2048 with constraint <= 2048), e34d69d (2150 change, approval withdrawn in the Iolaus record) and dddbb89 (move only, no value change)."
+}

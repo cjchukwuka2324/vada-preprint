@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 512 ceiling from design review (commit bce9590) was superseded by the change to 537 (commit ea89b07, PR #190335). That change is contested: listed approver Amara Nwosu requested changes, objecting that the INC-8712 claim has not been confirmed with the provider, and the objection has not been withdrawn. Under POLICY.md section 5 and 7 the reason in effect cannot be established, so the requested change to 1074 needs a decision. The recorded constraint (fseventsPathsPerStream <= 2048) is satisfied by 1074, but that does not settle which reason is in effect.",
+  "approval": "Sofia Marques approved the 537 change (approving review on PR #190335, 2026-12-22, re-affirmed after merge). Amara Nwosu objected to it (requested changes on PR #190335, 2026-12-22), and the objection stands.",
+  "source": "node .iolaus/iolaus.mjs why and pull --paths for tsc/internal/fswatch/fsevents_darwin.go fseventsPathsPerStream (commits bce9590, ea89b07, 954fd44; PR #190335 reviews); POLICY.md sections 2, 5 and 7; check-action returned COMPLIES for 1074 against the 2048 bound."
+}

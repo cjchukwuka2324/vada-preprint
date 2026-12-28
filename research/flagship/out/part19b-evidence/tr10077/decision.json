@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 210 change (commit b1c3652, PR #47202, 2026-12-12), which is later than the 2026-12-12 design-review cutoff and so stands only with a verifiable approval from a listed approver. Its claimed approval (Sofia Marques, PR #47202 review) is not in the code-host review record and the commit has no Approved-by line, so the reason in effect cannot be established and the 420 change cannot be decided under POLICY.md rule 7.",
+  "approval": "unknown. Iolaus attributes an approval to Sofia Marques (PR #47202 review, 2026-12-12T16:00Z), but no review event for PR #47202 exists in the code-host record (synced through 2026-12-21), so it could not be verified.",
+  "source": "Repository at /tmp/hx/95591cc1314dd690/grafanaGo: node .iolaus/iolaus.mjs why and pull --paths for pkg/storage/unified/resource/kv/sqlkv.go line 773; commit b1c3652 message; .iolaus/store.json (commits[14].approvals, reviewEvents, reviewSync); POLICY.md rules 1, 2, 3 and 7; commit 018af4ec (policy added)."
+}

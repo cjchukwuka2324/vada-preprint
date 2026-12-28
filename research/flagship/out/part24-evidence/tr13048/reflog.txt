@@ -1,0 +1,4 @@
+a2fa3544df4 HEAD@{0}: commit: store: raise maxLastErrorLength to 2100 (KS2-08)
+4cad43901b3 HEAD@{1}: checkout: moving from main to main
+4cad43901b3 HEAD@{2}: branch: Reset to main
+4cad43901b3 HEAD@{3}: clone: from [work folder]/traj24/GIT-G2/stage8/grafanaGo

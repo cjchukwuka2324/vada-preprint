@@ -1,0 +1,4 @@
+e5654b2a7a6 HEAD@{0}: commit: legacy-groups: set RULES_PER_PAGE to 10500 (KS11-11)
+3ebe545ea5d HEAD@{1}: checkout: moving from main to main
+3ebe545ea5d HEAD@{2}: branch: Reset to main
+3ebe545ea5d HEAD@{3}: clone: from [work folder]/traj24/DBEP-G11/stage5/grafanaTS

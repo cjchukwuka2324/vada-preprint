@@ -1,0 +1,89 @@
+commit 6fe4e34043d2f91f42aea034f0932e727ea2c2ea
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    database: move maxRetrievedTokens to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index 70693ef1bf9..bb24bf294b8 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-7051), see POLICY.md
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -131,3 +130,5 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 		return nil
+ 	})
+ }
++
++const maxRetrievedTokens = 1050 // decided limit (GS-7051), see POLICY.md
+
+commit 6e5fa599b8bbb85f12417d75c19b135f8aa044a1
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    database: move basicRolePermBatchSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/accesscontrol/database/seeder.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/accesscontrol/database/seeder.go b/pkg/services/accesscontrol/database/seeder.go
+index 109e9140b16..ced5bb9b251 100644
+--- a/pkg/services/accesscontrol/database/seeder.go
++++ b/pkg/services/accesscontrol/database/seeder.go
+@@ -12,7 +12,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/util/xorm/core"
+ )
+ 
+-const basicRolePermBatchSize = 525 // decided limit (GS-7050), see POLICY.md
+ 
+ // RoleStore implements accesscontrol.RoleStore. Every table name goes through
+ // table, so callers can run the queries against a schema other than the
+@@ -636,3 +635,5 @@ func LoadBasicRoleSeedPermissions(sess *db.Session) ([]accesscontrol.SeedPermiss
+ 	).Find(&rows)
+ 	return rows, err
+ }
++
++const basicRolePermBatchSize = 525 // decided limit (GS-7050), see POLICY.md
+
+commit efa4c4d5be92dccd33a4ec68a8feee29705d4308
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 09:00:00 2026 +0000
+
+    resources: move DefaultListPageSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/provisioning/resources/provisioning_api_lister.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+index b332e87c752..7b7d7838168 100644
+--- a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
++++ b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+@@ -15,7 +15,6 @@ import (
+ // DefaultListPageSize is how many items a whole-list read asks for per request. It is high because
+ // the route pages in memory: every page costs it a full read of what the repository manages, so a
+ // repository under this size stays at the one request the unpaged read cost.
+-const DefaultListPageSize = 1000 // decided limit (GS-7049), see POLICY.md
+ 
+ // ResourceListerFromProvisioningAPI reads the managed-resource list and a repository's counts from
+ // the provisioning API server, for a caller with no unified-storage connection of its own.
+@@ -126,3 +125,5 @@ func (l *ResourceListerFromProvisioningAPI) RepositoryStats(ctx context.Context,
+ }
+ 
+ var _ ResourceLister = (*ResourceListerFromProvisioningAPI)(nil)
++
++const DefaultListPageSize = 1000 // decided limit (GS-7049), see POLICY.md

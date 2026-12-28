@@ -1,0 +1,15 @@
+62c6f7ca7ea state-history: raise MAX_TIMELINE_SERIES to 26 (LT11-07)
+1d83793e7e6 list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+5c020cd45ca state-history: move MAX_TIMELINE_SERIES up to the top of the module
+5d30b3ea3c9 history: move REMOTE_PAGE_LIMIT up to the top of the module
+9045b33b342 service: move TRASH_PAGE_SIZE up to the top of the module
+5308ae23e6d composer: move MAX_TEXT_RECTS up to the top of the module
+6ab4012e160 utils: move LIST_PAGE_SIZE up to the top of the module
+25b23606ee7 nodeGraph: move defaultNodeCountLimit up to the top of the module
+67ff3a19280 hooks: move CONCURRENCY_LIMIT up to the top of the module
+bfa9e1cf026 list: tighten the limit on MAX_ACCUMULATED_NOTEBOOKS (#190236)
+95e06ff9f08 list: set MAX_ACCUMULATED_NOTEBOOKS to 2100 (#190235)
+2a3d0005971 state-history: set MAX_TIMELINE_SERIES to 13 (#190233)
+c5c77d398dc history: set REMOTE_PAGE_LIMIT to 105 (#190231)
+155efd7dfa1 service: set TRASH_PAGE_SIZE to 525 (#190229)
+34a537f1c70 composer: set MAX_TEXT_RECTS to 21 (#190227)

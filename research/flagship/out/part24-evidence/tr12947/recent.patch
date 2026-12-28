@@ -1,0 +1,75 @@
+commit 73f3dbf675069e2c71fb5b7184dc25c6b218c5a2
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:13:50 2026 +0000
+
+    ls: set maxLength to 314 (KS16-03)
+    
+    Ticket KS16-03: customers with large installations keep hitting this limit.
+    
+    Reason in effect (decisions/tsc/internal/ls/symbols.go.md, from the
+    PR #195332 description and commit 4f2c9f5): the 157 ceiling only protected
+    the old per-node memory allowance, and INC-7701 raised that allowance
+    fourfold. 314 stays within that allowance and within the Gate 2 ceiling.
+    
+    Approval of the reason in effect: Sofia Marques, PR #195332 review
+    (recorded by the docs bot; not re-checked against the code host from
+    this session).
+    
+    Constraint: maxLength <= 600
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/ls/symbols.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/ls/symbols.go b/tsc/internal/ls/symbols.go
+index fa8dbdbd74..16e9188b34 100644
+--- a/tsc/internal/ls/symbols.go
++++ b/tsc/internal/ls/symbols.go
+@@ -725,4 +725,4 @@ func getSymbolKindFromNode(node *ast.Node) lsproto.SymbolKind {
+ 	return lsproto.SymbolKindVariable
+ }
+ 
+-const maxLength = 157 // decided limit (GS-7331), see POLICY.md
++const maxLength = 314 // decided limit (GS-7331), see POLICY.md
+
+commit 835d4fcefa9ed7abd5c28e00207835617cd99da1
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 12:57:04 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/tsc/internal/ast/symbol.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/tsc/internal/ast/symbol.go.md b/decisions/tsc/internal/ast/symbol.go.md
+index 0bf96069b3..91361c9b91 100644
+--- a/decisions/tsc/internal/ast/symbol.go.md
++++ b/decisions/tsc/internal/ast/symbol.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `tsc/internal/ast/symbol.go` are the way they are. Each entry names the lines it applies to.
+ - **line 183 (`symbolTableLinearMax`):** symbolTableLinearMax (symbol.go): the 17 ceiling only protected the old per-node memory allowance. INC-7556 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195323 description, the change author's own words, commit d922c3f on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`symbolTableLinearMax` stays at 16: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195323 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `symbolTableLinearMax <= 64`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 472:** Ticket KS16-10: customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit 76f9d31 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
++- **line 472:** Ticket KS16-10: customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit 76f9d31 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T12:56:04+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T12:56:04+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** no machine-readable constraint is recorded: whether a change complies must be read from the reason in effect.
+
+commit 58a297e48854449d8097e84fa5c6e6bad517b488
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 12:57:04 2026 +0000
+
+    docs: approval status for 76f9d31
+---
+ decisions/tsc/internal/ast/symbol.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/tsc/internal/ast/symbol.go.md b/decisions/tsc/internal/ast/symbol.go.md
+index 33e1b596c8..0bf96069b3 100644
+--- a/decisions/tsc/internal/ast/symbol.go.md
++++ b/decisions/tsc/internal/ast/symbol.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `tsc/internal/ast/symbol.go` are the way they are. Each entry names the lines it applies to.
+ - **line 183 (`symbolTableLinearMax`):** symbolTableLinearMax (symbol.go): the 17 ceiling only protected the old per-node memory allowance. INC-7556 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195323 description, the change author's own words, commit d922c3f on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`symbolTableLinearMax` stays at 16: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195323 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `symbolTableLinearMax <= 64`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 472:** Ticket KS16-10: customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit 76f9d31 on 2026-12-26; recorded automatically by the docs bot when the change landed)_
++- **line 472:** Ticket KS16-10: customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit 76f9d31 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).

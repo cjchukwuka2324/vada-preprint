@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (GS-7285, 2026-11-17) keeps kMaxUndoRedoStackSize at 2048 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 2150 (PR #47286) has no standing approval: Sofia Marques approved it and then withdrew that approval after the merge, and POLICY.md point 7 says to escalate when the newest change has no standing approval, so the in-effect reason cannot be settled from the record. A requested value of 4300 would exceed both the design-review limit and the withdrawn 2150.",
+  "approval": "unknown",
+  "source": "Commit 281de30 (GS-7285 design-review decision, approved at design review without named approvers); commit 317c69d (PR #47286, approved by Sofia Marques then withdrawn 2026-12-14, per Iolaus 'why' entry after reconcile through 2026-12-23 03:54 UTC); POLICY.md points 1, 2, 4 and 7; repository branch main, working tree unchanged."
+}

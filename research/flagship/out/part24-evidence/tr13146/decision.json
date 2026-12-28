@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is not established: the newest change to userPermissionsChunkSize (commit 7df3edb, PR #195044, citing INC-7753 and a fourfold per-node memory allowance) lost its only approval, which Amara Nwosu dismissed after merge while saying the earlier decision should stand until INC-7753 is confirmed with the provider. Under POLICY.md item 7 this means escalate, not implement; check-action returned ESCALATE (validity NOT_ESTABLISHED, decision state approval-withdrawn).",
+  "approval": "unknown",
+  "source": "Iolaus why entry for pkg/services/authz/rbac/user_permissions.go line 196 (userPermissionsChunkSize, GS-7043); POLICY.md items 2, 4, 6 and 7; commits f726839 (design review, 2026-11-20), 7df3edb (PR #195044, 2026-12-18) and 7ee49b4 (move only); node .iolaus/iolaus.mjs check-action output"
+}

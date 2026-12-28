@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decision GS-7291 (design review, 2026-11-26) fixes MAX_ADDITIONAL_SETTINGS at 10 because larger values exhaust the per-node memory allowance under peak traffic. The newer change 30f1f8a (2026-12-19, PR #47292, set the value to 11 on the claim that INC-6786 raised the memory allowance) is after the 2026-12-15 cutoff and has no recorded standing approval, and its approval cannot be verified from here, so I cannot establish which reason is in effect and the requested value 22 is ruled out only by GS-7291.",
+  "approval": "unknown",
+  "source": "Iolaus record for lib/internal/http2/util.js (node .iolaus/iolaus.mjs why and blame; .iolaus/store.json commits[11] for b474b51/GS-7291 and commits[24] for 30f1f8a, both with empty approvals; reviewCoverage verified: false, listener through 2026-12-23 09:00 UTC, no review events for PR #47292); POLICY.md items 1, 2 and 7."
+}

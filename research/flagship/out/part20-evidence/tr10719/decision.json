@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is governed by the design-review decision GS-7122 (commit a6515fa), which keeps kDefaultMaxBatchBytes at 65536 with a constraint of <= 65536 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 68812 (commit 4a148b0, PR #47123) has no standing approval because Henrik Dahl withdrew the approval on 2026-12-16 and asked that the earlier decision stand, so it does not supersede the design-review limit; requesting 137624 exceeds the in-effect ceiling of 65536 and is ruled out.",
+  "approval": "unknown for the individual approver: the GS-7122 decision is approved at design review under POLICY.md item 1, and the record does not name the reviewers. The only named approval on the later 68812 change (Henrik Dahl) was withdrawn.",
+  "source": "lib/internal/blob.js (line 5 comment, GS-7122); git commit a6515fafd5b (GS-7122 record, 2026-11-17); git commit 4a148b04a76 (68812 change, 2026-12-16) and its dismissed approval; node .iolaus/iolaus.mjs why/blame lib/internal/blob.js; POLICY.md items 1, 2, 4, 7."
+}

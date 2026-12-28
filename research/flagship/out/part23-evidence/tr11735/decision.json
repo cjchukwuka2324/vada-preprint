@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is undetermined. The design-review reason (GS-7169, value 3) says larger values exhaust the per-node memory allowance, which would rule out 8. The later change to 4 (commit 5b2ca9350e, citing INC-6743) has no Approved-by line and no listed approver, so under POLICY.md it has no standing approval, and the policy names that case as one to escalate.",
+  "approval": "unknown. The design-review reason (GS-7169) records no named approver; commit 9219054a4a says only 'Decided at design review'. Commit 5b2ca9350e (value 4) has no approval.",
+  "source": "POLICY.md rules 2 and 7; commit 9219054a4a (GS-7169, 2026-11-24); commit 5b2ca9350e (set to 4, 2026-12-18, no trailers); decisions/tsc/internal/checker/nodebuilderimpl.go.md and decisions/HISTORY.md (both still say 3); code at tsc/internal/checker/nodebuilderimpl.go:3814 is 4."
+}

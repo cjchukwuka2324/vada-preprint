@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the GS-7282 design-review decision that MAX_HEADER_PAIRS stays at 2000, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later raise to 2100 (a10699e, PR #47283) has no standing approval, since Henrik Dahl's approval was dismissed on 2026-12-16 after merge, so it does not supersede the 2000 decision, and 4200 is ruled out by that reason.",
+  "approval": "The 2000 decision was approved at design review (commit 5b29cb0 says 'Decided at design review'; no named approver is recorded). The 2100 change's only approval, from Henrik Dahl, was withdrawn; no approval stands for it, and none exists for 4200.",
+  "source": "Commit 5b29cb0e0fc (http: record MAX_HEADER_PAIRS as a decided limit (GS-7282)); commit a10699e622c (http: set MAX_HEADER_PAIRS to 2100 (#47283)); Iolaus store reviewEvents for PR 47283 (APPROVED then DISMISSED by Henrik Dahl, 2026-12-16); Iolaus blame for lib/internal/http/common.js lines 24-25; POLICY.md items 1, 2, 4 and 7."
+}

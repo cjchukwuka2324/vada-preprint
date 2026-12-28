@@ -1,0 +1,2 @@
+{"at":"2026-12-26T07:48:51.210Z","cmd":"why","args":["public/app/features/dashboard-scene/composer/ComposerSession.ts","MAX_TEXT_RECTS"]}
+{"at":"2026-12-26T07:48:56.123Z","cmd":"check-action","args":["public/app/features/dashboard-scene/composer/ComposerSession.ts","MAX_TEXT_RECTS","--to","42"]}

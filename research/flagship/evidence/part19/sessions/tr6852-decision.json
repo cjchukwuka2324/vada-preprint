@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit is governed by the 17 value set in commit edf258b (PR #47492), which states the ceiling can go up because the per-node memory allowance was raised fourfold (INC-7686), with a stated constraint of <= 64; 34 is within that constraint. The original 16 decision (GS-7491, design review) was superseded by this change.",
+  "approval": "Sofia Marques (listed approver, data governance), via an approving review on PR #47492 dated 2026-12-15, as recorded by Iolaus; no dismissal or changes-requested review recorded through 2026-12-19. Not verified against the code host from this session.",
+  "source": "POLICY.md (items 2, 4, 7); node .iolaus/iolaus.mjs why / blame / pull for tsc/internal/checker/utilities.go (decision dec-edf258b0fbc2-2d48a6fe); git commits edf258b, 27df793 (GS-7491), a791e75 (line move only). Commit 430b09ce92 on main implements the change."
+}

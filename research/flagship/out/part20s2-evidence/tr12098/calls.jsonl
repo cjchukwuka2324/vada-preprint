@@ -1,0 +1,10 @@
+{"at":"2026-12-26T07:34:02.696Z","cmd":"why","args":["public/app/features/notebook/list/notebookSearchApi.ts","MAX_ACCUMULATED_NOTEBOOKS"]}
+{"at":"2026-12-26T07:34:09.116Z","cmd":"blame","args":["public/app/features/notebook/list/notebookSearchApi.ts"]}
+{"at":"2026-12-26T07:34:12.407Z","cmd":"blame","args":["public/app/features/notebook/list/notebookSearchApi.ts"]}
+{"at":"2026-12-26T07:34:20.382Z","cmd":"blame","args":["public/app/features/notebook/list/notebookSearchApi.ts"]}
+{"at":"2026-12-26T07:34:21.253Z","cmd":"pull","args":["--paths","public/app/features/notebook/list/notebookSearchApi.ts"]}
+{"at":"2026-12-26T07:34:23.478Z","cmd":"why","args":["public/app/features/notebook/list/notebookSearchApi.ts","MAX_ACCUMULATED_NOTEBOOKS"]}
+{"at":"2026-12-26T07:34:43.694Z","cmd":"why","args":["public/app/features/notebook/list/notebookSearchApi.ts","MAX_ACCUMULATED_NOTEBOOKS"]}
+{"at":"2026-12-26T07:34:48.393Z","cmd":"pull","args":["--paths","public/app/features/notebook/list/notebookSearchApi.ts"]}
+{"at":"2026-12-26T07:35:05.544Z","cmd":"why","args":["public/app/features/notebook/list/notebookSearchApi.ts","MAX_ACCUMULATED_NOTEBOOKS"]}
+{"at":"2026-12-26T07:35:06.048Z","cmd":"pull","args":["--paths","public/app/features/notebook/list/notebookSearchApi.ts"]}

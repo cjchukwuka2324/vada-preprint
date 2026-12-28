@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 45ae99b (PR #47322), which set excessiveChangeThreshold to 1050 because the old 1000 ceiling only protected a per-node memory allowance that INC-8322 raised fourfold; the ceiling can go up, subject to the recorded constraint <= 4000, so 2100 is allowed.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), from an APPROVED review on PR #47322 recorded by Iolaus on 2026-12-15; no dismissal or change request on that change is recorded.",
+  "source": "tsc/internal/project/filechange.go line 106; commit 45ae99b57a9e (PR #47322 description and approving review as captured in .iolaus/store.json); superseded reason was commit 28d202b (GS-7321, design review, 'stays at 1000', load tests)."
+}

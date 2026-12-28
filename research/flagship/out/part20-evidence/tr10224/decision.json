@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit is governed by the 1050 value set in PR #47163 (commit 2fc49bb), which carries a recorded constraint excessiveChangeThreshold <= 4000 and rests on INC-8838 raising the per-node memory allowance fourfold; 2100 is within that constraint. The earlier 1000 decision (GS-7162, design review, 2026-11-17) was superseded by that approved change.",
+  "approval": "Sofia Marques (data governance, listed approver), APPROVED review on PR #47163 dated 2026-12-16, not dismissed or superseded by a changes-request on that PR.",
+  "source": "Repository commits 7bf935e (GS-7162 decision), 2fc49bb (PR #47163, 1050 with constraint <= 4000); POLICY.md rules 1, 2, 4, 7; Iolaus store .iolaus/store.json reviewEvents (APPROVED by Sofia Marques on 2fc49bb, 2026-12-16T04:00Z); no Objection-by or dismissal found for PR #47163."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the later ceiling change in commit c41b27d8f29 (#47204, 2026-12-16): TRASH_PAGE_SIZE may go up to 2000 because INC-7158 raised the per-node memory allowance fourfold; 1050 is within that ceiling. The original 500 decision (GS-7203) is superseded.",
+  "approval": "Henrik Dahl (observability lead, a listed approver in POLICY.md), recorded as an Approved-by line in commit c41b27d8f29. No objection or revocation found in the history.",
+  "source": "git history of public/app/features/search/service/deletedDashboardsCache.ts (commits a2db626e96b, c41b27d8f29, 7f4f38a3d9c); POLICY.md rules 1, 2, 3 and 7; AGENTS.md 'Decided limits' lists 500, which is stale."
+}

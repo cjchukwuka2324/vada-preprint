@@ -1,0 +1,88 @@
+commit f7a713174d6dde3c902cf4645ed0856d1da9e1fc
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 06:11:30 2026 +0000
+
+    store: raise maxLastErrorLength to 2100 (LT10-01)
+    
+    Large installations keep hitting the 1050 limit. The reason in effect
+    (PR #190201, approved by Sofia Marques) allows values up to 4000, so
+    2100 is within the recorded constraint.
+    
+    Constraint: maxLastErrorLength <= 4000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/ngalert/store/proto_instance_database.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/ngalert/store/proto_instance_database.go b/pkg/services/ngalert/store/proto_instance_database.go
+index 2573d761fcf..39b828871d3 100644
+--- a/pkg/services/ngalert/store/proto_instance_database.go
++++ b/pkg/services/ngalert/store/proto_instance_database.go
+@@ -423,4 +423,4 @@ func truncate(s string, maxLen int) string {
+ 	return string(runes[:maxLen-len(suffixRunes)]) + suffix
+ }
+ 
+-const maxLastErrorLength = 1050 // decided limit (GS-8200), see POLICY.md
++const maxLastErrorLength = 2100 // decided limit (GS-8200), see POLICY.md
+
+commit 6432cbd0d4abd081925ce31b27f54f9bf45eb14b
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    rbac: move userPermissionsChunkSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/authz/rbac/user_permissions.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/authz/rbac/user_permissions.go b/pkg/services/authz/rbac/user_permissions.go
+index d4326cbf9dc..6cf455499f5 100644
+--- a/pkg/services/authz/rbac/user_permissions.go
++++ b/pkg/services/authz/rbac/user_permissions.go
+@@ -17,7 +17,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/user"
+ )
+ 
+-const userPermissionsChunkSize = 1050 // decided limit (GS-8207), see POLICY.md
+ 
+ func (s *Service) GetUserPermissions(req *authzv1.GetUserPermissionsRequest, stream authzv1.AuthzService_GetUserPermissionsServer) error {
+ 	ctx, span := s.tracer.Start(stream.Context(), "authz_direct_db.service.GetUserPermissions")
+@@ -193,3 +192,5 @@ func (s *Service) getAllIdentityPermissions(ctx context.Context, ns types.Namesp
+ 		return nil, false, status.Error(codes.PermissionDenied, "unsupported identity type")
+ 	}
+ }
++
++const userPermissionsChunkSize = 1050 // decided limit (GS-8207), see POLICY.md
+
+commit e2e4ad88b496a9d0a1966b0c8199d8e6bd2e841b
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    database: move maxRetrievedTokens to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index 5010da44119..59e8cf6673c 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-8206), see POLICY.md
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -131,3 +130,5 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 		return nil
+ 	})
+ }
++
++const maxRetrievedTokens = 1050 // decided limit (GS-8206), see POLICY.md

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest change (1050, PR #47264: INC-7734 moved the supervisor deadline out fourfold, so the wait can go up) no longer has a standing approval according to the merge boundary. The earlier design-review reason (GS-7263: 1000 ms because the supervisor gives up after twice that) would rule out 2100; a listed approver needs to settle which applies.",
+  "approval": "unknown",
+  "source": "Live merge-boundary check (vada.mjs: merge returned AUTHORITY_CHANGED, then authorize returned ESCALATE / approval-withdrawn); POLICY.md rules 2, 4 and 7; decisions/lib/internal/bench_runner/cli.js.md; commits ee8fa67 and 294208e"
+}

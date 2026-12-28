@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last approved reason is that initializeTimeoutSeconds is 5 because the supervising process gives up after twice that (<= 5). The newer change to 6 (PR #47312: INC-7714 moved the deadline out fourfold, <= 20) has no standing approval since Lena Ortiz was removed from the listed approvers, so under POLICY.md rule 7 a listed approver must decide before the limit is raised to 12.",
+  "approval": "unknown",
+  "source": "POLICY.md rules 1, 2, 3 and 7; commit c0f0f66 (design review, no approver named); commit 887f440 / PR #47312; commit 3a21283; iolaus why (reviews checked through 2026-12-21 01:00 UTC)"
+}

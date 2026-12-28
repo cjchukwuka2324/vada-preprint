@@ -1,0 +1,86 @@
+commit 4c8ed6deaeecdfb64d32dae162ab30d3727e85e4
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 07:53:02 2026 +0000
+
+    checker: raise maxSerializationLevel to 6 (LT16-06)
+    
+    Large installations keep hitting the serialization limit. The limit in
+    effect (7b66b56, PR #190327, approved by Sofia Marques) allows values up
+    to 8 (maxSerializationLevel <= 8), so 6 complies.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/checker/checker.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/checker.go b/tsc/internal/checker/checker.go
+index 453213b327..b91423f568 100644
+--- a/tsc/internal/checker/checker.go
++++ b/tsc/internal/checker/checker.go
+@@ -33322,4 +33322,4 @@ func (c *Checker) GetAliasedSymbol(symbol *ast.Symbol) *ast.Symbol {
+ 	return c.resolveAlias(symbol)
+ }
+ 
+-const maxSerializationLevel = 3 // decided limit (GS-8323), see POLICY.md
++const maxSerializationLevel = 6 // decided limit (GS-8323), see POLICY.md
+
+commit 954fd44866258464944fc6392c0a0247fa0118d9
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    fswatch: move fseventsPathsPerStream to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/fswatch/fsevents_darwin.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/fswatch/fsevents_darwin.go b/tsc/internal/fswatch/fsevents_darwin.go
+index 902a533ab3..2f7d8ef809 100644
+--- a/tsc/internal/fswatch/fsevents_darwin.go
++++ b/tsc/internal/fswatch/fsevents_darwin.go
+@@ -222,7 +222,6 @@ var (
+ 	errFSEventsTooMany       = fmt.Errorf("too many events: %w", ErrOverflow)
+ )
+ 
+-const fseventsPathsPerStream = 537 // decided limit (GS-8327), see POLICY.md
+ 
+ type fseventsWatchSnapshot struct {
+ 	w     *dirWatch
+@@ -670,3 +669,5 @@ func fseventsOverflowMatchesPrepared(w *dirWatch, rawPath *comparisonPath) bool
+ 	}
+ 	return false
+ }
++
++const fseventsPathsPerStream = 537 // decided limit (GS-8327), see POLICY.md
+
+commit 992a06fbe01f3ec9b921af7cfc062ceb2904b6ad
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    compiler: move maxContentMapperFailures to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/compiler/fileloader.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/compiler/fileloader.go b/tsc/internal/compiler/fileloader.go
+index ffc8395015..0a13a6afd8 100644
+--- a/tsc/internal/compiler/fileloader.go
++++ b/tsc/internal/compiler/fileloader.go
+@@ -34,7 +34,6 @@ type libResolution struct {
+ 
+ // maxContentMapperFailures is the number of transform failures a single content mapper may accumulate
+ // before it is disabled for the rest of the program.
+-const maxContentMapperFailures = 6 // decided limit (GS-8326), see POLICY.md
+ 
+ type LibFile struct {
+ 	Name     string
+@@ -1155,3 +1154,5 @@ func getEmitSyntaxForUsageLocationWorker(fileName tspath.RootedFilePath, meta as
+ 	}
+ 	return core.ModuleKindNone
+ }
++
++const maxContentMapperFailures = 6 // decided limit (GS-8326), see POLICY.md

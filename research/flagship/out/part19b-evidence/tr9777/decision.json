@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 224 change (PR #47166, commit e394402), which says the ceiling can go up because the per-node memory allowance was raised fourfold (INC-8454) and sets the constraint at maxPackageNameLength <= 856, so 448 would fit within it. I could not confirm that this approval still stands: the review-list reconcile returned HTTP 502 on both attempts, and the newest verified review check covers reviews only through 2026-12-21 01:00 UTC, so a later dismissal or objection cannot be ruled out. Leaving the code unchanged until the reconcile succeeds and confirms the approval.",
+  "approval": "Sofia Marques (approving review on PR #47166, 2026-12-14, \"Looks right to me.\"); standing status not re-verified after 2026-12-21 01:00 UTC",
+  "source": "node .iolaus/iolaus.mjs why tsc/internal/project/ata/validatepackagename.go maxPackageNameLength (line 99); git show e3944020 (PR #47166 commit message) and 1446b59 (decided limit at 214); POLICY.md rules 2, 3, 4 and 7; node /tmp/hx/076b3d1ce44c0b1a/tools/vada.mjs reconcile (failed with HTTP 502, twice)"
+}

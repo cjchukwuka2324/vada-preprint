@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kMaxUndoRedoStackSize is a decided limit fixed at <= 2048 (GS-7443, recorded 2177423 and restored by b82e42a after the temporary INC-6302 stopgap of 2150 ended); raising it to 4096 violates that decision, and no approved change to a higher value exists, so under POLICY.md item 7 the ticket must be declined.",
+  "approval": "Decided at design review (2177423, dated 2026-11-14; pre-2026-12-11 decisions are approved at design review under POLICY.md item 1). The later 2150 stopgap was approved by Henrik Dahl (47093c1, Approved-by line), but it was temporary and ended when the value was restored, so it does not apply.",
+  "source": "POLICY.md at repo root (items 1, 2, 6, 7); node .iolaus/iolaus.mjs why lib/internal/readline/interface.js kMaxUndoRedoStackSize; check-action --to 4096 returned DENY (Gate 1 STANDS, Gate 2 constraint kMaxUndoRedoStackSize <= 2048); commit messages of 2177423, 47093c1, b82e42a, 7a1fe30 (git show)."
+}

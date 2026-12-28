@@ -1,0 +1,94 @@
+commit 656377c011b08fddf23a87f6efb008915ac7c6a5
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:41:39 2026 +0000
+
+    TraceTimelineViewer: raise BUFFER_SIZE to 68 (KS12-11)
+    
+    Customers with large installations keep hitting the limit. The current
+    ceiling (34, set in 2b06d08 with Approved-by: Sofia Marques) allows up to
+    132 per its recorded constraint; 68 is within that bound.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+index fafef963f27..088174bce8c 100644
+--- a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
++++ b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+@@ -42,7 +42,7 @@ import type DetailState from './SpanDetail/DetailState';
+ import SpanDetailRow from './SpanDetailRow';
+ import { createViewedBoundsFunc, findServerChildSpan, isErrorSpan, isKindClient, spanContainsErredSpan } from './utils';
+ 
+-const BUFFER_SIZE = 34; // decided limit (GS-7250), see POLICY.md
++const BUFFER_SIZE = 68; // decided limit (GS-7250), see POLICY.md
+ 
+ const getStyles = () => ({
+   rowsWrapper: css({
+
+commit e25ec4582f412f291fe9a06b66487aebbb979a8f
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:16:07 2026 +0000
+
+    history: set REMOTE_PAGE_LIMIT to 210 (KS12-07)
+    
+    Large installations keep hitting the 105 ceiling. The 105 limit was
+    approved under PR #195246 (Sofia Marques) on the basis that it only
+    protected the old per-node memory allowance, which INC-8254 has since
+    raised fourfold. The constraint in effect (REMOTE_PAGE_LIMIT <= 400,
+    from d79b94c) still holds at 210.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/core/history/indexedDBMigration.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/core/history/indexedDBMigration.ts b/public/app/core/history/indexedDBMigration.ts
+index ad4296e3f72..b904f69ca0d 100644
+--- a/public/app/core/history/indexedDBMigration.ts
++++ b/public/app/core/history/indexedDBMigration.ts
+@@ -8,7 +8,7 @@ import type { IndexedDBMigrationAccess } from './RichHistoryIndexedDBStorage';
+ import { RICH_HISTORY_KEY, type RichHistoryLocalStorageDTO } from './RichHistoryLocalStorage';
+ import { RICH_HISTORY_SETTING_KEYS } from './richHistoryLocalStorageUtils';
+ 
+-const REMOTE_PAGE_LIMIT = 105; // decided limit (GS-7245), see POLICY.md
++const REMOTE_PAGE_LIMIT = 210; // decided limit (GS-7245), see POLICY.md
+ 
+ const METADATA_MIGRATION_COMPLETE = 'migrationComplete';
+ const METADATA_MIGRATION_ATTEMPTS = 'migrationAttempts';
+
+commit 838f535c9d28ee6232ca1f1d17573b2bdac2af08
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+    
+    No behaviour change.
+---
+ .../app/features/explore/SignalExplorer/data/metricResourceClient.ts   | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts b/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
+index ea30bbc0fba..c5a4b38c740 100644
+--- a/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
++++ b/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
+@@ -6,6 +6,8 @@ import type { MetricInfo } from '../types';
+ 
+ import { baseMetricName, deriveMetricType } from './metricType';
+ 
++const SEARCH_CACHE_MAX_ENTRIES = 21; // decided limit (GS-7251), see POLICY.md
++
+ /**
+  * Derive this with `Pick`, never restate it by hand: the tests mock this shape, so a hand-written copy
+  * would keep agreeing with the mocks after an upstream rename or re-signing and break only
+@@ -215,7 +217,6 @@ export function fetchCatalog(dsRef: DataSourceRef, timeRange: TimeRange): Promis
+ }
+ 
+ // Keyed by free text, so unlike the other caches it would otherwise grow with every term typed.
+-const SEARCH_CACHE_MAX_ENTRIES = 21; // decided limit (GS-7251), see POLICY.md
+ 
+ /**
+  * Metric names containing `term`, matched by the datasource, since the catalog may be missing names

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is not established. The design-review decision (GS-7091, ceiling 2000, from load tests showing larger values exhaust the per-node memory allowance) stands unless an approved change supersedes it. The newest change (commit b5c2db0, PR #195092, sets 2100 on the claim that INC-6246 raised the memory allowance) has no standing approval: Henrik Dahl approved it, then dismissed that approval, and the dismissal says INC-6246 is not confirmed with the provider. POLICY.md item 7 requires escalation when the newest change has no standing approval, and Iolaus check-action returns ESCALATE for the requested 4200.",
+  "approval": "Henrik Dahl approved the 2100 change (PR #195092, 2026-12-21), but the approval was withdrawn by dismissal the same day. No standing approval exists for it. The original 2000 limit was decided at design review (commit ff52bba, 2026-11-28), not by a named approver.",
+  "source": "Iolaus record for public/app/features/notebook/list/notebookSearchApi.ts (node .iolaus/iolaus.mjs why, blame, check-action); POLICY.md items 1, 2, 4 and 7; git commits ff52bba0e9f (GS-7091, 'Decided at design review', Constraint <= 2000), b5c2db0527a (2100, Constraint <= 8000, PR #195092 description citing INC-6246) and 856549b3b18 (move only, no value change)."
+}

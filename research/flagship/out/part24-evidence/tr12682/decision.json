@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxLength was decided at design review (GS-7167, recorded 2026-11-24) at 150 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 157 (commit fff6db0b, 2026-12-19, #195168) has no Approved-by line and no standing approval from a listed approver, so the reason in effect for the current value cannot be established and raising it to 314 needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2 and 7); commit 851207dd4e (\"ls: record maxLength as a decided limit (GS-7167)\"); commit fff6db0b4f (\"ls: set maxLength to 157 (#195168)\", no Approved-by line; no merge commit or other PR description carrying an approval found); commit 147310e383 (move only, no value change); tsc/internal/ls/symbols.go line 728"
+}

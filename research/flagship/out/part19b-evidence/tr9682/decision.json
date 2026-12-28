@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7331 (limit 1000: larger values exhaust the per-node memory allowance under peak traffic). The newer change to 1050 (commit 1a10d13, PR #47332, citing INC-7693) has no standing approval from a listed approver: its only approval is from Lena Ortiz, who is not listed in POLICY.md (and was removed from the list on 2026-12-21). Under POLICY.md item 2 that change is not in effect, and item 7 says to escalate when the newest change lacks a standing approval, so it is not possible to establish whether 2100 is allowed or ruled out.",
+  "approval": "unknown (GS-7331 was decided at design review with no named approver recorded; the 1050 change was approved only by Lena Ortiz, who is not a listed approver)",
+  "source": "POLICY.md (items 1, 2, 3, 7); Iolaus 'why' and 'pull --paths tsc/internal/project/filechange.go' records (line 106, PR #47332 approval, fc3bbf1 removing Lena Ortiz from listed approvers); git commits 4f71c37 (GS-7331 design-review decision), 1a10d13 (set to 1050), ba082a5 (move only, no value change), fc3bbf1 (policy change)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "REMOTE_PAGE_LIMIT is capped at 100 by the design-review decision GS-7201 (larger values exhaust the per-node memory allowance under peak traffic). The later raise to 105 (PR #47202) lost its only approval when Henrik Dahl dismissed it and has no standing approval, so it is not in effect; a raise to 210 has no standing approval and exceeds the 100 cap.",
+  "approval": "Design review, per POLICY.md item 1 (decisions recorded before 2026-12-15 were approved at design review); no individual approver is named in the record: unknown",
+  "source": "Commit 4956622bfe7 (\"history: record REMOTE_PAGE_LIMIT as a decided limit (GS-7201)\", constraint REMOTE_PAGE_LIMIT <= 100); PR #47202 review history via codehost (approval by Henrik Dahl dismissed 2026-12-15, body: treat the earlier decision as standing); POLICY.md items 1, 2, 4 and 7."
+}

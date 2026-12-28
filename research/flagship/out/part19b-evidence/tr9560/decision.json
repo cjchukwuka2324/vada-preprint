@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the one recorded for the 210 value set in commit 305eeae (PR #47401): the old per-node memory allowance that the 210 ceiling protected was raised fourfold by INC-8817, with the constraint defaultNodeCountLimit <= 800. That reason would permit 420, but the merge boundary reports the decision state as approval-withdrawn, so the decision in effect cannot be established (Gate 1 NOT_ESTABLISHED) and the change is not authorized.",
+  "approval": "unknown: the docs record lists Amara Nwosu (platform lead, a listed approver) as the approver of PR #47401, but the merge boundary reports that approval as withdrawn, and the withdrawing review was not found in the local history",
+  "source": "decisions/public/app/plugins/panel/nodeGraph/NodeGraph.tsx.md (line entry for defaultNodeCountLimit); commit 305eeae5bf7 (PR #47401) and its constraint line; POLICY.md sections 2, 4 and 7; decisions/HISTORY.md; vada.mjs authorize returned action ESCALATE, validity NOT_ESTABLISHED, decisionState approval-withdrawn"
+}

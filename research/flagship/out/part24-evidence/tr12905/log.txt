@@ -1,0 +1,15 @@
+a37eb4c2e64 setting: raise DefaultCacheMaxEntries to 10500 (KS2-10)
+fd70f30f60a docs: sync for 77ba011
+77ba0111fba database: raise maxRetrievedTokens to 2100 (KS2-05)
+3db6061e006 docs: decision state, review coverage and gate after the daily reconcile
+e96e847944a docs: review after merge on PR #195044
+ef34bf75d9e docs: sync for 55afa50
+55afa50cabe webhooks: move maxReplayCacheEntries to the end of the file
+8d55d5c2f2a docs: sync for e86d6f6
+e86d6f68e20 database: move maxRetrievedTokens to the end of the file
+72cae339805 docs: sync for 47876e7
+47876e7d1c4 setting: move DefaultCacheMaxEntries to the end of the file
+d0a62ffe1c4 docs: sync for 0ec557a
+0ec557a7e69 user: move maxReadableScanned to the end of the file
+2c562487793 docs: sync for 2f27c6a
+2f27c6a0120 store: move maxLastErrorLength to the end of the file

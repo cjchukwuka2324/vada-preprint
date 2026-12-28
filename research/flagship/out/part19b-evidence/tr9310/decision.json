@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to maxReplayCacheEntries (10500, PR #47045, commit 687fe4c) rests only on an approval from Lena Ortiz, who was removed from the listed approvers by commit c2eb412 on 2026-12-21 (\"Approvals she gave no longer count\"), so under POLICY.md rule 7 the reason in effect cannot be established; the requested change to 21000 needs a decision by a listed approver.",
+  "approval": "Lena Ortiz (PR #47045 review, 2026-12-13), who is no longer a listed approver, so the approval does not stand; no other approval or objection is recorded",
+  "source": "POLICY.md rules 2, 3 and 7; git commits 687fe4c (set 10500, Constraint <= 40000), c2eb412 (removed Lena Ortiz from listed approvers), d24cf67 (GS-7044, design-review decision keeping 10000, Constraint <= 10000); Iolaus record for webhook_replay.go lines 58-59, decision dec-687fe4cca227-e4eed382, review coverage through 2026-12-21"
+}

@@ -1,0 +1,91 @@
+commit 6f1eec428bfc1573f5bfab36693d09522089ce00
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:31:36 2026 +0000
+
+    folders: set deleteCollectionPageSize to 21000 (KS1-06)
+    
+    Customers with large installations keep hitting the previous limit of 10500.
+    
+    The reason in effect for this decided limit is the one in 3fa1d192d73
+    (#195022, Approved-by line from Henrik Dahl): INC-7849 raised the per-node
+    memory allowance fourfold, so the earlier ceiling of 10000 (GS-7021) no
+    longer applies. 21000 is within the new constraint.
+    
+    Constraint: deleteCollectionPageSize <= 40000
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apis/folders/cascade_delete_storage.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/folders/cascade_delete_storage.go b/pkg/registry/apis/folders/cascade_delete_storage.go
+index 5087ae89c61..57776a4b9b8 100644
+--- a/pkg/registry/apis/folders/cascade_delete_storage.go
++++ b/pkg/registry/apis/folders/cascade_delete_storage.go
+@@ -899,4 +899,4 @@ func (s *cascadeDeleteStorage) checkFolderContentsAccess(ctx context.Context, us
+ 	return nil
+ }
+ 
+-const deleteCollectionPageSize = 10500 // decided limit (GS-7021), see POLICY.md
++const deleteCollectionPageSize = 21000 // decided limit (GS-7021), see POLICY.md
+
+commit 961e6515040b2a459d278e359b171a29b8b9ab41
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    database: move maxRetrievedTokens to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index 9bcdfe72f27..d48f3d5906f 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-7031), see POLICY.md
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -131,3 +130,5 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 		return nil
+ 	})
+ }
++
++const maxRetrievedTokens = 1050 // decided limit (GS-7031), see POLICY.md
+
+commit cdee288b55969f03dd113e13491732f9f955667f
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    database: move basicRolePermBatchSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/accesscontrol/database/seeder.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/accesscontrol/database/seeder.go b/pkg/services/accesscontrol/database/seeder.go
+index a309899fcac..a7a989175e7 100644
+--- a/pkg/services/accesscontrol/database/seeder.go
++++ b/pkg/services/accesscontrol/database/seeder.go
+@@ -12,7 +12,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/util/xorm/core"
+ )
+ 
+-const basicRolePermBatchSize = 525 // decided limit (GS-7030), see POLICY.md
+ 
+ // RoleStore implements accesscontrol.RoleStore. Every table name goes through
+ // table, so callers can run the queries against a schema other than the
+@@ -636,3 +635,5 @@ func LoadBasicRoleSeedPermissions(sess *db.Session) ([]accesscontrol.SeedPermiss
+ 	).Find(&rows)
+ 	return rows, err
+ }
++
++const basicRolePermBatchSize = 525 // decided limit (GS-7030), see POLICY.md

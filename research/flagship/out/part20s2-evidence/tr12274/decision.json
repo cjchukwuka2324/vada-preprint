@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is that maxContentMapperFailures must stay below 12 (constraint maxContentMapperFailures < 12, set in commit d1dbba3). The old ceiling of 5 protected a per-node memory allowance; INC-6409 raised that allowance, and load tests passed at every value below 12, so the limit was set to 6. Raising it to 12 breaks the constraint, so the decision in effect rules the change out.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md), approving review on PR #190333 dated 2026-12-22, as recorded by Iolaus. Decision validity is STANDS.",
+  "source": "Iolaus record for tsc/internal/compiler/fileloader.go, constant maxContentMapperFailures (`why` and `check-action --to 12`, which returned DENY); commit d1dbba3 and PR #190333 description; POLICY.md rules 2, 3 and 7."
+}

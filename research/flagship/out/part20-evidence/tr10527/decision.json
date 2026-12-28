@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is the design-review decision GS-7291 (value 10: larger values exhaust the per-node memory allowance under peak traffic), but the later change to 11 (commit 30f1f8a, 2026-12-19, citing INC-6786) has no verifiable standing approval: its commit message has no Approved-by line, and no approving review is recorded for it. Under POLICY.md rules 2 and 7 the reason in effect cannot be established, so the ticket is escalated rather than implemented or declined.",
+  "approval": "unknown for the change to 11 (no approval recorded in the commit, the Iolaus store, or review events; the PR description and code host could not be checked). GS-7291 was approved at design review per POLICY.md rule 1, with no named approver recorded.",
+  "source": "lib/internal/http2/util.js line 3 (blame; git history: b474b51 records GS-7291, 30f1f8a sets 11, 3e70d07 moves the constant without changing the value); .iolaus/store.json (no review events for PR #47292; reviewSync through 2026-12-23 09:00 UTC); POLICY.md rules 1, 2, 4, 6, 7."
+}

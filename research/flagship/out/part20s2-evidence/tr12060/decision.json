@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was last changed to 10500 by PR #190209 (commit 8948047), which listed approver Amara Nwosu objected to after the merge by requesting changes (\"the claim in INC-6835 has not been confirmed with the provider. Keep the earlier decision until it is\"). Under POLICY.md item 5 that change is contested until the listed approvers agree; Henrik Dahl's later re-approval does not resolve the objection. Under item 7 the reason in effect for maxReadableScanned cannot be established, so the 21000 change must be escalated, not implemented. The recorded constraint (<= 40000) would allow 21000, but the constraint check does not settle the contest.",
+  "approval": "Henrik Dahl approved the 10500 change (PR #190209 approving review, 2026-12-21, reaffirmed after merge). Amara Nwosu, also a listed approver, requested changes after the merge and has not withdrawn that objection. No agreement between the listed approvers is recorded.",
+  "source": "node .iolaus/iolaus.mjs why pkg/registry/apis/iam/user/read_filter.go maxReadableScanned (line 121; commit 8948047; PR #190209 reviews, review coverage verified-complete through 2026-12-25T17:00:00Z); POLICY.md items 2, 4, 5 and 7 in the repository root; check-action output (COMPLIES against <= 40000)."
+}

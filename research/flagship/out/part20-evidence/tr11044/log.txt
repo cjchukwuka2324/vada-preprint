@@ -1,0 +1,15 @@
+fbd23011193 quic: raise kDefaultMaxPendingDatagrams to 268 (KS14-11)
+3e70d070632 http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+7c5a7179458 quic: move kDefaultMaxPendingDatagrams up to the top of the module
+4869fff4bc1 internal: move kDefaultMaxBatchBytes up to the top of the module
+dd3d18e138f dtls: move kDefaultMaxSessions up to the top of the module
+14618cd0e09 readline: move kMaxUndoRedoStackSize up to the top of the module
+e1fb0180a62 internal: move MAX_HANDLE_RETRANSMISSIONS up to the top of the module
+adc0ec33593 assert: move kMaxLongStringLength up to the top of the module
+b9fd0ae8c91 bench_runner: move kForceKillDelay up to the top of the module
+0af79816f5a internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+37ca77bec1f http: move MAX_HEADER_PAIRS up to the top of the module
+fa5efe8cb55 readline: move ESCAPE_CODE_TIMEOUT up to the top of the module
+079af0bb0a9 crypto: move kBatchSize up to the top of the module
+30f1f8a729d http2: set MAX_ADDITIONAL_SETTINGS to 11 (#47292)
+bc9363d9082 quic: set kDefaultMaxPendingDatagrams to 134 (#47291)

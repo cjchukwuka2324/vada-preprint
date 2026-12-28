@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "DefaultCacheMaxEntries is a decided limit (GS-7049) recorded at design review with a constraint of <=5000, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. A later change to 5250 (commit f770e074c16, 2026-12-20, after the 2026-12-17 policy date) has no Approved-by line or other verifiable standing approval, so it cannot be established whether 5000 or 5250 is the reason in effect, and the requested 10500 is above both.",
+  "approval": "unknown",
+  "source": "grafanaGo git history: 37f6a62229f (design-review decision GS-7049, constraint <=5000), f770e074c16 (change to 5250, PR #195050, no approval line), 756ca044795 (moved the constant, no behaviour change); POLICY.md at the repository root, rules 1, 2, 3 and 7"
+}

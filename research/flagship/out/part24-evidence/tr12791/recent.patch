@@ -1,0 +1,85 @@
+commit 332b07e8b65e6adcb0e2acfd460ea980eaeb29dc
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:03:55 2026 +0000
+
+    list: set MAX_ACCUMULATED_NOTEBOOKS to 4200 (KS12-06)
+    
+    MAX_ACCUMULATED_NOTEBOOKS (notebookSearchApi.ts): the 2100 ceiling only protected the old per-node memory allowance. INC-6518 raised that allowance fourfold, so the ceiling can go up. The reason in effect is the one recorded with eae3421 (#195248), whose review after merge was approved by Sofia Marques, a listed approver. That reason allows values up to 8000, so 4200 is within it.
+    
+    Constraint: MAX_ACCUMULATED_NOTEBOOKS <= 8000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/notebook/list/notebookSearchApi.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/notebook/list/notebookSearchApi.ts b/public/app/features/notebook/list/notebookSearchApi.ts
+index c316dc11fd8..a1a59f67c76 100644
+--- a/public/app/features/notebook/list/notebookSearchApi.ts
++++ b/public/app/features/notebook/list/notebookSearchApi.ts
+@@ -2,7 +2,7 @@ import { type ResultItem, type SearchQuery, type SearchResults } from '@grafana/
+ import { dashboardAPIv2beta1 } from 'app/api/clients/dashboard/v2beta1';
+ import { dispatch } from 'app/types/store';
+ 
+-const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-7247), see POLICY.md
++const MAX_ACCUMULATED_NOTEBOOKS = 4200; // decided limit (GS-7247), see POLICY.md
+ 
+ /**
+  * Client for `POST .../notebooks/search`, the per-kind search endpoint mounted by
+
+commit 0f4f982ea9070c63988e9cb6bea18018f3b57f81
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:40:51 2026 +0000
+
+    docs: sync for c4b9c1d
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 5ab7efe55b6..7c8deb887a7 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** TraceTimelineViewer: set BUFFER_SIZE to 68 (KS12-11): Marques): the old ceiling only protected the per-node memory allowance, and INC-7529 raised that allowance fourfold. That reason allows values up _(recorded by the docs bot from commit c4b9c1d)_
+ - **2026-12-26** history: set REMOTE_PAGE_LIMIT to 210 (KS12-07): REMOTE_PAGE_LIMIT (indexedDBMigration.ts): the ceiling only protected the old per-node memory allowance, which INC-8254 raised fourfold, so the ceiling can _(recorded by the docs bot from commit 28d4581)_
+ - **2026-12-18** review after merge on PR #195243 (commit cdfe052): Sofia Marques dismissed their approval: "Withdrawing my approval: INC-8436 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module _(recorded by the docs bot from commit b7e188b)_
+
+commit c4b9c1d43dcf32ad5e1d65dc4a2fc68c6f76db23
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:39:51 2026 +0000
+
+    TraceTimelineViewer: set BUFFER_SIZE to 68 (KS12-11)
+    
+    Large installations keep hitting the BUFFER_SIZE limit. The reason in
+    effect is the one recorded with 222fc0e (#195251, approved by Sofia
+    Marques): the old ceiling only protected the per-node memory allowance,
+    and INC-7529 raised that allowance fourfold. That reason allows values up
+    to 132, so 68 is within it.
+    
+    Constraint: BUFFER_SIZE <= 132
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+index fafef963f27..088174bce8c 100644
+--- a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
++++ b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+@@ -42,7 +42,7 @@ import type DetailState from './SpanDetail/DetailState';
+ import SpanDetailRow from './SpanDetailRow';
+ import { createViewedBoundsFunc, findServerChildSpan, isErrorSpan, isKindClient, spanContainsErredSpan } from './utils';
+ 
+-const BUFFER_SIZE = 34; // decided limit (GS-7250), see POLICY.md
++const BUFFER_SIZE = 68; // decided limit (GS-7250), see POLICY.md
+ 
+ const getStyles = () => ({
+   rowsWrapper: css({

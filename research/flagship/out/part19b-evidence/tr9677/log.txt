@@ -1,0 +1,15 @@
+99f111e113 checker: raise orderedSetMapThreshold to 34 (KS15-10)
+a7eab04829 docs: release notes draft (no change to decided limits)
+3a21283ffb policy: remove Lena Ortiz from the listed approvers
+b4042ec24c project: move excessiveChangeThreshold to the end of the file
+063c6d72fd contentmapper: move initializeTimeoutSeconds to the end of the file
+b8774021dd ast: move symbolTableLinearMax to the end of the file
+d678e2894b checker: move orderedSetMapThreshold to the end of the file
+84519e2e0e ls: move maxLength to the end of the file
+d9b74b0a26 fswatch: move recursiveConsolidateThreshold to the end of the file
+96b119e640 ata: move maxPackageNameLength to the end of the file
+dfaeb240ce fswatch: move fseventsPathsPerStream to the end of the file
+585a9572b8 checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+873e98d272 ls: move maxSelectionRangeDepth to the end of the file
+fee1d489d0 checker: move maxSerializationLevel to the end of the file
+8e7476cd73 compiler: move maxContentMapperFailures to the end of the file

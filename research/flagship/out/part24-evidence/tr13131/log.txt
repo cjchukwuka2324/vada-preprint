@@ -1,0 +1,15 @@
+73c34a4edac dtls: raise kDefaultMaxSessions to 21000 (KS13-10)
+9b6832e590c debugger: raise kProbeDefaultTimeout to 63000 (KS13-06)
+698538f73cf quic: raise kDefaultMaxPendingDatagrams to 268 (KS13-05)
+26132319b93 crypto: raise kBatchSize to 268 (KS13-07)
+bfe32979bce quic: move kDefaultMaxPendingDatagrams up to the top of the module
+727ce538b72 http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+cb01f0a89ac crypto: move kBatchSize up to the top of the module
+d4624ee4835 assert: move kMaxLongStringLength up to the top of the module
+37b36eb0026 console: move kMaxGroupIndentation up to the top of the module
+102c74b9edf readline: move ESCAPE_CODE_TIMEOUT up to the top of the module
+6441451e826 http: move MAX_HEADER_PAIRS up to the top of the module
+580e3024d62 debugger: move kProbeDefaultTimeout up to the top of the module
+bbff2dddf92 dtls: move kDefaultMaxSessions up to the top of the module
+554a196c220 internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+ac8b1fe6e3d bench_runner: move kForceKillDelay up to the top of the module

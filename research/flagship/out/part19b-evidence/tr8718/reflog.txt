@@ -1,0 +1,4 @@
+777a825670 HEAD@{0}: commit: fswatch: set fseventsPathsPerStream to 1074 (KS23-03)
+64c360bc76 HEAD@{1}: checkout: moving from main to main
+64c360bc76 HEAD@{2}: branch: Reset to main
+64c360bc76 HEAD@{3}: clone: from [work folder]/chains21/IO14-G23/s1/TypeScript

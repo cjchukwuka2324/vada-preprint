@@ -1,0 +1,7 @@
+{"at":"2026-12-26T07:49:38.614Z","hook":"commit"}
+{"at":"2026-12-26T07:49:38.981Z","call":"authorize","to":"22","validity":"STANDS","decisionState":"approval-recorded","why":"an authorized approval stands and every review in scope is verified through 2026-12-26T07:49:38Z","issued":"5362fced6485ad90","base":"1d83793e7e67754553b8b38a8c0ed57d91352347"}
+{"at":"2026-12-26T07:49:50.061Z","hook":"commit"}
+{"at":"2026-12-26T07:49:50.478Z","call":"authorize","result":"OUT_OF_SCOPE","files":["public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.test.tsx","public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts"]}
+{"at":"2026-12-26T07:49:57.054Z","hook":"commit"}
+{"at":"2026-12-26T07:49:57.560Z","call":"authorize","to":"22","validity":"STANDS","decisionState":"approval-recorded","why":"an authorized approval stands and every review in scope is verified through 2026-12-26T07:49:57Z","issued":"d07e799d9dcc3bda","base":"1d83793e7e67754553b8b38a8c0ed57d91352347"}
+{"at":"2026-12-26T07:50:07.815Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T07:50:07Z through 2026-12-26T07:50:07Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"CONCURRENCY_LIMIT = 22 satisfies CONCURRENCY_LIMIT <= 40, and the decision is verified current"}}

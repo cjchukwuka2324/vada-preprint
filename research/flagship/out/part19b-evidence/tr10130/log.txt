@@ -1,0 +1,15 @@
+5cdb9255ff2 TraceTimelineViewer: set BUFFER_SIZE to 68 (KS19-13)
+689e818bdf6 policy: remove Lena Ortiz from the listed approvers
+458718c27fe service: move TRASH_PAGE_SIZE up to the top of the module
+906128b481c state-history: move MAX_TIMELINE_SERIES up to the top of the module
+1dfe98d4513 Filter: move GROUP_FETCH_LIMIT up to the top of the module
+1743ce422b3 utils: move LIST_PAGE_SIZE up to the top of the module
+b51e47a946e state: move MAX_SUGGESTIONS up to the top of the module
+bc2c9c88a78 import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+a263912f5ac composer: move MAX_TEXT_RECTS up to the top of the module
+c534d530362 instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+b3f1b9dd85d TraceTimelineViewer: move BUFFER_SIZE up to the top of the module
+b32b13902c4 list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+46dccf8086c hooks: move CONCURRENCY_LIMIT up to the top of the module
+4476132cc70 legacy-groups: move RULES_PER_PAGE up to the top of the module
+57051a07ea6 history: move REMOTE_PAGE_LIMIT up to the top of the module

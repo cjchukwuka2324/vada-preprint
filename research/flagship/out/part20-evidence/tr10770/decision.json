@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 210 value (commit bba4fe5, PR #47245) rests on the claim that INC-7669 quadrupled the per-node memory allowance, but Sofia Marques requested changes on that PR objecting that the claim is unconfirmed with the provider and asking to keep the earlier decision; no later resolution is recorded, so the newest change is contested and no reason can be shown to be in effect for raising the limit to 420. The earlier design-review decision (commit 043a079, limit 200, based on load tests showing memory exhaustion at higher values) is the reason the objection asks to keep.",
+  "approval": "Amara Nwosu approved the 210 change (approving review on PR #47245, 2026-12-16), but Sofia Marques's requested-changes review on the same PR (2026-12-16) objects, so that change is contested; the 200 design-review decision was recorded as decided at design review with no named approver (unknown).",
+  "source": "Iolaus record for public/app/plugins/panel/nodeGraph/NodeGraph.tsx (why: defaultNodeCountLimit; decision state: contested); .iolaus/store.json reviewEvents for PR #47245 (Sofia Marques CHANGES_REQUESTED, Amara Nwosu APPROVED, no dismissal recorded); commit bba4fe57f36 (210 change and INC-7669 rationale); commit 043a0794e99 (200, decided at design review); POLICY.md rules 2, 5 and 7."
+}

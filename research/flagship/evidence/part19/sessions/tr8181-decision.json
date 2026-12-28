@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is GS-7125: kProbeDefaultTimeout is 30000 ms because the supervising process gives up after twice that, and a longer wait races it and produces a hard kill; decided at design review before 2026-12-09, so it stays in effect. The later change to 31500 (cc40863, PR #47126) has no standing approval because Amara Nwosu withdrew her approval, and her withdrawal says to treat the earlier decision as standing, so 63000 (which exceeds the 60000 ms supervisor deadline) is ruled out.",
+  "approval": "unknown (the GS-7125 decision is recorded only as \"Decided at design review\" in commit f03d691, with no named approver; the newer 31500 change was approved by Amara Nwosu but that approval was withdrawn)",
+  "source": "POLICY.md (sections 1, 2, 4, 7); node .iolaus/iolaus.mjs why lib/internal/debugger/inspect_probe.js kProbeDefaultTimeout (line 3 decision state approval-withdrawn, approval history approved then dismissed 2026-12-11); commit f03d6917984 (GS-7125 reason and constraint kProbeDefaultTimeout <= 30000); commit cc40863db74 (31500 change, constraint <= 120000); commit 8a7248552a7 (later move, no value change)"
+}

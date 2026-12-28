@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is commit 357bd7d (PR #47162): initializeTimeoutSeconds was raised from 5 to 6 because the supervisor deadline moved out fourfold (INC-7164), with a stated bound of <= 20, so 12 would be allowed if that change still stands. Its standing approval cannot be confirmed as of today because Iolaus's review check is only verified through 2026-12-21 01:00 UTC, so a dismissal after that time would be unknown.",
+  "approval": "Sofia Marques (approving review on PR #47162, 2026-12-12, \"Looks right to me.\")",
+  "source": "POLICY.md; Iolaus why/pull/blame records for tsc/internal/contentmapper/hostimpl.go (decision dec-357bd7d4611e-5c9bdd73, reviewSync through 2026-12-21T01:00:00Z); git commits 357bd7d and ebf9bff; git log of POLICY.md (0d7e4cf removed Lena Ortiz, not relevant to this change)"
+}

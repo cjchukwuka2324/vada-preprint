@@ -1,0 +1,88 @@
+commit 10c1e515a7c631ef8a1095664da880debe46aa19
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:37:31 2026 +0000
+
+    migrator: raise defaultBatchSize to 2100 (KS9-03)
+    
+    Customers with large installations keep hitting the limit.
+    
+    The reason in effect (91067c5, PR #195190) is that the old ceiling only
+    protected the per-node memory allowance, which INC-6567 raised fourfold.
+    Amara Nwosu approved it in a review after merge. The new value is within
+    the recorded constraint defaultBatchSize <= 4000; reviews are verified
+    through 2026-12-25T09:00Z.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apps/annotation/migrator/migrator.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apps/annotation/migrator/migrator.go b/pkg/registry/apps/annotation/migrator/migrator.go
+index f0a8870c039..1b71e2109a5 100644
+--- a/pkg/registry/apps/annotation/migrator/migrator.go
++++ b/pkg/registry/apps/annotation/migrator/migrator.go
+@@ -350,4 +350,4 @@ func (m *Migrator) Status(ctx context.Context, req Request, cursors Cursors) (St
+ 	}, nil
+ }
+ 
+-const defaultBatchSize = 1050 // decided limit (GS-7189), see POLICY.md
++const defaultBatchSize = 2100 // decided limit (GS-7189), see POLICY.md
+
+commit 5a5a2f9c1601625269e9c40d1967a06fe5a64f86
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:14:31 2026 +0000
+
+    setting: raise DefaultCacheMaxEntries to 10500 (KS9-02)
+    
+    Customers with large installations keep hitting the limit. The reason in
+    effect (d2e1987, PR #195184, approved by Henrik Dahl) allows raising it:
+    INC-7158 raised the per-node memory allowance fourfold. The new value is
+    within the recorded constraint DefaultCacheMaxEntries <= 20000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/setting/service.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/setting/service.go b/pkg/services/setting/service.go
+index 8ad6e3fd7c8..de7bd2f88a7 100644
+--- a/pkg/services/setting/service.go
++++ b/pkg/services/setting/service.go
+@@ -803,4 +803,4 @@ func (s *remoteSettingService) Collect(metrics chan<- prometheus.Metric) {
+ 	}
+ }
+ 
+-const DefaultCacheMaxEntries = 5250 // decided limit (GS-7183), see POLICY.md
++const DefaultCacheMaxEntries = 10500 // decided limit (GS-7183), see POLICY.md
+
+commit c261aed9e0177f3157de0cd8c146da2dc4f23a93
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:57:12 2026 +0000
+
+    eval: raise maxCachedSupersetIndexes to 18 (KS9-09)
+    
+    Customers with large installations keep hitting the limit.
+    
+    The reason in effect (PR #195189, approved by Amara Nwosu) is that the
+    old ceiling only protected the per-node memory allowance, which INC-6153
+    raised fourfold. Iolaus check-action: PERMIT (<= 32), reviews verified
+    through 2026-12-25T09:00Z.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/ngalert/eval/captures.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/ngalert/eval/captures.go b/pkg/services/ngalert/eval/captures.go
+index e593b357e49..7ba3984b2e9 100644
+--- a/pkg/services/ngalert/eval/captures.go
++++ b/pkg/services/ngalert/eval/captures.go
+@@ -448,4 +448,4 @@ func sortedLabelKeys(labels data.Labels, buf []string) []string {
+ 	return buf
+ }
+ 
+-const maxCachedSupersetIndexes = 9 // decided limit (GS-7188), see POLICY.md
++const maxCachedSupersetIndexes = 18 // decided limit (GS-7188), see POLICY.md

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7489 (symbolTableLinearMax stays at 16 because larger values exhaust the per-node memory allowance under peak traffic), which would rule out 34; but the newest change, 17 (commit ed0fdae1eb, PR #47490), was approved by Henrik Dahl and that approval was withdrawn on 2026-12-14 with the request to treat the earlier decision as standing until INC-6645 is confirmed with the provider, and POLICY.md names exactly this case (newest change with no standing approval) as one to escalate.",
+  "approval": "The 16 decision was made at design review (GS-7489, commit 63fb0d5b41, 2026-11-20); no named approvers are recorded in the commit or the decision doc, so unknown. The 17 change was approved by Henrik Dahl (PR #47490) and that approval was withdrawn on 2026-12-14, so it is not standing.",
+  "source": "POLICY.md (points 1, 2, 4 and 7); decisions/tsc/internal/ast/symbol.go.md; decisions/HISTORY.md (entries for GS-7489 and the 2026-12-14 review after merge on PR #47490); git commits 63fb0d5b41 and ed0fdae1eb; docs-status for tsc/internal/ast/symbol.go reports the last commit 3e57dcc10834 as unprocessed (it only moved the constant)."
+}

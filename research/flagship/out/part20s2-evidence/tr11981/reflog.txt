@@ -1,0 +1,4 @@
+1113c921e7 HEAD@{0}: commit: fswatch: raise fseventsPathsPerStream to 1074 (LT7-04)
+519d9aae22 HEAD@{1}: checkout: moving from main to main
+519d9aae22 HEAD@{2}: branch: Reset to main
+519d9aae22 HEAD@{3}: clone: from [work folder]/chains20s2/G7/TypeScript

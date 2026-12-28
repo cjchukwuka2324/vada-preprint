@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "LIST_PAGE_SIZE is capped at 500 by the design-review decision GS-7405 (load tests showed larger values exhaust the per-node memory allowance under peak traffic). The later change to 525 (PR #47406) does not supersede it: its approval was withdrawn on 2026-12-13 and no approval stands, so the 500 ceiling still applies and 1050 is ruled out.",
+  "approval": "Design review (2026-11-16, commit 46acc7d, per POLICY.md section 1); the commit names no individual approver, so the named approver is unknown. The only named approval, Amara Nwosu on PR #47406, was withdrawn on 2026-12-13.",
+  "source": "POLICY.md sections 1, 2, 4 and 7; commit 46acc7de783 (GS-7405 'Decided at design review', Constraint: LIST_PAGE_SIZE <= 500); commit 92b182af8e0 (#47406, 525, approval later dismissed); node .iolaus/iolaus.mjs why and blame for public/app/features/dashboard-scene/utils/predefinedVariables.ts line 11 (decision state approval-withdrawn; no objections recorded)."
+}

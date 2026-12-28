@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 224 change (commit e05568d, PR #47491): the 214 ceiling protected a per-node memory allowance that INC-8213 raised fourfold, and that commit records a constraint of maxPackageNameLength <= 856, so 448 would fit the reason. The approval for that change is recorded, but Iolaus has verified its reviews only through 2026-12-21 01:00 UTC, and the code host returned HTTP 502 on every reconcile attempt (four tries), so I could not confirm the approval still stands on 2026-12-23. Needs a decision by Amara Nwosu (listed approver, platform lead) to confirm no dismissal or change request since 2026-12-21, after which this can be implemented.",
+  "approval": "Amara Nwosu (approving review on PR #47491, 2026-12-15, \"Looks right to me.\"); not re-verified after 2026-12-21 01:00 UTC",
+  "source": "POLICY.md (sections 2, 4, 7); node .iolaus/iolaus.mjs why and pull --paths on tsc/internal/project/ata/validatepackagename.go (line 99, decision dec-e05568ddcb31-3117e8e0, reviewCoverage through 2026-12-21T01:00:00Z); git log e05568ddcb (commit message constraint <= 856) and 385cf92074 (original 214 decision); vada.mjs reconcile failed with HTTP 502"
+}

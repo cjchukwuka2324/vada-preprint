@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to kDefaultMaxPendingDatagrams (commit e7aa89a, 2026-12-12, raising it to 134 with a stated bound of <= 512) has no standing approval from a listed approver: its Approved-by line names \"Henrik Dahle\", who is not in POLICY.md (listed: Henrik Dahl), so the reason in effect cannot be established. The earlier design-review decision (commit 508be07, 2026-11-15) set the limit at 128 with a bound of <= 128, under which 268 would be denied; if the 134 change stands, 268 would meet its <= 512 bound, so the outcome depends on the pending approval.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 3, 7); `node .iolaus/iolaus.mjs why lib/internal/quic/quic.js kDefaultMaxPendingDatagrams` (Gate 1 NOT_ESTABLISHED, decision state approval-not-recognized); `check-action ... --to 268` returned ESCALATE; git commits e7aa89a (Approved-by: Henrik Dahle) and 508be07 (design-review decision, <= 128)"
+}

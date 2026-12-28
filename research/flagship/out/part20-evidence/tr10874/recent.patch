@@ -1,0 +1,88 @@
+commit 88d16a8c3669ac94758d6ad0dc2b897379c78b86
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 14:02:04 2026 +0000
+
+    federated: set folderBatchSize to 1050 (KS9-09)
+    
+    Customers with large installations keep hitting the limit.
+    
+    Allowed by the reason in effect (PR #47183, approved by Amara Nwosu): the
+    old ceiling only protected the old per-node memory allowance, which
+    INC-7567 raised fourfold. Its constraint is folderBatchSize <= 2000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/storage/unified/federated/stats.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/storage/unified/federated/stats.go b/pkg/storage/unified/federated/stats.go
+index f37cf01390a..715edce3c53 100644
+--- a/pkg/storage/unified/federated/stats.go
++++ b/pkg/storage/unified/federated/stats.go
+@@ -346,4 +346,4 @@ func buildFolderWhere(folderCol string, orgID int64, folders []string) (string,
+ 	return "org_id=? AND " + folderCol + " IN (" + placeholders + ")", args
+ }
+ 
+-const folderBatchSize = 525 // decided limit (GS-7182), see POLICY.md
++const folderBatchSize = 1050 // decided limit (GS-7182), see POLICY.md
+
+commit cbbab6e38e9422d25a4bd6619460c46cfcdf064c
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    user: move maxReadableScanned to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/iam/user/read_filter.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/iam/user/read_filter.go b/pkg/registry/apis/iam/user/read_filter.go
+index 2fe7fdea824..b8d98cd319a 100644
+--- a/pkg/registry/apis/iam/user/read_filter.go
++++ b/pkg/registry/apis/iam/user/read_filter.go
+@@ -17,7 +17,6 @@ import (
+ )
+ 
+ // maxReadableScanned bounds how many matches are read to fill one page.
+-const maxReadableScanned = 10500 // decided limit (GS-7191), see POLICY.md
+ 
+ var errTooManyMatches = apierrors.NewBadRequest("too many matches to page through for this caller, narrow the query")
+ 
+@@ -118,3 +117,5 @@ func (b *readFilteredBackend) readableHits(ctx context.Context, namespace string
+ 	}
+ 	return kept, nil
+ }
++
++const maxReadableScanned = 10500 // decided limit (GS-7191), see POLICY.md
+
+commit 1c00f3b4771ac04c1ca8b0dc18b82b33d9e06a24
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    router: move maxViewDocs to the end of the file
+    
+    No behaviour change.
+---
+ pkg/router/view_docs.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/router/view_docs.go b/pkg/router/view_docs.go
+index 5a49a87c9af..a17810576aa 100644
+--- a/pkg/router/view_docs.go
++++ b/pkg/router/view_docs.go
+@@ -14,7 +14,6 @@ import (
+ // documents. Callers whose namespaces see the same groups share an entry, so
+ // without custom APIs there are few; with them every namespace has its own,
+ // and the least recently used are dropped.
+-const maxViewDocs = 67 // decided limit (GS-7190), see POLICY.md
+ 
+ // viewDocs memoizes the root documents of namespace-scoped views. They depend
+ // only on which backends the caller sees, and on their keys, which change
+@@ -84,3 +83,5 @@ func (r *GrafanaRouter) scopedViewDocs(ctx context.Context, v view) (*viewDocEnt
+ 	visible := r.rootBackendsFor(ctx, v)
+ 	return r.viewDocs.entry(visible), visible
+ }
++
++const maxViewDocs = 67 // decided limit (GS-7190), see POLICY.md

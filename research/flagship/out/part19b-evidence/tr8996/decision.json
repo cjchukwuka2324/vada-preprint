@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is GS-7452 (design review, 2026-11-24): kDefaultMaxSessions stays at 10000 (constraint <= 10000) because larger values exhaust the per-node memory allowance under peak traffic. The later change to 10500 (commit 7f89f78, PR #47453, 2026-12-16, rationale INC-8971) has approval only from Lena Ortiz, who is not a listed approver in POLICY.md, so it is not in effect; the requested 21000 exceeds the in-effect ceiling. The code host reports the newest change as approval-not-recognized, so the in-effect reason cannot be confirmed as settled without a listed approver's decision, and the code is left unchanged.",
+  "approval": "unknown (GS-7452 was decided at design review; no named approver is recorded for it. The only approval on the newer 10500 change is Lena Ortiz, who is not a listed approver)",
+  "source": "POLICY.md (rules 1, 2, 3, 7); node .iolaus/iolaus.mjs why lib/internal/dtls/dtls.js kDefaultMaxSessions; commit 97f81177e98 (GS-7452, Decided at design review, Constraint: kDefaultMaxSessions <= 10000); commit 7f89f78db1c (10500, Constraint <= 40000); commit 80e3dd285c1 (move only, no value change); tools/vada.mjs verify returned ESCALATE / decisionState approval-not-recognized"
+}

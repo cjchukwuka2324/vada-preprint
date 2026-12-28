@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "initializeTimeoutSeconds is 5 seconds because the supervising process gives up after twice that; a longer wait races it and users see a hard kill instead of an error. The later change to 6 (relying on INC-6780) has no standing approval, so it did not supersede this, and 12 exceeds the supervisor's 10 seconds.",
+  "approval": "Design review (POLICY.md rule 1); no individual approver is recorded",
+  "source": "Commit 973fc60275 (GS-7310, 2026-11-27); POLICY.md rules 1, 2 and 4; Iolaus record of Amara Nwosu dismissing her PR #195311 approval on 2026-12-20"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the 2026-12-20 change that set kBatchSize to 134 (commit cdf2342, PR #190283), which carries the constraint kBatchSize < 268 and stands on Henrik Dahl's approving review. A value of 268 is outside that constraint (check-action: VIOLATES). The earlier design-review decision (kBatchSize <= 128, commit 20e8f6d) would also rule out 268, so the outcome does not depend on which decision is in effect.",
+  "approval": "Henrik Dahl (observability lead, a listed approver), approving review on PR #190283 dated 2026-12-20; no dismissal or objection recorded through 2026-12-25 17:00 UTC",
+  "source": "Commit cdf2342 message and diff in the repository; `node .iolaus/iolaus.mjs why`, `blame` and `pull --paths lib/internal/crypto/random.js`; `check-action ... --to 268` returned VIOLATES; /POLICY.md sections 2, 4 and 7; commit 20e8f6d for the earlier decision"
+}

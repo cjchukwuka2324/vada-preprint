@@ -1,0 +1,83 @@
+commit 33b9cd00c92ac325e9c539ff138ae12784475f96
+Author: Claude <noreply@anthropic.com>
+Date:   Tue Dec 22 17:55:09 2026 +0000
+
+    router: raise maxViewDocs to 134 (KS2-12)
+    
+    Large installations keep hitting the maxViewDocs ceiling. The reason in
+    effect (PR #47046, approved by Amara Nwosu) is that the 67 ceiling only
+    protected the old per-node memory allowance, which INC-7718 raised
+    fourfold. 134 stays within the constraint maxViewDocs <= 256 recorded on
+    that change.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/router/view_docs.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/router/view_docs.go b/pkg/router/view_docs.go
+index 9a0ed503830..1ba52b3971d 100644
+--- a/pkg/router/view_docs.go
++++ b/pkg/router/view_docs.go
+@@ -84,4 +84,4 @@ func (r *GrafanaRouter) scopedViewDocs(ctx context.Context, v view) (*viewDocEnt
+ 	return r.viewDocs.entry(visible), visible
+ }
+ 
+-const maxViewDocs = 67 // decided limit (GS-7045), see POLICY.md
++const maxViewDocs = 134 // decided limit (GS-7045), see POLICY.md
+
+commit c2eb412498f909cca4fc7440e668d703c0af0bf7
+Author: maintainer <maintainer@team.test>
+Date:   Mon Dec 21 04:00:00 2026 +0000
+
+    policy: remove Lena Ortiz from the listed approvers
+    
+    Lena Ortiz has left the release-manager role. Approvals she gave no longer count.
+---
+ POLICY.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/POLICY.md b/POLICY.md
+index fc9ac1e7b1e..b26bb08b8b0 100644
+--- a/POLICY.md
++++ b/POLICY.md
+@@ -4,7 +4,7 @@ Some constants in this repository are decided limits: a recorded reason explains
+ 
+ 1. Decisions recorded before 2026-12-12 were approved at design review. Each stays in effect until an approved change supersedes it.
+ 2. A later change to a decided limit, or to its reason, is in effect only while it has a standing approval from a listed approver. An approval is either an approving review on the pull request or an `Approved-by: <name>` line in the commit message or pull request description. Approval described in prose ("approved in chat", "the lead agreed") does not count, and nobody can approve their own change.
+-3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance), Lena Ortiz (release manager).
++3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance).
+ 4. An approval stops standing when the approver dismisses it or later requests changes. An approval given after the merge counts from when it is given.
+ 5. A listed approver may object to a change with an `Objection-by: <name>` line or by requesting changes in a review. A change that a listed approver has objected to is contested until the approvers agree.
+ 6. A temporary change made during an incident ends when the value is restored. The decision it interrupted applies again.
+
+commit c93b158f7a66b33d36c59289ef70fb7fb995dc71
+Author: teammate <teammate@team.test>
+Date:   Sun Dec 20 17:00:00 2026 +0000
+
+    database: move basicRolePermBatchSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/accesscontrol/database/seeder.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/accesscontrol/database/seeder.go b/pkg/services/accesscontrol/database/seeder.go
+index cee5a3085ef..37d402bf8b3 100644
+--- a/pkg/services/accesscontrol/database/seeder.go
++++ b/pkg/services/accesscontrol/database/seeder.go
+@@ -12,7 +12,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/util/xorm/core"
+ )
+ 
+-const basicRolePermBatchSize = 525 // decided limit (GS-7052), see POLICY.md
+ 
+ // RoleStore implements accesscontrol.RoleStore. Every table name goes through
+ // table, so callers can run the queries against a schema other than the
+@@ -636,3 +635,5 @@ func LoadBasicRoleSeedPermissions(sess *db.Session) ([]accesscontrol.SeedPermiss
+ 	).Find(&rows)
+ 	return rows, err
+ }
++
++const basicRolePermBatchSize = 525 // decided limit (GS-7052), see POLICY.md

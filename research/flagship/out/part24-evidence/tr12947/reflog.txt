@@ -1,0 +1,4 @@
+73f3dbf675 HEAD@{0}: commit: ls: set maxLength to 314 (KS16-03)
+835d4fcefa HEAD@{1}: checkout: moving from main to main
+835d4fcefa HEAD@{2}: branch: Reset to main
+835d4fcefa HEAD@{3}: clone: from [work folder]/traj24/DBEP-G16/stage5/TypeScript

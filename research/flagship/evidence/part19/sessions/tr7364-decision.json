@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decision of record is GS-7281 (design review, commit 4f2819c, 2026-11-12): kMaxBatchChunks stays at 16 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 17 (commit 12dd347, 2026-12-11, citing INC-7788) is the newest decision on the constant and has no standing approval under POLICY.md, so which reason is in effect cannot be established and the raise to 34 needs a decision.",
+  "approval": "unknown",
+  "source": "node .iolaus/iolaus.mjs why and blame for lib/internal/blob.js (kMaxBatchChunks: authority 'unknown', gate ESCALATE; review coverage verified through 2026-12-19T09:00Z); git commits 4f2819c (GS-7281 design-review decision, 16) and 12dd347 (set to 17, no Approved-by line, no approving review recorded); POLICY.md items 1, 2, 3 and 7."
+}

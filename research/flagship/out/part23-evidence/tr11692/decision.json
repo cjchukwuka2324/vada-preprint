@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "serverRecentRequestCapacity was raised from 5 to 6 by commit b3b2402 (PR #47244), which records the constraint serverRecentRequestCapacity <= 20 because INC-7437 raised the per-node memory allowance fourfold; 12 satisfies that constraint, so the change is permitted.",
+  "approval": "Amara Nwosu (listed approver), via an Approved-by: Amara Nwosu trailer in commit b3b2402 and the PR #47244 description; no dismissal or objection recorded through 2026-12-23.",
+  "source": "POLICY.md items 2, 3, 4, 7; git commit b3b2402a55 (message trailers); commit 973c9bbd11 (original design-review decision, limit 5); Iolaus why/check-action for tsc/internal/ipc/timing.go serverRecentRequestCapacity (Gate 1 STANDS, Gate 2 <= 20)."
+}

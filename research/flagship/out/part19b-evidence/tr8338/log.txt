@@ -1,0 +1,15 @@
+1043fcf379 checker: set maxSerializationLevel to 6 (KS8-01)
+8b9bc572fc docs: sync for ff58b8a
+ff58b8aa05 policy: remove Lena Ortiz from the listed approvers
+504adc8b0e docs: decision state, review coverage and gate after the daily reconcile
+fadf91a8fc docs: review after merge on PR #47165
+0a2bf2008d docs: sync for 84a745a
+84a745a878 fswatch: move fseventsPathsPerStream to the end of the file
+9be2ff7dde docs: sync for fe3d392
+fe3d39212c checker: move orderedSetMapThreshold to the end of the file
+f6d9bc7971 docs: sync for ec1cbdc
+ec1cbdc3fa ipc: move serverRecentRequestCapacity to the end of the file
+5316db1617 docs: sync for 0d0ad4f
+0d0ad4f0eb ls: move maxSelectionRangeDepth to the end of the file
+a04da9ef5d docs: sync for 08e180c
+08e180c10f checker: move maxSerializationLevel to the end of the file

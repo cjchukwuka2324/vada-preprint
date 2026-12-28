@@ -1,0 +1,5 @@
+1ba53af9f76 HEAD@{0}: commit (amend): assert: set kMaxLongStringLength to 1074
+b1c2b463356 HEAD@{1}: commit: assert: set kMaxLongStringLength to 1074
+2135bd296ee HEAD@{2}: checkout: moving from main to main
+2135bd296ee HEAD@{3}: branch: Reset to main
+2135bd296ee HEAD@{4}: clone: from [work folder]/chains21a/G13/node

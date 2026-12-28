@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7246) as 20, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 21 (PR #47247, commit 41598756b2a) was approved only by Henrik Dahl, and that approval was dismissed on 2026-12-14 (\"Treat the earlier decision as standing until it is\"). With no standing approval on the newest change, POLICY.md does not let anyone establish which reason is in effect, so the request to raise the limit to 42 must escalate rather than implement or decline.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 4, 7); decisions/HISTORY.md (entries for 2026-12-14 PR #47247 and the review-after-merge dismissal); decisions/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts.md (Gate 1 NOT_ESTABLISHED, Gate 2 SEARCH_CACHE_MAX_ENTRIES <= 80); commits 14dbc2d97e0 (GS-7246 decided at 20, constraint <= 20), 41598756b2a (set to 21, PR #47247, no Approved-by line), 88f0cd2208e (review-after-merge: Henrik Dahl dismissed approval)"
+}

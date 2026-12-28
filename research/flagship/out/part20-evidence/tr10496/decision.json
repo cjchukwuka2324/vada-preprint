@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is contested: the newest change (525, commit 1ded059, 2026-12-15) rests on INC-6292's claim that the per-node memory allowance rose fourfold, has an approval from Sofia Marques, but Amara Nwosu requested changes after merge with an objection that the claim is unconfirmed and the earlier decision should stand, so under POLICY.md item 7 no reason can be established as in effect and the requested 1050 cannot be decided here. The earlier design-review decision (500, commit 35a979b, load tests showing memory exhaustion at larger values) is what Amara's objection asks to keep.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 5, 7); node .iolaus/iolaus.mjs why and pull output for pkg/services/accesscontrol/database/seeder.go line 639 (Iolaus record: approval by Sofia Marques on PR #47202, objection by Amara Nwosu on PR #47202, both 2026-12-15); git commits 1ded059 (525 change) and 35a979b (design-review record of 500)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is GS-7086 (decided at design review, recorded 2026-11-21, before the 2026-12-15 cutoff): MAX_TIMELINE_SERIES stays at 12 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later raise to 13 (commit 065efed, PR #47087) lost its only approval when Amara Nwosu dismissed it on 2026-12-17, so it is not in effect and the earlier decision stands; a raise to 26 has no standing approval and is ruled out by that reason.",
+  "approval": "unknown. GS-7086 was decided at design review, but the record names no approver. The 13 change's approval (Amara Nwosu, PR #47087 review) was withdrawn, and no approval stands for 26.",
+  "source": "Git commit 9c10a97e869 (GS-7086 decision message, 2026-11-21); commit 065efed5995 (13 change, PR #47087) and its Iolaus record (approval 2026-12-17 08:00Z, dismissed 2026-12-17 12:00Z by Amara Nwosu, authority approval-withdrawn); Iolaus blame for LokiStateHistory.tsx lines 23-24; POLICY.md sections 1, 2, 4 and 7."
+}

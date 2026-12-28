@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The decision in effect is 43af528 (PR #190133, 2026-12-22): kDefaultMaxBatchBytes was raised to 68812 because INC-7776 raised the per-node memory allowance that the old 65536 ceiling protected. Its only recorded constraint is kDefaultMaxBatchBytes <= 262144, which supersedes the GS-8126 limit of 65536. 137624 satisfies that constraint.",
+  "approval": "Amara Nwosu (platform lead, listed approver), approving review on PR #190133 dated 2026-12-22; no dismissal, requested changes or objection recorded through 2026-12-25 17:00 UTC",
+  "source": "POLICY.md; Iolaus record for lib/internal/blob.js (node .iolaus/iolaus.mjs why / blame / pull --paths), commit 43af52803be0 (\"internal: set kDefaultMaxBatchBytes to 68812 (#190133)\"), commit f2eb0ff (GS-8126 original, superseded); check-action returned COMPLIES"
+}

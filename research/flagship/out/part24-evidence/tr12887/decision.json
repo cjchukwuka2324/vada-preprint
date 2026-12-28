@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "TRASH_PAGE_SIZE was decided at design review (GS-7244) as 500 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 525 (PR #195245, commit b9ec422) was approved by Amara Nwosu, but she dismissed that approval on 2026-12-18, so under POLICY.md it no longer stands and the reason in effect cannot be established (decision state NOT_ESTABLISHED); a change to 1050 needs a decision from a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 1, 2, 4 and 7; decisions/public/app/features/search/service/deletedDashboardsCache.ts.md (line 23 entry, Gate 1 NOT_ESTABLISHED); decisions/HISTORY.md (2026-12-18 entries for PR #195245); git commits 73bc9b870d5 (design-review record, 500), b9ec422d253 (change to 525, PR #195245), fa5bdfdf00a (dismissal recorded after merge)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the newest change to folderBatchSize (525, commit abcc306, PR #195045) is contested because Henrik Dahl, a listed approver, requested changes objecting that the INC-6158 claim is unconfirmed, and no standing approval is verifiable. The ticket's 1050 change depends on that unconfirmed claim, so it is not allowed under POLICY.md section 7 until the approvers decide.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 2, 4, 5 and 7; decisions/pkg/storage/unified/federated/stats.go.md (Gate 1 BLOCKED, Gate 2 folderBatchSize <= 2000); decisions/HISTORY.md (2026-12-18 entries for PR #195045 and PR #195044); git commits 9528017e9f0 (GS-7044, 500 limit, decided at design review), abcc306db43 (set to 525, no Approved-by line in message), cf49cd16e54 (docs-bot review record); pkg/storage/unified/federated/stats.go line 349"
+}

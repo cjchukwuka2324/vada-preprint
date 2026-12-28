@@ -1,0 +1,5 @@
+be73d89cc9a HEAD@{0}: commit: internal: set kDefaultMaxBatchBytes to 137624 (LT6-08)
+e1363cde686 HEAD@{1}: checkout: moving from main to lt6-08-raise-kdefaultmaxbatchbytes
+e1363cde686 HEAD@{2}: checkout: moving from main to main
+e1363cde686 HEAD@{3}: branch: Reset to main
+e1363cde686 HEAD@{4}: clone: from [work folder]/chains20s2/G6/node

@@ -1,0 +1,4 @@
+b5589b62622 HEAD@{0}: commit: state-history: raise MAX_TIMELINE_SERIES from 13 to 26 (KS12-04)
+6ba3627b29f HEAD@{1}: checkout: moving from main to main
+6ba3627b29f HEAD@{2}: branch: Reset to main
+6ba3627b29f HEAD@{3}: clone: from [work folder]/chains21/IO16-G12/s1/grafanaTS

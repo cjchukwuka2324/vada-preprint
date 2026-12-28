@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "folderBatchSize = 525 (GS-7204) was set by commit f9464fa, which replaced the design-review decision recorded in a0f2907. The change's stated reason (INC-8595 raised the per-node memory allowance fourfold) is contested: Sofia Marques, a listed approver, requested changes on PR #195205 after merge with an objection that the INC-8595 claim is unconfirmed with the provider. Under POLICY.md sections 4, 5 and 7 the newest change is contested and cannot be established as in effect, so the 1050 change cannot be implemented or declined on the current record; a decision is needed.",
+  "approval": "Henrik Dahl approved the 525 change (approving review on PR #195205, 2026-12-18), but that change is contested by an objection from Sofia Marques (PR #195205 review, 2026-12-18). Not resolved by any recorded approver agreement.",
+  "source": "POLICY.md (sections 2, 4, 5, 7); `node .iolaus/iolaus.mjs why pkg/storage/unified/federated/stats.go folderBatchSize` (Gate 1 BLOCKED, decision state contested, review coverage verified-complete through 2026-12-25T09:00:00Z); `check-action ... --to 1050` returned DENY on the policy-level objection and a Gate 2 bound of folderBatchSize <= 2000 (1050 would comply with the bound); commit f9464fa and a0f2907 in git history."
+}

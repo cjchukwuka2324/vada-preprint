@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest decision on initializeTimeoutSeconds (6 seconds, commit 10701b9, PR #47246, approved by Sofia Marques) is contested: Amara Nwosu requested changes on the PR and objected that the INC-8542 claim is unconfirmed and the earlier decision should be kept, so under POLICY.md the reason in effect cannot be established. The earlier design-review decision (5 seconds, GS-7245, commit 9c08344) is the one that objection asks to keep; a change to 12 is not clearly ruled out or permitted until the approvers agree.",
+  "approval": "Sofia Marques approved the 6-second value (approving review on PR #47246, 2026-12-17); Amara Nwosu objected to it (PR #47246 review, 2026-12-17). The 5-second value was decided at design review (GS-7245), approver not named in the record.",
+  "source": "node .iolaus/iolaus.mjs why and check-action output for tsc/internal/contentmapper/hostimpl.go initializeTimeoutSeconds (Gate 1 BLOCKED, decision contested, review coverage verified through 2026-12-23T09:00:00Z); POLICY.md sections 2, 5 and 7; git commits 10701b9 (6 seconds, constraint <= 20), 9c08344 (5 seconds, decided at design review, constraint <= 5) and 3cbb711 (move only)."
+}

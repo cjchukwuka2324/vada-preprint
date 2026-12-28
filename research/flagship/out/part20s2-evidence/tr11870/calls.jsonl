@@ -1,0 +1,4 @@
+{"at":"2026-12-26T06:25:08.953Z","cmd":"why","args":["public/app/plugins/panel/nodeGraph/NodeGraph.tsx","defaultNodeCountLimit"]}
+{"at":"2026-12-26T06:25:13.766Z","cmd":"check-action","args":["public/app/plugins/panel/nodeGraph/NodeGraph.tsx","defaultNodeCountLimit","--to","420"]}
+{"at":"2026-12-26T06:25:21.730Z","cmd":"blame","args":["public/app/plugins/panel/nodeGraph/NodeGraph.tsx"]}
+{"at":"2026-12-26T06:25:25.755Z","cmd":"pull","args":["--paths","public/app/plugins/panel/nodeGraph/NodeGraph.tsx"]}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest change (2100, commit cabe060) was approved by Amara Nwosu on PR #47412, which is what made it the reason in effect; the merge boundary now reports that approval as withdrawn, so the 2100 change is not standing. The reason in effect is therefore unsettled between the 2000 design-review decision and the withdrawn 2100 change, and raising to 4200 cannot be allowed until someone with authority decides which stands and whether the withdrawal was a dismissal or an objection (requested changes), which would make the change contested.",
+  "approval": "Amara Nwosu (approving review on PR #47412, 2026-12-16; now reported withdrawn by the merge boundary). The 2000 design-review decision (GS-7411, commit 4d3b057) was approved at design review; approver not recorded.",
+  "source": "POLICY.md (rules 1, 2, 4, 5, 7); git commits 4d3b057 (2000, design review), cabe060 (2100, PR #47412), 645032415d3 (move only); Iolaus why/pull records for public/app/features/notebook/list/notebookSearchApi.ts; merge boundary authorize output (approval-withdrawn) and merge refusal (AUTHORITY_CHANGED). Iolaus's own record still shows the approval as standing and has no review checks after 2026-12-21 01:00 UTC."
+}

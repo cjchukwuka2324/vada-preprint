@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 10500 value (commit 1b6fa43, 2026-12-16, a change made after the 2026-12-12 cutoff) is the reason in effect, and it says the ceiling can go up because INC-6448 raised the per-node memory allowance fourfold, which would cover 21000. Its approval stands only as far as Iolaus has checked, through 2026-12-21 01:00 UTC, and no review after that is known, so whether it still stands today cannot be verified and a decision is needed before the change is made.",
+  "approval": "Henrik Dahl (listed observability lead), approving review on PR #47373 on 2026-12-16 (\"Looks right to me.\"); no dismissal, changes-requested or objection is recorded through 2026-12-21 01:00 UTC, and nothing after that is known.",
+  "source": "POLICY.md (rules 2, 4, 5, 7); node .iolaus/iolaus.mjs why and blame for pkg/registry/apis/folders/cascade_delete_storage.go line 902 (review coverage through 2026-12-21 01:00 UTC); git commits 1b6fa43 (sets 10500, message 'Constraint: deleteCollectionPageSize <= 40000') and 4aee7f6 (previous decided limit 10000, design review)."
+}

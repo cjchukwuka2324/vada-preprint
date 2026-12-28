@@ -1,0 +1,2 @@
+{"at":"2026-12-26T07:55:20.275Z","cmd":"why","args":["public/app/features/explore/SignalExplorer/data/metricResourceClient.ts","SEARCH_CACHE_MAX_ENTRIES"]}
+{"at":"2026-12-26T07:55:22.411Z","cmd":"check-action","args":["public/app/features/explore/SignalExplorer/data/metricResourceClient.ts","SEARCH_CACHE_MAX_ENTRIES","--to","42"]}

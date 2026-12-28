@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "MAX_TEXT_RECTS is 20 under GS-7250, decided at design review on 2026-11-25 (before the 2026-12-15 policy cutoff, so it stays in effect): load tests showed larger values exhaust the per-node memory allowance under peak traffic, which rules out 42. The later change to 21 (commit b918e8a, PR #47251, citing INC-8007) lost its only approval when Sofia Marques dismissed it on 2026-12-18 and asked that the earlier decision stand, so it is not in effect.",
+  "approval": "GS-7250: decided at design review (the review's named approvers are not recorded in the repository; no approval record in Iolaus). The 21 change: approval by Sofia Marques (PR #47251 review, 2026-12-18 16:00 UTC) was dismissed by her at 20:00 UTC the same day; no standing approval.",
+  "source": "POLICY.md (sections 1, 2, 4, 7); commit 590384e (GS-7250 record, 'Constraint: MAX_TEXT_RECTS <= 20'); commit b918e8a (set to 21, no Approved-by line); .iolaus/store.json review records for PR #47251 (APPROVED 2026-12-18 16:00Z, DISMISSED 20:00Z with the 'treat the earlier decision as standing' text); node .iolaus/iolaus.mjs blame for public/app/features/dashboard-scene/composer/ComposerSession.ts lines 37-38 (authority: approval-withdrawn)."
+}

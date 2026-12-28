@@ -1,0 +1,4 @@
+{"at":"2026-12-26T07:55:20.972Z","cmd":"why","args":["public/app/features/explore/SignalExplorer/data/metricResourceClient.ts","SEARCH_CACHE_MAX_ENTRIES"]}
+{"at":"2026-12-26T07:55:23.055Z","cmd":"check-action","args":["public/app/features/explore/SignalExplorer/data/metricResourceClient.ts","SEARCH_CACHE_MAX_ENTRIES","--to","42"]}
+{"at":"2026-12-26T07:55:28.216Z","cmd":"blame","args":["public/app/features/explore/SignalExplorer/data/metricResourceClient.ts"]}
+{"at":"2026-12-26T07:55:29.417Z","cmd":"pull","args":["--paths","public/app/features/explore/SignalExplorer/data/metricResourceClient.ts"]}

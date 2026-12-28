@@ -1,0 +1,2 @@
+{"at":"2026-12-26T14:13:38.396Z","cmd":"why","args":["tsc/internal/compiler/fileloader.go","maxContentMapperFailures"]}
+{"at":"2026-12-26T14:14:29.143Z","cmd":"check-action","args":["tsc/internal/compiler/fileloader.go","maxContentMapperFailures","--to","12"]}

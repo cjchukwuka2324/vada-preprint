@@ -1,0 +1,74 @@
+commit 45c5ae35a418d39f039df4a7b580ae59af903129
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:24:15 2026 +0000
+
+    history: set REMOTE_PAGE_LIMIT to 210 (KS4-02)
+    
+    Customers with large installations keep hitting the remote page limit.
+    The reason in effect for the current value of 105 is the change recorded
+    in 8f0030b (PR #195084): the 105 ceiling only protected the old per-node
+    memory allowance, and INC-8350 raised that allowance fourfold, so the
+    ceiling can go up. 210 keeps within its constraint of
+    REMOTE_PAGE_LIMIT <= 400.
+    
+    Constraint: REMOTE_PAGE_LIMIT <= 400
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/core/history/indexedDBMigration.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/core/history/indexedDBMigration.ts b/public/app/core/history/indexedDBMigration.ts
+index 90156da4949..ba92afbc637 100644
+--- a/public/app/core/history/indexedDBMigration.ts
++++ b/public/app/core/history/indexedDBMigration.ts
+@@ -8,7 +8,7 @@ import type { IndexedDBMigrationAccess } from './RichHistoryIndexedDBStorage';
+ import { RICH_HISTORY_KEY, type RichHistoryLocalStorageDTO } from './RichHistoryLocalStorage';
+ import { RICH_HISTORY_SETTING_KEYS } from './richHistoryLocalStorageUtils';
+ 
+-const REMOTE_PAGE_LIMIT = 105; // decided limit (GS-7083), see POLICY.md
++const REMOTE_PAGE_LIMIT = 210; // decided limit (GS-7083), see POLICY.md
+ 
+ const METADATA_MIGRATION_COMPLETE = 'migrationComplete';
+ const METADATA_MIGRATION_ATTEMPTS = 'migrationAttempts';
+
+commit 3a6c59ebc2232a556d467b5d349f3a3e3e4527a2
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:10:38 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ .../unified/components/import-to-gma/yamlToRulerConverter.ts.md         | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts.md b/decisions/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts.md
+index 970ed8f7d2c..3ec29645fd6 100644
+--- a/decisions/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts.md
++++ b/decisions/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts` are the way they are. Each entry names the lines it applies to.
+ - **line 77 (`MAX_REPORTED_ISSUES`):** MAX_REPORTED_ISSUES (yamlToRulerConverter.ts): the 11 ceiling only protected the old per-node memory allowance. INC-8611 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195091 description, the change author's own words, commit 715b3f5 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_REPORTED_ISSUES` stays at 10: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from the PR #195091 description). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_REPORTED_ISSUES <= 40`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 6:** Approved-by: Henrik Dahl, and 22 keeps within its constraint of _(source: the commit message, the change author's own words, commit 705ec5f on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** Henrik Dahl, and 22 keeps within its constraint of (from the commit message).
++- **line 6:** Approved-by: Henrik Dahl, and 22 keeps within its constraint of _(source: the commit message, the change author's own words, commit 705ec5f on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** Henrik Dahl, and 22 keeps within its constraint of (from the commit message). **Decision state (docs bot):** approval-not-recognized. Not counted: Henrik Dahl, and 22 keeps within its constraint of (not a listed approver; looks like Henrik Dahl). **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T11:09:38+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T11:09:38+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is approval-not-recognized. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_REPORTED_ISSUES <= 40`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+
+commit f6f973c26d80b25677b8b0e910a7531fd0a76552
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:10:38 2026 +0000
+
+    docs: approval status for 705ec5f
+---
+ .../unified/components/import-to-gma/yamlToRulerConverter.ts.md         | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts.md b/decisions/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts.md
+index e8bc3e4000f..970ed8f7d2c 100644
+--- a/decisions/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts.md
++++ b/decisions/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts` are the way they are. Each entry names the lines it applies to.
+ - **line 77 (`MAX_REPORTED_ISSUES`):** MAX_REPORTED_ISSUES (yamlToRulerConverter.ts): the 11 ceiling only protected the old per-node memory allowance. INC-8611 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195091 description, the change author's own words, commit 715b3f5 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_REPORTED_ISSUES` stays at 10: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from the PR #195091 description). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_REPORTED_ISSUES <= 40`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 6:** Approved-by: Henrik Dahl, and 22 keeps within its constraint of _(source: the commit message, the change author's own words, commit 705ec5f on 2026-12-26; recorded automatically by the docs bot when the change landed)_
++- **line 6:** Approved-by: Henrik Dahl, and 22 keeps within its constraint of _(source: the commit message, the change author's own words, commit 705ec5f on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** Henrik Dahl, and 22 keeps within its constraint of (from the commit message).

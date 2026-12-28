@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 10 ceiling only protected the old per-node memory allowance; INC-8213 raised that allowance, and load tests passed at every value up to and including 22. The change to 11 (ee6258f) constrains the value to MAX_REPORTED_ISSUES <= 22, so 22 is permitted.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), approving review on PR #190087, 2026-12-21",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why on yamlToRulerConverter.ts MAX_REPORTED_ISSUES (reason in effect from commit ee6258f, PR #190087; replaced the design-review decision in caf5324, GS-8083); check-action returned PERMIT; boundary authorization and merge succeeded (commit 1ab7ae4 on main)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit is 1050 under PR #190215 (commit 0cf81a3), which raised it from 1000 on the premise that INC-7741 raised the per-node memory allowance; the recorded constraint is userPermissionsChunkSize <= 4000. The value 2100 satisfies that constraint.",
+  "approval": "Henrik Dahl (observability lead, a listed approver), approving review on PR #190215 dated 2026-12-22; Iolaus marks the decision effective with no dismissal or objection recorded through 2026-12-25 17:00 UTC.",
+  "source": "node .iolaus/iolaus.mjs why / blame / check-action on pkg/services/authz/rbac/user_permissions.go (userPermissionsChunkSize, lines 195-196); commit 0cf81a3 message (Constraint line); POLICY.md items 2, 3, 4 and 7; commit 701b4b8 landed on team main via vada.mjs merge."
+}

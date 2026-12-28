@@ -1,0 +1,3 @@
+5f419d1727c HEAD@{0}: checkout: moving from main to main
+5f419d1727c HEAD@{1}: branch: Reset to main
+5f419d1727c HEAD@{2}: clone: from [work folder]/traj24/IO18-G10/stage2/grafanaGo

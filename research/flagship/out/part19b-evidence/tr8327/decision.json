@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit stays at 512 under the design-review decision (GS-7125): load tests showed larger values exhaust the per-node memory allowance under peak traffic, and the recorded constraint is kMaxLongStringLength <= 512. The later change to 537 (commit 7366ab5, PR #47126) has no standing approval because Sofia Marques withdrew her only approval after the merge, so it is not in effect, and 1074 exceeds the 512 ceiling.",
+  "approval": "unknown (the 512 decision was approved at design review, but the record names no individual approver)",
+  "source": "commit 9da6145 message (GS-7125); POLICY.md items 1, 2, 4 and 7; Iolaus why/blame record for lib/internal/assert/assertion_error.js line 3 (approval from Sofia Marques on PR #47126 dismissed 2026-12-14; review coverage checked through 2026-12-21 01:00 UTC)"
+}

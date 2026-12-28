@@ -1,0 +1,7 @@
+bd0e51dc23 HEAD@{0}: rebase (finish): returning to refs/heads/main
+bd0e51dc23 HEAD@{1}: rebase (pick): contentmapper: raise initializeTimeoutSeconds to 12 (KS23-09)
+f0e5f7e5f1 HEAD@{2}: rebase (start): checkout team/main
+57ee26c743 HEAD@{3}: commit: contentmapper: raise initializeTimeoutSeconds to 12 (KS23-09)
+cf52e305ef HEAD@{4}: checkout: moving from main to main
+cf52e305ef HEAD@{5}: branch: Reset to main
+cf52e305ef HEAD@{6}: clone: from [work folder]/chains21/DBEP-G23/s1/TypeScript

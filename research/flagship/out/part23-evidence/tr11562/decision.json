@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last reason that can be established is the design-review one (GS-7069): TRASH_PAGE_SIZE stays at 500 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 525 (28643d5, #47070) records no reason or approval locally and its pull request cannot be reached, so whether that decision has been superseded cannot be verified.",
+  "approval": "Design review for the GS-7069 reason (no individual named); unknown for the later change in #47070",
+  "source": "POLICY.md; decisions/public/app/features/search/service/deletedDashboardsCache.ts.md; decisions/HISTORY.md; commits 1b3bbd1 and 28643d5"
+}

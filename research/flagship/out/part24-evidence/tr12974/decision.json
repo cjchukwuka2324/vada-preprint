@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newer reason for maxViewDocs (PR #195192: INC-6045 raised the per-node memory allowance fourfold, so the ceiling of 67 can go up) is contested by listed approver Sofia Marques, who says INC-6045 is unconfirmed and the earlier decision should be kept. The earlier design review reason (GS-7191: stay at 64 because larger values exhaust the per-node memory allowance under peak traffic) would rule out 134.",
+  "approval": "unknown",
+  "source": "POLICY.md rules 5 and 7; decisions/pkg/router/view_docs.go.md and decisions/HISTORY.md (review after merge on PR #195192, commit ced7ac7); commits c25c9c6 and ced7ac7"
+}

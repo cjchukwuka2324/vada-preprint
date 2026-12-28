@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The design-review decision (GS-7243, commit 068de03, 2026-11-15) keeps CONCURRENCY_LIMIT at 10 with a ceiling of 10 because load tests showed larger values exhaust the per-node memory allowance. The later change to 11 (commit 3f84da7, PR #47244, 2026-12-13) says INC-7532 raised that allowance fourfold and allows up to 40, but its only approval is from Lena Ortiz, who was removed from the listed approvers on 2026-12-21 (commit 6ba3627). Under POLICY.md item 7 the newest change has no standing approval from a listed approver, so the 22 request cannot be decided from either reason.",
+  "approval": "unknown. The design-review decision was approved at design review, with no named approver recorded. The 11 change has an approving review from Lena Ortiz (2026-12-13), who was a listed approver then but not now; no listed approver (Amara Nwosu, Henrik Dahl, Sofia Marques) has approved it.",
+  "source": "POLICY.md (items 2, 4, 7); git log of POLICY.md (018af4a, 6ba3627); commits 068de03 and 3f84da7 and their messages; node .iolaus/iolaus.mjs why on useRuleSourcesWithRuler.ts CONCURRENCY_LIMIT, including the reconcile run through 2026-12-23 02:12 UTC, which added no reviews."
+}

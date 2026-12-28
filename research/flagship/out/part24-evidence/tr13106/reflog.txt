@@ -1,0 +1,4 @@
+c8b801466ba HEAD@{0}: commit: readline: set kMaxUndoRedoStackSize to 4300
+1e1676009e1 HEAD@{1}: checkout: moving from main to main
+1e1676009e1 HEAD@{2}: branch: Reset to main
+1e1676009e1 HEAD@{3}: clone: from [work folder]/traj24/DBEP-G5/stage9/node

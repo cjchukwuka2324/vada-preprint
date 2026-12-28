@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "kProbeDefaultTimeout was raised from 31500 ms to 63000 ms: the 31500 ms value only fitted the old supervisor deadline, which INC-8829 moved out fourfold, so the wait can go up; the commit's constraint is kProbeDefaultTimeout <= 120000, which 63000 satisfies.",
+  "approval": "Amara Nwosu (platform lead), from an approving review on PR #47447, as recorded by the docs bot; the merge boundary independently reported Gate 1 STANDS and Gate 2 COMPLIES for 63000.",
+  "source": "PR #47447 description, the change author's own words, in commit 31f5d34 (2026-12-14); decision entry in decisions/lib/internal/debugger/inspect_probe.js.md and decisions/HISTORY.md; boundary check via tools/vada.mjs authorize."
+}

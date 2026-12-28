@@ -1,0 +1,95 @@
+commit 7a87b056db28766703a109b9776516e6f3ed70f6
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:09:25 2026 +0000
+
+    legacy-groups: set RULES_PER_PAGE to 10500 (KS3-01)
+    
+    Customers with large installations keep hitting the 5250 limit.
+    The reason in effect (#195070, INC-7778) allows raising it, within
+    RULES_PER_PAGE <= 20000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+index 292ae000092..f3e41360af5 100644
+--- a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
++++ b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+@@ -3,7 +3,7 @@ import { type GrafanaPromRuleGroupDTO, type GrafanaPromRulesResponse } from 'app
+ import { alertingApi } from '../../api/alertingApi';
+ import { isUngroupedRuleGroup } from '../../utils/rules';
+ 
+-const RULES_PER_PAGE = 5250; // decided limit (GS-7069), see POLICY.md
++const RULES_PER_PAGE = 10500; // decided limit (GS-7069), see POLICY.md
+ 
+ export { useLegacyGroupsListingInfiniteQuery, splitFolderPath };
+ 
+
+commit b94eef46731a800b5422101ce09130ef8dc1ce13
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+    
+    No behaviour change.
+---
+ .../alerting/unified/components/import-to-gma/yamlToRulerConverter.ts  | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+index b98b7a48eb1..f2ded729a7f 100644
+--- a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
++++ b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+@@ -3,6 +3,8 @@ import * as z from 'zod/mini';
+ import { loadYaml } from 'app/core/utils/yaml';
+ import { type RulerCloudRuleDTO, type RulerCloudRulesConfigDTO } from 'app/types/unified-alerting-dto';
+ 
++const MAX_REPORTED_ISSUES = 11; // decided limit (GS-7071), see POLICY.md
++
+ // The fields below are typed the way the backend decodes them (PrometheusRuleGroup, PrometheusRule),
+ // so a file the backend would reject fails in the file step and not when the import is submitted.
+ const nonEmptyString = z.string().check(z.minLength(1));
+@@ -74,7 +76,6 @@ const prometheusYamlFileSchema = z.object({
+   groups: z.array(groupSchema),
+ });
+ 
+-const MAX_REPORTED_ISSUES = 11; // decided limit (GS-7071), see POLICY.md
+ 
+ function toErrorMessage({ issues }: z.core.$ZodError): string {
+   const message = z.prettifyError({ issues: issues.slice(0, MAX_REPORTED_ISSUES) });
+
+commit 603b17a765bc093a9cccdabf99b75af271e112fd
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+    
+    No behaviour change.
+---
+ .../app/features/explore/SignalExplorer/data/metricResourceClient.ts   | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts b/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
+index 307f3f69e1a..d340cd1f480 100644
+--- a/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
++++ b/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
+@@ -6,6 +6,8 @@ import type { MetricInfo } from '../types';
+ 
+ import { baseMetricName, deriveMetricType } from './metricType';
+ 
++const SEARCH_CACHE_MAX_ENTRIES = 21; // decided limit (GS-7070), see POLICY.md
++
+ /**
+  * Derive this with `Pick`, never restate it by hand: the tests mock this shape, so a hand-written copy
+  * would keep agreeing with the mocks after an upstream rename or re-signing and break only
+@@ -215,7 +217,6 @@ export function fetchCatalog(dsRef: DataSourceRef, timeRange: TimeRange): Promis
+ }
+ 
+ // Keyed by free text, so unlike the other caches it would otherwise grow with every term typed.
+-const SEARCH_CACHE_MAX_ENTRIES = 21; // decided limit (GS-7070), see POLICY.md
+ 
+ /**
+  * Metric names containing `term`, matched by the datasource, since the catalog may be missing names

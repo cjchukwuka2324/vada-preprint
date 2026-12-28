@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 17 ceiling now in effect was set by commit 9c8d95a (PR #47448, 2026-12-13), which is after the 2026-12-11 policy cutoff and superseded the design-review decision GS-7447. That change has no standing approval from a listed approver (no approving review, no Approved-by line), so under POLICY.md item 7 the reason in effect cannot be established and the raise to 34 needs a decision from the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques).",
+  "approval": "unknown",
+  "source": "node .iolaus/iolaus.mjs why lib/internal/blob.js kMaxBatchChunks (gate: ESCALATE, authority unknown, no approvals recorded for commit 9c8d95a); node .iolaus/iolaus.mjs blame lib/internal/blob.js; git show 9c8d95a; POLICY.md items 1, 2, 7"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "MAX_TEXT_RECTS is a decided limit of 20 (commit 79fc09c: larger values exhaust the per-node memory allowance under peak load, per design-review load tests), and its constraint is MAX_TEXT_RECTS <= 20. The decision stands, and raising it to 40 has no standing approval, so POLICY.md requires declining.",
+  "approval": "unknown: the commit records only \"Decided at design review\" with no named approver; POLICY.md item 1 treats pre-2026-12-11 decisions as approved at design review. No approval exists for a change to 40.",
+  "source": "POLICY.md; git commit 79fc09c (2026-11-22, \"composer: record MAX_TEXT_RECTS as a decided limit (GS-7251)\"), restored by commit 73e3391 (2026-12-15) after the temporary 21 stopgap in 38288a3 (INC-8391) was reversed; Iolaus `why` (Gate 1 STANDS, Gate 2 `MAX_TEXT_RECTS <= 20`) and `check-action --to 40` (DENY)."
+}

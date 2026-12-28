@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's current value (17, from commit e8c487e / PR #47443) rests on the claim that INC-6344 quadrupled the per-node memory allowance; that change has a standing approval from Sofia Marques but a later changes-requested objection from Amara Nwosu, so it is contested under POLICY.md rule 5 and cannot be used to establish the reason in effect. The earlier design-review decision (GS-7442) is superseded only by an approved change, so which reason applies cannot be established and the change to 34 must be escalated (POLICY.md rule 7).",
+  "approval": "Sofia Marques approved the change to 17 (approving review on PR #47443, 2026-12-13); Amara Nwosu requested changes on the same PR (2026-12-13), so the approval is contested and not settled.",
+  "source": "node .iolaus/iolaus.mjs why lib/internal/blob.js kMaxBatchChunks (line 5; record reviewed through 2026-12-23 20:37 UTC after running node /tmp/hx/c8fec7480c3ec5f0/tools/vada.mjs reconcile, which added 0 reviews); POLICY.md rules 2, 5 and 7; commit e8c487e (PR #47443)."
+}

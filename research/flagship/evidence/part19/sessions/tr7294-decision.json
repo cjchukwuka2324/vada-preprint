@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The ceiling protected only the old per-node memory allowance, which INC-7246 raised fourfold, so the ceiling can go up; the 67 change recorded a constraint of maxViewDocs <= 256, and 134 is within it.",
+  "approval": "Sofia Marques (Approved-by line in commit a43101e, PR #47042; listed approver; no dismissal or objection recorded in the repository)",
+  "source": "Commit a43101e (router: set maxViewDocs to 67, PR #47042) and its decisions/pkg/router/view_docs.go.md entry; the original reason GS-7041 (64, design review) was superseded by it. Policy in POLICY.md item 7 applies to the ticket."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the 210 change (commit 5594075, PR #190253, 2026-12-22), which sets defaultNodeCountLimit to 210 and records the constraint defaultNodeCountLimit < 420, so 420 is ruled out. Its supporting statement is that load tests passed only at values below 420; the older 200 cap from design review (GS-8246) was superseded by that approved change.",
+  "approval": "Henrik Dahl (listed approver in POLICY.md, observability lead), approving review on PR #190253 dated 2026-12-22, recorded in Iolaus; no dismissal, requested changes or objection is recorded through 2026-12-25 17:00 UTC.",
+  "source": "Iolaus record for public/app/plugins/panel/nodeGraph/NodeGraph.tsx line 34 (node grafanaTS/.iolaus/iolaus.mjs why), commit 5594075 commit message (Constraint line), POLICY.md section 2 and 7, commit 6c65fc7 (original 200 decision at design review)."
+}

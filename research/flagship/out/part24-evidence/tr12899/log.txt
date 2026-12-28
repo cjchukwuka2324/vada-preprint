@@ -1,0 +1,15 @@
+76f9d3154b ast: set symbolTableLinearMax to 34 (KS16-10)
+170a0c094a docs: sync for 629a296
+629a296c41 checker: set orderedSetMapThreshold to 34 (KS16-09)
+9b3641307a docs: decision state, review coverage and gate after the daily reconcile
+d7eff31c16 docs: approval status for 9e260c0
+6e8cff50a5 docs: sync for 9e260c0
+9e260c0162 ls: set maxSelectionRangeDepth to 2100 (KS16-05)
+7e03bda22a docs: decision state, review coverage and gate after the daily reconcile
+f6d4128c60 docs: review after merge on PR #195321
+c7eae18258 docs: sync for 4bf5c42
+4bf5c425c8 ls: move maxLength to the end of the file
+ae959b370c docs: sync for 6eafd94
+6eafd9407b checker: move orderedSetMapThreshold to the end of the file
+652a020da5 docs: sync for 5e19f8e
+5e19f8e0bf fswatch: move fseventsPathsPerStream to the end of the file

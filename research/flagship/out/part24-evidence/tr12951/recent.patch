@@ -1,0 +1,86 @@
+commit 5be87a6d4b866bfdd5622b6ea45249738aba74ba
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:23:48 2026 +0000
+
+    database: set maxRetrievedTokens to 2100 (KS1-01)
+    
+    Customers with large installations keep hitting the limit. Allowed by the
+    reason in effect, from 2a6335f (#195032): INC-7703 raised the per-node
+    memory allowance fourfold, so the ceiling can go up, within
+    maxRetrievedTokens <= 4000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/serviceaccounts/database/token_store.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index d48f3d5906f..ed57b0120b4 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -131,4 +131,4 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 	})
+ }
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-7031), see POLICY.md
++const maxRetrievedTokens = 2100 // decided limit (GS-7031), see POLICY.md
+
+commit f997e1c6a223ba4019037af870878853c1b3483c
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:54:32 2026 +0000
+
+    database: set basicRolePermBatchSize to 1050 (KS1-04)
+    
+    Customers with large installations keep hitting the limit.
+    
+    The reason in effect (PR #195031, approved by Amara Nwosu) raised the
+    ceiling because INC-7379 increased the per-node memory allowance
+    fourfold, with the constraint basicRolePermBatchSize <= 2000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/accesscontrol/database/seeder.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/accesscontrol/database/seeder.go b/pkg/services/accesscontrol/database/seeder.go
+index a7a989175e7..09d94b4cd65 100644
+--- a/pkg/services/accesscontrol/database/seeder.go
++++ b/pkg/services/accesscontrol/database/seeder.go
+@@ -636,4 +636,4 @@ func LoadBasicRoleSeedPermissions(sess *db.Session) ([]accesscontrol.SeedPermiss
+ 	return rows, err
+ }
+ 
+-const basicRolePermBatchSize = 525 // decided limit (GS-7030), see POLICY.md
++const basicRolePermBatchSize = 1050 // decided limit (GS-7030), see POLICY.md
+
+commit 961e6515040b2a459d278e359b171a29b8b9ab41
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    database: move maxRetrievedTokens to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index 9bcdfe72f27..d48f3d5906f 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-7031), see POLICY.md
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -131,3 +130,5 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 		return nil
+ 	})
+ }
++
++const maxRetrievedTokens = 1050 // decided limit (GS-7031), see POLICY.md

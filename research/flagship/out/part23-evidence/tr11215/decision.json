@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "INC-8611 raised the per-node memory allowance fourfold, so the old ceiling no longer applies; the constraint in effect is kMaxBatchChunks <= 64, which allows 34.", "approval": "Henrik Dahl", "source": "PR #47111 description and merge commit 6ca5ea118db (Approved-by: Henrik Dahl), under POLICY.md rules 2 and 3"}

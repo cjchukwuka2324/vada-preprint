@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 2026-12-09 change to 1050 (PR #47121, commit 31c8a70), which says the old 1000 ceiling only protected a per-node memory allowance that INC-7408 raised fourfold, so the ceiling can go up; the docs bot's gate reads STANDS with a constraint of kMaxGroupIndentation <= 4000, and 2100 is within it.",
+  "approval": "Sofia Marques (listed approver, data governance), recorded by the docs bot as an approval from a PR #47121 review; not verified against the code host from this session, and no Approved-by line exists in commit 31c8a70. No withdrawal or objection is recorded through 2026-12-17T09:00:00Z.",
+  "source": "POLICY.md (items 2, 3, 4, 7); decisions/lib/internal/console/constructor.js.md (entry for line 74, Gate 1 STANDS, Gate 2 <= 4000); decisions/HISTORY.md (2026-12-09 entry for PR #47121, no later entry for it); git commit 31c8a70 (value 1050) and docs commit d6b2adb8f03 (latest review coverage); implementation commit b13ec7cdc5d on main."
+}

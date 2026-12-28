@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-12 change (commit 42e234d, PR #47242) that set MAX_TEXT_RECTS to 21 because INC-8990 raised the per-node memory allowance fourfold, so the ceiling can go up; its commit trailer gives a constraint of MAX_TEXT_RECTS <= 80, which would allow 42. That change's approval is only verified through 2026-12-21 01:00 UTC (Iolaus listener and daily review check both stop there), so a dismissal or objection since then cannot be ruled out; if the approval no longer stands, the reason in effect reverts to the design-review decision (GS-7241, value 20, constraint <= 20), which rules 42 out. It is also unestablished whether INC-8990's allowance change is temporary (POLICY.md item 6).",
+  "approval": "Amara Nwosu (platform lead), approving review on PR #47242, 2026-12-12 (\"Looks right to me.\"); not re-verified after 2026-12-21 01:00 UTC",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why and blame/pull for public/app/features/dashboard-scene/composer/ComposerSession.ts (MAX_TEXT_RECTS, lines 37-38); git commits 3290850 (design-review value 20), 42e234d (set to 21, trailer Constraint: MAX_TEXT_RECTS <= 80), 421acfd (move only), 6ba3627 (removed Lena Ortiz from approvers; Amara still listed)"
+}

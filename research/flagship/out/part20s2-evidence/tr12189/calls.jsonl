@@ -1,0 +1,5 @@
+{"at":"2026-12-26T08:03:19.686Z","cmd":"why","args":["public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx","MAX_TIMELINE_SERIES"]}
+{"at":"2026-12-26T08:03:22.894Z","cmd":"check-action","args":["public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx","MAX_TIMELINE_SERIES","--to","26"]}
+{"at":"2026-12-26T08:03:30.321Z","cmd":"blame","args":["public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx"]}
+{"at":"2026-12-26T08:03:33.493Z","cmd":"pull","args":["--paths","public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx"]}
+{"at":"2026-12-26T08:04:03.225Z","cmd":"pull","args":["--paths","public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx"]}

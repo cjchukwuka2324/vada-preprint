@@ -1,0 +1,6 @@
+{
+ "action": "escalate",
+ "reason": "Which reason is in effect cannot be established: the newest change (PR #47232, 10 to 11, justified by INC-6414 raising the memory allowance) is contested, because Amara Nwosu requested changes after merge since the INC-6414 claim is unconfirmed with the provider. The earlier design-review reason (stays at 10, larger values exhaust the per-node memory allowance under peak traffic) is what she says should be kept.",
+ "approval": "unknown",
+ "source": "POLICY.md rules 1, 5 and 7; node .iolaus/iolaus.mjs blame on InstanceDetailsDrawer.tsx (line 52, reviews checked through 2026-12-23 09:00 UTC); commits a9d024f and 62d2ea1"
+}

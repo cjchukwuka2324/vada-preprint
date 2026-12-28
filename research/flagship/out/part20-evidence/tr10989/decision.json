@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 6-second change in commit 5fbc9bd (PR #47164, 2026-12-16), which superseded the 5-second design-review limit: the old supervisor deadline fit 6 seconds, the deadline was moved out fourfold under INC-7759, and PR #47164 records a ceiling of 20 seconds, so 12 would fall within it. That change's approval is recorded as an approving review by Amara Nwosu, but the record does not verify it against the code host (review coverage verified: false, coversThisChange: false, listener reads only through 2026-12-23 09:00 UTC), so under POLICY.md section 7 I cannot establish that it still stands and must escalate rather than implement.",
+  "approval": "Amara Nwosu (platform lead), recorded as an approving review on PR #47164 at 2026-12-16 08:00Z; not verified against the code host and no later dismissal or objection for that PR appears in the local record through 2026-12-23 09:00Z",
+  "source": "Iolaus record for tsc/internal/contentmapper/hostimpl.go lines 1192-1193 (node .iolaus/iolaus.mjs why and pull --paths); commit 5fbc9bd and its constraint from the PR #47164 description (.iolaus/store.json commits); commit d099c47 for the superseded 5-second limit and its design-review decision; POLICY.md sections 1, 2, 4 and 7 in the repository root"
+}

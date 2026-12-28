@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-8280) at 2048 and kept <=2048 because load tests showed larger values exhaust per-node memory under peak traffic. The later change to 2150 (PR #190281, citing INC-8255) has no standing approval: Sofia Marques approved it, withdrew, re-approved, and withdrew again after the provider retracted its statement about INC-8255. Under POLICY.md the later change is not in effect, and the reason in effect cannot be established, so a change to 4300 must be escalated rather than implemented or declined.",
+  "approval": "unknown (the 2048 value was decided at design review with no approver recorded; the 2150 change's only approval, from Sofia Marques, was withdrawn and no approval currently stands)",
+  "source": "Iolaus why entry for lib/internal/readline/interface.js kMaxUndoRedoStackSize (decision validity NOT_ESTABLISHED, decision state approval-withdrawn); commit 83cde6e (GS-8280, Decided at design review, Constraint <=2048); commit b051baf (PR #190281, Constraint <=8192); POLICY.md sections 2, 4, 7"
+}

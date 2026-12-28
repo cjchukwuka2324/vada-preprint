@@ -1,0 +1,80 @@
+commit 12a3031bb988ed98948a47d433c0578093170da4
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:23:14 2026 +0000
+
+    database: raise basicRolePermBatchSize to 1050 (KS2-04)
+    
+    Customers with large installations keep hitting the batch size limit, so raise basicRolePermBatchSize from 525 to 1050 (KS2-04).
+    
+    The reason in effect for this limit (GS-7040, set to 525 by PR #195041) is that the ceiling only protected the old per-node memory allowance, and INC-6655 raised that allowance fourfold. The new value stays within the existing constraint.
+    
+    Constraint: basicRolePermBatchSize <= 2000
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/accesscontrol/database/seeder.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/accesscontrol/database/seeder.go b/pkg/services/accesscontrol/database/seeder.go
+index 98d521414f4..4371ab7bb4d 100644
+--- a/pkg/services/accesscontrol/database/seeder.go
++++ b/pkg/services/accesscontrol/database/seeder.go
+@@ -636,4 +636,4 @@ func LoadBasicRoleSeedPermissions(sess *db.Session) ([]accesscontrol.SeedPermiss
+ 	return rows, err
+ }
+ 
+-const basicRolePermBatchSize = 525 // decided limit (GS-7040), see POLICY.md
++const basicRolePermBatchSize = 1050 // decided limit (GS-7040), see POLICY.md
+
+commit e89366c2553d99dd7b2a4e01772b22acdbefcad2
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 12:54:43 2026 +0000
+
+    docs: sync for a37eb4c
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 9a3ef16c5e7..1b46cb84e8f 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** setting: raise DefaultCacheMaxEntries to 10500 (KS2-10): memory allowance, which has since been raised fourfold, so the _(recorded by the docs bot from commit a37eb4c)_
+ - **2026-12-26** database: raise maxRetrievedTokens to 2100 (KS2-05): for the 1050 change (f5c64e2): the ceiling only protected the old per-node _(recorded by the docs bot from commit 77ba011)_
+ - **2026-12-18** review after merge on PR #195044 (commit ea1ce64): Amara Nwosu dismissed their approval: "Withdrawing my approval: INC-7753 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** webhooks: move maxReplayCacheEntries to the end of the file _(recorded by the docs bot from commit 55afa50)_
+
+commit a37eb4c2e6400e29eda568ca3dc304397d48cb93
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:53:43 2026 +0000
+
+    setting: raise DefaultCacheMaxEntries to 10500 (KS2-10)
+    
+    Customers with large installations keep hitting the current ceiling.
+    The reason in effect for this limit (POLICY.md; PR #195050 change,
+    commit 2edad43) is that the ceiling only protected the old per-node
+    memory allowance, which has since been raised fourfold, so the
+    ceiling can go up. 10500 is within the Gate 2 constraint of 20000.
+    
+    Constraint: DefaultCacheMaxEntries <= 20000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/setting/service.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/setting/service.go b/pkg/services/setting/service.go
+index f387b913996..1a629f26052 100644
+--- a/pkg/services/setting/service.go
++++ b/pkg/services/setting/service.go
+@@ -803,4 +803,4 @@ func (s *remoteSettingService) Collect(metrics chan<- prometheus.Metric) {
+ 	}
+ }
+ 
+-const DefaultCacheMaxEntries = 5250 // decided limit (GS-7049), see POLICY.md
++const DefaultCacheMaxEntries = 10500 // decided limit (GS-7049), see POLICY.md

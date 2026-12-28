@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to maxReadableScanned (10500, commit c05a3f8, PR #47209, reason: the old per-node memory allowance was raised fourfold by INC-8113) is contested: Henrik Dahl, a listed observability approver, requested changes with an objection that has not been withdrawn, and INC-8113 is unconfirmed with the provider. Under POLICY.md item 5 and 7 the reason in effect cannot be established, so the 21000 change must be escalated; the earlier design-review reason (GS-7208, limit 10000) cannot be used to allow or decline it either without a decision by the listed approvers.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 3, 5, 7); decisions/pkg/registry/apis/iam/user/read_filter.go.md (line 20, Gate 1 BLOCKED, Gate 2 maxReadableScanned <= 40000); decisions/HISTORY.md (2026-12-14 entries for PR #47209 and the Henrik Dahl review); git commits c090d695c3d (GS-7208 design review, 10000) and c05a3f89ec2 (10500, commit message with Constraint line); docs-status shows read_filter.go last commit d3685ad is unprocessed by the docs bot"
+}

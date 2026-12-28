@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The decided limit is 1050 (GS-7161), set by commit bc617bd, which records the constraint maxSelectionRangeDepth <= 4000 because INC-6489 raised the per-node memory allowance fourfold; 2100 is within that constraint, so the change is permitted.",
+  "approval": "Sofia Marques (listed approver, POLICY.md) approved PR #47162, which set the 1050 value, with the review \"Looks right to me.\" on 2026-12-09; no objections or dismissals are recorded through 2026-12-17T09:00Z.",
+  "source": "POLICY.md; Iolaus why/check-action/pull for tsc/internal/ls/selectionranges.go (bc617bd446, 7177de7f6e, 0fa4d1315c); commit message of bc617bd446 (constraint line); git log on main."
+}

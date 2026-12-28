@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (GS-7244, recorded 2026-11-21) that TRASH_PAGE_SIZE stays at 500 because load tests showed larger page sizes exhaust the per-node memory allowance under peak traffic. The later change to 525 (commit 50ec3fb, citing INC-6629) was approved by Amara Nwosu, but that approval was withdrawn on 2026-12-18 and no approval stands, so Iolaus reports the decision as NOT_ESTABLISHED and check-action answers ESCALATE for 1050.",
+  "approval": "unknown: the design-review decision records no named approver; the 525 change's approval by Amara Nwosu (PR #195245) was dismissed and no longer stands",
+  "source": "POLICY.md (sections 1, 2, 4, 7); commit 9a9661a (design-review decision, GS-7244); commit 50ec3fb (525 change, PR #195245); Iolaus why/check-action output for public/app/features/search/service/deletedDashboardsCache.ts TRASH_PAGE_SIZE"
+}

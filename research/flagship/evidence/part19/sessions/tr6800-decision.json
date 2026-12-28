@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is contested: the 1050 change (eed2f89, PR #47324) has an approval from Sofia Marques but a standing objection from Amara Nwosu (changes requested 2026-12-12, 'Keep the earlier decision until it is' confirmed), so per POLICY.md sections 5 and 7 neither 1050 nor 2100 can be taken as in effect. The earlier design-review decision (3f304f3, maxSelectionRangeDepth <= 1000, memory allowance under peak load) would rule out 2100, and 2100 has no standing approval under any reading; the change is therefore not implemented pending a decision.",
+  "approval": "Sofia Marques approved the 1050 value (PR #47324 review, 2026-12-12); Amara Nwosu objected the same day, so that change is contested. The original 1000 limit was decided at design review (2026-11-14) with no named approver in the record. No approval exists for 2100.",
+  "source": "POLICY.md (sections 2, 5, 7); git commits 3f304f3 (GS-7323 design-review decision), eed2f89 (1050, PR #47324), b8dd86b (comment move only); node .iolaus/iolaus.mjs why and pull for tsc/internal/ls/selectionranges.go (approvals, objections, approvalHistory, authority: contested)"
+}

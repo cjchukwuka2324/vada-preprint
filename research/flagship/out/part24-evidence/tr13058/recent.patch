@@ -1,0 +1,73 @@
+commit 4e90fd1b937e189d177e219fe0d08be01621fb3e
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:14:20 2026 +0000
+
+    assert: raise kMaxLongStringLength to 1074
+    
+    Ticket: KS5-11
+    
+    Claude-Session: [session link removed]
+---
+ lib/internal/assert/assertion_error.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/assert/assertion_error.js b/lib/internal/assert/assertion_error.js
+index 1ad8c2f449d..e35f9691ba0 100644
+--- a/lib/internal/assert/assertion_error.js
++++ b/lib/internal/assert/assertion_error.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kMaxLongStringLength = 537; // decided limit (GS-7102), see POLICY.md
++const kMaxLongStringLength = 1074; // decided limit (GS-7102), see POLICY.md
+ 
+ const {
+   ArrayPrototypeJoin,
+
+commit 16b56d1323f03b27a5b6f339e951d772597b79dd
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 12:42:30 2026 +0000
+
+    docs: sync for 6fef59b
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 1416a86bc2b..945abac7e2a 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** internal: raise MAX_HANDLE_RETRANSMISSIONS to 8 _(recorded by the docs bot from commit 6fef59b)_
+ - **2026-12-26** http: raise MAX_HEADER_PAIRS to 4200 _(recorded by the docs bot from commit f86f35f)_
+ - **2026-12-18** review after merge on PR #195104 (commit 1750b67): Sofia Marques dismissed their approval: "Withdrawing my approval: INC-8086 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** internal: move kMaxSlidingWindowHistogramChunks up to the top of the module _(recorded by the docs bot from commit 5fe99cd)_
+
+commit 6fef59bb1389ab98bde74e933727311a9bd094d5
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:41:30 2026 +0000
+
+    internal: raise MAX_HANDLE_RETRANSMISSIONS to 8
+    
+    Ticket: KS5-02
+    
+    Claude-Session: [session link removed]
+---
+ lib/internal/child_process.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/child_process.js b/lib/internal/child_process.js
+index 989661d35b2..a18d412fdeb 100644
+--- a/lib/internal/child_process.js
++++ b/lib/internal/child_process.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const MAX_HANDLE_RETRANSMISSIONS = 4; // decided limit (GS-7100), see POLICY.md
++const MAX_HANDLE_RETRANSMISSIONS = 8; // decided limit (GS-7100), see POLICY.md
+ 
+ const {
+   ArrayIsArray,

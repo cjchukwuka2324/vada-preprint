@@ -1,0 +1,1 @@
+{"at":"2026-12-26T06:54:02.572Z","call":"verify","to":"2100","action":"DENY","validity":"STANDS","decisionState":"approval-recorded","compliance":"VIOLATES","why":"maxLastErrorLength = 2100 violates maxLastErrorLength < 2100; the decision in effect rules the proposal out"}

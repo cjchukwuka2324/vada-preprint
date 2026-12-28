@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 525 ceiling (PR #47083, commit 134746f) was set to 525 because the old per-node memory allowance was the only thing it protected, and INC-8311 raised that allowance fourfold; the reason in effect is that the ceiling may go up, with a constraint of LIST_PAGE_SIZE <= 2000, so 1050 is permitted.",
+  "approval": "Amara Nwosu (listed approver, platform lead), via an approving review on PR #47083 dated 2026-12-10 (\"Looks right to me.\"); no dismissal, changes-requested or objection is recorded through 2026-12-17 09:00 UTC.",
+  "source": "POLICY.md rules 2, 3 and 7; Iolaus `why`, `check-action` (PERMIT, STANDS) and `blame`/`pull` records for public/app/features/dashboard-scene/utils/predefinedVariables.ts; git commit 134746f and its PR #47083 description; original decision 3644ab8 (GS-7082, design review, 2026-11-11) which is superseded by 134746f."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7210 keeps maxCachedSupersetIndexes at 8 because larger values exhaust the per-node memory allowance under peak traffic; the later change to 9 (commit 95a1437, reason: INC-8775 raised the allowance fourfold) has no standing approval, so under POLICY.md item 7 which reason is in effect cannot be settled and the request for 18 needs a decision by a listed approver.",
+  "approval": "unknown: GS-7210 was decided at design review (POLICY.md item 1) with no named approver recorded; the change to 9 in 95a1437 has no Approved-by line in its commit message and no approving review recorded by the review listener through 2026-12-19.",
+  "source": "Git history of pkg/services/ngalert/eval/captures.go: commit 03a8bc5 (GS-7210, 2026-11-21, 'Decided at design review', constraint <= 8) and commit 95a1437 (2026-12-14, set to 9, constraint <= 32); POLICY.md at the repo root; node .iolaus/iolaus.mjs why, blame and pull output for the constant (authority unknown, no approvals or objections recorded, review coverage through 2026-12-19)."
+}

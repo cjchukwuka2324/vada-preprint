@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the approved change to 10500 (PR #190289): the 10000 ceiling only protected the old per-node memory allowance, which INC-7508 raised, with a recorded constraint of kDefaultMaxSessions <= 40000. A change to 21000 has no standing approval from a listed approver (the only approval covers 10500), so the decision for the new value is not established and the change was not made.",
+  "approval": "unknown (Sofia Marques approved the 10500 change in PR #190289; no approval exists for 21000)",
+  "source": "POLICY.md (items 2, 4, 7); node .iolaus/iolaus.mjs why and blame for lib/internal/dtls/dtls.js line 3; commits 4c700d5 (10500, #190289) and 7681b22 (design-review 10000 decision, GS-8284); vada.mjs authorize/merge result AUTHORITY_CHANGED after local commit b965f46 was recorded as the newest change with no approval"
+}

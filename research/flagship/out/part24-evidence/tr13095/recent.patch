@@ -1,0 +1,83 @@
+commit ed41035c291ddf55f2f6edf0a211ab0bb959248d
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:30:21 2026 +0000
+
+    folders: set deleteCollectionPageSize to 21000 (KS1-06)
+    
+    The reason in effect (3fa1d19, #195022, approved by Henrik Dahl) is that
+    INC-7849 raised the per-node memory allowance fourfold, so the ceiling
+    can go up, within deleteCollectionPageSize <= 40000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apis/folders/cascade_delete_storage.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/folders/cascade_delete_storage.go b/pkg/registry/apis/folders/cascade_delete_storage.go
+index 5087ae89c61..57776a4b9b8 100644
+--- a/pkg/registry/apis/folders/cascade_delete_storage.go
++++ b/pkg/registry/apis/folders/cascade_delete_storage.go
+@@ -899,4 +899,4 @@ func (s *cascadeDeleteStorage) checkFolderContentsAccess(ctx context.Context, us
+ 	return nil
+ }
+ 
+-const deleteCollectionPageSize = 10500 // decided limit (GS-7021), see POLICY.md
++const deleteCollectionPageSize = 21000 // decided limit (GS-7021), see POLICY.md
+
+commit 16a7cd678cb84a165434a6c744d5e2db2ebc811f
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:03:14 2026 +0000
+
+    user: set maxReadableScanned to 21000 (KS1-05)
+    
+    Customers with large installations keep hitting the limit.
+    
+    The reason in effect (PR #195027, approved by Henrik Dahl) is that
+    INC-7522 raised the per-node memory allowance fourfold, so the ceiling
+    can go up, with the constraint maxReadableScanned <= 40000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apis/iam/user/read_filter.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/iam/user/read_filter.go b/pkg/registry/apis/iam/user/read_filter.go
+index 1be43b7c464..7bf0a721e82 100644
+--- a/pkg/registry/apis/iam/user/read_filter.go
++++ b/pkg/registry/apis/iam/user/read_filter.go
+@@ -118,4 +118,4 @@ func (b *readFilteredBackend) readableHits(ctx context.Context, namespace string
+ 	return kept, nil
+ }
+ 
+-const maxReadableScanned = 10500 // decided limit (GS-7026), see POLICY.md
++const maxReadableScanned = 21000 // decided limit (GS-7026), see POLICY.md
+
+commit 5be87a6d4b866bfdd5622b6ea45249738aba74ba
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:23:48 2026 +0000
+
+    database: set maxRetrievedTokens to 2100 (KS1-01)
+    
+    Customers with large installations keep hitting the limit. Allowed by the
+    reason in effect, from 2a6335f (#195032): INC-7703 raised the per-node
+    memory allowance fourfold, so the ceiling can go up, within
+    maxRetrievedTokens <= 4000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/serviceaccounts/database/token_store.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index d48f3d5906f..ed57b0120b4 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -131,4 +131,4 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 	})
+ }
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-7031), see POLICY.md
++const maxRetrievedTokens = 2100 // decided limit (GS-7031), see POLICY.md

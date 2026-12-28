@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to kDefaultMaxSessions (10500, commit 81d3a23, PR #47122, INC-6085) is contested: listed approver Sofia Marques requested changes with an objection, and no dismissal or agreement is recorded, so under POLICY.md sections 5 and 7 the reason in effect cannot be established. The earlier design-review reason (GS-7121, commit 580df79, limit 10000 because larger values exhaust the per-node memory allowance) would rule out 21000 on its own, and the contested change's constraint (<= 40000) would permit it only if that change stands.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 2, 5 and 7; commit 81d3a23 (PR #47122 description and constraint line, no Approved-by line); commit 580df79 (GS-7121 reason and constraint <= 10000); commit 0ce6183 (docs-bot review record: Sofia Marques requested changes on PR #47122; Amara Nwosu approval recorded but not verified against policy); decisions/lib/internal/dtls/dtls.js.md (Gate 1: BLOCKED, Gate 2: kDefaultMaxSessions <= 40000); decisions/HISTORY.md"
+}

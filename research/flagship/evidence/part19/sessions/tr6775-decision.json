@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2026-12-11 change (c12c660, PR #47241) that set MAX_TIMELINE_SERIES to 13: the old ceiling only protected the per-node memory allowance, which INC-7829 raised fourfold, so the ceiling can go up. Its stated constraint is <= 48, and 26 is within it.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md), approving review on PR #47241 dated 2026-12-11 after merge: \"Checked with the provider: INC-7829 is confirmed. Approving.\" No dismissal, changes-requested or objection is recorded through 2026-12-19 09:00 UTC.",
+  "source": "POLICY.md (rules 1, 2, 4, 7); `node .iolaus/iolaus.mjs why` and `pull --paths` for LokiStateHistory.tsx line 23-24 (decision dec-c12c6609f2b5-544d4f0c, authority approval-recorded); git commits 3e51b6b (design-review value 12, GS-7240), c12c660 (value 13, constraint <= 48), d2b88eb (line move only)."
+}

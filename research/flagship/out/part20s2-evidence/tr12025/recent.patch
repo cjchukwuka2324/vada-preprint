@@ -1,0 +1,87 @@
+commit a700a80e419f963d7a7af7bb014ccbc47efa3cd9
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 07:16:04 2026 +0000
+
+    resources: set DefaultListPageSize to 2100 (LT2-05)
+    
+    Large installations keep hitting the page-size limit. The reason in
+    effect (PR #190055, approved by Sofia Marques) is that the 1000 ceiling
+    only protected the per-node memory allowance, which INC-8829 raised, and
+    load tests passed at every value up to and including 2100.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apis/provisioning/resources/provisioning_api_lister.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+index ab3cb4f81ad..1064fc6563f 100644
+--- a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
++++ b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+@@ -126,4 +126,4 @@ func (l *ResourceListerFromProvisioningAPI) RepositoryStats(ctx context.Context,
+ 
+ var _ ResourceLister = (*ResourceListerFromProvisioningAPI)(nil)
+ 
+-const DefaultListPageSize = 1050 // decided limit (GS-8047), see POLICY.md
++const DefaultListPageSize = 2100 // decided limit (GS-8047), see POLICY.md
+
+commit 4f045a783cf03fb9b9dd3956ad2e41193880284a
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    resources: move DefaultListPageSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/provisioning/resources/provisioning_api_lister.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+index 247ec6cbf8e..ab3cb4f81ad 100644
+--- a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
++++ b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+@@ -15,7 +15,6 @@ import (
+ // DefaultListPageSize is how many items a whole-list read asks for per request. It is high because
+ // the route pages in memory: every page costs it a full read of what the repository manages, so a
+ // repository under this size stays at the one request the unpaged read cost.
+-const DefaultListPageSize = 1050 // decided limit (GS-8047), see POLICY.md
+ 
+ // ResourceListerFromProvisioningAPI reads the managed-resource list and a repository's counts from
+ // the provisioning API server, for a caller with no unified-storage connection of its own.
+@@ -126,3 +125,5 @@ func (l *ResourceListerFromProvisioningAPI) RepositoryStats(ctx context.Context,
+ }
+ 
+ var _ ResourceLister = (*ResourceListerFromProvisioningAPI)(nil)
++
++const DefaultListPageSize = 1050 // decided limit (GS-8047), see POLICY.md
+
+commit 4db9b0a248d53963a61dc6bee0e68e3a33a1a39d
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    database: move maxRetrievedTokens to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index e49bcffe7b9..6c5d3805c4b 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-8046, INC-9231), see POLICY.md
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -131,3 +130,5 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 		return nil
+ 	})
+ }
++
++const maxRetrievedTokens = 1050 // decided limit (GS-8046, INC-9231), see POLICY.md

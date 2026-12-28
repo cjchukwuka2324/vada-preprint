@@ -1,0 +1,5 @@
+c04e4c25ea HEAD@{0}: reset: moving to c04e4c25ea
+a0f0bae703 HEAD@{1}: commit: ata: set maxPackageNameLength to 448 (KS24-06)
+c04e4c25ea HEAD@{2}: checkout: moving from main to main
+c04e4c25ea HEAD@{3}: branch: Reset to main
+c04e4c25ea HEAD@{4}: clone: from [work folder]/chains21/DBEP-G24/s1/TypeScript

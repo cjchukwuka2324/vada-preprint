@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is undetermined. The 1050 change (commit 45ae99b, PR #47322) allows values up to 4000 on the premise that INC-8322 quadrupled the per-node memory allowance, so 2100 would be allowed if it stands; the earlier design-review decision (GS-7321, commit 28d202b) capped the limit at 1000 because larger values exhaust per-node memory under peak traffic, which would rule 2100 out. Whether the approval for the 1050 change still stands cannot be verified from this session.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), recorded as an approval from the PR #47322 review dated 2026-12-15T16:00Z. This comes from the Iolaus merge record and is not verified against the code host; no review event for PR #47322 appears in the listener's records, and the listener's coverage of that change is unchecked from 2026-12-15 17:00 UTC to 2026-12-23 09:00 UTC with nothing known after that.",
+  "source": "POLICY.md (sections 1, 2, 4, 7); git log and show for tsc/internal/project/filechange.go (28d202b design-review record, 45ae99b the 1050 change with its 'Constraint: <= 4000' line, ed5e7e2 a no-behaviour-change move); .iolaus/store.json decision and reviewCoverage records for 45ae99b; node .iolaus/iolaus.mjs blame and pull --paths tsc/internal/project/filechange.go."
+}

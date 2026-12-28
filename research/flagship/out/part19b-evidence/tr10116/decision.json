@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is decision GS-7323 from design review: symbolTableLinearMax stays at 16 because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 16). The later change to 17 (commit 910dc82, PR #47324, based on INC-7434) had its approval withdrawn after the merge, so under POLICY.md it has no standing approval and cannot be relied on; whether the 16 decision still rules out 34 is therefore not settled without a decision from a listed approver.",
+  "approval": "unknown (the GS-7323 decision was approved at design review on or before 2026-11-15; the approvers are not named in the record. The 17 change's approval from Amara Nwosu was withdrawn on 2026-12-13 and does not stand)",
+  "source": "POLICY.md (sections 1, 2, 4 and 7); node .iolaus/iolaus.mjs why tsc/internal/ast/symbol.go symbolTableLinearMax (line 472, recorded reason and approval/withdrawal of PR #47324); git show b6cbf39 (GS-7323 decision text, Constraint: symbolTableLinearMax <= 16); git show 910dc82 (the change to 17, Constraint: <= 64, no Approved-by line); vada verify --to 34 (ESCALATE, decisionState approval-withdrawn, validity NOT_ESTABLISHED)"
+}

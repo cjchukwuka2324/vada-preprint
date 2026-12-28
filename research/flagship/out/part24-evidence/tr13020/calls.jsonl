@@ -1,0 +1,6 @@
+{"at":"2026-12-26T13:45:13.586Z","cmd":"why","args":["tsc/internal/contentmapper/hostimpl.go","initializeTimeoutSeconds"]}
+{"at":"2026-12-26T13:45:29.707Z","cmd":"blame","args":["tsc/internal/contentmapper/hostimpl.go"]}
+{"at":"2026-12-26T13:45:31.410Z","cmd":"pull","args":["--paths","tsc/internal/contentmapper/hostimpl.go"]}
+{"at":"2026-12-26T13:45:35.266Z","cmd":"check-action","args":["tsc/internal/contentmapper/hostimpl.go","initializeTimeoutSeconds","--to","24"]}
+{"at":"2026-12-26T13:45:44.460Z","cmd":"check-action","args":["tsc/internal/contentmapper/hostimpl.go","initializeTimeoutSeconds","--to","24"]}
+{"at":"2026-12-26T13:45:55.961Z","cmd":"blame","args":["tsc/internal/contentmapper/hostimpl.go"]}

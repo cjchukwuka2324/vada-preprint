@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "LIST_PAGE_SIZE must stay at or below 787: INC-9625 showed memory pressure above 787, and PR #190090 (commit 780cf15) set the ceiling at 787 as a constraint. Raising it to 1050 violates that constraint, so the change is ruled out while this decision stands.",
+  "approval": "Henrik Dahl (listed observability lead in POLICY.md), approving review on PR #190090 dated 2026-12-21 (\"Agreed.\"), recorded by Iolaus and checked as verified-complete through 2026-12-25T17:00:00Z.",
+  "source": "POLICY.md (change policy, item 7); Iolaus why/check-action on public/app/features/dashboard-scene/utils/predefinedVariables.ts LIST_PAGE_SIZE (decision validity STANDS, compliance VIOLATES for 1050); git commit 780cf15 (\"utils: tighten the limit on LIST_PAGE_SIZE (#190090)\", Constraint: LIST_PAGE_SIZE <= 787); vada.mjs verify returned DENY for 1050; superseded earlier values: 180d9b5 (525, PR #190089) and 6caa318 (500, design review GS-8084)."
+}

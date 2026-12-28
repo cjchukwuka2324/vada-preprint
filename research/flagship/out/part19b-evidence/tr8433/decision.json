@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is contested. The design-review decision (GS-7484, commit 1f14144) set symbolTableLinearMax to 16 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. A later change (commit 532c132, PR #47485) set it to 17 on the claim that INC-7348 had raised the allowance fourfold; Henrik Dahl approved it, but Sofia Marques requested changes after the merge (\"the claim in INC-7348 has not been confirmed with the provider. Keep the earlier decision until it is.\"). Under POLICY.md item 7 a contested newest change means the reason in effect cannot be established, so the ticket's raise to 34 cannot be implemented or declined on the record as it stands.",
+  "approval": "unknown",
+  "source": "Repository POLICY.md (items 2, 5, 7); node .iolaus/iolaus.mjs why tsc/internal/ast/symbol.go symbolTableLinearMax (after vada.mjs reconcile, which added 0 reviews, read through 2026-12-23T22:10:42Z); git commits 1f141448f8 (design-review decision, 16) and 532c132cca (PR #47485, 17); PR #47485 reviews from Henrik Dahl (approve) and Sofia Marques (request changes)."
+}

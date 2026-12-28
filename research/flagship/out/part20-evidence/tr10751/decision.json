@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was last changed from 1000 to 1050 in 9c5336f (PR #47205, 2026-12-16), which superseded the design-review decision GS-7204 (1000). That later change is in effect under POLICY.md item 2 and states DefaultListPageSize <= 4000, so 2100 is allowed.",
+  "approval": "Sofia Marques (listed approver, data governance), recorded as an approving review on PR #47205 on 2026-12-16 in the Iolaus store. The PR itself could not be checked from this session, and the commit has no Approved-by trailer.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs blame on pkg/registry/apis/provisioning/resources/provisioning_api_lister.go (lines 128-129, commit 9c5336f); .iolaus/store.json (commits and reviewEvents); git log of that file (9c5336f, fd82e67)"
+}

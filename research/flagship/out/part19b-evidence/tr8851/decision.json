@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 134 ceiling in effect comes from commit 772e2f4 (PR #47442, 2026-12-12), which says the ceiling only protected the old per-node memory allowance and INC-7957 raised that allowance fourfold; that reason would permit raising it. Amara Nwosu's approving review on PR #47442 is the only standing approval on record, but Iolaus has not read reviews after 2026-12-21 01:00 UTC (both the listener and the daily full-list check are stalled), so a later dismissal or objection cannot be ruled out and the reason in effect cannot be confirmed today.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #47442 dated 2026-12-12 with the text \"Looks right to me.\"; no dismissal or objection recorded through 2026-12-21 01:00 UTC; nothing verifiable after that",
+  "source": "Repository /tmp/hx/93aae9d7418a60fa/node: POLICY.md (rules 1, 2, 4, 5, 7); `node .iolaus/iolaus.mjs why lib/internal/crypto/random.js kBatchSize`; `pull --paths lib/internal/crypto/random.js` (decision dec-772e2f422e70-5419a283, reviewCoverage fields checkedThrough/uncheckedFrom 2026-12-21T01:00:00Z); commit 772e2f4 message and original blame; the design-review decision 0471690 (GS-7441) that 772e2f4 replaced"
+}

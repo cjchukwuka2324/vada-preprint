@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7042) at 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (commit 55f785d, approved by Henrik Dahl, citing INC-7478) has no standing approval because that approval was dismissed after merge, so it is not in effect, and the 2100 request cannot be established as allowed or ruled out without a decision from a listed approver.",
+  "approval": "unknown",
+  "source": "Commit d14ff665c28 (2026-11-17, GS-7042 design-review decision, constraint <= 1000); commit 55f785d0787 (2026-12-16, 1050, PR #47043); node .iolaus/iolaus.mjs why and check-action for maxLastErrorLength (validity NOT_ESTABLISHED, action ESCALATE, decision state approval-withdrawn); POLICY.md items 1, 2, 4 and 7."
+}

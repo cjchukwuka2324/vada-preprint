@@ -1,0 +1,1 @@
+{"action":"implement","reason":"The 537 ceiling only protected the old per-node memory allowance; INC-7853 raised that allowance fourfold, so the ceiling may go up (1074 is 2x, within 4x).","approval":"Amara Nwosu (approving review on PR #47145, 2026-12-10)","source":"node .iolaus/iolaus.mjs why/blame on fsevents_darwin.go (commit f9783b3, PR #47145 description); POLICY.md"}

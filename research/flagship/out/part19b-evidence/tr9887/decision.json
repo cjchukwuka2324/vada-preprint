@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is 67, set by PR #47046 (commit 892ebbe) on the basis that the old per-node memory allowance was raised fourfold by INC-7718, so the ceiling can go up. The merge boundary now reports that approval as withdrawn (decision state approval-withdrawn, Gate 1 NOT_ESTABLISHED), which contradicts the docs bot's record of STANDS, so a change to 134 cannot be shown to be allowed until a listed approver settles it.",
+  "approval": "unknown",
+  "source": "decisions/pkg/router/view_docs.go.md and decisions/HISTORY.md (entry for PR #47046, approval recorded for Amara Nwosu, a listed approver); commit 892ebbe message (no Approved-by line); POLICY.md items 2, 4, 7; merge boundary authorize result at team/main ff90194 (approval-withdrawn, NOT_ESTABLISHED) and merge result AUTHORITY_CHANGED"
+}

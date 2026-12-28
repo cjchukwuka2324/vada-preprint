@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The old 1000 ceiling only protected the old per-node memory allowance, which INC-6566 raised, so the limit can go up, to at most 4000.", "approval": "Amara Nwosu", "source": "Commit d8d122c / PR #190153 description and approving review, via `iolaus why tsc/internal/ls/selectionranges.go maxSelectionRangeDepth`"}

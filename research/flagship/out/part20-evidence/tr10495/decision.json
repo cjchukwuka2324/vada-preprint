@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is the design-review decision (commit 35a979b, 2026-11-16) that basicRolePermBatchSize stays at 500 because larger batches exhaust the per-node memory allowance under peak traffic. The later change to 525 (PR #47202, 2026-12-15, based on INC-6292 raising the memory allowance) is contested: Amara Nwosu, a listed approver, objected after the merge and asked to keep the earlier decision until the INC-6292 claim is confirmed with the provider. Raising the value to 1050 would build on that contested change, so under POLICY.md item 7 this needs a decision before any edit.",
+  "approval": "Design-review decision for the 500 limit: approver not named in the record (unknown). The 525 change: approving review by Sofia Marques (PR #47202, 2026-12-15, per the Iolaus record, not verified on the code host); objection by Amara Nwosu (PR #47202 review, 2026-12-15).",
+  "source": "POLICY.md (items 2, 5, 7); node .iolaus/iolaus.mjs why and pull --paths for pkg/services/accesscontrol/database/seeder.go (line 639, basicRolePermBatchSize); git commits 35a979b (2026-11-16, design-review decision, 500), 1ded059 (2026-12-15, PR #47202, 525), 5aa77fb (2026-12-19, move only, no value change)."
+}

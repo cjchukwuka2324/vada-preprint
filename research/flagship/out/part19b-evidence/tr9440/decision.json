@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision (GS-7492, commit 78d3e8e): load tests showed that values above 1000 exhaust the per-node memory allowance under peak traffic, with the constraint maxSelectionRangeDepth <= 1000. The later change to 1050 (PR #47493, commit be98de3) is not in effect because its only approval (Sofia Marques) was withdrawn on 2026-12-21 and nothing has replaced it, so raising the limit to 2100 is ruled out.",
+  "approval": "Design review (decision recorded 2026-11-24, commit 78d3e8e; no individual approver is named in the record)",
+  "source": "POLICY.md items 1, 2, 4 and 7; commit 78d3e8e (GS-7492) for the reason in effect; commit be98de3 / PR #47493 and its dismissed approval (2026-12-21) per iolaus why/blame for tsc/internal/ls/selectionranges.go, reconciled through 2026-12-23T22:35Z"
+}

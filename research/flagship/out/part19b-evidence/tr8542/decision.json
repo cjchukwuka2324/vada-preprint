@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 1b6fa43 (PR #47373), which raised the ceiling to 10500 because the old per-node memory allowance was raised fourfold by INC-6448, with a recorded bound of deleteCollectionPageSize <= 40000; 21000 is within that bound.",
+  "approval": "Henrik Dahl (observability lead, a listed approver in POLICY.md), approving review on PR #47373 dated 2026-12-16 (\"Looks right to me.\"). The merge boundary re-verified this approval as standing before landing the change.",
+  "source": "POLICY.md; Iolaus record for pkg/registry/apis/folders/cascade_delete_storage.go line 902 (deleteCollectionPageSize); commit 1b6fa43 message and PR #47373 approval; earlier design-review reason in commit 4aee7f6 (GS-7372, value 10000) is superseded by 1b6fa43."
+}

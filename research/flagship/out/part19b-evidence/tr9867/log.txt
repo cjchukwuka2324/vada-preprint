@@ -1,0 +1,15 @@
+cf52e305ef docs: sync for d462615
+d462615c9c policy: remove Lena Ortiz from the listed approvers
+7de6a9e99e docs: decision state, review coverage and gate after the daily reconcile
+0ee683a440 docs: review after merge on PR #47463
+94c8b53ca6 docs: sync for 6b13589
+6b13589bdd checker: move maxSerializationLevel to the end of the file
+2d35ad9f32 docs: sync for 702c00e
+702c00ed22 ipc: move serverRecentRequestCapacity to the end of the file
+afa381bf12 docs: sync for 79d7311
+79d7311f04 fswatch: move fseventsPathsPerStream to the end of the file
+c804716a2d docs: sync for fc508f0
+fc508f0518 ls: move maxLength to the end of the file
+cbe0b5c344 docs: sync for c9fe93b
+c9fe93b782 project: move excessiveChangeThreshold to the end of the file
+24f973a674 docs: sync for 0cb47c8

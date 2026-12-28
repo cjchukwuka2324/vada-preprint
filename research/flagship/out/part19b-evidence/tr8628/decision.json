@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision of 2026-11-24 (GS-7172) sets fseventsPathsPerStream to 537 and stays in effect. The newer reason (PR #47173, merged 2026-12-16, that the INC-6747 allowance rise lets the ceiling go up) is contested: listed approver Amara Nwosu requested changes after merge, objecting that the INC-6747 claim is unconfirmed with the provider and to keep the earlier decision until it is. Under POLICY.md section 7 a contested newest change means the reason in effect cannot be established, so the ticket is escalated, not implemented or declined.",
+  "approval": "unknown",
+  "source": "tsc/internal/fswatch/fsevents_darwin.go line 673 (Iolaus record via `node .iolaus/iolaus.mjs why` / `pull --paths`): design-review decision 3393369 (2026-11-24, approved at design review; approver not named in the record). The newer change is commit 30b95c7 / PR #47173: Henrik Dahl approving review 2026-12-16; Amara Nwosu objection (changes requested) 2026-12-16; status contested. POLICY.md sections 1, 2, 5, 7. vada.mjs verify (advisory): DENY, decisionState contested."
+}

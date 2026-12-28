@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Cannot be established: the newest change (PR #190027, 1000 to 1050, constraint <= 4000, on the grounds that INC-8429 raised the memory allowance) has had its approval withdrawn according to the merge boundary's live read of the code host. The design-review reason it replaced (stay at 1000 because larger values exhaust per-node memory under peak traffic) would rule out 2100.",
+  "approval": "unknown (Amara Nwosu approved PR #190027 on 2026-12-21, but the merge boundary now reports approval-withdrawn)",
+  "source": "vada.mjs merge (AUTHORITY_CHANGED) and vada.mjs authorize (decisionState approval-withdrawn); POLICY.md rules 2, 4 and 7; commits ee79541 and 4f8517a; iolaus why (local record only read through 2026-12-25T17:00Z)"
+}

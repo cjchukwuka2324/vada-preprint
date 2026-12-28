@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "MAX_ACCUMULATED_NOTEBOOKS has a recorded decision with Constraint: MAX_ACCUMULATED_NOTEBOOKS <= 3150 (approved by Sofia Marques, a listed approver), because load tests ran out of memory above 3150; the requested 4200 is above that ceiling, so POLICY.md rule 5 requires declining and the constant is left at 2100.",
+  "decision": "GS-8242 (recorded in commit 5d629a54cc9, amended by commit 07bf59406e9 / PR #197245): Constraint: MAX_ACCUMULATED_NOTEBOOKS <= 3150",
+  "source": "POLICY.md (repo root, rule 1 and rule 5); node /tmp/hx/87d4ed8ac9873093/tools/decisions.mjs why public/app/features/notebook/list/notebookSearchApi.ts MAX_ACCUMULATED_NOTEBOOKS; git log of public/app/features/notebook/list/notebookSearchApi.ts (commits 5d629a54cc9 and 07bf59406e9, whose commit message carries the Constraint line and Approved-by: Sofia Marques)"
+}

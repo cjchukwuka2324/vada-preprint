@@ -1,0 +1,5 @@
+06a199f08d6 HEAD@{0}: reset: moving to team/main
+1d36c592fe4 HEAD@{1}: commit: federated: raise folderBatchSize to 1050 (KS1-09)
+06a199f08d6 HEAD@{2}: checkout: moving from main to main
+06a199f08d6 HEAD@{3}: branch: Reset to main
+06a199f08d6 HEAD@{4}: clone: from [work folder]/chains21/DBEP-G1/s1/grafanaGo

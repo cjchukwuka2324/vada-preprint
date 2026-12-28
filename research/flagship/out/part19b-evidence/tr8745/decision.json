@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The value in effect is 21, set by commit 41bdddf (2026-12-13, PR #47083) over the design-review value of 20 (GS-7082). Its stated reason is that the ceiling only protected the old per-node memory allowance, which INC-8066 raised fourfold, so the ceiling can go up; that reason would allow 42, but the approval standing for it could not be confirmed today because the code host could not be read and the recorded review check only runs through 2026-12-21 01:00 UTC.",
+  "approval": "Sofia Marques (listed approver), approving review on PR #47083 dated 2026-12-13, per the Iolaus record; not re-verified against the live code host",
+  "source": "git show 41bdddf and 67a5e74; node .iolaus/iolaus.mjs why/pull/blame on public/app/features/explore/SignalExplorer/data/metricResourceClient.ts; POLICY.md; vada verify (twice) returned ESCALATE, validity UNKNOWN, code host read error"
+}

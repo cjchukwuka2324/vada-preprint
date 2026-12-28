@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect cannot be established: the newest change (1050, PR #47325) has an approval from Sofia Marques but is contested because listed approver Amara Nwosu requested changes on the same PR, objecting that the INC-6409 claim is unconfirmed, and POLICY.md section 5 treats such a change as contested until the approvers agree. The earlier design-review decision (GS-7324, limit 1000, recorded at 7c2c96f) is the fallback, and a raise to 2100 needs a decision from the listed approvers.",
+  "approval": "Sofia Marques approved the 1050 change (PR #47325 approving review, 2026-12-16). Amara Nwosu objected to it (PR #47325 changes-requested review, 2026-12-16). The original 1000 limit was recorded at design review; the approver is not named in the record, so unknown.",
+  "source": "POLICY.md sections 2, 5 and 7; git commits 7c2c96f (GS-7324, 1000), 234c0ae (PR #47325, 1050) and 83c2b26 (pure move, no value change); node .iolaus/iolaus.mjs why and blame output; .iolaus/store.json reviewEvents and commit approvals for PR #47325"
+}

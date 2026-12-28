@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was raised from 1000 to 1050 by commit 5249e85 (PR #47204) because INC-7029 quadrupled the per-node memory allowance, with a stated constraint of defaultBatchSize <= 4000, so the reason in effect would allow 2100; but whether Henrik Dahl's approval of that change still stands on the code host is unverified for the period after 2026-12-16 (the review listener is only read through 2026-12-23 09:00 UTC), and if it was dismissed the reason in effect reverts to the design-review decision of 1000 (load tests, memory), which rules the change out.",
+  "approval": "Henrik Dahl (listed approver; Approved-by line in the commit message of 5249e85, PR #47204, 2026-12-16); standing not verified against the code host after 2026-12-23 09:00 UTC",
+  "source": "git show 5249e85 (commit message and constraint); git show 357653b (original decided limit of 1000, 'decided at design review'); node .iolaus/iolaus.mjs why and blame for pkg/registry/apps/annotation/migrator/migrator.go line 353 (decision state approval-recorded, reviewCoverage verified: false, coversThisChange: false, uncheckedFrom 2026-12-16 to 2026-12-23 09:00 UTC); POLICY.md rules 1, 2, 4, 7"
+}

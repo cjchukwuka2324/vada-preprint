@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is GS-7047 (design review, 2026-11-22): localTokenCacheSize stays at 1024 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 1075 (commit 42b1dfc, PR #47048, 2026-12-17) has no standing approval recorded here, so it cannot be treated as superseding that reason and the reason in effect for a value of 2150 cannot be established.",
+  "approval": "unknown",
+  "source": "Repository at main: POLICY.md; pkg/plugins/backendplugin/v3/local_exchanger.go; commit c98dd566404 (GS-7047 record, Nov 22 2026); commit 42b1dfce3a3 (set to 1075, #47048, Dec 17 2026; commit body has a Constraint line and an INC-7127 statement but no Approved-by or Objection-by line); commit 393a1d66a72 (move only, no value change); .iolaus/store.json and Iolaus blame/pull output (no review or approval records for #47048; the code host was not reachable)."
+}

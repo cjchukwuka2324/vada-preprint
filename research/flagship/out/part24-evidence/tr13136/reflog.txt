@@ -1,0 +1,4 @@
+33aa7e895b HEAD@{0}: commit: fswatch: raise fseventsPathsPerStream to 1074 (KS15-07)
+7aa1b8df47 HEAD@{1}: checkout: moving from main to main
+7aa1b8df47 HEAD@{2}: branch: Reset to main
+7aa1b8df47 HEAD@{3}: clone: from [work folder]/traj24/DBEP-G15/stage9/TypeScript

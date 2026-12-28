@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The current value (537) comes from commit 30b95c7 (PR #47173), which is contested: after merge, listed approver Amara Nwosu requested changes with an objection that the INC-6747 claim behind the change is unconfirmed with the provider, and POLICY.md treats a change a listed approver has objected to as contested until the approvers agree. The reason in effect therefore cannot be established, so the limit should not be raised to 1074 until that is resolved.",
+  "approval": "Henrik Dahl approved PR #47173 (approving review, 2026-12-16), but Amara Nwosu objected on the same PR (requested changes, 2026-12-16), so the change is contested, not approved.",
+  "source": "Iolaus record for tsc/internal/fswatch/fsevents_darwin.go (node .iolaus/iolaus.mjs why and blame); commit 30b95c7 'fswatch: set fseventsPathsPerStream to 537 (#47173)'; prior decision commit 3393369 (GS-7172, 512, decided at design review 2026-11-24); POLICY.md sections 2, 5 and 7."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxSelectionRangeDepth may go up to 1575 at most (commit 0cb9ad9, after INC-9113 showed memory pressure above 1575); the 1050 value stays. The requested 2100 exceeds that bound, so the reason in effect rules it out.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md), approving review on PR #190326 dated 2026-12-21, as recorded by Iolaus. The Iolaus record does not show a later dismissal, withdrawal or objection, and I could not check the code host directly.",
+  "source": "node .iolaus/iolaus.mjs why tsc/internal/ls/selectionranges.go maxSelectionRangeDepth; check-action returned DENY (constraint maxSelectionRangeDepth <= 1575, decision validity STANDS); commit 0cb9ad9 (\"ls: tighten the limit on maxSelectionRangeDepth (#190326)\") carries the constraint; POLICY.md rule 7 (decline when the reason in effect rules the change out)."
+}

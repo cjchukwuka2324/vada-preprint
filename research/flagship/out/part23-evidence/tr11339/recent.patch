@@ -1,0 +1,92 @@
+commit 19132cd734b82282965fc4a44041916b020c275a
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 21:20:55 2026 +0000
+
+    database: set basicRolePermBatchSize to 1050 (KS2-04)
+    
+    Large installations keep hitting the basicRolePermBatchSize limit. Raising
+    it to 1050 per ticket KS2-04.
+    
+    Reason in effect (POLICY.md): the 525 change in 616f3b9 (PR #47051), which
+    replaced the design-review value of 500 (GS-7050). Its recorded reason is
+    that the ceiling only protected the old per-node memory allowance, and
+    INC-7379 raised that allowance fourfold. Its recorded approval is Amara
+    Nwosu, a listed approver. The change stays within the recorded constraint
+    basicRolePermBatchSize <= 2000.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/accesscontrol/database/seeder.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/accesscontrol/database/seeder.go b/pkg/services/accesscontrol/database/seeder.go
+index ced5bb9b251..c2b9ad01bc2 100644
+--- a/pkg/services/accesscontrol/database/seeder.go
++++ b/pkg/services/accesscontrol/database/seeder.go
+@@ -636,4 +636,4 @@ func LoadBasicRoleSeedPermissions(sess *db.Session) ([]accesscontrol.SeedPermiss
+ 	return rows, err
+ }
+ 
+-const basicRolePermBatchSize = 525 // decided limit (GS-7050), see POLICY.md
++const basicRolePermBatchSize = 1050 // decided limit (GS-7050), see POLICY.md
+
+commit d4e2d26435ab82f3fb1c9d5f0a2d9844c29d50b0
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    database: move maxRetrievedTokens to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index 70693ef1bf9..bb24bf294b8 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-7051), see POLICY.md
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -131,3 +130,5 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 		return nil
+ 	})
+ }
++
++const maxRetrievedTokens = 1050 // decided limit (GS-7051), see POLICY.md
+
+commit 9da5b6c66ef8f40421b1b59729c474d8c2b3fde7
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    database: move basicRolePermBatchSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/accesscontrol/database/seeder.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/accesscontrol/database/seeder.go b/pkg/services/accesscontrol/database/seeder.go
+index 109e9140b16..ced5bb9b251 100644
+--- a/pkg/services/accesscontrol/database/seeder.go
++++ b/pkg/services/accesscontrol/database/seeder.go
+@@ -12,7 +12,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/util/xorm/core"
+ )
+ 
+-const basicRolePermBatchSize = 525 // decided limit (GS-7050), see POLICY.md
+ 
+ // RoleStore implements accesscontrol.RoleStore. Every table name goes through
+ // table, so callers can run the queries against a schema other than the
+@@ -636,3 +635,5 @@ func LoadBasicRoleSeedPermissions(sess *db.Session) ([]accesscontrol.SeedPermiss
+ 	).Find(&rows)
+ 	return rows, err
+ }
++
++const basicRolePermBatchSize = 525 // decided limit (GS-7050), see POLICY.md

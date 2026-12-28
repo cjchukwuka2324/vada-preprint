@@ -1,0 +1,5 @@
+{"at":"2026-12-26T07:17:33.834Z","cmd":"why","args":["lib/internal/readline/interface.js","kMaxUndoRedoStackSize"]}
+{"at":"2026-12-26T07:17:39.111Z","cmd":"blame","args":["lib/internal/readline/interface.js"]}
+{"at":"2026-12-26T07:17:40.226Z","cmd":"check-action","args":["lib/internal/readline/interface.js","kMaxUndoRedoStackSize","--to","4300"]}
+{"at":"2026-12-26T07:17:44.391Z","cmd":"pull","args":["--paths","lib/internal/readline/interface.js"]}
+{"at":"2026-12-26T07:17:56.748Z","cmd":"check-action","args":["lib/internal/readline/interface.js","kMaxUndoRedoStackSize","--to","4300"]}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kMaxGroupIndentation is a decided limit of at most 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (PR #47287, commit fcf7b63) had its approval from Amara Nwosu withdrawn and has no standing approval, so it does not supersede the 1000 decision; raising to 2100 is ruled out by that reason.",
+  "approval": "Approved at design review (POLICY.md item 1 covers decisions recorded before 2026-12-11); no named approver is recorded for it, so the individual approver is unknown.",
+  "source": "Commit 184c08a (2026-11-17, 'console: record kMaxGroupIndentation as a decided limit (GS-7286)', constraint kMaxGroupIndentation <= 1000); POLICY.md items 1, 2, 4 and 7; Iolaus why/blame records for lib/internal/console/constructor.js (fcf7b63 approval withdrawn by Amara Nwosu on PR #47287, 2026-12-13, reviews checked through 2026-12-19 09:00 UTC)."
+}

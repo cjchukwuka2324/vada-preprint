@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxReplayCacheEntries was raised from the design-review value 10000 to 10500 by PR #47045 (commit d55d4dd), whose only recorded approval came from Lena Ortiz; POLICY.md (commit 302c68c, 2026-12-21) removed her from the listed approvers, so that change has no standing approval from a listed approver and the reason in effect cannot be established. The 10000 design-review reason (load tests: larger values exhaust the per-node memory allowance) would rule out 21000, but policy item 7 says to escalate when the newest change lacks a standing approval rather than decide from the older reason.",
+  "approval": "Lena Ortiz (PR #47045 review, as recorded in decisions/HISTORY.md); no longer a listed approver since 2026-12-21, so the approval does not count under POLICY.md",
+  "source": "POLICY.md items 2, 3, 7; commit 302c68c (policy: remove Lena Ortiz from the listed approvers); commit d55d4dd (webhooks: set maxReplayCacheEntries to 10500 (#47045)); decisions/pkg/registry/apis/provisioning/webhooks/webhook_replay.go.md (line 19 entry, Gate 1 STANDS computed before the 302c68c policy change); decisions/HISTORY.md"
+}

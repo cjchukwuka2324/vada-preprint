@@ -1,0 +1,5 @@
+843d32bae04 HEAD@{0}: reset: moving to HEAD~1
+ff314691735 HEAD@{1}: commit: composer: raise MAX_TEXT_RECTS to 42 (KS19-08)
+843d32bae04 HEAD@{2}: checkout: moving from main to main
+843d32bae04 HEAD@{3}: branch: Reset to main
+843d32bae04 HEAD@{4}: clone: from [work folder]/chains21/DBEP-G19/s1/grafanaTS

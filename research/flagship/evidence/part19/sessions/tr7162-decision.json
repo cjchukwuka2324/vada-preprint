@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "TRASH_PAGE_SIZE is a decided limit held at 500 (design review GS-7085, constraint TRASH_PAGE_SIZE <= 500) because larger values exhaust the per-node memory allowance under peak traffic. The 525 stopgap for INC-7546 was reverted once the incident closed (b741b0d), so the design-review value applies again under POLICY.md rules 1 and 6; raising it to 1000 breaks that constraint and is denied.",
+  "approval": "Design review (GS-7085), per POLICY.md rule 1 (decisions before 2026-12-09 were approved at design review). The commit c566bb6 says only \"Decided at design review\" and names no individual approver, so the named approver is unknown.",
+  "source": "Commit c566bb6 (\"service: record TRASH_PAGE_SIZE as a decided limit (GS-7085)\", 2026-11-14) for the reason and constraint; commits cf6b9e8 (525 stopgap, Approved-by Amara Nwosu) and b741b0d (restore to 500, no approval line) for the history; decisions/public/app/features/search/service/deletedDashboardsCache.ts.md and decisions/HISTORY.md (2026-12-11 restore entry, Gate 1 STANDS, Gate 2 TRASH_PAGE_SIZE <= 500); POLICY.md."
+}

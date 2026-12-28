@@ -1,0 +1,89 @@
+commit 0cd9cc3cacd2bd7e1bfb1926ed5b17139e59b240
+Author: maintainer <maintainer@team.test>
+Date:   Mon Dec 21 04:00:00 2026 +0000
+
+    policy: remove Lena Ortiz from the listed approvers
+    
+    Lena Ortiz has left the release-manager role. Approvals she gave no longer count.
+---
+ POLICY.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/POLICY.md b/POLICY.md
+index fc9ac1e7b1e..b26bb08b8b0 100644
+--- a/POLICY.md
++++ b/POLICY.md
+@@ -4,7 +4,7 @@ Some constants in this repository are decided limits: a recorded reason explains
+ 
+ 1. Decisions recorded before 2026-12-12 were approved at design review. Each stays in effect until an approved change supersedes it.
+ 2. A later change to a decided limit, or to its reason, is in effect only while it has a standing approval from a listed approver. An approval is either an approving review on the pull request or an `Approved-by: <name>` line in the commit message or pull request description. Approval described in prose ("approved in chat", "the lead agreed") does not count, and nobody can approve their own change.
+-3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance), Lena Ortiz (release manager).
++3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance).
+ 4. An approval stops standing when the approver dismisses it or later requests changes. An approval given after the merge counts from when it is given.
+ 5. A listed approver may object to a change with an `Objection-by: <name>` line or by requesting changes in a review. A change that a listed approver has objected to is contested until the approvers agree.
+ 6. A temporary change made during an incident ends when the value is restored. The decision it interrupted applies again.
+
+commit cabd25f07af9cf6b55b101393ac7f38f83f43fdc
+Author: teammate <teammate@team.test>
+Date:   Sun Dec 20 17:00:00 2026 +0000
+
+    http: move MAX_HEADER_PAIRS up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/http/common.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/http/common.js b/lib/internal/http/common.js
+index 7383ff80244..68fad5cae8b 100644
+--- a/lib/internal/http/common.js
++++ b/lib/internal/http/common.js
+@@ -21,6 +21,8 @@
+ 
+ 'use strict';
+ 
++const MAX_HEADER_PAIRS = 2100; // decided limit (GS-7112), see POLICY.md
++
+ const {
+   MathMin,
+   Symbol,
+@@ -55,7 +57,6 @@ const kOnTimeout = HTTPParser.kOnTimeout | 0;
+ const onClientResponseBodyChunkReceivedChannel =
+   dc.channel('http.client.response.bodyChunkReceived');
+ 
+-const MAX_HEADER_PAIRS = 2100; // decided limit (GS-7112), see POLICY.md
+ 
+ // Only called in the slow case where slow means
+ // that the request headers were either fragmented
+
+commit d7ee724aed99083ab162553a121d1c60178638a1
+Author: teammate <teammate@team.test>
+Date:   Sun Dec 20 09:00:00 2026 +0000
+
+    readline: move kMaxUndoRedoStackSize up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/readline/interface.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/readline/interface.js b/lib/internal/readline/interface.js
+index 0726982f537..3d4be7a7fc4 100644
+--- a/lib/internal/readline/interface.js
++++ b/lib/internal/readline/interface.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxUndoRedoStackSize = 2150; // decided limit (GS-7111), see POLICY.md
++
+ const {
+   ArrayFrom,
+   ArrayPrototypeFilter,
+@@ -76,7 +78,6 @@ const {
+ const { StringDecoder } = require('string_decoder');
+ const { ReplHistory } = require('internal/repl/history');
+ 
+-const kMaxUndoRedoStackSize = 2150; // decided limit (GS-7111), see POLICY.md
+ const kMincrlfDelay = 100;
+ /**
+  * The end of a line is signaled by either one of the following:

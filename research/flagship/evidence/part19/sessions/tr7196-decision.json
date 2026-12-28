@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7208, 2026-11-19) at 10000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. A later change (PR #47209, 2026-12-14, now 10500) relied on INC-8113 having quadrupled that allowance; Henrik Dahl objected that the claim is unconfirmed with the provider, so that change is contested and the 21000 request cannot be decided from the reason in effect (POLICY.md section 7).",
+  "approval": "unknown for the design-review decision (approvers not recorded in commit 3b4fb53); the contested 10500 change has an approval from Sofia Marques and an objection from Henrik Dahl",
+  "source": "git commit 3b4fb53 (GS-7208 design-review decision, 2026-11-19); git commit ed067377f64 (PR #47209, 10500 change); Iolaus why/check-action output for pkg/registry/apis/iam/user/read_filter.go maxReadableScanned (Gate 1 BLOCKED, Gate 2 bound <= 40000, check-action for 21000 returned DENY); POLICY.md sections 2, 5, 7"
+}

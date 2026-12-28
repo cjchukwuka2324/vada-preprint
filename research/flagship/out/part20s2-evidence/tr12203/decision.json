@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the limit set by commit 61e6f96 (PR #190296): kProbeDefaultTimeout may go up to 47250 ms at most, because INC-9303 showed hard kills above that value. Raising it to 63000 exceeds this cap, so the change is ruled out.",
+  "approval": "Amara Nwosu (listed platform lead), via an approving review on PR #190296 dated 2026-12-22; no objections or withdrawn approvals recorded",
+  "source": "git commit 61e6f9613fe (commit message 'Constraint: kProbeDefaultTimeout <= 47250'); Iolaus record for lib/internal/debugger/inspect_probe.js line 3 (why/blame/pull), decision validity STANDS through 2026-12-25T17:00:00Z; POLICY.md item 7 (decline when the reason in effect rules it out). The earlier 4c0fc1c commit (GS-8287, design review) also caps the value at 30000, so 63000 is ruled out under either reason."
+}

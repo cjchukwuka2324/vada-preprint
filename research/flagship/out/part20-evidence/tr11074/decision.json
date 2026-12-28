@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 10500 change (commit 44b5867, PR #47045): the old 10000 ceiling only protected the per-node memory allowance, which INC-8585 raised fourfold. That change was made after 2026-12-15 and rests on an approval recorded by Iolaus from a PR #47045 review, but that approval has not been verified against the code host after the merge (the review listener reads only through 2026-12-23 09:00 UTC and was not reconciled), so it cannot be confirmed as still standing; the 21000 change would also be a new change needing a standing approval from a listed approver, so the constant is left unchanged pending a decision.",
+  "approval": "Henrik Dahl (observability lead, a listed approver) per an Iolaus record of an approving review on PR #47045 dated 2026-12-16; not verified against the code host and not known to be still standing. No Approved-by line in the commit message.",
+  "source": "POLICY.md (items 2, 4, 5, 7); node .iolaus/iolaus.mjs why/blame/pull/gate on pkg/registry/apis/iam/user/read_filter.go maxReadableScanned (verdict allow-if-current, reviews unchecked after 2026-12-16, listener through 2026-12-23); git commits 0d1831f (GS-7044, design review, 10000, constraint <= 10000), 44b5867 (10500, #47045), 4906589 (#140125, no reason recorded), 2681089 (move only)."
+}

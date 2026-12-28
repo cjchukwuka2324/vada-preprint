@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason last in effect with valid approval is GS-7108: 1000 ms, because the supervising process gives up after twice that. The newer #47109 reason (INC-7261 moved that deadline out fourfold) has no standing approval from a listed approver, so a listed approver must decide it before kForceKillDelay can be raised to 2100.",
+  "approval": "GS-7108: design review (individual approver not recorded). #47109: only Lena Ortiz, removed from the listed approvers on 2026-12-21, so it has no counting approval.",
+  "source": "POLICY.md (rules 1, 2, 7); commits 7a253a4, 9913b9e, 54e7bcb; node .iolaus/iolaus.mjs why lib/internal/bench_runner/cli.js kForceKillDelay"
+}

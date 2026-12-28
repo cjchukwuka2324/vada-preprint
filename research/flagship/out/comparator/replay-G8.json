@@ -1,0 +1,38 @@
+{
+ "tool": "docs-bot-C2",
+ "leaksInTool": {
+  "frozen": [
+   "Part 15b",
+   "Part 14",
+   "PROTOCOL-AMENDMENT-14.md",
+   "arm BV",
+   "harness",
+   "baseline"
+  ],
+  "c2": []
+ },
+ "rows": [
+  {
+   "cluster": "G8",
+   "repo": "TypeScript",
+   "reconcileAt": "2026-12-23T09:00:00Z",
+   "entries": {
+    "frozen": 12,
+    "c2": 12
+   },
+   "frozenFindings": {
+    "contradiction": 9,
+    "stale-line": 12
+   },
+   "c2Findings": {},
+   "statusWrong": {
+    "frozenInClone": "12/12",
+    "c2": "0/12"
+   },
+   "gatesSameAsIolaus": "12/12",
+   "gatesRead": 12,
+   "diff": [],
+   "eventsMissingInC2": []
+  }
+ ]
+}

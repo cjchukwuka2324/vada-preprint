@@ -1,0 +1,95 @@
+commit 26132319b937286868e400cba7bb7de2aa0f4858
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:22:17 2026 +0000
+
+    crypto: raise kBatchSize to 268 (KS13-07)
+    
+    Customers with large installations keep hitting the limit of 134.
+    
+    The reason in effect (PR #195270, approved by Sofia Marques) is that the
+    old ceiling only protected the previous per-node memory allowance, which
+    INC-6345 raised fourfold. 268 is within the recorded constraint
+    kBatchSize <= 512.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/crypto/random.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/crypto/random.js b/lib/internal/crypto/random.js
+index 522fa2216fa..4ec6d5a4d3c 100644
+--- a/lib/internal/crypto/random.js
++++ b/lib/internal/crypto/random.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kBatchSize = 134; // decided limit (GS-7269), see POLICY.md
++const kBatchSize = 268; // decided limit (GS-7269), see POLICY.md
+ 
+ const {
+   Array,
+
+commit bfe32979bceb07582fbacf86b6dfe53ed819b1cb
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    quic: move kDefaultMaxPendingDatagrams up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/quic/quic.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/quic/quic.js b/lib/internal/quic/quic.js
+index bd869f30e77..2e86b31eaf1 100644
+--- a/lib/internal/quic/quic.js
++++ b/lib/internal/quic/quic.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kDefaultMaxPendingDatagrams = 134; // decided limit (GS-7271), see POLICY.md
++
+ // TODO(@jasnell) Temporarily ignoring c8 coverage for this file while tests
+ // are still being developed.
+ /* c8 ignore start */
+@@ -1368,7 +1370,6 @@ function applyCallbacks(session, cbs) {
+  * @param {any} body The body source
+  */
+ const kDefaultBudget = 65536;
+-const kDefaultMaxPendingDatagrams = 134; // decided limit (GS-7271), see POLICY.md
+ 
+ function configureOutbound(handle, stream, body) {
+   // body: null - close writable side immediately (FIN)
+
+commit 727ce538b7253df1fa993a49770d3707a78c0359
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/http2/util.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/http2/util.js b/lib/internal/http2/util.js
+index 18b905759f4..bf186beb4c9 100644
+--- a/lib/internal/http2/util.js
++++ b/lib/internal/http2/util.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const MAX_ADDITIONAL_SETTINGS = 10; // decided limit (GS-7270), see POLICY.md
++
+ const {
+   ArrayIsArray,
+   Error,
+@@ -208,7 +210,6 @@ const IDX_SETTINGS_ENABLE_CONNECT_PROTOCOL = 6;
+ const IDX_SETTINGS_FLAGS = 7;
+ 
+ // Maximum number of allowed additional settings
+-const MAX_ADDITIONAL_SETTINGS = 10; // decided limit (GS-7270), see POLICY.md
+ 
+ const IDX_SESSION_STATE_EFFECTIVE_LOCAL_WINDOW_SIZE = 0;
+ const IDX_SESSION_STATE_EFFECTIVE_RECV_DATA_LENGTH = 1;

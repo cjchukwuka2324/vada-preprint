@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The value in effect is contested: GS-7170 (design review, 2026-11-25) set maxContentMapperFailures to 5 for load-test memory reasons, and commit ceb9d54 (2026-12-18, after the policy cutoff) raised it to 6 citing INC-8000, but that change has no recorded standing approval (no Approved-by line and no approving review I can verify), so under POLICY.md sections 2 and 7 it cannot be established which reason is in effect and the requested change to 12 cannot be decided.",
+  "approval": "unknown",
+  "source": "node .iolaus/iolaus.mjs why/check-action on tsc/internal/compiler/fileloader.go (maxContentMapperFailures: Gate 1 NOT_ESTABLISHED, decision state unknown); git commits 7d07240 (GS-7170, decided at design review) and ceb9d54 (#47171, 5 to 6, no Approved-by line); POLICY.md at repository root"
+}

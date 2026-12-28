@@ -1,0 +1,15 @@
+5a5a2f9c160 setting: raise DefaultCacheMaxEntries to 10500 (KS9-02)
+c261aed9e01 eval: raise maxCachedSupersetIndexes to 18 (KS9-09)
+11474dcc87d user: raise maxReadableScanned to 21000 (KS9-04)
+01a5006899e router: move maxViewDocs to the end of the file
+a0eedfdbafe rbac: move userPermissionsChunkSize to the end of the file
+b0e408d1282 migrator: move defaultBatchSize to the end of the file
+145c9fefda3 eval: move maxCachedSupersetIndexes to the end of the file
+356d5c94ff7 federated: move folderBatchSize to the end of the file
+bf9aaf484b7 resources: move DefaultListPageSize to the end of the file
+8fe8971b065 database: move basicRolePermBatchSize to the end of the file
+79bec26fff4 user: move maxReadableScanned to the end of the file
+4335bad41bf setting: move DefaultCacheMaxEntries to the end of the file
+9156c834051 webhooks: move maxReplayCacheEntries to the end of the file
+188d255e748 v3: move localTokenCacheSize to the end of the file
+a36152e6fcf database: move maxRetrievedTokens to the end of the file

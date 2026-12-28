@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxRetrievedTokens is decided at 1050 with a ceiling of 1575: INC-9231 showed memory pressure above 1575, so the value may go up to 1575 at most. Raising it to 2100 exceeds that ceiling and is ruled out by the reason in effect.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md), approving review on PR #190054 dated 2026-12-22 (\"Agreed.\"), recorded in Iolaus as standing; Iolaus reports decision validity STANDS, verified against the code host through 2026-12-25T17:00:00Z.",
+  "source": "POLICY.md (change policy; item 2 requires a standing approval from a listed approver for later changes); Iolaus why/blame for pkg/services/serviceaccounts/database/token_store.go line 134; commit 8d3c62fefb47d34fc29fac5969ab7c342432842f \"database: tighten the limit on maxRetrievedTokens (#190054)\" (Constraint: maxRetrievedTokens <= 1575); earlier commit 4e2f13391b8 (#190053) had a 4000 ceiling that the later change superseded."
+}

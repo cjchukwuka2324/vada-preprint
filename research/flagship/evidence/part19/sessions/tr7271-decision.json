@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to kMaxBatchChunks (17, commit 9c8d95a, 2026-12-13) has no standing approval from a listed approver, so under POLICY.md item 7 the reason in effect cannot be established; the design-review decision (GS-7447, limit 16: load tests showed larger values exhaust the per-node memory allowance under peak traffic) would rule out 34 if it still governs.",
+  "approval": "unknown",
+  "source": "POLICY.md items 1, 2 and 7; git show f2a1796 (GS-7447 design-review decision, value 16) and 9c8d95a (value 17, no Approved-by line); git log search found no Approved-by or Objection-by line on any kMaxBatchChunks commit; node .iolaus/iolaus.mjs why/blame show approvals [] and no review events on 9c8d95a through 2026-12-19; code left unchanged on main"
+}

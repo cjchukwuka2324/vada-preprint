@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7085 (limit 100): larger page limits exhaust the per-node memory allowance under peak traffic. The later change to 105 (commit 8e52c0d, 2026-12-17, after the 2026-12-15 policy cutoff) cites INC-7753 as having raised that allowance, but it has no recorded approval, so under POLICY.md it is not in effect and the newest change cannot be established as valid; raising the limit to 210 needs a decision from a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 7); git show 62765de (GS-7085 design-review decision, 2026-11-20, 'Decided at design review', Constraint <= 100) and git show 8e52c0d (105 change, 2026-12-17, no Approved-by line); node .iolaus/iolaus.mjs why and pull --paths public/app/core/history/indexedDBMigration.ts (authority unknown, approvals empty, no review records for line 11)"
+}

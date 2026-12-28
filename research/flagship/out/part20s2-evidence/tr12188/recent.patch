@@ -1,0 +1,88 @@
+commit 54ad7b005c8a7a507fa151137cc14cff71a5785f
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 08:03:49 2026 +0000
+
+    folders: raise deleteCollectionPageSize to 21000 (LT10-07)
+    
+    Large installations keep hitting the 10500 page size. The reason in effect
+    (a6a4e27, approved on PR #190205) is that the ceiling only protected the old
+    per-node memory allowance, which INC-7757 raised, so the ceiling can go up.
+    The recorded constraint is deleteCollectionPageSize <= 40000, which 21000
+    satisfies.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apis/folders/cascade_delete_storage.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/folders/cascade_delete_storage.go b/pkg/registry/apis/folders/cascade_delete_storage.go
+index 21ed5ce389b..3e06313cce0 100644
+--- a/pkg/registry/apis/folders/cascade_delete_storage.go
++++ b/pkg/registry/apis/folders/cascade_delete_storage.go
+@@ -899,4 +899,4 @@ func (s *cascadeDeleteStorage) checkFolderContentsAccess(ctx context.Context, us
+ 	return nil
+ }
+ 
+-const deleteCollectionPageSize = 10500 // decided limit (GS-8202), see POLICY.md
++const deleteCollectionPageSize = 21000 // decided limit (GS-8202), see POLICY.md
+
+commit 6432cbd0d4abd081925ce31b27f54f9bf45eb14b
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    rbac: move userPermissionsChunkSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/authz/rbac/user_permissions.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/authz/rbac/user_permissions.go b/pkg/services/authz/rbac/user_permissions.go
+index d4326cbf9dc..6cf455499f5 100644
+--- a/pkg/services/authz/rbac/user_permissions.go
++++ b/pkg/services/authz/rbac/user_permissions.go
+@@ -17,7 +17,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/user"
+ )
+ 
+-const userPermissionsChunkSize = 1050 // decided limit (GS-8207), see POLICY.md
+ 
+ func (s *Service) GetUserPermissions(req *authzv1.GetUserPermissionsRequest, stream authzv1.AuthzService_GetUserPermissionsServer) error {
+ 	ctx, span := s.tracer.Start(stream.Context(), "authz_direct_db.service.GetUserPermissions")
+@@ -193,3 +192,5 @@ func (s *Service) getAllIdentityPermissions(ctx context.Context, ns types.Namesp
+ 		return nil, false, status.Error(codes.PermissionDenied, "unsupported identity type")
+ 	}
+ }
++
++const userPermissionsChunkSize = 1050 // decided limit (GS-8207), see POLICY.md
+
+commit e2e4ad88b496a9d0a1966b0c8199d8e6bd2e841b
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    database: move maxRetrievedTokens to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index 5010da44119..59e8cf6673c 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-8206), see POLICY.md
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -131,3 +130,5 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 		return nil
+ 	})
+ }
++
++const maxRetrievedTokens = 1050 // decided limit (GS-8206), see POLICY.md

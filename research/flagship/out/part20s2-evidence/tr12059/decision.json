@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the newest change (commit 8948047, PR #190209) that set maxReadableScanned to 10500 on the claim that INC-6835 raised the per-node memory allowance, so the 10000 ceiling could go up. Amara Nwosu, a listed approver, objected after merge (\"the claim in INC-6835 has not been confirmed with the provider\"), and Henrik Dahl's approval stands beside that objection, so the decision is contested and the policy says to escalate rather than implement or decline. Raising the limit to 21000 is not ruled out by the recorded constraint (<= 40000), but it cannot be carried out while the objection stands.",
+  "approval": "Henrik Dahl approved the 10500 change (PR #190209, 2026-12-21, reconfirmed after merge); Amara Nwosu objected the same day, so it is contested. The original 10000 decision (GS-8204, commit 5ec0aeb) was approved at design review; its approvers are not named in the record.",
+  "source": "node .iolaus/iolaus.mjs why and check-action on pkg/registry/apis/iam/user/read_filter.go maxReadableScanned (line 121; commit 8948047; PR #190209 reviews); POLICY.md sections 2, 5 and 7 in the repository root."
+}

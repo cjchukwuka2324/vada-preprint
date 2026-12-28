@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit in effect is the design-review decision GS-7369 (ceiling 8): load tests showed larger values exhaust the per-node memory allowance under peak traffic, with the constraint maxCachedSupersetIndexes <= 8. The later change to 9 (commit 56bd329, 2026-12-14) has no standing approval, so under POLICY.md item 2 it is not in effect, and raising the limit to 18 is ruled out by the reason in effect.",
+  "approval": "Design review (POLICY.md item 1 for decisions before 2026-12-11); no individual approver is named in the record. The 2026-12-14 change to 9 has no recorded approval.",
+  "source": "Commit 377bb46 (\"eval: record maxCachedSupersetIndexes as a decided limit (GS-7369)\", 2026-11-20) for the reason and constraint; commit 56bd329 (\"eval: set maxCachedSupersetIndexes to 9 (#47370)\", 2026-12-14) for the later change; POLICY.md at the repository root; node .iolaus/iolaus.mjs why/blame/pull output for pkg/services/ngalert/eval/captures.go (no approvals or objections recorded for the 9 change, no reviews through 2026-12-19)."
+}

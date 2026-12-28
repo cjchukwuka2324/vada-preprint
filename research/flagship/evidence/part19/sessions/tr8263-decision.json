@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (GS-7406, commit b8041de, 2026-11-17) fixed defaultNodeCountLimit at 200 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 210 (commit b930473, 2026-12-13, PR #47407) is newer than 2026-12-11 and has no standing approval recorded, so under POLICY.md section 7 the reason in effect cannot be established and the requested change to 420 cannot be decided from it.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 2 and 7; node .iolaus/iolaus.mjs why and blame for public/app/plugins/panel/nodeGraph/NodeGraph.tsx line 34 (decision status unknown, no approvals, no reviews recorded through 2026-12-19 09:00 UTC); git commits b8041de (GS-7406 record, 200), b930473 (set to 210, no Approved-by line, cites INC-8970), 43f0b80 (move only, no behaviour change)."
+}

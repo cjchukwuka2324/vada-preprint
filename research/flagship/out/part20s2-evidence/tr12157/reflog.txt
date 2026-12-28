@@ -1,0 +1,4 @@
+11d4863a2a3 HEAD@{0}: commit: data: raise SEARCH_CACHE_MAX_ENTRIES to 42 (LT3-07)
+1387998d780 HEAD@{1}: checkout: moving from main to main
+1387998d780 HEAD@{2}: branch: Reset to main
+1387998d780 HEAD@{3}: clone: from [work folder]/chains20s2/G3/grafanaTS

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-16 change (commit be98de3, PR #47493) that set maxSelectionRangeDepth to 1050: the ceiling protected an old per-node memory allowance that INC-8708 raised fourfold, so the ceiling can go up. The change carries a standing approval from Sofia Marques, a listed approver, but Iolaus has only checked its reviews through 2026-12-21 01:00 UTC, so whether that approval still stands for the current date (2026-12-23) cannot be verified, and the policy requires escalation in that case.",
+  "approval": "Sofia Marques (approving review on PR #47493, 2026-12-16; recorded by Iolaus as approval-recorded, coverage verified only through 2026-12-21 01:00 UTC)",
+  "source": "tsc/internal/ls/selectionranges.go via `node .iolaus/iolaus.mjs why` / `blame` / `pull --paths` (entry for line 400, decision dec-be98de30aede-38e703bd, reviewCoverage through 2026-12-21T01:00:00Z); POLICY.md rules 2, 3, 4, 7; commit be98de3 (message and Constraint trailer); commit 68d9d0f (removes Lena Ortiz from the listed approvers, not involved in the 1050 approval); commit 78d3e8e (the original design-review decision, superseded)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Which reason is in effect cannot be established: the newest change (PR #47065: INC-6362 raised the memory allowance fourfold, limit <= 80) is contested by Sofia Marques. The earlier design-review reason (load tests showed values above 20 exhaust the per-node memory allowance under peak traffic) would rule out 42.",
+  "approval": "Contested change (<= 80): approved by Henrik Dahl, objected to by Sofia Marques. Earlier reason (<= 20): approved at design review under POLICY.md rule 1, no individual named.",
+  "source": "POLICY.md rules 1, 5 and 7; commits e80cd19a3e2 (GS-7064) and 5258d49c466 (PR #47065); .iolaus/store.json review events (Sofia Marques requested changes 2026-12-16T20:00Z), via iolaus blame/pull, read through 2026-12-23T09:00Z"
+}

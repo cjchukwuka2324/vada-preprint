@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "initializeTimeoutSeconds was 5 only because the old supervisor deadline capped the wait; INC-7767 moved that deadline out, so the wait can go up, within the recorded constraint initializeTimeoutSeconds <= 20. Raising it to 12 is within that reason.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md), approving review on PR #190173 for the 5-to-6 change, re-approved after an earlier dismissal",
+  "source": "Iolaus record for tsc/internal/contentmapper/hostimpl.go initializeTimeoutSeconds (node .iolaus/iolaus.mjs why/blame/pull); commit e02f91f (PR #190173, 'Constraint: initializeTimeoutSeconds <= 20'); commit c5f63c8 (GS-8166 decided limit, originally 5); POLICY.md"
+}

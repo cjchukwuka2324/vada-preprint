@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the newest change (commit 5054c3d, PR #47129, set kMaxGroupIndentation to 1050 for INC-7845) has no recorded approval from a listed approver, so POLICY.md item 7 requires escalation. If that change is not in effect, the design-review reason (GS-7128, limit 1000: larger values exhaust the per-node memory allowance under peak traffic) would rule out 2100.",
+  "approval": "The GS-7128 reason (1000) was decided at design review, per POLICY.md item 1; no named approver is recorded in commit 935432e. The 1050 change has no recorded approval (unknown).",
+  "source": "POLICY.md items 1, 2, 7; commit 935432e (GS-7128, 2026-11-23); commit 5054c3d (PR #47129, 2026-12-18, no Approved-by or Objection-by line); decisions/lib/internal/console/constructor.js.md (Approval recorded: none; Gate 1 NOT_ESTABLISHED; Gate 2 kMaxGroupIndentation <= 4000); decisions/HISTORY.md"
+}

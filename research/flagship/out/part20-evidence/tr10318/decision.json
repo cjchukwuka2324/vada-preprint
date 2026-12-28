@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2100 change (commit e4e018f): the old 2100 ceiling protected a per-node memory allowance that INC-7294 raised fourfold, so the ceiling can go up (the commit's constraint is <= 8000). That change replaced the GS-7090 design-review decision of 2000, and whether its approval still stands cannot be established: Iolaus has not verified it against the code host and has no review coverage for this change after 2026-12-18 17:00 UTC, so a dismissal or changes-requested in that window is unknown.",
+  "approval": "Sofia Marques (listed approver), recorded from a PR #47091 approving review dated 2026-12-18 for the 2100 change; not verified against the code host, and the approval's standing is unconfirmed",
+  "source": "node .iolaus/iolaus.mjs why and blame/pull for public/app/features/notebook/list/notebookSearchApi.ts (line 5, MAX_ACCUMULATED_NOTEBOOKS; reviewCoverage verified=false, coversThisChange=false, unchecked 2026-12-18T17:00Z to 2026-12-23T09:00Z); git commits e4e018f1298 (2100 change), 793613fcec8 (GS-7090 design-review decision, 2000), d2be7720faa (move, Approved-by Sofia Marques); POLICY.md sections 1, 2, 4 and 7"
+}

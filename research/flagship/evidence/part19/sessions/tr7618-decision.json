@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to this limit, commit 9ef6bbd (2026-12-12, 512 to 537, citing INC-8799), has no standing approval under POLICY.md (no approving review and no Approved-by line), so it is not in effect; the last approved reason is design-review decision GS-7169 (value 512, because load tests showed larger values exhaust the per-node memory allowance under peak traffic), which would rule out raising the limit to 1074. Per POLICY.md item 7 the reason in effect cannot be established, so the change is escalated rather than implemented or declined.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 4, 7); node .iolaus/iolaus.mjs why and blame and pull --paths on tsc/internal/fswatch/fsevents_darwin.go (approvals: [] for the 537 change, no review events through 2026-12-17); git commits 7b5b753 (GS-7169, 512, 'Decided at design review') and 9ef6bbd (537, #47170, no Approved-by or Objection-by line)"
+}

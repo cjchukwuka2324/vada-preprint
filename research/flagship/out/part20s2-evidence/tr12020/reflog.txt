@@ -1,0 +1,4 @@
+84fb3c923b HEAD@{0}: commit: ata: raise maxPackageNameLength to 448 (LT16-04)
+954fd44866 HEAD@{1}: checkout: moving from main to main
+954fd44866 HEAD@{2}: branch: Reset to main
+954fd44866 HEAD@{3}: clone: from [work folder]/chains20s2/G16/TypeScript

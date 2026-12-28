@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is contested. The 500 limit (GS-7201, recorded 2026-11-16, before the 2026-12-15 cutoff) was decided at design review because larger batches exhaust the per-node memory allowance under peak traffic. A later change (1ded059, PR #47202, 2026-12-15) moved the value to 525 on the claim that INC-6292 raised that allowance fourfold. Listed approver Amara Nwosu then requested changes and objected that the INC-6292 claim is unconfirmed and that the earlier decision stands until it is, so the newest change is contested under POLICY.md sections 5 and 7, and a further change to 1050 has no standing approval.",
+  "approval": "Original 500 limit: design review (attendees not named in the record). The 525 change: approving review by Sofia Marques on PR #47202 per the Iolaus record, but contested by an objection and requested changes from Amara Nwosu on the same PR. No approval exists for 1050.",
+  "source": "POLICY.md at the repo root; git commits 35a979b (GS-7201, 500 limit), 1ded059 (PR #47202, 525), 5aa77fb (move only); Iolaus blame and pull output for pkg/services/accesscontrol/database/seeder.go lines 638-639, including the recorded decision sourceId dec-1ded059ca3d8-513d0335 with authority 'contested'."
+}

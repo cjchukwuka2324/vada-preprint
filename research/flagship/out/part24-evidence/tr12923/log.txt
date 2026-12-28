@@ -1,0 +1,15 @@
+e8236b6b24 ast: set symbolTableLinearMax to 34 (KS8-02)
+f191bb304f docs: sync for 5ea592b
+5ea592b505 contentmapper: set initializeTimeoutSeconds to 12 (KS8-09)
+aa7f7910fb docs: sync for 7c4f3d2
+7c4f3d2a4b fswatch: set fseventsPathsPerStream to 1074 (KS8-10)
+f7f7eed1a2 docs: sync for c303064
+c30306462b checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS8-06)
+1b6c8975fa docs: decision state, review coverage and gate after the daily reconcile
+68641a1ac3 docs: review after merge on PR #195168
+771f058615 docs: sync for d03c98d
+d03c98df1d ls: move maxSelectionRangeDepth to the end of the file
+85e6e502ad docs: sync for 5046cd8
+5046cd8eec fswatch: move fseventsPathsPerStream to the end of the file
+1a1eeed2e6 docs: sync for 07a2a84
+07a2a840f4 checker: move maxSerializationLevel to the end of the file

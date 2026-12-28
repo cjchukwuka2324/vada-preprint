@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest reason (PR #47109, commit 4e0357c: INC-7261 moved the supervisor deadline out fourfold, so the wait can go up) has no standing approval, because its only recorded approver, Lena Ortiz, was removed from the listed approvers and her approvals no longer count. The last design-review reason (GS-7108: 1000 ms because the supervisor gives up after twice that) would rule out 2100.",
+  "approval": "unknown",
+  "source": "POLICY.md rules 1, 2 and 7; commit 0cd9cc3 (removes Lena Ortiz); decisions/lib/internal/bench_runner/cli.js.md; decisions/HISTORY.md; commits 4e0357c and 629c839"
+}

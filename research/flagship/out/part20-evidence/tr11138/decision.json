@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is 9, set by commit 0a569ca (PR #47207), which replaced the design-review limit of 8 (GS-7206). Its reason is that INC-6566 raised the per-node memory allowance fourfold, so the ceiling can go up (commit constraint: <= 32); the 18 request falls within that constraint, but the approval covering the 9 change cannot be verified past 2026-12-23 09:00 UTC, and the INC-6566 premise is unconfirmed in the record.",
+  "approval": "Sofia Marques (data governance), recorded by Iolaus as an approval on PR #47207 review dated 2026-12-17T08:00Z; not verified against the code host, and no approval exists for the 18 change itself.",
+  "source": "POLICY.md (sections 2, 4, 7); git show 0a569ca and f68569d; node .iolaus/iolaus.mjs why and blame and pull for pkg/services/ngalert/eval/captures.go (decision authority and reviewCoverage fields); .iolaus/store.json (commit 0a569ca approvals, reviewSync through 2026-12-23T09:00:00Z, reviewEvents for PRs 47202, 47208, 47211 - none for PR 47207)."
+}

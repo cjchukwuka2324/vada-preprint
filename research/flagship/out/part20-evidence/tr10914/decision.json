@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit in effect is the design-review decision GS-7284 (commit 9c5d982, 2026-11-19): kForceKillDelay must be <= 1000 ms because the supervisor gives up at twice that (2000 ms), and a longer wait races it. Raising it to 2100 exceeds that ceiling, so the request is ruled out. The later 1050 change (commit 4860892, 2026-12-16) is not in effect because Henrik Dahl's approval for it was withdrawn and no approval stands.",
+  "approval": "GS-7284 (1000 ms): approved at design review per POLICY.md item 1; named approver not recorded, so unknown. The 1050 change: approval by Henrik Dahl, withdrawn 2026-12-16 (PR #47285 review), no approval stands.",
+  "source": "POLICY.md; git show 9c5d982 (decision record, GS-7284); git show 4860892 (1050 change, PR #47285, Constraint <= 4000); Iolaus blame for lib/internal/bench_runner/cli.js lines 3-4 (approvalHistory: approval 2026-12-16 16:00Z, dismissed 2026-12-16 20:00Z, authority approval-withdrawn)."
+}

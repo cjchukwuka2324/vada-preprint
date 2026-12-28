@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The ticket asks to raise changeThresholdExcessiveCeiling to 2100, but the decided limit that now applies to this constant (formerly excessiveChangeThreshold, renamed and moved in commit 82294889fa with its value unchanged) allows at most 1575, and load tests ran out of memory above 1575. Policy item 5 requires declining when the decision rules the new value out, so the code is left unchanged.",
+  "decision": "Constraint: excessiveChangeThreshold <= 1575 (decision for the limit now named changeThresholdExcessiveCeiling; approved by Sofia Marques; no withdrawal or objection recorded)",
+  "source": "POLICY.md (rules 2 and 5); node /tmp/hx/0e7fce9f2deed4f2/tools/decisions.mjs why tsc/internal/project/filechange.go changeThresholdExcessiveCeiling (returned the decision recorded at commit 723d99d0ab, PR #197173); git commit 82294889fa (#197174) renaming excessiveChangeThreshold to changeThresholdExcessiveCeiling with value 1050 unchanged"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review as 30000 ms (GS-7448, commit 7b5b0dc, 2026-11-19). The newest change, 31500 (commit 73aa5a2, 2026-12-14), relies on an approving review by Sofia Marques on PR #47449, but no review event for that PR appears in the code-host review record, so the approval cannot be verified and the reason in effect for a raise to 63000 cannot be established.",
+  "approval": "unknown (the record names Sofia Marques, a listed approver, for PR #47449 on 2026-12-14, but this is not confirmed by any review event from the code host)",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why and blame on lib/internal/debugger/inspect_probe.js; git commits 7b5b0dc and 73aa5a2; .iolaus/store.json (commit approvals for 73aa5a2 vs. the reviewEvents list, which contains only PRs 47442, 47443 and 47446)"
+}

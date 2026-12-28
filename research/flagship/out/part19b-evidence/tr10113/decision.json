@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 17 ceiling change (commit 910dc82, PR #47324): the ceiling protected only the old per-node memory allowance, which INC-7434 raised fourfold, so it can go up (constraint <= 64). That change's approval is recorded only as 'PR #47324 review' by Amara Nwosu; the code host review record (synced through 2026-12-21) has no review for PR #47324 and the commit has no Approved-by line, so the approval cannot be verified and the reason in effect cannot be established.",
+  "approval": "unknown",
+  "source": "Iolaus record for tsc/internal/ast/symbol.go (node .iolaus/iolaus.mjs why and pull --paths); commit 910dc82 message; .iolaus/store.json (approvals and reviewEvents, reviewSync); POLICY.md rules 2, 3 and 7; commit fc3bbf1722 (removes Lena Ortiz from listed approvers; not an approver of this change)."
+}

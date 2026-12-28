@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Two reasons conflict for localTokenCacheSize: the design-review decision (GS-7208, 2026-11-23) caps it at 1024, which rules out 2150; the newer 1075 change (commit 87df57c, 2026-12-18, PR #47209 description) allows up to 4096, which permits 2150. The 1075 change is the newest and needs a standing approval, but that approval cannot be verified here, so it is not established which reason is in effect.",
+  "approval": "Sofia Marques, as recorded by Iolaus for the 1075 change (source 'PR #47209 review', 2026-12-18); not verified against the code host, and no review event for PR #47209 appears in the review listener's records",
+  "source": "POLICY.md (rules 2, 4, 7); git log/show for 87df57c, 6ab3d70 and 6a62a95 in pkg/plugins/backendplugin/v3/local_exchanger.go; .iolaus/store.json (commits 6ab3d70 and 87df57c approvals and constraints, reviewEvents, reviewSync through 2026-12-23T09:00Z); node .iolaus/iolaus.mjs why output for line 263"
+}

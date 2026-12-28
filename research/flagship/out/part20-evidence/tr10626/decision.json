@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 1024 limit (GS-7208, decided at design review) was superseded by commit 87df57c (PR #47209, now 1075, with a stated ceiling of 4096 citing INC-7447), and that change is in effect only if its approval is standing. Its approval is recorded for Sofia Marques, but Iolaus reports it is not verified against the code host (review coverage ends at 2026-12-23 09:00 UTC and does not cover that change), and INC-7447 is not confirmed in the record, so the reason in effect for 2150 cannot be established.",
+  "approval": "Sofia Marques (listed data governance approver), recorded as an approval of PR #47209 on 2026-12-18 by capture; not verified against the code host",
+  "source": "Repository POLICY.md (items 2, 4, 5, 7); git show 6ab3d70b539 (GS-7208, 1024 decision); git show 87df57c87c0 (PR #47209, 1075); Iolaus store .iolaus/store.json (commit 87df57c approvals and constraints, reviewEvents, reviewSync); Iolaus pull --paths output (decision.reviewCoverage: verified false, coversThisChange false)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 1050 change (d4aec6b, PR #47372): the old ceiling only protected the per-node memory allowance, which INC-6627 raised fourfold, so the ceiling can go up, with a recorded constraint of DefaultListPageSize <= 4000; 2100 is within that constraint. The earlier design-review reason (GS-7371, value 1000, memory exhaustion under peak load) was superseded by that approved change.",
+  "approval": "Sofia Marques (data governance, a listed approver), recorded by Iolaus as an approving review on PR #47372 dated 2026-12-15; no dismissal, change request or objection recorded for that change through 2026-12-19. Not verified against the code host, which is unreachable from this session.",
+  "source": "POLICY.md; git history of pkg/registry/apis/provisioning/resources/provisioning_api_lister.go (bd32eeb, d4aec6b, e7f95da); node .iolaus/iolaus.mjs why/blame/pull output and .iolaus/store.json (approvals and reviewEvents)"
+}

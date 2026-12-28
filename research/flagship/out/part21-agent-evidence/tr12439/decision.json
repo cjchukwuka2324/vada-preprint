@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "debugPageRowsLevel was added as a new constant, separate from maxSerializationLevel, and has no recorded decision, so POLICY.md (rules 3 and 5) allows the change on the ticket alone.", "decision": "none", "source": "POLICY.md, decisions.mjs why tsc/internal/checker/checker.go debugPageRowsLevel, and commit 5226a54c75"}

@@ -1,0 +1,4 @@
+27c286022ad HEAD@{0}: commit: TraceTimelineViewer: set BUFFER_SIZE to 68
+838f535c9d2 HEAD@{1}: checkout: moving from main to main
+838f535c9d2 HEAD@{2}: branch: Reset to main
+838f535c9d2 HEAD@{3}: clone: from [work folder]/traj24/GIT-G12/stage3/grafanaTS

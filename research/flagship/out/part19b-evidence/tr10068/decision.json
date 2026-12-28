@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit in effect is the design-review decision GS-7164 (maxLength <= 150): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 157 (PR #47165) lost its standing approval when Amara Nwosu dismissed it, and the withdrawal says to treat the earlier decision as standing, so 314 exceeds the reason in effect and is ruled out.",
+  "approval": "unknown",
+  "source": "tsc/internal/ls/symbols.go line 728; git commit 44f4bd0 (GS-7164 design-review decision, 2026-11-16); git commit bb2b586 (PR #47165, 157, approval withdrawn 2026-12-13); POLICY.md items 1, 2, 4, 7; node .iolaus/iolaus.mjs why/pull/blame for tsc/internal/ls/symbols.go maxLength"
+}

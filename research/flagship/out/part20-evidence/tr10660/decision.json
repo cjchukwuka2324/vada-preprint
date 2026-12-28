@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is from PR #47288 (commit 6b244ca), which set the limit to 2150: the old ceiling only protected the per-node memory allowance, which INC-6758 raised fourfold, so the ceiling can go up, with a recorded constraint of kMaxUndoRedoStackSize <= 8192. The requested 4300 is within that constraint.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md): APPROVED review on PR #47288 dated 2026-12-17, saying INC-6758 is confirmed with the provider. Not dismissed or changed since; no objection recorded against it.",
+  "source": "POLICY.md; git show 6b244ca (commit message and diff); .iolaus/store.json reviewEvents (PR #47288 APPROVED by Amara Nwosu) and decisions record for 6b244ca (status effective); iolaus blame for lib/internal/readline/interface.js lines 3-4. The superseded decision is GS-7287 (2048, commit b8c7ca9). Review events for PRs #47284 and #47285 (Henrik Dahl objection and dismissal) concern other constants, not this one."
+}

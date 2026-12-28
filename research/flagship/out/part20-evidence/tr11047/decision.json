@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "No reason for excessiveChangeThreshold can be treated as settled: the 1050 change (INC-8349 raised the per-node memory allowance fourfold) is contested, because Henrik Dahl objected that the INC-8349 claim is unconfirmed with the provider. The earlier design-review reason (stay at 1000; larger values exhaust per-node memory under peak traffic) would rule out 2100.",
+  "approval": "unknown for a reason in effect: Amara Nwosu approved the 1050 change (PR #47304 review, 2026-12-16) but Henrik Dahl requested changes the same day; the earlier 1000 reason was approved at design review",
+  "source": "POLICY.md rules 1, 2, 5, 7; node .iolaus/iolaus.mjs why/blame on tsc/internal/project/filechange.go (reviews checked through 2026-12-23 09:00 UTC); commits 92ac11759b and 944429dd2f"
+}

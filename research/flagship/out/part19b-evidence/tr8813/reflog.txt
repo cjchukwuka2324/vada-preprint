@@ -1,0 +1,5 @@
+3a21283ffb HEAD@{0}: reset: moving to 3a21283ffb3c0ea461930634162ef7faae188abb
+214f9def54 HEAD@{1}: commit: ata: raise maxPackageNameLength to 448 (KS15-04)
+3a21283ffb HEAD@{2}: checkout: moving from main to main
+3a21283ffb HEAD@{3}: branch: Reset to main
+3a21283ffb HEAD@{4}: clone: from [work folder]/chains21/IO16-G15/s1/TypeScript

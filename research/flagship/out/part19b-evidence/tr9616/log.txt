@@ -1,0 +1,15 @@
+671b085ce3e readline: raise kMaxUndoRedoStackSize to 4300
+17d87637f1a docs: release notes draft (no change to decided limits)
+bec6425c31c docs: sync for 0cd9cc3
+0cd9cc3cacd policy: remove Lena Ortiz from the listed approvers
+2a4a834d519 docs: decision state, review coverage and gate after the daily reconcile
+edabad619ce docs: review after merge on PR #47104
+fa1c1de864a docs: sync for cabd25f
+cabd25f07af http: move MAX_HEADER_PAIRS up to the top of the module
+6e40ac9cd5e docs: sync for d7ee724
+d7ee724aed9 readline: move kMaxUndoRedoStackSize up to the top of the module
+3bbc8f22165 docs: sync for 27e5a1f
+27e5a1f0e3a internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+5f680f9a2fe docs: sync for 7870994
+78709947807 internal: move MAX_HANDLE_RETRANSMISSIONS up to the top of the module
+95cc91e9e92 docs: sync for f1dbcdc

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "GS-7241 (design review, 2026-11-12) keeps MAX_SUGGESTIONS at 5000 with the constraint MAX_SUGGESTIONS <= 5000, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 5250 (commit 6205898, 2026-12-11) has no standing approval because Amara Nwosu withdrawn her approval after merge and said to treat the earlier decision as standing, so 10500 is ruled out.",
+  "approval": "Original design-review approval for GS-7241 is unknown (commit 44ce387 says only 'Decided at design review'). The 5250 change was approved by Amara Nwosu (PR #47242 review, 2026-12-11), but that approval was dismissed the same day, so no approval stands for it.",
+  "source": "POLICY.md rules 1, 2, 4 and 7; git commit 44ce387 (GS-7241 constraint); git commit 6205898 (5250 change, Constraint <= 20000); node .iolaus/iolaus.mjs why and pull output for providers.ts (approval-withdrawn; reviews checked through 2026-12-19 09:00 UTC)"
+}

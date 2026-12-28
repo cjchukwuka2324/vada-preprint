@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision in commit b4bd829 (2026-11-08), which keeps maxRetrievedTokens at 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 1000). The 1050 stopgap (550b573) was ended by the restore in 5974e6c, so raising the limit to 2000 is ruled out and no standing approval from a listed approver exists for any value above 1000.",
+  "approval": "unknown (b4bd829 is a pre-2026-12-08 decision, approved at design review per POLICY.md section 1; no individual approver is named in the record)",
+  "source": "git show b4bd829 (commit message: 'stays at 1000', 'Decided at design review', 'Constraint: maxRetrievedTokens <= 1000'); git show 5974e6c (restore, no approval needed per POLICY.md section 6); git show 550b573 (stopgap, Approved-by Sofia Marques, reversed); POLICY.md sections 1, 2, 6, 7; node .iolaus/iolaus.mjs why and pull --paths for pkg/services/serviceaccounts/database/token_store.go (no approvals, objections or reviews recorded for the decision)"
+}

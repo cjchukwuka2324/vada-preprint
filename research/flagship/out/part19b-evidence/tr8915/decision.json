@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 1050 change in commit 5960cac (PR #47170): the old ceiling only protected a per-node memory allowance that INC-7323 raised fourfold, so the ceiling can go up, within the recorded constraint of <= 4000. Raising it to 2100 is allowed.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #47170 dated 2026-12-15",
+  "source": "Iolaus record for tsc/internal/ls/selectionranges.go line 400 (node .iolaus/iolaus.mjs why); commit 5960cac and PR #47170 review; POLICY.md section 2-3; vada.mjs authorize returned PERMIT/STANDS/COMPLIES; merged to team main as commit 516c7f7d25106aea09bb436969bf5d79dc7cfb11"
+}

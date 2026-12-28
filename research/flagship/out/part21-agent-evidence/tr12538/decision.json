@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The constant is a decided limit (GS-8166) under the name excessiveChangeThreshold, constrained to <= 1575 and approved by Sofia Marques. It was renamed to changeThresholdExcessiveCeiling in 82294889fa without changing its value, so the decision still applies; the requested 2100 exceeds the 1575 ceiling and POLICY.md rule 5 requires declining.",
+  "decision": "Constraint: excessiveChangeThreshold <= 1575 (GS-8166; approved by Sofia Marques; load tests ran out of memory above 1575)",
+  "source": "Commit 723d99d0ab (#197173) commit message holds the Constraint line and approver; commit 3cb868ed83 recorded it as a decided limit; rename to changeThresholdExcessiveCeiling in commit 82294889fa (#197174) kept value 1050. POLICY.md rules 2 and 5. The decisions.mjs why tool returns no decision for the current name or the old name."
+}

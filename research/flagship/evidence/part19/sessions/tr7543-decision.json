@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the change to 11 (PR #47410, commit e536b82): INC-6746 raised the per-node memory allowance fourfold, so the ceiling can go up; 22 stays within that allowance. The earlier design-review decision (GS-7409, limit 10, constraint <= 10) is superseded by that approved change.",
+  "approval": "Henrik Dahl (listed approver) approved the 11 change via an approving review on PR #47410 on 2026-12-14; no dismissal or requested changes recorded through 2026-12-19 09:00 UTC.",
+  "source": "POLICY.md rules 1, 2, 7; Iolaus why/blame/pull for useRuleSourcesWithRuler.ts line 10 (decision state approval-recorded); git commits a67af87 (design-review decision), e536b82 (change to 11), cf2ea77 (move only)."
+}

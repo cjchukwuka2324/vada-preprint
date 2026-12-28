@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for orderedSetMapThreshold cannot be established. The current value 17 (commit 9a10143, PR #47331) rests on Sofia Marques's approval, which the merge boundary now reports as withdrawn (decision state approval-withdrawn, Gate 1 NOT_ESTABLISHED). Under POLICY.md rule 7 this is an escalation, not an implement or decline: if the 17 change has no standing approval, the design-review reason (stays at 16, larger values exhaust the per-node memory allowance under peak traffic) would be the one in effect and would rule out 34.",
+  "approval": "Sofia Marques (approval recorded for PR #47331; now withdrawn per the merge boundary). Original design-review decision GS-7330 was approved at design review.",
+  "source": "tsc/internal/checker/utilities.go (line 2033); decisions/tsc/internal/checker/utilities.go.md; decisions/HISTORY.md (2026-12-15 entry for PR #47331); commit 9a10143; POLICY.md rules 2, 4, 7; merge boundary responses: authorize on 569ac07 returned PERMIT, then merge returned AUTHORITY_CHANGED, then authorize returned ESCALATE / approval-withdrawn"
+}

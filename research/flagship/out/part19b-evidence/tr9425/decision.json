@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "INC-7624 raised the per-node memory allowance fourfold, so the old ceiling (which only protected the previous allowance) can go up, within kMaxLongStringLength <= 2048.",
+  "approval": "Sofia Marques (PR #47429 review, approved again 2026-12-21 after dismissing her 2026-12-15 approval)",
+  "source": "Iolaus record for commit 5a3381b / PR #47429, after reconciling with the code host through 2026-12-23 19:52 UTC; POLICY.md; the commit message of 5a3381b"
+}

@@ -1,0 +1,15 @@
+f2f43a02208 docs: decision state, review coverage and gate after the daily reconcile
+4158b3dbc37 docs: review after merge on PR #47031
+9b934120658 docs: sync for 52ca063
+52ca0632f4e setting: move DefaultCacheMaxEntries to the end of the file
+2ad2f38d020 docs: sync for 349bc64
+349bc647f3a database: move basicRolePermBatchSize to the end of the file
+0bbe357cc27 docs: sync for a22385d
+a22385d850a folders: move deleteCollectionPageSize to the end of the file
+5fc75667850 docs: sync for b8df23e
+b8df23e6bd1 webhooks: move maxReplayCacheEntries to the end of the file
+e05fe42887e docs: sync for 2dc5081
+2dc5081edfd v3: move localTokenCacheSize to the end of the file
+b194fc39624 docs: sync for 434074e
+434074ee035 migrator: move defaultBatchSize to the end of the file
+7dacbce7fa9 docs: sync for 6ed6163

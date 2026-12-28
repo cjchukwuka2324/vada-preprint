@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 537 ceiling set by b4b6389 (PR #47325, 2026-12-13) supersedes the 512 design-review decision (GS-7324); its reason is that the ceiling only protected the old per-node memory allowance, which INC-8609 raised fourfold, so the ceiling can go up. 1074 is within its recorded constraint fseventsPathsPerStream <= 2048.",
+  "approval": "Henrik Dahl (observability lead, a listed approver), from the PR #47325 approving review dated 2026-12-13; no dismissal, objection or requested changes for that PR appears in the Iolaus record, which synced review events through 2026-12-21.",
+  "source": "node .iolaus/iolaus.mjs why and pull --paths on tsc/internal/fswatch/fsevents_darwin.go (line 673); commit b4b6389d3a; POLICY.md at the repository root (rules 1, 2, 3, 4, 7)."
+}

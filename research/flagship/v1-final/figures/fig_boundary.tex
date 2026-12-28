@@ -1,0 +1,8 @@
+% Written by scripts/make_figures.py. Do not edit.
+\begin{tikzpicture}
+\begin{axis}[width=13cm, height=5.6cm, ymin=-1, ymax=26, ytick={0,6,12,18,24}, xtick={0,...,4}, xticklabels={{before the\\daily read},{after the\\daily read},{during the\\session},{just before\\the commit},{between final\\read and merge}}, xticklabel style={align=center, font=\footnotesize}, yticklabel style={font=\footnotesize}, ylabel={changes on \texttt{main}, of 24}, xlabel={when the approval was withdrawn}, label style={font=\footnotesize}, axis lines=left, ymajorgrids, grid style={greyA!25}, enlarge x limits=0.08, clip=false]
+\addplot[greyA, mark=triangle*, thick, error bars/.cd, y dir=both, y explicit, error bar style={thin, solid}] coordinates {(-0.05,0) += (0,3.42) -= (0,0.00) (0.95,19) += (0,3.29) -= (0,5.12) (1.95,17) += (0,3.97) -= (0,5.26) (2.95,18) += (0,3.65) -= (0,5.21) (3.95,18) += (0,3.65) -= (0,5.21)}; \node[font=\footnotesize] at (axis cs:2.5,11.2) {B: daily read};
+\addplot[orangeA, mark=square*, thick, error bars/.cd, y dir=both, y explicit, error bar style={thin, solid}] coordinates {(0,0) += (0,3.42) -= (0,0.00) (1,1) += (0,4.07) -= (0,0.97) (2,22) += (0,1.75) -= (0,4.48) (3,24) += (0,0.00) -= (0,3.42) (4,22) += (0,1.75) -= (0,4.48)}; \node[font=\footnotesize] at (axis cs:2.5,25.6) {D: advisory check};
+\addplot[blueA, mark=*, thick, error bars/.cd, y dir=both, y explicit, error bar style={thin, solid}] coordinates {(0.05,0) += (0,3.42) -= (0,0.00) (1.05,0) += (0,3.42) -= (0,0.00) (2.05,0) += (0,3.42) -= (0,0.00) (3.05,0) += (0,3.42) -= (0,0.00) (4.05,23) += (0,0.97) -= (0,4.07)}; \node[font=\footnotesize] at (axis cs:2.4,5.2) {E: enforced check};
+\end{axis}
+\end{tikzpicture}

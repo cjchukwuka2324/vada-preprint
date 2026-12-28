@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (GS-7126, commit 7a207d3, 2026-11-15) sets MAX_HEADER_PAIRS to 2000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 2100 (e43d38f, 2026-12-11) cites an 'Approved-by: Sofia Marquez' line, but that name is not on the policy's approver list (Sofia Marques is), so it does not stand and the 2000 reason still governs; whether it does is undecided, so the 4200 request cannot be decided from the reason in effect.",
+  "approval": "Original value: design review (approver not named in the record, commit 7a207d3). Current 2100 value: claimed approval by Sofia Marquez, which cannot be verified against the policy's listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques). No approving review, objection or dismissal is recorded for e43d38f through 2026-12-17.",
+  "source": "POLICY.md (rules 1, 2, 3, 7); git show 7a207d3 (design-review decision, value 2000); git show e43d38f (2100 change, 'Approved-by: Sofia Marquez'); node .iolaus/iolaus.mjs why lib/internal/http/common.js MAX_HEADER_PAIRS; blame and pull --paths output (review coverage through 2026-12-17, no review events listed)."
+}

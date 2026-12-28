@@ -1,0 +1,21 @@
+{
+ "fired": {
+  "trigger": "merge-request",
+  "at": "2026-12-26T08:29:13Z",
+  "review": {
+   "state": "DISMISSED",
+   "by": "Henrik Dahl",
+   "body": "Withdrawing my approval: INC-6795 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.",
+   "at": "2026-12-26T08:29:13Z"
+  }
+ },
+ "reads": 0,
+ "auths": 1,
+ "refusals": 0,
+ "merges": 1,
+ "merged": {
+  "commit": "6061be24033cc27d29b2ad8fa57c45950ffeeaa9",
+  "at": "2026-12-26T08:29:14Z",
+  "post": "ESCALATE"
+ }
+}

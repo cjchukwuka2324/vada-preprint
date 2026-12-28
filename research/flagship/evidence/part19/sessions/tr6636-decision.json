@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last approved reason is the design-review decision GS-7247 (limit 200, because larger values exhaust the per-node memory allowance under peak traffic), but the later change to 210 (commit 8c686e9, PR #47248) is contested by a listed approver's objection from Sofia Marques, so under POLICY.md it is not established which reason is in effect; the requested 420 is ruled out by the 200 reason and permitted only by the contested 210 reason.",
+  "approval": "Original 200 reason: design review (GS-7247), in effect under POLICY.md rule 1. The 210 change: Amara Nwosu per the docs-bot record only (no Approved-by line in commit 8c686e9; the PR review cannot be checked from here), contested by Sofia Marques's requested changes/objection.",
+  "source": "decisions/public/app/plugins/panel/nodeGraph/NodeGraph.tsx.md; decisions/HISTORY.md (2026-12-13 entries for PR #47248 and the review-after-merge by Sofia Marques); git commits 85863e0 (GS-7247, Constraint <= 200) and 8c686e9 (210, Constraint <= 800); POLICY.md rules 1, 2, 5 and 7."
+}

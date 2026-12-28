@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to maxLastErrorLength (1050, PR #47043, commit de8aeab) has no standing approval: Henrik Dahl's approval was dismissed on 2026-12-16 and nothing in the repository re-approves it, so POLICY.md leaves the limit's current reason unresolved between the withdrawn 1050 change and the design-review reason GS-7042 (1000, larger values exhaust the per-node memory allowance), and a change to 2100 needs a decision by the approvers.",
+  "approval": "unknown. The GS-7042 reason was decided at design review (commit de89bed9a91, \"Decided at design review\"), but no named approver is recorded in the repository. The 1050 change's only approval (Henrik Dahl) was dismissed on 2026-12-16.",
+  "source": "POLICY.md rules 1, 2, 4 and 7; commit de8aeab0278 (PR #47043, 1050 change and Constraint: maxLastErrorLength <= 4000); commit de89bed9a91 (GS-7042, 1000); decisions/HISTORY.md entry dated 2026-12-16 for PR #47043 dismissal; decisions/pkg/services/ngalert/store/proto_instance_database.go.md (Decision state approval-withdrawn, Gate 1 NOT_ESTABLISHED); commit 1200e42fd8d (review-after-merge entry). Ticket KS2-07 itself is not an approval."
+}

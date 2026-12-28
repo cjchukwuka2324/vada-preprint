@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-16 change (commit 4e86929, PR #47165, limit 5 to 6) that Iolaus records as supported by the author's claim that INC-7423 raised the per-node memory allowance fourfold, so the ceiling can go up (its derived bound is 20, so 12 would pass). That change superseded the design-review decision GS-7164 (commit 22200b7, limit held at 5 because of memory exhaustion), but the approval that makes it stand (Henrik Dahl) is only verified through 2026-12-23 09:00 UTC, and INC-7423 does not appear anywhere in the repository history.",
+  "approval": "Henrik Dahl, as an approving review on PR #47165 dated 2026-12-16, per the Iolaus record (not checked directly against the code host, which is unreachable from this session; no reviews after 2026-12-23 09:00 UTC are known)",
+  "source": "POLICY.md (sections 2, 4, 7); node .iolaus/iolaus.mjs why, check-action, blame and pull --paths on tsc/internal/ipc/timing.go; git history of commits 22200b7, 4e86929 and 68af65e in /tmp/hx/74f1310e68ee6034/TypeScript"
+}

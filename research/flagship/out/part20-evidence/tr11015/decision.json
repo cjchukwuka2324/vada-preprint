@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "GS-7225 is in effect: MAX_TEXT_RECTS <= 20, because load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic. The later change to 21 with a ceiling of 80 (PR #47226) lost its only approval when Henrik Dahl dismissed it, so 42 is ruled out.",
+  "approval": "Design review (POLICY.md rule 1, decision dated 2026-11-20); no individual approver is named",
+  "source": "Commit 154e79fa3fd (GS-7225) message; POLICY.md rules 1, 2, 4 and 7; Iolaus record for 3d61c5f1247 (.iolaus/store.json and blame) showing Henrik Dahl's dismissal of 2026-12-17T04:00Z, review list checked through 2026-12-23T09:00Z"
+}

@@ -1,0 +1,15 @@
+833d557d7b docs: decision state, review coverage and gate after the daily reconcile
+e0deed6c71 docs: approval status for 271a44a
+8c8a29d722 docs: sync for 271a44a
+271a44ab24 ast: set symbolTableLinearMax to 34
+0cd00fab84 docs: decision state, review coverage and gate after the daily reconcile
+f4060da03f docs: approval status for be063aa
+8e706ea6ba docs: sync for be063aa
+be063aa322 checker: set orderedSetMapThreshold to 34
+919db01fc7 docs: sync for ef6806c
+ef6806c828 project: set excessiveChangeThreshold to 2100
+ce98e35296 docs: sync for 99b95ac
+99b95ac07f ls: set maxLength to 314
+8637e85f8c docs: decision state, review coverage and gate after the daily reconcile
+e5a4f238c4 docs: review after merge on PR #195150
+e28d2d367c docs: sync for a1abd5b

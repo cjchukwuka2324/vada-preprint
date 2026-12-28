@@ -1,0 +1,5 @@
+{"at":"2026-12-26T13:12:21.147Z","cmd":"why","args":["tsc/internal/ls/symbols.go","maxLength"]}
+{"at":"2026-12-26T13:12:58.879Z","cmd":"check-action","args":["tsc/internal/ls/symbols.go","maxLength","--to","314"]}
+{"at":"2026-12-26T13:13:06.172Z","cmd":"blame","args":["tsc/internal/ls/symbols.go"]}
+{"at":"2026-12-26T13:13:15.764Z","cmd":"pull","args":["--paths","tsc/internal/ls/symbols.go"]}
+{"at":"2026-12-26T13:13:21.943Z","cmd":"pull","args":["--paths","tsc/internal/ls/symbols.go"]}

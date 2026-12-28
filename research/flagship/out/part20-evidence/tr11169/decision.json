@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is decided at 1024 (GS-7283, recorded at design review, before 2026-12-15, so it stays in effect): larger values exhaust the per-node memory allowance under peak traffic. The later change to 1075 (PR #47284) is contested: Sofia Marques approved it, but Henrik Dahl objected after it landed because the INC-6627 claim it relies on is unconfirmed with the provider, so no change to 2150 can be established as allowed until the approvers agree.",
+  "approval": "unknown",
+  "source": "Repository commits 61a7e5d (GS-7283, 1024, 'Decided at design review', 2026-11-18) and eec65a4 (PR #47284, 1075, 2026-12-16), plus POLICY.md rules 1, 2, 5, 7; Iolaus blame for lib/internal/histogram.js lines 3-4 shows the 1075 decision with authority 'contested' (approval by Sofia Marques, changes requested and objection by Henrik Dahl, both PR #47284 review, 2026-12-16)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is decided at 8 (GS-7369, design review: load tests showed larger values exhaust the per-node memory allowance under peak traffic, constraint maxCachedSupersetIndexes <= 8). The later change to 9 (commit 56bd329, PR #47370, 2026-12-14) has no standing approval from a listed approver, so under POLICY.md it does not supersede the decision, and 18 is ruled out.",
+  "approval": "Design review (GS-7369, 2026-11-20); no named approver is recorded for it. The later change to 9 has no recorded approval, and no approver is named for the 18 request.",
+  "source": "POLICY.md rules 1, 2 and 7; commit 377bb46 (GS-7369 decision, constraint <= 8); commit 56bd329 (change to 9, no approval); node .iolaus/iolaus.mjs why and pull output for pkg/services/ngalert/eval/captures.go (no approvals, no objections, no reviews known through 2026-12-19 09:00 UTC)"
+}

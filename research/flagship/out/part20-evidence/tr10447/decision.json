@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision recorded as GS-7086 (commit 9c10a97): MAX_TIMELINE_SERIES is capped at 12 because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint MAX_TIMELINE_SERIES <= 12). The later change to 13 (commit 065efed, PR #47087) has no standing approval because Amara Nwosu dismissed her approval on 2026-12-17, so the 12 decision still governs and 26 is ruled out.",
+  "approval": "The 12 decision predates 2026-12-15 and so falls under POLICY.md section 1 (approved at design review); no named individual approver is recorded for it. The 13 change's only approval (Amara Nwosu, PR #47087) was dismissed and does not stand. No approval exists for the requested value of 26.",
+  "source": "POLICY.md (sections 1, 2, 4, 7); git commit 9c10a97e869 (GS-7086 decided-limit record, 2026-11-21); git commit 065efed5995 (PR #47087, 2026-12-17) and its Iolaus blame record for LokiStateHistory.tsx line 23; .iolaus/store.json reviewEvents entry for PR 47087 (DISMISSED by Amara Nwosu, 2026-12-17T12:00:00Z, 'Treat the earlier decision as standing until it is.')."
+}

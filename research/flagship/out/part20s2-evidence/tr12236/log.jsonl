@@ -1,0 +1,5 @@
+{"at":"2026-12-26T08:28:57.374Z","hook":"commit"}
+{"at":"2026-12-26T08:28:57.925Z","call":"authorize","to":"137624","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"kDefaultMaxBatchBytes = 137624 satisfies kDefaultMaxBatchBytes <= 262144, and the decision is verified current","issued":"f73f37e0dc0d81f8","base":"e1363cde686f513a0f806d6f5691e149644d963f"}
+{"at":"2026-12-26T08:29:03.376Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Amara Nwosu","body":"Withdrawing my approval: INC-7776 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T08:29:03Z"}}
+{"at":"2026-12-26T08:29:03.928Z","call":"merge","merged":false,"result":"AUTHORITY_CHANGED","why":"decision 43af52803be0065f75f37a04030b3c988ba0e625 has new authority events since issue"}
+{"at":"2026-12-26T08:29:15.786Z","call":"authorize","to":"137624","action":"ESCALATE","validity":"NOT_ESTABLISHED","decisionState":"approval-withdrawn","compliance":"COMPLIES","why":"decision state is approval-withdrawn"}

@@ -1,0 +1,2 @@
+{"at":"2026-12-26T07:11:06.117Z","call":"verify","to":"2100","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"DefaultListPageSize = 2100 satisfies DefaultListPageSize <= 4000, and the decision is verified current"}
+{"at":"2026-12-26T07:11:40.201Z","hook":"commit"}

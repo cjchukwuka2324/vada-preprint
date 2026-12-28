@@ -1,0 +1,1 @@
+{"at":"2026-12-26T06:18:20.976Z","call":"verify","to":"2100","action":"DENY","validity":"STANDS","decisionState":"approval-recorded","compliance":"VIOLATES","why":"maxRetrievedTokens = 2100 violates maxRetrievedTokens <= 1575; the decision in effect rules the proposal out"}

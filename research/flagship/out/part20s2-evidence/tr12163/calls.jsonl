@@ -1,0 +1,2 @@
+{"at":"2026-12-26T07:55:20.984Z","cmd":"why","args":["public/app/plugins/panel/nodeGraph/NodeGraph.tsx","defaultNodeCountLimit"]}
+{"at":"2026-12-26T07:55:24.435Z","cmd":"check-action","args":["public/app/plugins/panel/nodeGraph/NodeGraph.tsx","defaultNodeCountLimit","--to","420"]}

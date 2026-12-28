@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to kMaxBatchChunks (17, commit e8c487e, PR #47443) is contested: Sofia Marques approved it, then listed approver Amara Nwosu requested changes and objected that the INC-6344 claim is unconfirmed with the provider and the earlier decision should be kept. Under POLICY.md sections 5 and 7 the 17 change cannot be relied on and the reason in effect cannot be established, so a change to 34 cannot be decided from policy and needs a decision from the listed approvers.",
+  "approval": "Unknown for the reason in effect. The 17 change has an approval from Sofia Marques (PR #47443 review, 2026-12-13, as recorded by Iolaus; not verifiable from this session) and a standing-status objection from Amara Nwosu (same PR, 2026-12-13). The original value of 16 was decided at design review (commit 6a90206, 2026-11-14); the record does not name its approver.",
+  "source": "POLICY.md at repo root (sections 1, 2, 4, 5, 7); node .iolaus/iolaus.mjs why lib/internal/blob.js kMaxBatchChunks and pull --paths lib/internal/blob.js (decision record for e8c487e: authority \"contested\", approvalHistory, reviewCoverage through 2026-12-21); git show 6a90206 and e8c487e commit messages in the repository history."
+}

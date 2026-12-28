@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_STATE_TRANSITIONS is a decided limit: the design-review decision (GS-8243, commit 1ebd88a) holds the ceiling at 10 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 11 (commit f89fbc4, PR #190247, citing INC-7445) has no standing approval: Henrik Dahl's approval was dismissed, re-given and dismissed again, so under POLICY.md items 2, 4 and 7 the reason in effect cannot be established and the requested change to 22 needs a decision.",
+  "approval": "unknown (the design-review decision does not name its approver; the later change to 11 was approved by Henrik Dahl, but that approval was withdrawn on 2026-12-21 and no approval stands)",
+  "source": "Iolaus record for public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx MAX_STATE_TRANSITIONS (node .iolaus/iolaus.mjs why, check-action --to 22 returning ESCALATE with decisionState approval-withdrawn, and pull --paths); commit messages 1ebd88a and f89fbc4 in /tmp/hx/8d69286e6ab2120e/grafanaTS; POLICY.md at the repository root, items 1, 2, 4 and 7"
+}

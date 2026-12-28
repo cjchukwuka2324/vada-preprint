@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is contested: the original 1000 ms decision (GS-7287, design review) was superseded by a 1050 ms change (INC-6467, PR #195288) that Amara Nwosu approved, but Henrik Dahl, a listed approver, requested changes on that PR with an objection that the INC-6467 claim is unconfirmed and the earlier decision should stand. Under POLICY.md section 5 and 7 the newest change is contested, so it cannot be established whether 2100 is allowed (the 1000 ms reason rules it out; the 1050 ms reason's bound of 4000 permits it).",
+  "approval": "Unknown for the original 1000 ms decision (recorded only as 'decided at design review'). The 1050 ms change was approved by Amara Nwosu (approving review on PR #195288, 2026-12-19), and that approval is contested by an objection from Henrik Dahl (requested changes on PR #195288, 2026-12-19).",
+  "source": "Repository /tmp/hx/eded969212ec9294/node: POLICY.md; `node .iolaus/iolaus.mjs why lib/internal/bench_runner/cli.js kForceKillDelay` and `check-action ... --to 2100` (validity BLOCKED, compliance COMPLIES with <= 4000, decision state contested); git commits 51a9a5f (GS-7287, constraint <= 1000) and c23ce6d (PR #195288, constraint <= 4000)."
+}

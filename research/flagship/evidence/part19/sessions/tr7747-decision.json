@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decision in effect is the design-review decision (GS-7129, 2026-11-18) that kMaxLongStringLength stays at 512 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 537 (675a174, PR #47130, 2026-12-12) has no standing approval, so under POLICY.md item 2 it does not supersede that decision, and item 7 requires escalation when the newest change lacks approval, so the 1074 request cannot be decided from a reason in effect.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 7); git commits b211dee (GS-7129 design-review decision, 512) and 675a174 (537 change, author's own description, no approvals); node .iolaus/iolaus.mjs why and pull --paths for lib/internal/assert/assertion_error.js (decision state unknown, approvals empty, review coverage verified through 2026-12-17T09:00:00Z)"
+}

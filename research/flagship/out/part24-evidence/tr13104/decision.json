@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "TRASH_PAGE_SIZE was raised from 500 to 525 by PR #195087 because INC-7883 raised the per-node memory allowance fourfold; that change set the constraint TRASH_PAGE_SIZE <= 2000, so 1050 is within the approved limit.",
+  "approval": "Henrik Dahl (listed observability lead in POLICY.md), approving review on PR #195087 posted 2026-12-19 after the merge, confirming INC-7883 with the provider; no dismissal or objection recorded through 2026-12-25.",
+  "source": "POLICY.md; git commit 1af1a20 (PR #195087) message and diff; Iolaus why/blame/pull records for public/app/features/search/service/deletedDashboardsCache.ts (check-action TRASH_PAGE_SIZE --to 1050: PERMIT, STANDS)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established for the newest change. The last reason with a verifiable approval is GS-7100 (stay at 3, constraint <= 3, because larger values exhaust the per-node memory allowance under peak traffic); the later reason in 934521b2a2c (#195101: INC-7829 raised the allowance fourfold, constraint <= 12) is in effect only if it has a standing approval, which cannot be verified from this session.",
+  "approval": "unknown for #195101 (no Approved-by line in git; PR reviews unreachable). The earlier GS-7100 reason was approved at design review.",
+  "source": "POLICY.md rules 1, 2 and 7; git commits a90821079ff (GS-7100) and 934521b2a2c (#195101)"
+}

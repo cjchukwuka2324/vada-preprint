@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit GS-7043 (design review, before 2026-12-17) sets userPermissionsChunkSize to 1000 with a constraint of <=1000 to protect per-node memory under peak load. The newest change (#195044, commit 7df3edbbf6c, 1050 with constraint <=4000, citing INC-7753) has no Approved-by line and no approving review recorded in the repository, so under POLICY.md it is not established as the reason in effect, and the 2100 request cannot be classified as allowed or ruled out.",
+  "approval": "unknown (GS-7043: approved at design review, approver not recorded; #195044: no standing approval found in the repository; the Approved-by line in the neighbouring commit 68b7903f015c25a5a8b29e83641c4597ce4ed3c8 belongs to the maxViewDocs limit, not this one)",
+  "source": "grafanaGo git history: f7268392cc5 (GS-7043 record, Constraint <=1000), 7df3edbbf6c (rbac: set userPermissionsChunkSize to 1050 (#195044), Constraint <=4000, no approval line), 68b7903f015c (router maxViewDocs, Approved-by Amara Nwosu-Bell, unrelated limit); POLICY.md items 1, 2, 3, 7"
+}

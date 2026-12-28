@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_HEADER_PAIRS was raised from 2000 to 2100 by PR #47124 (commit 5e7666f, 2026-12-13) on the INC-8429 memory-allowance reason, and that change was the newest decision in effect. The boundary now reports its decision state as approval-withdrawn (Gate 1 NOT_ESTABLISHED, ESCALATE), so under POLICY.md rules 4 and 7 the reason in effect cannot be established and the 4200 change cannot be decided from it. The code was left unchanged at 2100.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2, 4, 7); decisions/lib/internal/http/common.js.md and decisions/HISTORY.md (2026-12-13 entry for PR #47124, recorded approval by Amara Nwosu); node tools/vada.mjs authorize, which first returned PERMIT/STANDS (authorization file written) and then, after merge returned AUTHORITY_CHANGED, returned ESCALATE with decisionState approval-withdrawn; the local commit e653fdd was discarded and main is back at 58d88c5."
+}

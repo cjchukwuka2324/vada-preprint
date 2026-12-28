@@ -1,0 +1,15 @@
+3837e0097b3 state-history: set MAX_TIMELINE_SERIES to 26 (KS12-04)
+1017fec3bf2 docs: sync for dc9707c
+dc9707c235f policy: remove Lena Ortiz from the listed approvers
+3c542b80cd9 docs: decision state, review coverage and gate after the daily reconcile
+88f0cd2208e docs: review after merge on PR #47247
+be1f1c4faf1 docs: sync for 375458c
+375458c1126 Filter: move GROUP_FETCH_LIMIT up to the top of the module
+52e81817cab docs: sync for 3021e29
+3021e290511 service: move TRASH_PAGE_SIZE up to the top of the module
+d69768c89be docs: sync for 5479ba9
+5479ba9a360 import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+091dab2dfe3 docs: sync for 54e4ee9
+54e4ee9897f state: move MAX_SUGGESTIONS up to the top of the module
+d1babea590e docs: sync for 12ad3ce
+12ad3ced1a7 history: move REMOTE_PAGE_LIMIT up to the top of the module

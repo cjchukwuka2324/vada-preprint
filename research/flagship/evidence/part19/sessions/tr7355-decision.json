@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 105 ceiling in effect was set by 363a537 (PR #47247), whose recorded reason is that the old per-node memory allowance was raised fourfold under INC-8285, so the ceiling can go up; its machine-readable constraint is REMOTE_PAGE_LIMIT <= 400, which 210 satisfies.",
+  "approval": "Sofia Marques (listed data governance approver), approving review on PR #47247, 2026-12-13, recorded by Iolaus; verified against the code host's full review list through 2026-12-19 09:00 UTC; no dismissal or objection on record.",
+  "source": "POLICY.md (items 2, 3, 7); `node .iolaus/iolaus.mjs why` and `blame` for public/app/core/history/indexedDBMigration.ts lines 11-12; `check-action ... --to 210` returned PERMIT (validity STANDS, compliance COMPLIES); git commit 363a5372cdb (PR #47247) and e422759 (original design-review decision, value 100). Change committed on main as 039959dd915."
+}

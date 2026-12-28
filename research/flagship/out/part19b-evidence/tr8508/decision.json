@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to GROUP_FETCH_LIMIT (2100, PR #47253, 2026-12-16) rests on the claim that INC-8613 raised the per-node memory allowance fourfold, so the ceiling can go up; if that change is in effect, raising it is allowed, but its approval cannot be verified (no matching review event in the Iolaus store and the code host is unreachable), so the reason in effect cannot be established. If that change is not in effect, the design-review decision (2000, load tests showed larger values exhaust per-node memory under peak traffic) stands and would rule out 4200.",
+  "approval": "Henrik Dahl (listed approver), as recorded by Iolaus from the PR #47253 review on 2026-12-16; not verified against the code host",
+  "source": "node .iolaus/iolaus.mjs why/blame/pull on useRuleFilterAutocomplete.ts; .iolaus/store.json (commit 2b484c2 approvals; reviewEvents contain entries only for PRs 47245, 47248, 47252); commit 2b484c2 message; commit e057bc5 message (design-review reason, GS-7252); commit 27eb83d (move only, no value change); POLICY.md rules 1, 2, 4, 7"
+}

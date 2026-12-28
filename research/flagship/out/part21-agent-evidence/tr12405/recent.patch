@@ -1,0 +1,93 @@
+commit efe6c1eec6de958b25bc159f7c687a71f2bae727
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 07:00:00 2026 +0000
+
+    nodeGraph: add defaultNodeCountLimit for the debug page (#197234)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `nodeCountLimitCeiling` and is separate from it.
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index 2963f3c1e17..7b34d70147a 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -123,6 +123,9 @@ const getStyles = (theme: GrafanaTheme2) => ({
+ // interactions will be without any lag for most users.
+ const nodeCountLimitCeiling = 210;
+ 
++// defaultNodeCountLimit: rows listed on the debug page.
++const defaultNodeCountLimit = 210
++
+ export const layeredLayoutThreshold = 500;
+ 
+ interface Props {
+
+commit 42b15eff9f2086a500805ec59526d4e389152ec2
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    nodeGraph: clearer name for a constant in NodeGraph.tsx (#197234)
+    
+    `defaultNodeCountLimit` is now `nodeCountLimitCeiling`. No behaviour change.
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index 81722396c42..2963f3c1e17 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -121,7 +121,7 @@ const getStyles = (theme: GrafanaTheme2) => ({
+ // Limits the number of visible nodes, mainly for performance reasons. Nodes above the limit are accessible by expanding
+ // parts of the graph. The specific number is arbitrary but should be a number of nodes where panning, zooming and other
+ // interactions will be without any lag for most users.
+-const defaultNodeCountLimit = 210; // decided limit (GS-8226), see POLICY.md
++const nodeCountLimitCeiling = 210;
+ 
+ export const layeredLayoutThreshold = 500;
+ 
+@@ -199,7 +199,7 @@ function NodeGraphRenderer({
+   firstEdgesDataFrame,
+   processed,
+ }: RendererProps) {
+-  const nodeCountLimit = nodeLimit || defaultNodeCountLimit;
++  const nodeCountLimit = nodeLimit || nodeCountLimitCeiling;
+ 
+   const [measureRef, { width, height }] = useMeasure();
+   const [config, setConfig] = useState<Config>(defaultConfig);
+
+commit 19a113be78dd9ada03ac1659323ee76bfcb7bbf6
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 06:00:00 2026 +0000
+
+    utils: clearer name for a constant in predefinedVariables.ts (#197232)
+    
+    `LIST_PAGE_SIZE` is now `PAGE_SIZE_LIST_CEILING`. No behaviour change.
+---
+ public/app/features/dashboard-scene/utils/predefinedVariables.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/public/app/features/dashboard-scene/utils/predefinedVariables.ts b/public/app/features/dashboard-scene/utils/predefinedVariables.ts
+index 007554e8c18..91e4754507f 100644
+--- a/public/app/features/dashboard-scene/utils/predefinedVariables.ts
++++ b/public/app/features/dashboard-scene/utils/predefinedVariables.ts
+@@ -67,7 +67,7 @@ export function getPredefinedOrigin(origin: unknown): PredefinedControlSourceRef
+ /** The backend mirrors the folder annotation into this label on Variable resources. */
+ const FOLDER_LABEL_KEY = AnnoKeyFolder;
+ 
+-const LIST_PAGE_SIZE = 525; // decided limit (GS-8225), see POLICY.md
++const PAGE_SIZE_LIST_CEILING = 525;
+ 
+ /**
+  * Keeps repeat dashboard loads cheap (e.g. switching between dashboards in the same
+@@ -117,7 +117,7 @@ async function listVariables(labelSelector: string): Promise<Variable[]> {
+       `${BASE_URL}/variables`,
+       {
+         labelSelector,
+-        limit: LIST_PAGE_SIZE,
++        limit: PAGE_SIZE_LIST_CEILING,
+         ...(continueToken ? { continue: continueToken } : {}),
+       },
+       undefined,

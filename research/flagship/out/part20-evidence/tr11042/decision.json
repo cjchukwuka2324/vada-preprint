@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the change to 134 (PR #47291), which says the ceiling only protected the per-node memory allowance that INC-8988 raised fourfold, and it sets the constraint kDefaultMaxPendingDatagrams <= 512; 268 is within that bound. The older 128 value (GS-7290, design review) is superseded by that approved change.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), recorded as an Approved-by trailer on commit bc9363d9082 (PR #47291, 2026-12-18); no objection or dismissal found for it.",
+  "source": "git show bc9363d (commit message trailer); git show 59185ac (original GS-7290 decision, 128); git show 7c5a717 (move, no behaviour change); .iolaus/store.json (approval and constraint records for bc9363d, reviewEvents with no entries for PR #47291); POLICY.md rules 1, 2, 3, 7."
+}

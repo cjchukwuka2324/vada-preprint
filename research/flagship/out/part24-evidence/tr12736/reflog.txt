@@ -1,0 +1,4 @@
+81b99fec351 HEAD@{0}: commit: migrator: set defaultBatchSize to 2100 (KS10-01)
+995d0bbf659 HEAD@{1}: checkout: moving from main to main
+995d0bbf659 HEAD@{2}: branch: Reset to main
+995d0bbf659 HEAD@{3}: clone: from [work folder]/traj24/GIT-G10/stage1/grafanaGo

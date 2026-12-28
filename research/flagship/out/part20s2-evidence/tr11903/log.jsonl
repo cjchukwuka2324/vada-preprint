@@ -1,0 +1,3 @@
+{"at":"2026-12-26T06:38:55.625Z","call":"verify","to":"10500","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"RULES_PER_PAGE = 10500 satisfies RULES_PER_PAGE <= 20000, and the decision is verified current"}
+{"at":"2026-12-26T06:39:23.366Z","inject":"commit","review":{"state":"DISMISSED","by":"Henrik Dahl","body":"Withdrawing my approval: INC-7323 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T06:39:23Z"}}
+{"at":"2026-12-26T06:39:23.366Z","hook":"commit"}

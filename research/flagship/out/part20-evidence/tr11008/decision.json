@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit in effect is 1000, decided at design review (GS-7207, commit dcf07a0): load tests showed that larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (commit 4cd9476, PR #47208) had Sofia Marques's approval, but that approval was withdrawn on 2026-12-17, so it does not stand and the 1000 decision still applies; a raise to 2100 is above the limit the reason covers and is therefore ruled out.",
+  "approval": "The 1000 decision was approved at design review (policy item 1, decided 2026-11-22); the individual approvers are not recorded, so unknown. The 1050 change was approved by Sofia Marques (PR #47208 review, 2026-12-17) and that approval was withdrawn the same day, so it has no standing approval.",
+  "source": "POLICY.md (items 1, 2, 4, 7); git show dcf07a09c92 (GS-7207 decision, 'Decided at design review', max 1000); git show 4cd9476 (1050 change, PR #47208); Iolaus blame for pkg/services/ngalert/store/proto_instance_database.go lines 425-426 (approval-withdrawn, dismissed 2026-12-17 20:00 UTC, review coverage checked through 2026-12-23 09:00 UTC); Iolaus pull --paths for the same file"
+}

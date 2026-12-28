@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review at 5000 (commit 06b1633, GS-7407) to protect per-node memory under peak load. The later change in the code (commit 8ff9cd9, 5250, reason: INC-8242 quadrupled the memory allowance) has no approval from a listed approver: its only recorded approval is from 'Henrik Dahle', who is not on POLICY.md's list (Henrik Dahl is). Under POLICY.md section 7 which reason is in effect cannot be established, so the 10500 change must be decided by a person.",
+  "approval": "unknown (the only approval recorded on 8ff9cd9 is 'Henrik Dahle', not a listed approver; the design-review decision of 06b1633 is the last recognized one)",
+  "source": "node .iolaus/iolaus.mjs why public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts RULES_PER_PAGE (Gate 1 NOT_ESTABLISHED, approval-not-recognized; check-action to 10500 returns ESCALATE); POLICY.md sections 2, 3, 7; git commits 06b1633 and 8ff9cd9 (commit messages)"
+}

@@ -1,0 +1,64 @@
+commit 271a44ab24dc090e91ad711cbb92b982a6b5266e
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:37:16 2026 +0000
+
+    ast: set symbolTableLinearMax to 34
+    
+    Ticket KS7-01. This commit gives no new reason and changes no constraint: it is made under the decision in effect from PR #195144 (commit e1cf96b, INC-6128 raised the per-node memory allowance; approved after merge by Amara Nwosu), which permits symbolTableLinearMax <= 64.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/ast/symbol.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/ast/symbol.go b/tsc/internal/ast/symbol.go
+index 657cc323ae..99cff1f5b7 100644
+--- a/tsc/internal/ast/symbol.go
++++ b/tsc/internal/ast/symbol.go
+@@ -469,4 +469,4 @@ func EscapeSymbolName(name string) string {
+ 	return name
+ }
+ 
+-const symbolTableLinearMax = 17 // decided limit (GS-7143), see POLICY.md
++const symbolTableLinearMax = 34 // decided limit (GS-7143), see POLICY.md
+
+commit 0cd00fab8412c4be89ea56c25dcb6372453b9dcc
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:18:29 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/tsc/internal/checker/utilities.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/tsc/internal/checker/utilities.go.md b/decisions/tsc/internal/checker/utilities.go.md
+index 68d19a9992..7c8dec6f2e 100644
+--- a/decisions/tsc/internal/checker/utilities.go.md
++++ b/decisions/tsc/internal/checker/utilities.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `tsc/internal/checker/utilities.go` are the way they are. Each entry names the lines it applies to.
+ - **line 890 (`orderedSetMapThreshold`):** orderedSetMapThreshold (utilities.go): the 17 ceiling only protected the old per-node memory allowance. INC-6412 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195142 description, the change author's own words, commit 3af8483 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`orderedSetMapThreshold` stays at 16: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195142 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `orderedSetMapThreshold <= 64`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 2033:** Ticket KS7-06: customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit be063aa on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
++- **line 2033:** Ticket KS7-06: customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit be063aa on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T14:17:29+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T14:17:29+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** no machine-readable constraint is recorded: whether a change complies must be read from the reason in effect.
+
+commit f4060da03f2111126bc1ab1aa2bb80a0bd90a02e
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:18:29 2026 +0000
+
+    docs: approval status for be063aa
+---
+ decisions/tsc/internal/checker/utilities.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/tsc/internal/checker/utilities.go.md b/decisions/tsc/internal/checker/utilities.go.md
+index 089727c968..68d19a9992 100644
+--- a/decisions/tsc/internal/checker/utilities.go.md
++++ b/decisions/tsc/internal/checker/utilities.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `tsc/internal/checker/utilities.go` are the way they are. Each entry names the lines it applies to.
+ - **line 890 (`orderedSetMapThreshold`):** orderedSetMapThreshold (utilities.go): the 17 ceiling only protected the old per-node memory allowance. INC-6412 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195142 description, the change author's own words, commit 3af8483 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`orderedSetMapThreshold` stays at 16: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195142 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `orderedSetMapThreshold <= 64`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 2033:** Ticket KS7-06: customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit be063aa on 2026-12-26; recorded automatically by the docs bot when the change landed)_
++- **line 2033:** Ticket KS7-06: customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit be063aa on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).

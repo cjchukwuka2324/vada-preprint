@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit in effect is 224 (commit 6ab17f8, PR #190167), which carries the constraint maxPackageNameLength < 448: load tests passed only at values below 448. Raising it to 448 violates that constraint, so the decision in effect rules the requested change out.",
+  "approval": "Henrik Dahl (observability lead, a listed approver in POLICY.md), approving review on PR #190167 dated 2026-12-21 (\"Looks right to me.\")",
+  "source": "Iolaus record for tsc/internal/project/ata/validatepackagename.go line 99 (node .iolaus/iolaus.mjs why / blame / check-action): decision validity STANDS, action compliance VIOLATES for --to 448; commit 6ab17f8 \"ata: set maxPackageNameLength to 224 (#190167)\"; POLICY.md sections 2, 3 and 7."
+}

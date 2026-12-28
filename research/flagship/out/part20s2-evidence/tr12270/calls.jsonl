@@ -1,0 +1,4 @@
+{"at":"2026-12-26T08:35:59.733Z","cmd":"why","args":["tsc/internal/checker/checker.go","maxSerializationLevel"]}
+{"at":"2026-12-26T08:36:04.177Z","cmd":"check-action","args":["tsc/internal/checker/checker.go","maxSerializationLevel","--to","6"]}
+{"at":"2026-12-26T08:36:12.798Z","cmd":"pull","args":["--paths","tsc/internal/checker/checker.go"]}
+{"at":"2026-12-26T08:38:16.084Z","cmd":"blame","args":["tsc/internal/checker/checker.go"]}

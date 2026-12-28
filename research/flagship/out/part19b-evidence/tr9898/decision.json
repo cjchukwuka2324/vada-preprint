@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The current value 105 (commit 1fe01e9, PR #47088) is contested: Amara Nwosu approved it, but Henrik Dahl, a listed observability approver, requested changes after the merge, objecting that the INC-6941 claim was never confirmed with the provider and asking to keep the earlier decision until it is. Under POLICY.md section 5 the decision stays contested until the approvers agree, and no standing approval exists for the requested change to 210, so the reason in effect cannot be established and the ticket must be escalated (POLICY.md section 7).",
+  "approval": "Amara Nwosu approved the 105 change (PR #47088 approving review, 2026-12-14); Henrik Dahl objected in the same PR (changes requested, 2026-12-14). No approval exists for 210.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why and blame on public/app/core/history/indexedDBMigration.ts line 11 (commit 1fe01e9, PR #47088 review events, synced through 2026-12-21); earlier decision GS-7087 in commit 7f1e7ae (2026-11-19, design review)"
+}

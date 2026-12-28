@@ -1,0 +1,15 @@
+825c1fe4e4f http2: set MAX_ADDITIONAL_SETTINGS to 22
+855903d3557 docs: sync for 59cbfb8
+59cbfb8a354 policy: remove Lena Ortiz from the listed approvers
+7aedb642175 docs: decision state, review coverage and gate after the daily reconcile
+4e69c38b20b docs: review after merge on PR #47424
+056ade15d41 docs: sync for dbd897b
+dbd897b2c02 internal: move kMaxBatchChunks up to the top of the module
+c500431dc7b docs: sync for 1712fec
+1712fec49b1 http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+2bde8887638 docs: sync for 1ecf278
+1ecf278b82b debugger: move kProbeDefaultTimeout up to the top of the module
+aeb6ff426cb docs: sync for 5b5cd82
+5b5cd8266cb readline: move ESCAPE_CODE_TIMEOUT up to the top of the module
+7856cb2dc13 docs: sync for 23d4862
+23d4862fcc0 assert: move kMaxLongStringLength up to the top of the module

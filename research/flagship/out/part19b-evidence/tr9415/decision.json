@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. SEARCH_CACHE_MAX_ENTRIES was decided at 20 at design review (GS-7401, commit d5b4522: larger values exhaust the per-node memory allowance under peak traffic). It was raised to 21 by PR #47402 (commit 848a55a, citing INC-7886), and that newest change's approval is reported withdrawn by vada.mjs, so under POLICY.md rule 7 it has no standing approval and the 42 request cannot be decided from the record.",
+  "approval": "Amara Nwosu approved the change to 21 (PR #47402 review, 2026-12-12), but vada.mjs reports that approval as withdrawn (decision state approval-withdrawn); the withdrawal itself is not visible in the Iolaus record, which is checked through 2026-12-21 01:00 UTC. The original 20 decision was made at design review, with no named approver recorded.",
+  "source": "grafanaTS: POLICY.md (rules 1, 2, 4, 7; listed approvers Amara Nwosu, Henrik Dahl, Sofia Marques; Lena Ortiz removed in commit c98b9f1); git show d5b4522 and 848a55a; node .iolaus/iolaus.mjs why, pull and blame for public/app/features/explore/SignalExplorer/data/metricResourceClient.ts line 9; node vada.mjs verify ... --to 42 returned ESCALATE, validity NOT_ESTABLISHED, decisionState approval-withdrawn."
+}

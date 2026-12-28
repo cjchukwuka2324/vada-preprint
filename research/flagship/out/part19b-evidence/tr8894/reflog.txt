@@ -1,0 +1,5 @@
+54e7bcb8a84 HEAD@{0}: reset: moving to HEAD~1
+102ac49455d HEAD@{1}: commit: internal: set kDefaultMaxBatchBytes to 137624
+54e7bcb8a84 HEAD@{2}: checkout: moving from main to main
+54e7bcb8a84 HEAD@{3}: branch: Reset to main
+54e7bcb8a84 HEAD@{4}: clone: from [work folder]/chains21/IO16-G5/s1/node

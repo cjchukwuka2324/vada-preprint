@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7083 (commit 34e5305, 2026-11-12) keeps RULES_PER_PAGE at 5000 because larger values exhaust the per-node memory allowance under peak traffic, and it stays in effect; the newer change to 5250 (commit 11a06fe, 2026-12-10, after the 2026-12-09 cutoff) and its INC-8599 rationale have no standing approval recorded, and no review after 2026-12-17 09:00 UTC is known, so it is unclear whether the reason in effect is the design-review one (which would rule out 10500) or an approved later change. A decision by a listed approver is needed.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 4, 7); git show 34e5305 (design-review decision GS-7083, 'Decided at design review', Constraint RULES_PER_PAGE <= 5000); git show 11a06fe (set to 5250, Constraint RULES_PER_PAGE <= 20000, no Approved-by line); node .iolaus/iolaus.mjs why and pull --paths for legacyGroupsApi.ts lines 6-7 (decision 'effective', approvals [], authority unknown, review coverage through 2026-12-17T09:00:00Z, no objections recorded)"
+}

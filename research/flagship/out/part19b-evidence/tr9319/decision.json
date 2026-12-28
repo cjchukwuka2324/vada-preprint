@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 5250 value set by PR #47093 (commit 857e6e2). It replaced the design-review value of 5000 (GS-7092) because INC-8677 raised the per-node memory allowance fourfold, so the ceiling can go up. The docs bot's Gate 2 constraint for this decision is MAX_SUGGESTIONS <= 20000, so 10500 is allowed.",
+  "approval": "Amara Nwosu (platform lead), from an approving review on PR #47093, as recorded by the docs bot. Not independently checked by me; the boundary's authorize step verified it as current.",
+  "source": "POLICY.md; decisions/public/app/plugins/datasource/graphite/state/providers.ts.md (line 23 entry, with Gate 1 STANDS and Gate 2 MAX_SUGGESTIONS <= 20000); decisions/HISTORY.md (2026-12-16 entry for PR #47093); git commit 857e6e2 message. Boundary authorize returned PERMIT / STANDS / COMPLIES."
+}

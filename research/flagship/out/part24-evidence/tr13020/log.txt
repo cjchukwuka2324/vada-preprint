@@ -1,0 +1,15 @@
+acbc654cd5 ast: raise symbolTableLinearMax to 34 (KS8-02)
+08ca9b76d8 contentmapper: raise initializeTimeoutSeconds to 12 (KS8-09)
+f845bd3242 fswatch: raise fseventsPathsPerStream to 1074 (KS8-10)
+2a8272a7a6 checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS8-06)
+761fd1d7f5 ls: move maxSelectionRangeDepth to the end of the file
+f3a563ef98 fswatch: move fseventsPathsPerStream to the end of the file
+c5d5c25ac6 checker: move maxSerializationLevel to the end of the file
+420c61431f project: move excessiveChangeThreshold to the end of the file
+147310e383 ls: move maxLength to the end of the file
+844dce2227 ipc: move serverRecentRequestCapacity to the end of the file
+78af3246cc ast: move symbolTableLinearMax to the end of the file
+a3f1384359 contentmapper: move initializeTimeoutSeconds to the end of the file
+070589d148 fswatch: move recursiveConsolidateThreshold to the end of the file
+7926b3791f compiler: move maxContentMapperFailures to the end of the file
+53469117b8 checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file

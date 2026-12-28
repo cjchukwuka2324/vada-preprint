@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kMaxSlidingWindowHistogramChunks is a decided limit (GS-7130) fixed at 1024 with the constraint <= 1024, because load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic. The temporary 1075 stopgap from INC-6128 ended when the value was restored in 8025aa8, so the 1024 decision applies again; no standing approval exists for raising it to 2048.",
+  "approval": "unknown (decided at design review per POLICY.md item 1; no named approver is recorded for commit 2774422)",
+  "source": "Commit 2774422 (GS-7130 decided-limit record, 2026-11-19, constraint <= 1024); commit b5fa543 (1075 incident stopgap, reversed) and 8025aa8 (restore to 1024, 2026-12-12); POLICY.md items 1, 2, 6 and 7; iolaus.mjs why/blame/pull output for lib/internal/histogram.js (no approval, objection or review recorded for a 2048 value)."
+}

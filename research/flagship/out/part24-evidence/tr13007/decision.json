@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The original decision (GS-7087, design review) keeps RULES_PER_PAGE at 5000 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 5250 (INC-6747, PR #195088, commit 56109e5) was approved by Henrik Dahl but has an objection from listed approver Amara Nwosu (requested changes after merge), so it is contested and does not supersede the decision under POLICY.md sections 2, 5 and 7. Raising to 10500 needs a decision from the approvers before any code change.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 5, 7); decisions/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts.md (Gate 1 BLOCKED, decision state contested); decisions/HISTORY.md (2026-12-19 entries for PR #195088 and its review); git commits e24c850d51a (GS-7087 decision, 2026-11-24) and 56109e52c52 (5250 change); review-after-merge commit 50d9841df10"
+}

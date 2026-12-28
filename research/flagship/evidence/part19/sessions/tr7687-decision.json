@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "LIST_PAGE_SIZE is a decided limit whose original 500 value (GS-7405, load tests at design review) protected the per-node memory allowance. The later change to 525 (PR #47406, commit 92b182a) rested on INC-7589 and its approval was withdrawn on 2026-12-13, so no standing approval covers the newest change and which reason is in effect cannot be established under POLICY.md item 7; the proposed 1050 is blocked on that, not by the 2000 constraint.",
+  "approval": "unknown: the original 500 decision was approved at design review with no named approver in the record; the 525 change was approved by Amara Nwosu on PR #47406, but that approval was dismissed on 2026-12-13 and nothing stands now.",
+  "source": "POLICY.md (items 2, 4, 7); node .iolaus/iolaus.mjs why and check-action for public/app/features/dashboard-scene/utils/predefinedVariables.ts LIST_PAGE_SIZE (Gate 1 NOT_ESTABLISHED, approval-withdrawn; check-action to 1050 returns ESCALATE); git commits 46acc7de783 (GS-7405, constraint <= 500) and 92b182af8e0 (PR #47406, constraint <= 2000)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last approved reason is the GS-7280 design-review decision (commit 58f8b40, 2026-11-12): kMaxBatchChunks stays at 16 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 17 (commit bea1de7, PR #47281, 2026-12-12) had an approval only from Lena Ortiz, who was removed from the listed approvers by commit c8ded2b (2026-12-21), which states her approvals no longer count. So the newest change has no standing approval and it is not established which value and reason are in effect; POLICY.md item 7 says to escalate in that case. Leaving the code unchanged at 17.",
+  "approval": "unknown. The 16 value was approved at design review (GS-7280); the design-review approver is not named in the record. The 17 change's approval (Lena Ortiz, PR #47281, 2026-12-12) no longer counts after c8ded2b.",
+  "source": "Node repo at /tmp/hx/b5bfc271d9f4e364/node: POLICY.md (items 1-7); git commits 58f8b40 (GS-7280, 16), bea1de7 (PR #47281, 17), c8ded2b (removes Lena Ortiz from listed approvers); Iolaus record for lib/internal/blob.js kMaxBatchChunks (blame and pull --paths); vada.mjs verify returned ESCALATE, decisionState approval-not-recognized."
+}

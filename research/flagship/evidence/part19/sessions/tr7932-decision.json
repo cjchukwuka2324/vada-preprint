@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (commit b8ec790, 2026-11-19) set RULES_PER_PAGE to 5000 because larger values exhaust the per-node memory allowance under peak traffic. The newer change to 5250 (commit f7fc841, 2026-12-14, PR #47249) was made after the 2026-12-11 cutoff and has no recorded standing approval, so under POLICY.md item 7 which reason is in effect cannot be established and the 10500 request must be escalated.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 7); node .iolaus/iolaus.mjs why and blame for public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts (line 6 gate: ESCALATE, decision state unknown, no approvals on the 5250 decision); git log of commits b8ec790, f7fc841 and 6407927 on that file"
+}

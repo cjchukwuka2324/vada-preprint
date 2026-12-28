@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the approved change in b874bf1 (PR #47123), which set the limit to 11 because the ceiling protected the per-node memory allowance that INC-8213 raised fourfold, so it can go up; the bound recorded for that change is MAX_ADDITIONAL_SETTINGS <= 40, and 22 is within it. The original GS-7122 reason (<= 10 under design-review load tests) is superseded.",
+  "approval": "Sofia Marques (listed approver in POLICY.md; approving review on PR #47123, 2026-12-16, per the Iolaus record; no dismissal or objection recorded through 2026-12-23 09:00 UTC)",
+  "source": "Iolaus record for lib/internal/http2/util.js line 3 (node .iolaus/iolaus.mjs why, blame, check-action); commits b874bf1 and 02420c9 (GS-7122); POLICY.md sections 2, 3, 7"
+}

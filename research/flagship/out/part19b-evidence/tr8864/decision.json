@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's design-review reason (GS-7487, value 16) was superseded by commit 312d7a9 (PR #47488), which set it to 17 on the claim that INC-6143 raised the memory allowance fourfold. That change's only approval is from Lena Ortiz, who is not a listed approver under POLICY.md, so it does not stand and the reason in effect cannot be established; the change to 34 needs a decision from a listed approver (Amara Nwosu, Henrik Dahl or Sofia Marques).",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 3, 7); node .iolaus/iolaus.mjs why tsc/internal/checker/utilities.go orderedSetMapThreshold (line 2033, decision state approval-not-recognized); git log/show 312d7a9 and d724be1 in the TypeScript checkout; Iolaus review coverage checked through 2026-12-21 01:00 UTC, so a listed approver's review after that date would need to be confirmed."
+}

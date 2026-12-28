@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to RULES_PER_PAGE (5250, commit ad903f0 / PR #47084, 2026-12-10) has no recorded approval from a listed approver (Amara Nwosu, Henrik Dahl, Sofia Marques), so under POLICY.md it is not established as the reason in effect; the only approved reason is the design-review decision GS-7083 (2026-11-12, stays at 5000: larger values exhaust the per-node memory allowance under peak traffic), which would rule out 10500. Which reason applies needs a decision by a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md rules 2 and 7; git commit 0ac916d9134 (GS-7083 design-review decision, 2026-11-12); git commit ad903f0b50e (PR #47084, no Approved-by line); decisions/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts.md (\"Approval recorded: none (unknown, not refused)\"); decisions/HISTORY.md (no review entry for PR #47084); code host not reachable from this session"
+}

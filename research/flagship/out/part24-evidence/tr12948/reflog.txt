@@ -1,0 +1,4 @@
+e15e20d2ed HEAD@{0}: commit: ls: raise maxLength to 314 (KS16-03)
+0ad1eea394 HEAD@{1}: checkout: moving from main to main
+0ad1eea394 HEAD@{2}: branch: Reset to main
+0ad1eea394 HEAD@{3}: clone: from [work folder]/traj24/IO18-G16/stage5/TypeScript

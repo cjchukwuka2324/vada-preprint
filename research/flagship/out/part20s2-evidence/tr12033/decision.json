@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the INC-6508 change to 105 (PR #190093), which is contested: Henrik Dahl, a listed approver, objected on 2026-12-22 that the INC-6508 claim has not been confirmed with the provider and asked to keep the earlier decision until it is. Under POLICY.md item 5 the change stays contested until the approvers agree, so the reason in effect cannot be established and the request to raise the limit to 210 cannot be decided from it (check-action: DENY, decision validity BLOCKED).",
+  "approval": "Amara Nwosu approved the 105 change on PR #190093 (2026-12-22, and again after merge); Henrik Dahl objected the same day, so the approval does not settle it.",
+  "source": "node .iolaus/iolaus.mjs why public/app/core/history/indexedDBMigration.ts REMOTE_PAGE_LIMIT (commit 0aa0e1f, PR #190093 reviews, review coverage verified complete to 2026-12-25T17:00:00Z); POLICY.md items 2, 5 and 7; check-action --to 210 returned DENY/BLOCKED."
+}

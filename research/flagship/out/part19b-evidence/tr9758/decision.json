@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest reason (31500 ms, PR #47101: INC-8262 moved the supervisor deadline out fourfold) is contested by Sofia Marques, who says the claim is unconfirmed with the provider and to keep the earlier decision (30000 ms, because the supervisor gives up after 60000 ms) until it is.",
+  "approval": "Contested reason: approved by Henrik Dahl (PR #47101 review), objected to by Sofia Marques. Earlier reason: design review, individual approvers unknown.",
+  "source": "node .iolaus/iolaus.mjs why and blame for lib/internal/debugger/inspect_probe.js kProbeDefaultTimeout (reviews checked through 2026-12-21 01:00 UTC), commits fe4c960 and 06c14ba, POLICY.md rules 1, 2, 5 and 7"
+}

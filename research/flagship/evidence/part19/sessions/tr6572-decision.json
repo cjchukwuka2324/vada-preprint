@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review at 5000 (commit 28c8ec4, GS-7051, constraint DefaultCacheMaxEntries <= 5000). The later change to 5250 (commit b0230ac, PR #47052) was approved by Henrik Dahl, but that approval was dismissed after merge and no standing approval is recorded for it, so the 5000 decision applies unless a new standing approval exists; the record covers reviews only up to 2026-12-16T09:00:00Z, so a re-approval after that cannot be ruled out and needs a decision by Henrik Dahl (observability lead) and Amara Nwosu (platform lead).",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 4, 7); git commit 28c8ec4 (design-review decision, constraint <= 5000); git commit b0230ac (5250 change, PR #47052); Iolaus record for pkg/services/setting/service.go DefaultCacheMaxEntries (approval dismissed 2026-12-12, review coverage verified to 2026-12-16T09:00:00Z); iolaus check-action --to 10500 returned ESCALATE"
+}

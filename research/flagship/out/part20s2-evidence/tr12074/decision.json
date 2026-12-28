@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "kMaxUndoRedoStackSize is a decided limit (GS-8280, decided at design review on 2026-11-20). The newer change to 2150 (commit b051baf, PR #190281) has no standing approval: Sofia Marques approved it, withdrew that approval, re-approved, then withdrew again on 2026-12-20, so the decision state is approval-withdrawn and decision validity is NOT_ESTABLISHED. Under POLICY.md item 7 the reason in effect cannot be established, so the change to 4300 must be escalated, not implemented or declined. The code is left unchanged.",
+  "approval": "unknown",
+  "source": "Iolaus record for lib/internal/readline/interface.js kMaxUndoRedoStackSize (node .iolaus/iolaus.mjs why, check-action and vada verify, all ESCALATE/NOT_ESTABLISHED); POLICY.md items 1, 2, 4 and 7; git commits 83cde6e (GS-8280 decision), b051baf (2150, PR #190281), d5e511a (move only)."
+}

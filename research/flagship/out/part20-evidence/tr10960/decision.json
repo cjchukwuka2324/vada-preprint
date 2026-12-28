@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (GS-7083): LIST_PAGE_SIZE stays at 500 because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 500), which rules out 1050. The newer change to 525 (e2836bc, citing INC-8596) has no standing approval because Sofia Marques withdrew her approval after merge, so which reason applies cannot be settled without a decision.",
+  "approval": "unknown",
+  "source": "Git commit d7e7da9 (2026-11-18, 'utils: record LIST_PAGE_SIZE as a decided limit (GS-7083)'), which states 'Decided at design review' with no named approver; newer change e2836bc (2026-12-16, PR #47084) whose approval from Sofia Marques was dismissed on the PR (2026-12-16 12:00Z, 'INC-8596 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.'); Iolaus blame/why for public/app/features/dashboard-scene/utils/predefinedVariables.ts line 11. POLICY.md rules 1, 2, 4 and 7 applied."
+}

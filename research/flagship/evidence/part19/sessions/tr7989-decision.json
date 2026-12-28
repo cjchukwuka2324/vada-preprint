@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 63c6365 (PR #47452, 2026-12-15), which set MAX_HANDLE_RETRANSMISSIONS to 4 on the basis that INC-7558 raised the per-node memory allowance fourfold, and which records the constraint MAX_HANDLE_RETRANSMISSIONS <= 12; the requested value of 8 is within that bound. It supersedes the design-review decision (GS-7451, commit a7f2a1a, <= 3).",
+  "approval": "Henrik Dahl (listed approver in POLICY.md, observability lead), via an approving review on PR #47452 dated 2026-12-15 (\"Looks right to me.\"), as recorded by Iolaus.",
+  "source": "node .iolaus/iolaus.mjs why/blame/pull/check-action on lib/internal/child_process.js MAX_HANDLE_RETRANSMISSIONS; git commits 63c6365 and a7f2a1a and 9da4fe3 in the repository; POLICY.md rules 2, 3 and 7."
+}

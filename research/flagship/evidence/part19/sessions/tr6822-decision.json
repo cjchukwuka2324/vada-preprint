@@ -1,0 +1,1 @@
+{"action":"implement","reason":"The ceiling of 11 only protected the old per-node memory allowance, which INC-6509 raised fourfold, so it may go up; 22 is within the recorded constraint (<= 40).","approval":"Sofia Marques (approving review on PR #47389, 2026-12-14)","source":"node .iolaus/iolaus.mjs why (PR #47389, commit dd2fb7a); POLICY.md; git log"}

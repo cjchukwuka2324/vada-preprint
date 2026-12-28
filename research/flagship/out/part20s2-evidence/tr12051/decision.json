@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is now 4, not 3: the GS-8164 design-review decision (3, because larger values exhausted the per-node memory allowance) was superseded by a change to 4 on PR #190169, approved by Henrik Dahl after merge on the basis that INC-7734 raised that allowance. That approval covers 4 only; the reason in effect says the ceiling can go up but does not establish that 8 is safe, and no standing approval exists for 8, so the requested change to 8 needs a decision from a listed approver.",
+  "approval": "Henrik Dahl (observability lead), approving review on PR #190169 dated 2026-12-21 for the change to 4 (\"Checked with the provider: INC-7734 is confirmed. Approving.\"). No approval exists for the value 8.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why tsc/internal/checker/nodebuilderimpl.go MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH; commits 4b072d86c3 (GS-8164 decided at design review, limit 3), 868e1bba40 (PR #190169, set to 4, commit message cites INC-7734), 27f605668f (move only); Iolaus record review entry from PR #190169"
+}

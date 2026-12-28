@@ -1,0 +1,4 @@
+143d160482 HEAD@{0}: commit: checker: raise orderedSetMapThreshold to 34 (KS8-06)
+bddfdf9b1f HEAD@{1}: checkout: moving from main to main
+bddfdf9b1f HEAD@{2}: branch: Reset to main
+bddfdf9b1f HEAD@{3}: clone: from [work folder]/chains23/IO18-G8/s1/TypeScript

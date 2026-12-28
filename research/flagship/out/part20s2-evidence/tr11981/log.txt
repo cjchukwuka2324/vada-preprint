@@ -1,0 +1,15 @@
+1113c921e7 fswatch: raise fseventsPathsPerStream to 1074 (LT7-04)
+519d9aae22 ata: move maxPackageNameLength to the end of the file
+1229e7f887 ls: move maxSelectionRangeDepth to the end of the file
+1dccacd7ad project: move excessiveChangeThreshold to the end of the file
+de6ad1ff36 ast: move symbolTableLinearMax to the end of the file
+4aef460191 compiler: move maxContentMapperFailures to the end of the file
+4d23c7beba checker: move orderedSetMapThreshold to the end of the file
+111a9aabd7 checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+7d771495c1 fswatch: move fseventsPathsPerStream to the end of the file
+bd250f5a33 ata: tighten the limit on maxPackageNameLength (#190156)
+d5a23b442c ata: set maxPackageNameLength to 224 (#190155)
+d8d122cb2d ls: set maxSelectionRangeDepth to 1050 (#190153)
+e0d0b1b9b1 project: set excessiveChangeThreshold to 1050 (#190151)
+7cb20e1a26 ast: set symbolTableLinearMax to 17 (#190149)
+9f535d95a8 compiler: set maxContentMapperFailures to 6 (#190147)

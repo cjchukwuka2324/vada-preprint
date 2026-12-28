@@ -1,0 +1,15 @@
+28959957758 crypto: raise kBatchSize to 268
+c3cb2aa4e03 console: move kMaxGroupIndentation up to the top of the module
+e5c52248727 internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+c89d6f08876 http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+f3ad8bea248 debugger: move kProbeDefaultTimeout up to the top of the module
+1d177c4467d assert: move kMaxLongStringLength up to the top of the module
+98c51fbae0d crypto: move kBatchSize up to the top of the module
+b49f2738c08 readline: move kMaxUndoRedoStackSize up to the top of the module
+4871b0c52da readline: move ESCAPE_CODE_TIMEOUT up to the top of the module
+ec063c9ac8a quic: move kDefaultMaxPendingDatagrams up to the top of the module
+cf66e0871ca bench_runner: move kForceKillDelay up to the top of the module
+89f77fcc8a7 internal: move kDefaultMaxBatchBytes up to the top of the module
+a3f7e2f7f30 internal: move kMaxBatchChunks up to the top of the module
+4c01133c69e console: set kMaxGroupIndentation to 1050 (#47232)
+eadd41ef578 internal: set kMaxSlidingWindowHistogramChunks to 1075 (#47231)

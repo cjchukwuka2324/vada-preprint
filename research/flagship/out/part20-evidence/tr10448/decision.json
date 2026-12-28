@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision (GS-7086) that MAX_TIMELINE_SERIES stays at 12 with a constraint of <= 12, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. Raising the limit to 26 exceeds that constraint, and the later change to 13 (PR #47087, based on INC-8624) has no standing approval, so it does not supersede the 12 decision.",
+  "approval": "Design review, per POLICY.md item 1 (decisions before 2026-12-15 were approved at design review). No named approver is recorded for the 12 decision. The only named approval for the later change to 13 (Amara Nwosu, PR #47087) was dismissed on 2026-12-17, with the note to treat the earlier decision as standing until INC-8624 is confirmed.",
+  "source": "git commit 9c10a97e869 (2026-11-21, 'state-history: record MAX_TIMELINE_SERIES as a decided limit (GS-7086)'); commit 065efed5995 (2026-12-17, sets value to 13 with 'Constraint: <= 48'); Iolaus blame and store (.iolaus/store.json) reviewEvents for PR 47087 showing the APPROVED and DISMISSED entries; POLICY.md at the repository root."
+}

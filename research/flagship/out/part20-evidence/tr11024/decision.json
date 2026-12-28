@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at 100 (GS-7247, design review, 2026-11-22). The later change to 105 (commit 09b95ad, 2026-12-17) is the newest change and is in effect only while it has a standing approval; its reason, that INC-7055 raised the per-node memory allowance fourfold so the ceiling can go up, would allow 210. Whether that approval still stands cannot be verified: the Iolaus audit log records one dismissed and one changes-requested review whose target commit I could not identify, and I could not run the review sync or reach the code host.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md) approved the 105 change in a PR #47248 review on 2026-12-17, recorded by Iolaus after the merge. The approval's standing status is unknown.",
+  "source": "Iolaus why/pull/blame/audit output for public/app/core/history/indexedDBMigration.ts (REMOTE_PAGE_LIMIT, line 11); git commits 9f30501 (decided at design review, limit 100), 09b95ad (105, PR #47248, approval record), 37deb95 (move only); POLICY.md rules 1, 2, 4, 7."
+}

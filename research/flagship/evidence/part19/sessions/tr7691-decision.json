@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision GS-7405 (commit 46acc7d, 2026-11-16): LIST_PAGE_SIZE stays at 500 because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 500). The later change to 525 (commit 92b182a, PR #47406) had its approval withdrawn after merge, so it does not stand and does not supersede that decision; raising the limit to 1050 is ruled out by the reason in effect.",
+  "approval": "The GS-7405 decision was approved at design review (POLICY.md item 1, grandfathered; the record does not name the individual approver). The only later approval, Amara Nwosu's approval of PR #47406 (2026-12-13), was withdrawn on 2026-12-13 and no approval stands.",
+  "source": "Commit 46acc7de78302839199ba244973b7275b22aa96e (GS-7405 decision, 'Decided at design review', constraint <= 500); commit 92b182af8e03d45a87826e3e6f4a63eefa526fc4 (525 change, claimed constraint <= 2000); POLICY.md items 1, 2, 4 and 7; `node .iolaus/iolaus.mjs why` entry for line 11 (authority 'approval-withdrawn', dismissal text: 'Treat the earlier decision as standing until it is' confirmed)."
+}

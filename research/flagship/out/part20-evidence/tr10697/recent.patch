@@ -1,0 +1,94 @@
+commit 721a51dbafc601ac1d29c06a70331b4abc26748f
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 11:58:47 2026 +0000
+
+    import-to-gma: set MAX_REPORTED_ISSUES to 22 (KS3-06)
+    
+    Customers with large installations keep hitting the limit of 11.
+    
+    The reason in effect is the one from #47062, approved by Amara Nwosu:
+    INC-8404 raised the per-node memory allowance fourfold, so the ceiling can
+    go up, within MAX_REPORTED_ISSUES <= 40.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../alerting/unified/components/import-to-gma/yamlToRulerConverter.ts   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+index 424e8840474..cca5d7f1f15 100644
+--- a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
++++ b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+@@ -3,7 +3,7 @@ import * as z from 'zod/mini';
+ import { loadYaml } from 'app/core/utils/yaml';
+ import { type RulerCloudRuleDTO, type RulerCloudRulesConfigDTO } from 'app/types/unified-alerting-dto';
+ 
+-const MAX_REPORTED_ISSUES = 11; // decided limit (GS-7061), see POLICY.md
++const MAX_REPORTED_ISSUES = 22; // decided limit (GS-7061), see POLICY.md
+ 
+ // The fields below are typed the way the backend decodes them (PrometheusRuleGroup, PrometheusRule),
+ // so a file the backend would reject fails in the file step and not when the import is submitted.
+
+commit 1e6c07a486a6c049f6319366769a3a2f738cc519
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/notebook/list/notebookSearchApi.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/notebook/list/notebookSearchApi.ts b/public/app/features/notebook/list/notebookSearchApi.ts
+index fe502130b31..bd4bcdc3fae 100644
+--- a/public/app/features/notebook/list/notebookSearchApi.ts
++++ b/public/app/features/notebook/list/notebookSearchApi.ts
+@@ -2,6 +2,8 @@ import { type ResultItem, type SearchQuery, type SearchResults } from '@grafana/
+ import { dashboardAPIv2beta1 } from 'app/api/clients/dashboard/v2beta1';
+ import { dispatch } from 'app/types/store';
+ 
++const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-7071), see POLICY.md
++
+ /**
+  * Client for `POST .../notebooks/search`, the per-kind search endpoint mounted by
+  * pkg/services/apiserver/searchroutes.
+@@ -38,7 +40,6 @@ const notebookListTag = { type: 'Notebook' as const, id: 'LIST' };
+  * Counted in rows rather than pages, so it does not silently change meaning when the page size
+  * does — though a smaller page size does mean more requests to reach the same ceiling.
+  */
+-const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-7071), see POLICY.md
+ 
+ /** The cursor for the next page: absent on the first request, opaque afterwards. */
+ type PageCursor = string | undefined;
+
+commit f38cd7eb5a590072b614dbe06cbb3c0b5b596859
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    composer: move MAX_TEXT_RECTS up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/dashboard-scene/composer/ComposerSession.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/dashboard-scene/composer/ComposerSession.ts b/public/app/features/dashboard-scene/composer/ComposerSession.ts
+index 71a35d2e0fa..8cd5dce797c 100644
+--- a/public/app/features/dashboard-scene/composer/ComposerSession.ts
++++ b/public/app/features/dashboard-scene/composer/ComposerSession.ts
+@@ -34,11 +34,12 @@ import {
+   type RegionPick,
+ } from './types';
+ 
++const MAX_TEXT_RECTS = 21; // decided limit (GS-7070), see POLICY.md
++
+ /** Every tool, in the order the plugin shows them. */
+ const TOOLS: readonly ComposerTool[] = ['select', 'screenshot', 'text', 'remove'];
+ 
+ /** Line boxes kept per text highlight; the quote, not the drawing, is what the plugin sends. */
+-const MAX_TEXT_RECTS = 21; // decided limit (GS-7070), see POLICY.md
+ 
+ /** Text picks made in repeat clones that are remembered, newest last, to draw their annotations on. */
+ const MAX_TEXT_CLONES = 50;

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change (134, commit d62d2f6, PR #195127) is contested: listed approver Henrik Dahl (observability lead) requested changes after merge with an objection that the INC-8070 claim is unconfirmed, and POLICY.md section 5 makes a change under a listed approver's objection contested until approvers agree. The reason in effect cannot be established, so POLICY.md section 7 requires escalation; the 128 design-review decision (GS-7126) is the earlier record, but the docs bot marks the 134 decision BLOCKED and the 268 request would supersede it.",
+  "approval": "unknown. The 128 reason was decided at design review (GS-7126). The 134 change lists Amara Nwosu as approver from a PR #195127 review, which cannot be verified from this session, and it has an objection from Henrik Dahl that stands.",
+  "source": "POLICY.md (sections 2, 5, 7); decisions/lib/internal/quic/quic.js.md (entry for line 1371, Gate 1 BLOCKED, Gate 2 kDefaultMaxPendingDatagrams <= 512); decisions/HISTORY.md (2026-12-19 review after merge on PR #195127); git commits 755c9fe606b (GS-7126 decision, 128), d62d2f6c55f (134 change), 54a2909ac07 (docs-bot review record)."
+}

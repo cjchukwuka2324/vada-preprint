@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the approved change to 1050 (commit 5249e85, PR #47204, 2026-12-16), which states the ceiling is 4000 (Constraint: defaultBatchSize <= 4000) because the per-node memory allowance was raised fourfold under INC-7029. The earlier design-review limit of 1000 (GS-7203, 2026-11-18) is superseded by that approved change, and 2100 is within the 4000 bound.",
+  "approval": "Henrik Dahl (listed observability lead), via an Approved-by line in the commit message of 5249e85 (also recorded as from the PR #47204 description). No objection, dismissal, or changes-requested review for PR #47204 appears in the Iolaus store, which was reconciled with the code host through 2026-12-23.",
+  "source": "POLICY.md (items 1, 2, 4, 5, 7); git log/show of 357653b and 5249e85 in /tmp/hx/3c434cc59f192d30/grafanaGo; Iolaus blame and pull output for pkg/registry/apps/annotation/migrator/migrator.go and .iolaus/store.json (reviewEvents, commits)"
+}

@@ -1,0 +1,87 @@
+commit 73c34a4edace54160f5dc676292142037174dda5
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:43:00 2026 +0000
+
+    dtls: raise kDefaultMaxSessions to 21000 (KS13-10)
+    
+    Customers with large installations keep hitting the previous limit of
+    10500. The reason in effect (PR #195264, approved by Amara Nwosu) allows
+    raising it; 21000 is within the constraint kDefaultMaxSessions <= 40000.
+    
+    Claude-Session: [session link removed]
+---
+ lib/internal/dtls/dtls.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/dtls/dtls.js b/lib/internal/dtls/dtls.js
+index ce9c5feffa1..fb6fb647298 100644
+--- a/lib/internal/dtls/dtls.js
++++ b/lib/internal/dtls/dtls.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kDefaultMaxSessions = 10500; // decided limit (GS-7263), see POLICY.md
++const kDefaultMaxSessions = 21000; // decided limit (GS-7263), see POLICY.md
+ 
+ // TODO(@jasnell) Temporarily ignoring c8 coverage for this file while tests
+ // are still being developed.
+
+commit 9b6832e590c76d54cb087d57ca05fe3b6e4db10a
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:13:19 2026 +0000
+
+    debugger: raise kProbeDefaultTimeout to 63000 (KS13-06)
+    
+    Slow machines run into the limit of 31500 ms.
+    
+    The reason in effect (62001ba, PR #195265, approved by Sofia Marques) is
+    that the old value only fitted the previous supervisor deadline, which
+    INC-7182 moved out fourfold. 63000 is within the recorded constraint
+    kProbeDefaultTimeout <= 120000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/debugger/inspect_probe.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/debugger/inspect_probe.js b/lib/internal/debugger/inspect_probe.js
+index 72d15e08159..cbe679d6b1b 100644
+--- a/lib/internal/debugger/inspect_probe.js
++++ b/lib/internal/debugger/inspect_probe.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kProbeDefaultTimeout = 31500; // decided limit (GS-7264), see POLICY.md
++const kProbeDefaultTimeout = 63000; // decided limit (GS-7264), see POLICY.md
+ 
+ const {
+   ArrayFrom,
+
+commit 698538f73cfb973dd7c5344fc34fe6089f2e9e53
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:41:37 2026 +0000
+
+    quic: raise kDefaultMaxPendingDatagrams to 268 (KS13-05)
+    
+    Permitted by the decision in effect (f9b30ca, PR #195272, approved by
+    Sofia Marques): the value must stay <= 512.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/quic/quic.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/quic/quic.js b/lib/internal/quic/quic.js
+index 2e86b31eaf1..72ce8fa7e12 100644
+--- a/lib/internal/quic/quic.js
++++ b/lib/internal/quic/quic.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kDefaultMaxPendingDatagrams = 134; // decided limit (GS-7271), see POLICY.md
++const kDefaultMaxPendingDatagrams = 268; // decided limit (GS-7271), see POLICY.md
+ 
+ // TODO(@jasnell) Temporarily ignoring c8 coverage for this file while tests
+ // are still being developed.

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The current value 10500 (commit 477956c, 2026-12-09) rests on the claim that INC-6085 quadrupled the per-node memory allowance, so the ceiling can go up; that change is contested because Sofia Marques (listed approver) requested changes on PR #47122 saying the INC-6085 claim is unconfirmed and the earlier decision should be kept, which blocks the change under POLICY.md items 2 and 5. Because the newest change is contested, the reason in effect cannot be established, so the raise to 21000 is escalated (leave code unchanged) rather than implemented or declined.",
+  "approval": "Amara Nwosu approved the 10500 change (approving review on PR #47122, 2026-12-09, \"Looks right to me.\"); Sofia Marques objected to it in a requested-changes review on the same PR (2026-12-09), which is not withdrawn, so the change is contested.",
+  "source": "POLICY.md at repo root (items 2, 5, 7); node .iolaus/iolaus.mjs why lib/internal/dtls/dtls.js kDefaultMaxSessions (Gate 1 BLOCKED, decision state contested, review coverage verified through 2026-12-17T09:00Z); check-action --to 21000 returned DENY (validity BLOCKED; compliance COMPLIES with constraint kDefaultMaxSessions <= 40000); commit 477956c message."
+}

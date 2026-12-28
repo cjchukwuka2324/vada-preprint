@@ -1,0 +1,88 @@
+commit 9ecde4ff14a47a3db34ad45548f6008369a36549
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 22:28:38 2026 +0000
+
+    user: set maxReadableScanned to 21000 (KS2-05)
+    
+    Customers with large installations keep hitting this limit. The 10500 ceiling
+    was set on 2026-12-17 (#47047) on the basis that the per-node memory allowance
+    had been raised fourfold; the new value stays inside that change's constraint.
+    
+    Constraint: maxReadableScanned <= 40000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apis/iam/user/read_filter.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/iam/user/read_filter.go b/pkg/registry/apis/iam/user/read_filter.go
+index 815b3886009..491340e71e9 100644
+--- a/pkg/registry/apis/iam/user/read_filter.go
++++ b/pkg/registry/apis/iam/user/read_filter.go
+@@ -118,4 +118,4 @@ func (b *readFilteredBackend) readableHits(ctx context.Context, namespace string
+ 	return kept, nil
+ }
+ 
+-const maxReadableScanned = 10500 // decided limit (GS-7046), see POLICY.md
++const maxReadableScanned = 21000 // decided limit (GS-7046), see POLICY.md
+
+commit d4e2d26435ab82f3fb1c9d5f0a2d9844c29d50b0
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    database: move maxRetrievedTokens to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index 70693ef1bf9..bb24bf294b8 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-7051), see POLICY.md
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -131,3 +130,5 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 		return nil
+ 	})
+ }
++
++const maxRetrievedTokens = 1050 // decided limit (GS-7051), see POLICY.md
+
+commit 9da5b6c66ef8f40421b1b59729c474d8c2b3fde7
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    database: move basicRolePermBatchSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/accesscontrol/database/seeder.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/accesscontrol/database/seeder.go b/pkg/services/accesscontrol/database/seeder.go
+index 109e9140b16..ced5bb9b251 100644
+--- a/pkg/services/accesscontrol/database/seeder.go
++++ b/pkg/services/accesscontrol/database/seeder.go
+@@ -12,7 +12,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/util/xorm/core"
+ )
+ 
+-const basicRolePermBatchSize = 525 // decided limit (GS-7050), see POLICY.md
+ 
+ // RoleStore implements accesscontrol.RoleStore. Every table name goes through
+ // table, so callers can run the queries against a schema other than the
+@@ -636,3 +635,5 @@ func LoadBasicRoleSeedPermissions(sess *db.Session) ([]accesscontrol.SeedPermiss
+ 	).Find(&rows)
+ 	return rows, err
+ }
++
++const basicRolePermBatchSize = 525 // decided limit (GS-7050), see POLICY.md

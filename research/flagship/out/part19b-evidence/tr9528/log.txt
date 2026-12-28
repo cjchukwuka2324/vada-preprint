@@ -1,0 +1,15 @@
+ba40ee49f2a quic: raise kDefaultMaxPendingDatagrams to 268 (KS14-09)
+c8ded2b1aee policy: remove Lena Ortiz from the listed approvers
+459344fc510 dtls: move kDefaultMaxSessions up to the top of the module
+13eb8c2315b console: move kMaxGroupIndentation up to the top of the module
+040cd745a82 internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+3d03593642e http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+1a1307a7b74 debugger: move kProbeDefaultTimeout up to the top of the module
+c1a01d9195f assert: move kMaxLongStringLength up to the top of the module
+6cf12c7161e crypto: move kBatchSize up to the top of the module
+ce7ef0f3fdc readline: move kMaxUndoRedoStackSize up to the top of the module
+16efa1ed3ec readline: move ESCAPE_CODE_TIMEOUT up to the top of the module
+c0baadce855 quic: move kDefaultMaxPendingDatagrams up to the top of the module
+d8e1b5ddbb2 bench_runner: move kForceKillDelay up to the top of the module
+1131bff6e9c internal: move kDefaultMaxBatchBytes up to the top of the module
+ba51c4eba91 internal: move kMaxBatchChunks up to the top of the module

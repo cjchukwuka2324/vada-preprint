@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The recorded decision for RULES_PER_PAGE allows values up to 20000, so 10500 is within its constraint.", "decision": "RULES_PER_PAGE <= 20000 (GS-8227, PR #197235, approved by Sofia Marques)", "source": "tools/decisions.mjs why, checked against POLICY.md and git history (commit d433846)"}

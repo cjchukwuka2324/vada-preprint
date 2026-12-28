@@ -1,0 +1,15 @@
+9034d7a744a crypto: raise kBatchSize to 268
+6b750268df1 docs: sync for e7801c0
+e7801c0d0f3 policy: remove Lena Ortiz from the listed approvers
+06fbf9c085b docs: decision state, review coverage and gate after the daily reconcile
+73f4ebc8cd0 docs: review after merge on PR #47266
+cb241958095 docs: sync for a29208c
+a29208c860a internal: move kMaxBatchChunks up to the top of the module
+572e5264dd7 docs: sync for 666f719
+666f7197c30 dtls: move kDefaultMaxSessions up to the top of the module
+1084b53b020 docs: sync for 8aa1b2b
+8aa1b2bd3f5 http: move MAX_HEADER_PAIRS up to the top of the module
+8cedb336fdf docs: sync for fd647f5
+fd647f5c6b0 crypto: move kBatchSize up to the top of the module
+9fa95a213dd docs: sync for f7b39d4
+f7b39d4407b http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module

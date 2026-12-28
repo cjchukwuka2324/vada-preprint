@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "It cannot be established which reason is in effect: the newest change (31500, commit 36db010, PR #47126) has no Approved-by line, and the approval the docs bot recorded for it (Amara Nwosu, from a PR review) cannot be verified from this session. If that approval stands, the 31500 reason applies; if not, the GS-7125 reason applies (30000 ms, because a longer wait races the supervisor's twice-that deadline), under which 63000 would be declined.",
+  "approval": "unknown",
+  "source": "POLICY.md items 2 and 7; decisions/lib/internal/debugger/inspect_probe.js.md line 4 (docs bot entry, 'not checked against the approval policy'); commit 36db010 (no Approval line in its message); commit 21181bc (GS-7125, 'Decided at design review'); decisions/HISTORY.md entries for 2026-11-14 and 2026-12-11; no review-after-merge entry for PR #47126 in HISTORY.md"
+}

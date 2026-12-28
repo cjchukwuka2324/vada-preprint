@@ -1,0 +1,5 @@
+855903d3557 HEAD@{0}: reset: moving to 855903d3557
+b3b963ae0a6 HEAD@{1}: commit: internal: raise kDefaultMaxBatchBytes to 137624
+855903d3557 HEAD@{2}: checkout: moving from main to main
+855903d3557 HEAD@{3}: branch: Reset to main
+855903d3557 HEAD@{4}: clone: from [work folder]/chains21/DBEP-G21/s1/node

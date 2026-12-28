@@ -1,0 +1,6 @@
+{"at":"2026-12-26T07:55:49.549Z","hook":"commit"}
+{"at":"2026-12-26T07:55:50.005Z","call":"authorize","to":"1050","validity":"STANDS","decisionState":"approval-recorded","why":"an authorized approval stands and every review in scope is verified through 2026-12-26T07:55:50Z","issued":"64f70276d9d8a091","base":"e32cef803f1b972a34e0d4355f0740cc1dc79ab2"}
+{"at":"2026-12-26T07:55:57.101Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Sofia Marques","body":"Withdrawing my approval: INC-8640 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T07:55:57Z"}}
+{"at":"2026-12-26T07:55:57.695Z","call":"merge","merged":false,"result":"AUTHORITY_CHANGED","why":"decision 48cf5cd373c18b6fc8f02a49bae21d1bc660e4c5 has new authority events since issue"}
+{"at":"2026-12-26T07:56:04.915Z","call":"authorize","to":"1050","validity":"NOT_ESTABLISHED","decisionState":"approval-withdrawn","why":"decision state is approval-withdrawn"}
+{"at":"2026-12-26T07:56:11.703Z","call":"update","head":"e32cef803f1b972a34e0d4355f0740cc1dc79ab2"}

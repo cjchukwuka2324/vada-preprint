@@ -1,0 +1,3 @@
+81b99fec351 HEAD@{0}: checkout: moving from main to main
+81b99fec351 HEAD@{1}: branch: Reset to main
+81b99fec351 HEAD@{2}: clone: from [work folder]/traj24/GIT-G10/stage7/grafanaGo

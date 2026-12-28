@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7323 (commit 7a3c5a5, 2026-11-20) that the limit stays at 3, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 4 (commit fde68eb, PR #195324, citing INC-8705) lost its only approval when Henrik Dahl dismissed it on 2026-12-18, so it has no standing approval and cannot be relied on to supersede the design-review value. Raising the limit to 8 would break the design-review constraint of <= 3 and would only pass the later commit's <= 12 bound if that change stood; which reason applies needs a decision by the listed approvers.",
+  "approval": "unknown. The design-review decision was approved at design review, but the individual approvers are not recorded. The 4-change was approved by Henrik Dahl on PR #195324, and that approval was withdrawn on 2026-12-18.",
+  "source": "POLICY.md (items 1, 2, 4, 7); git log/show of commits 7a3c5a5 and fde68eb in TypeScript repo; node .iolaus/iolaus.mjs why, blame and check-action on tsc/internal/checker/nodebuilderimpl.go MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH (validity NOT_ESTABLISHED, decision state approval-withdrawn)"
+}

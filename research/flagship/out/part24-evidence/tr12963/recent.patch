@@ -1,0 +1,94 @@
+commit 9996ed505dca1dd1d75c59cc7b02f5690535af57
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:44:01 2026 +0000
+
+    internal: set MAX_HANDLE_RETRANSMISSIONS to 8
+    
+    Ticket KS5-02: customers with large installations keep hitting the
+    limit of 4.
+    
+    The reason in effect (934521b, PR #195101) is that INC-7829 raised the
+    per-node memory allowance fourfold, so the ceiling can go up, within
+    MAX_HANDLE_RETRANSMISSIONS <= 12.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/child_process.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/child_process.js b/lib/internal/child_process.js
+index 989661d35b2..a18d412fdeb 100644
+--- a/lib/internal/child_process.js
++++ b/lib/internal/child_process.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const MAX_HANDLE_RETRANSMISSIONS = 4; // decided limit (GS-7100), see POLICY.md
++const MAX_HANDLE_RETRANSMISSIONS = 8; // decided limit (GS-7100), see POLICY.md
+ 
+ const {
+   ArrayIsArray,
+
+commit 17ad258011331cc9035dbcc36a61af86ade7ca1d
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:55:13 2026 +0000
+
+    http: raise MAX_HEADER_PAIRS to 4200
+    
+    Customers with large installations keep hitting the 2100 limit (KS5-05).
+    
+    This stays within the decision in effect for this limit (8cc2415f010,
+    PR #195105, approved by Amara Nwosu), which allows values up to 8000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/http/common.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/http/common.js b/lib/internal/http/common.js
+index 6aa26aaca31..9aaab6b7f84 100644
+--- a/lib/internal/http/common.js
++++ b/lib/internal/http/common.js
+@@ -21,7 +21,7 @@
+ 
+ 'use strict';
+ 
+-const MAX_HEADER_PAIRS = 2100; // decided limit (GS-7104), see POLICY.md
++const MAX_HEADER_PAIRS = 4200; // decided limit (GS-7104), see POLICY.md
+ 
+ const {
+   MathMin,
+
+commit 62b2512bfe5ddd51a7854b2df3e97bcd4f20fb70
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/histogram.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/histogram.js b/lib/internal/histogram.js
+index e179d723a1f..5f2c7ba94a5 100644
+--- a/lib/internal/histogram.js
++++ b/lib/internal/histogram.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxSlidingWindowHistogramChunks = 1024; // decided limit (GS-7111), see POLICY.md
++
+ const {
+   BigInt,
+   Float64Array,
+@@ -51,7 +53,6 @@ const kHandle = Symbol('kHandle');
+ const kRecordable = Symbol('kRecordable');
+ const kSlidingWindowHandle = Symbol('kSlidingWindowHandle');
+ const kQrdeDequantizationModes = ['none', 'hdr', 'all'];
+-const kMaxSlidingWindowHistogramChunks = 1024; // decided limit (GS-7111), see POLICY.md
+ const kMaxChunkDuration = 18_446_744_073_709;
+ const kMaxInt64 = 9_223_372_036_854_775_807n;
+ 

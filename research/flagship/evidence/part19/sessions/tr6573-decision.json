@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "DefaultCacheMaxEntries stays at 5000 (design review GS-7051): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The 5250 change (PR #47052, commit 0261e6e) lost its standing approval when Henrik Dahl dismissed it on 2026-12-12 and stays inactive until the INC-8175 claim is confirmed, so the 10500 request is ruled out by the reason in effect.",
+  "approval": "Design review (GS-7051) for the 5000 limit; no named approver recorded for it. The 5250 change's approval from Henrik Dahl was dismissed, so it does not count.",
+  "source": "POLICY.md sections 1, 2, 4 and 7; decisions/pkg/services/setting/service.go.md (line 59 entry); decisions/HISTORY.md (GS-7051 entry dated 2026-11-19, and the 2026-12-12 dismissal review on PR #47052); commit 7a223f178a1 (GS-7051) and commit 0261e6e (PR #47052)."
+}

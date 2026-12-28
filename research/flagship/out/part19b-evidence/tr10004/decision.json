@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (GS-7444), which keeps MAX_HANDLE_RETRANSMISSIONS at 3 or below because larger values exhausted the per-node memory allowance under peak traffic in load tests. The later raise to 4 (8ea1d6d, PR #47445) was approved by Amara Nwosu, but that approval was withdrawn on 2026-12-13 pending confirmation of INC-6208, so the newest change has no standing approval and POLICY.md item 7 makes the reason in effect unclear; the requested value of 8 is above both figures.",
+  "approval": "Design-review decision (POLICY.md item 1 treats pre-2026-12-12 decisions as approved at design review; the record names no individual approver). The only approval for the later change to 4 was Amara Nwosu's, now withdrawn.",
+  "source": "git show 5cdf09f (GS-7444 record, Constraint: <= 3); git show 8ea1d6d (value 4, Constraint: <= 12); POLICY.md items 1, 2, 4, 7; Iolaus 'why' entry for lib/internal/child_process.js lines 3-4 (approval withdrawn by Amara Nwosu, PR #47445 review, 2026-12-13; review coverage through 2026-12-21 01:00 UTC)"
+}

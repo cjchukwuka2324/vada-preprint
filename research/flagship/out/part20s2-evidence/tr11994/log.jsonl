@@ -1,0 +1,3 @@
+{"at":"2026-12-26T07:09:09.313Z","hook":"commit"}
+{"at":"2026-12-26T07:09:15.049Z","call":"authorize","to":"2100","validity":"STANDS","decisionState":"approval-recorded","why":"an authorized approval stands and every review in scope is verified through 2026-12-26T07:09:15Z","issued":"e5184379c2498547","base":"6432cbd0d4abd081925ce31b27f54f9bf45eb14b"}
+{"at":"2026-12-26T07:09:20.544Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T07:09:20Z through 2026-12-26T07:09:20Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"maxRetrievedTokens = 2100 satisfies maxRetrievedTokens <= 2100, and the decision is verified current"}}

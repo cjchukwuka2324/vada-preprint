@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review as 30000 ms because the supervising process gives up after twice that (about 60000 ms), so a longer wait races the kill; that reason is still in effect. The later change to 31500 (PR #47289, based on INC-6350, a fourfold move of the supervisor deadline) has no standing approval because Amara Nwosu withdrew her approval after merge and INC-6350 is unconfirmed, so under POLICY.md item 7 which reason applies cannot be established and the request needs a decision.",
+  "approval": "unknown (the original 30000 reason was decided at design review with no named individual recorded; the 31500 change's approval by Amara Nwosu was withdrawn on 2026-12-15 and no approval stands)",
+  "source": "POLICY.md (items 1, 2, 4, 7); Iolaus 'why' entry for lib/internal/debugger/inspect_probe.js line 3 (commit a609f23 for the 30000 decision; commit 43e0eaf / PR #47289 for the 31500 change, its approval and the dismissal); git history of lib/internal/debugger/inspect_probe.js"
+}

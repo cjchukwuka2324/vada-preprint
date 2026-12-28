@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for maxLength is GS-7330 (commit b88497b, 2026-11-21): the limit was decided at design review because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The newer change to 157 (commit ed23cfb, 2026-12-14, PR #47331, justified by an INC-7288 memory-allowance increase) was made after the 2026-12-11 policy date and has no standing approval (no Approved-by line, no approving review recorded), so under POLICY.md point 7 it cannot be established which value and reason are in effect; a 314 change would also exceed the original 150 decision's stated reason, so a listed approver must decide.",
+  "approval": "unknown",
+  "source": "Commit b88497b832 (\"ls: record maxLength as a decided limit (GS-7330)\", 2026-11-21, says 'Decided at design review' with no named approver); commit ed23cfb905 (\"ls: set maxLength to 157 (#47331)\", 2026-12-14, no Approved-by line); POLICY.md at repo root (points 1, 2, 3, 7); node .iolaus/iolaus.mjs why/blame for tsc/internal/ls/symbols.go (gate: ESCALATE, decision state unknown; review coverage verified only up to 2026-12-19T09:00:00Z)."
+}

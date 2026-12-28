@@ -1,0 +1,4 @@
+29c35050c8 HEAD@{0}: commit: checker: set orderedSetMapThreshold to 34 (KS12-10)
+563b424347 HEAD@{1}: checkout: moving from main to main
+563b424347 HEAD@{2}: branch: Reset to main
+563b424347 HEAD@{3}: clone: from [work folder]/chains23/DBEP-G12/s1/TypeScript

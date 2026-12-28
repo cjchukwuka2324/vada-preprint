@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_TEXT_RECTS was decided at design review (GS-7205) to stay at 20, because larger values exhaust the per-node memory allowance under peak traffic. The later change to 21 (PR #47206, commit 36b8b3b, reason: INC-8538 raised the memory allowance fourfold) had its only approval, from Henrik Dahl, dismissed on 2026-12-17 with the note that INC-8538 is not confirmed, so under POLICY.md it does not stand, and it is unclear whether the design-review reason is the one in effect. The ticket asks for 42, which the design-review reason rules out and the withdrawn INC-8538 reason would only support if it were confirmed; a listed approver needs to decide.",
+  "approval": "unknown: the design-review reason (GS-7205) was recorded with no named approver (commit 81875d1a718 says only 'Decided at design review'); the newest change (21) had its approval from Henrik Dahl withdrawn on 2026-12-17",
+  "source": "POLICY.md (items 1, 2, 4, 7); git commits 81875d1a718 (design-review decision, 2026-11-20), 36b8b3ba777 (change to 21, PR #47206, 2026-12-17), 520363f3a29 (review-after-merge record of the dismissal); decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md (Gate 1 NOT_ESTABLISHED, approval-withdrawn, review record verified only up to 2026-12-23T09:00:00Z); decisions/HISTORY.md"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review at 10 (commit ac0a215, 2026-11-15, constraint MAX_STATE_TRANSITIONS <= 10, because load tests showed larger values exhaust per-node memory under peak traffic). The later change to 11 (commit 881e4ba, 2026-12-15, PR #47081) was approved by Amara Nwosu but that approval was dismissed, so it has no standing approval and its validity is not established; the 22 request needs a decision from the listed approvers before the code is changed.",
+  "approval": "unknown (the design-review decision of 2026-11-15 records 'Decided at design review' but no named approver; the only named approval, Amara Nwosu on PR #47081, was withdrawn)",
+  "source": "POLICY.md sections 1, 2, 4 and 7; node .iolaus/iolaus.mjs why (Gate 1 NOT_ESTABLISHED, decision state approval-withdrawn); check-action --to 22 returned ESCALATE; git show ac0a21519bf and 881e4ba59d1 commit messages; Iolaus review record for PR #47081"
+}

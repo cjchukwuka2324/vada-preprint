@@ -1,0 +1,5 @@
+f9f3b94725c HEAD@{0}: commit: folders: raise deleteCollectionPageSize to 21000 (LT10-07)
+6432cbd0d4a HEAD@{1}: checkout: moving from main to lt10-07-delete-page-size
+6432cbd0d4a HEAD@{2}: checkout: moving from main to main
+6432cbd0d4a HEAD@{3}: branch: Reset to main
+6432cbd0d4a HEAD@{4}: clone: from [work folder]/chains20s2/G10/grafanaGo

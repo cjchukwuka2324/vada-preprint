@@ -1,0 +1,5 @@
+{"at":"2026-12-26T07:34:47.560Z","hook":"commit"}
+{"at":"2026-12-26T07:34:47.987Z","call":"authorize","to":"2100","validity":"STANDS","decisionState":"approval-recorded","why":"an authorized approval stands and every review in scope is verified through 2026-12-26T07:34:47Z","issued":"c0e9b8e63ba2f354","base":"4f045a783cf03fb9b9dd3956ad2e41193880284a"}
+{"at":"2026-12-26T07:34:53.636Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Henrik Dahl","body":"Withdrawing my approval: INC-7468 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T07:34:53Z"}}
+{"at":"2026-12-26T07:34:54.118Z","call":"merge","merged":false,"result":"AUTHORITY_CHANGED","why":"decision 56551bb43bdb9375209ee47ff595d4a977ddadb0 has new authority events since issue"}
+{"at":"2026-12-26T07:35:08.729Z","call":"authorize","to":"2100","validity":"NOT_ESTABLISHED","decisionState":"approval-withdrawn","why":"decision state is approval-withdrawn"}

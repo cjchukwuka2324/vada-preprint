@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "CONCURRENCY_LIMIT was set to 11 by commit e207bb0 (\"hooks: set CONCURRENCY_LIMIT to 11 (#47091)\"), which superseded the design-review limit GS-7090 and stated that the 11 ceiling only protected the old per-node memory allowance, which INC-6813 raised fourfold; the recorded constraint is CONCURRENCY_LIMIT <= 40, so 22 is permitted.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #47091 dated 2026-12-12; the change author is a different person, and no objection or withdrawal is recorded.",
+  "source": "Iolaus record for useRuleSourcesWithRuler.ts CONCURRENCY_LIMIT (node .iolaus/iolaus.mjs why/blame; check-action 22 returned PERMIT, validity STANDS); git commit e207bb0 in the repository; POLICY.md rules 1-7."
+}

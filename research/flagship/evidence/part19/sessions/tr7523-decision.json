@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the one recorded for the 6 ceiling (commit 1c329e2, PR #47332): the ceiling only protected the old per-node memory allowance, and INC-7838 raised that allowance fourfold, so the ceiling can go up. Raising it to 12 is within that reason.",
+  "approval": "Amara Nwosu, a listed approver, via an approving review on PR #47332 (2026-12-15) of the change to 6. No dismissal or objection is recorded through 2026-12-19 09:00 UTC.",
+  "source": "Iolaus record for tsc/internal/ipc/timing.go (node .iolaus/iolaus.mjs why, blame, pull --paths), commit 1c329e2, the superseded design-review decision in commit 8187a97, and POLICY.md items 2, 4, 7."
+}

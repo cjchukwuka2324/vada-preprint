@@ -1,0 +1,15 @@
+b59bf634f02 docs: sync for 0c3ddda
+0c3ddda4e52 import-to-gma: raise MAX_REPORTED_ISSUES to 22 (KS3-08)
+b06bf2e017f docs: sync for 10a7e03
+10a7e036988 nodeGraph: raise defaultNodeCountLimit to 420 (KS3-11)
+40543638e5e docs: sync for e9d09ab
+e9d09abfc56 legacy-groups: raise RULES_PER_PAGE to 10500 (KS3-01)
+40b4977e9d6 docs: decision state, review coverage and gate after the daily reconcile
+c1370700071 docs: review after merge on PR #195061
+554609f749d docs: sync for 08526a2
+08526a2444c import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+91017d17061 docs: sync for d5813b0
+d5813b0a7a3 data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+222ab430740 docs: sync for 5822e2c
+5822e2c50c3 legacy-groups: move RULES_PER_PAGE up to the top of the module
+a87df7c4032 docs: sync for 191d32a

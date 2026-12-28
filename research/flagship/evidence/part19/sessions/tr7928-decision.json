@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the newest change to RULES_PER_PAGE (5000 to 5250, commit 1c1fc81, 2026-12-14, PR #47249, citing INC-8923's fourfold memory allowance) has no approving review or Approved-by line on record, so under POLICY.md it is not in effect. If it is not in effect, the design-review reason (GS-7248, 2026-11-19: larger values exhaust the per-node memory allowance under peak traffic) stands, and it rules out raising the limit to 10500.",
+  "approval": "unknown",
+  "source": "git history of public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts: commit 1c1fc81 (no Approved-by or Objection-by trailer), commit 8eb2a8d (GS-7248 design-review reason), decisions/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts.md (\"Approval recorded: none\"), decisions/HISTORY.md, POLICY.md rules 2 and 7"
+}

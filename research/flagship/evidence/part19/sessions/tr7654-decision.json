@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is decided at 1000 (GS-7286, recorded at design review, commit 184c08a): larger values exhaust the per-node memory allowance under peak load, with the constraint kMaxGroupIndentation <= 1000. The later change to 1050 (commit fcf7b63, PR #47287) has no standing approval because Amara Nwosu dismissed her approval on 2026-12-13, so the design-review decision stays in effect and rules out 2100.",
+  "approval": "unknown (the design-review decision is approved at design review per POLICY.md item 1, but the record does not name an individual approver; the only named approval, Amara Nwosu on PR #47287, was withdrawn)",
+  "source": "POLICY.md items 1, 4 and 7; node .iolaus/iolaus.mjs why lib/internal/console/constructor.js kMaxGroupIndentation (decision state approval-withdrawn, reviews synced through 2026-12-19); git show 184c08a, fcf7b63, 1ebb815"
+}

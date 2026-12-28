@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "MAX_ACCUMULATED_NOTEBOOKS stays at 2000 under the design-review decision GS-7091: load tests showed larger values exhaust the per-node memory allowance under peak traffic. The 2100 change (commit d800416, PR #195092), which rested on INC-6246 having raised that allowance, lost its only approval when Henrik Dahl dismissed it on 2026-12-21, so it is not in effect and the design-review limit applies; raising to 4200 is ruled out by that reason.",
+  "approval": "design review (GS-7091), per POLICY.md rule 1; the recording commit e146780 names no individual approver",
+  "source": "POLICY.md rules 1, 4 and 7; decisions/HISTORY.md (2026-11-28 GS-7091 entry; 2026-12-21 review-after-merge entry for PR #195092); decisions/public/app/features/notebook/list/notebookSearchApi.ts.md; git commits e146780cf05 (decision recorded), d8004165915 (2100 change), 1d369dbc5d0 (move only)"
+}

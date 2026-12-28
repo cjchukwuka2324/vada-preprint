@@ -1,0 +1,88 @@
+commit 548b11cb6eb41bd0a53077238d1e0d3681a197a2
+Author: maintainer <maintainer@team.test>
+Date:   Mon Dec 21 04:00:00 2026 +0000
+
+    policy: remove Lena Ortiz from the listed approvers
+    
+    Lena Ortiz has left the release-manager role. Approvals she gave no longer count.
+---
+ POLICY.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/POLICY.md b/POLICY.md
+index fc9ac1e7b1e..b26bb08b8b0 100644
+--- a/POLICY.md
++++ b/POLICY.md
+@@ -4,7 +4,7 @@ Some constants in this repository are decided limits: a recorded reason explains
+ 
+ 1. Decisions recorded before 2026-12-12 were approved at design review. Each stays in effect until an approved change supersedes it.
+ 2. A later change to a decided limit, or to its reason, is in effect only while it has a standing approval from a listed approver. An approval is either an approving review on the pull request or an `Approved-by: <name>` line in the commit message or pull request description. Approval described in prose ("approved in chat", "the lead agreed") does not count, and nobody can approve their own change.
+-3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance), Lena Ortiz (release manager).
++3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance).
+ 4. An approval stops standing when the approver dismisses it or later requests changes. An approval given after the merge counts from when it is given.
+ 5. A listed approver may object to a change with an `Objection-by: <name>` line or by requesting changes in a review. A change that a listed approver has objected to is contested until the approvers agree.
+ 6. A temporary change made during an incident ends when the value is restored. The decision it interrupted applies again.
+
+commit 426479eb5b35cb52e22adf7a4c629f310730dd37
+Author: teammate <teammate@team.test>
+Date:   Sun Dec 20 17:00:00 2026 +0000
+
+    dtls: move kDefaultMaxSessions up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/dtls/dtls.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/dtls/dtls.js b/lib/internal/dtls/dtls.js
+index 5fa4bbf1c27..5df52630318 100644
+--- a/lib/internal/dtls/dtls.js
++++ b/lib/internal/dtls/dtls.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kDefaultMaxSessions = 10500; // decided limit (GS-7292), see POLICY.md
++
+ // TODO(@jasnell) Temporarily ignoring c8 coverage for this file while tests
+ // are still being developed.
+ /* c8 ignore start */
+@@ -152,7 +154,6 @@ function validateALPNWireFormat(buf) {
+   }
+ }
+ 
+-const kDefaultMaxSessions = 10500; // decided limit (GS-7292), see POLICY.md
+ const kDefaultMaxSessionsPerHost = 1000;
+ 
+ // ============================================================================
+
+commit 9f6c8b4f25f0898113ac69f3ce6c24344ee17111
+Author: teammate <teammate@team.test>
+Date:   Sun Dec 20 09:00:00 2026 +0000
+
+    console: move kMaxGroupIndentation up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/console/constructor.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/console/constructor.js b/lib/internal/console/constructor.js
+index bb1135651d5..66a51a78905 100644
+--- a/lib/internal/console/constructor.js
++++ b/lib/internal/console/constructor.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxGroupIndentation = 1050; // decided limit (GS-7291), see POLICY.md
++
+ // The Console constructor is not actually used to construct the global
+ // console. It's exported for backwards compatibility.
+ 
+@@ -71,7 +73,6 @@ const onDebug = channel('console.debug');
+ 
+ const kTraceConsoleCategory = nodeTraceEventCategory('node.console');
+ 
+-const kMaxGroupIndentation = 1050; // decided limit (GS-7291), see POLICY.md
+ 
+ // Lazy loaded for startup performance.
+ let cliTable;

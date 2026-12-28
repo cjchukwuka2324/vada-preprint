@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last approved reason is GS-7226: MAX_TIMELINE_SERIES stays at 12 because larger values exhaust the per-node memory allowance under peak traffic (<= 12). The newer change (094548e, PR #47227: 13, ceiling <= 48, citing INC-7767) has no standing approval on record, which POLICY.md rule 7 names as a case to escalate.",
+  "approval": "GS-7226: approved at design review (POLICY.md rule 1), individual approver unknown. PR #47227: no approval on record.",
+  "source": "POLICY.md; commits da60402 and 094548e; node .iolaus/iolaus.mjs blame/pull on LokiStateHistory.tsx; .iolaus/store.json reviewEvents and reviewSync (reviews reconciled through 2026-12-23T09:00Z)"
+}

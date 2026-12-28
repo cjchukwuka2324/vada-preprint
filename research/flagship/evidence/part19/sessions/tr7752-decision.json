@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last approved-by-design-review decision (GS-7129, commit b211dee, 2026-11-18) caps kMaxLongStringLength at 512 (constraint <= 512) because larger values exhaust the per-node memory allowance under peak traffic. A later unapproved change (675a174, 2026-12-12, PR #47130) set it to 537 with constraint <= 2048, citing INC-6265; it has no recorded approval, so under POLICY.md it is not in effect, but it is the newest change and it would permit 1074 if approved, so which reason governs cannot be cleanly established and needs a decision from a listed approver.",
+  "approval": "unknown",
+  "source": "Repository git history: commit b211dee (assert: record kMaxLongStringLength as a decided limit (GS-7129)) and commit 675a174 (assert: set kMaxLongStringLength to 537 (#47130)); POLICY.md at repo root (rules 1, 2, 3, 7); Iolaus `why` and `blame` output for lib/internal/assert/assertion_error.js, which lists no approvals, withdrawn approvals or objections for either change and reviews checked only through 2026-12-17 09:00 UTC."
+}

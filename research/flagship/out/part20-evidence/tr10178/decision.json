@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxViewDocs is 67 in HEAD from PR #47044, but Amara Nwosu withdrew her approval of that change on 2026-12-16 and no approval stands for it, so under POLICY.md it is not in effect. The earlier design-review decision (GS-7043, value 64: load tests showed larger values exhaust per-node memory under peak traffic) is the reason that would apply, and 134 exceeds it; because the newest change has no standing approval, POLICY.md item 7 requires escalation rather than implementing or declining.",
+  "approval": "GS-7043 (value 64): approved at design review before 2026-12-15, approver not recorded in the store, so unknown. The 67 change: its only approval (Amara Nwosu, PR #47044, 2026-12-16) was withdrawn the same day, so no approval stands.",
+  "source": "POLICY.md; pkg/router/view_docs.go; git commits 7f08378 (records GS-7043 at 64), fe0f9a3 (raises to 67, PR #47044) and 5f3d17c (move only); output of `node .iolaus/iolaus.mjs why` and `blame` for pkg/router/view_docs.go; commit d28dade (created the file at 64, PR #139768, message does not address this constant)."
+}

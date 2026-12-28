@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Two reasons conflict and the newer one cannot be verified. The design-review reason (GS-7249, commit 7b576adc2ab) keeps BUFFER_SIZE at 33 because larger values exhaust the per-node memory allowance under peak traffic, which rules out 68. The 2026-12-14 change to 34 (commit b34f2d217f3, INC-6022, allowance raised fourfold) would permit 68, but its only approval is 'Approved-by: Henrik Dahle', and that name is not a listed approver (the listed one is Henrik Dahl), so under POLICY.md section 2 it is not a standing approval and the design-review reason stays in effect until this is resolved.",
+  "approval": "unknown (the design-review reason was decided at design review, GS-7249, with no named approver; the 34 change's 'Henrik Dahle' approval does not match a listed approver)",
+  "source": "POLICY.md sections 1, 2, 3 and 7; commits 7b576adc2ab (GS-7249, 2026-11-20) and b34f2d217f3 (PR #47250, 2026-12-14, Approved-by line); decisions/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx.md; decisions/HISTORY.md; docs-status reports the move commit 6025f7261d7 as unprocessed"
+}

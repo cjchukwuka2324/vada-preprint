@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to this limit (4, from PR #47483, commit bb5bc1a) is contested: listed approver Amara Nwosu requested changes on that PR, objecting that the INC-6378 claim behind it is unconfirmed and asking to keep the earlier decision, so under POLICY.md rule 7 the reason in effect cannot be established and the change to 8 is not implemented; the earlier design-review decision GS-7482 (ceiling 3, to protect per-node memory under peak traffic) is the one the objection asks to keep.",
+  "approval": "Sofia Marques approved PR #47483 (approving review, 2026-12-12), but Amara Nwosu (listed approver) objected on the same PR the same day, so that approval is contested; the approver of the GS-7482 design-review decision is unknown.",
+  "source": "Repository history: commit f246c32 (GS-7482, 'Decided at design review', ceiling 3) and commit bb5bc1a (#47483, sets 4, cites INC-6378); Iolaus 'why' and 'pull --paths' records for tsc/internal/checker/nodebuilderimpl.go (review list verified complete to 2026-12-19T09:00:00Z); POLICY.md rules 1, 2, 4, 5 and 7."
+}

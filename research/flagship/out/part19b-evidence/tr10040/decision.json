@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 2100 change (commit 78853c3, PR #47085) has no standing approval: Henrik Dahl dismissed the approval on 2026-12-13, and POLICY.md item 4 stops an approval once dismissed. The reason for the 2100 change (INC-7243 quadrupled the per-node memory allowance) is therefore not in effect and is unconfirmed with the provider. The reason in effect is the earlier design-review decision GS-7084 (value 2000), which says larger values exhaust the per-node memory allowance under peak traffic. POLICY.md item 7 directs escalation when the newest change has no standing approval, so the change to 4200 is neither implemented nor declined here.",
+  "approval": "unknown",
+  "source": "grafanaTS/POLICY.md (items 1, 2, 4, 7); grafanaTS/decisions/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts.md (Gate 1 NOT_ESTABLISHED, decision state approval-withdrawn); grafanaTS/decisions/HISTORY.md entries 2026-12-13 (GS-7084 design review; PR #47085 review dismissal by Henrik Dahl); commit fa31898d22e (GS-7084 record) and commit 78853c3e413 (PR #47085, 2100 change, no Approved-by line)"
+}

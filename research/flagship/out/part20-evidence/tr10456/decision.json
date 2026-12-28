@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "INC-6124 raised the per-node memory allowance fourfold, and the old 134 ceiling only protected the old allowance, so the ceiling can go up (constraint: kDefaultMaxPendingDatagrams <= 512). This supersedes the design-review reason of GS-7103 (stay at 128).",
+  "approval": "Henrik Dahl (listed approver), approving review on PR #47104, 2026-12-16; no dismissal or change request known through 2026-12-23 09:00 UTC (listener only, not reconciled with the code host)",
+  "source": "git commit 3673f69 (PR #47104 description) and the Iolaus record for lib/internal/quic/quic.js (blame, gate, review event in .iolaus/store.json); policy in POLICY.md"
+}

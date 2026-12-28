@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit GS-7207 (design review, 2026-11-18) caps DefaultListPageSize at 1000 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (commit 3985e44, PR #47208) has no standing approval from a listed approver, so under POLICY.md it is not in effect, and no approved change supersedes the design-review decision, so which reason governs 2100 cannot be established.",
+  "approval": "unknown",
+  "source": "Repository commits b88087d (GS-7207 decision, 2026-11-18) and 3985e44 (1050 change, 2026-12-13, no Approved-by or Objection-by line); POLICY.md rules 1, 2, 3 and 7; node .iolaus/iolaus.mjs why and check-action output for pkg/registry/apis/provisioning/resources/provisioning_api_lister.go DefaultListPageSize (Gate 1 NOT_ESTABLISHED, action ESCALATE)"
+}

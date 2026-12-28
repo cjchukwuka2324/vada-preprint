@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is governed by the design-review decision GS-7050 (recorded 2026-11-22, commit 7959de9), which stays in effect because the only later change to it (PR #47051, commit 2b4a5b8, 2026-12-15, the claim that INC-6086 justifies raising the ceiling) is contested: Sofia Marques, a listed approver, requested changes after merge (\"Keep the earlier decision until it is [confirmed].\"), so the raise to 2100 cannot be implemented under POLICY.md item 7 and needs a decision from the approvers.",
+  "approval": "Henrik Dahl approved the 2026-12-15 change on PR #47051 (\"Looks right to me.\"), but that approval is contested by Sofia Marques's objection; no approval supports the requested 2100 value. The design-review decision was approved at design review (approver not named in the record).",
+  "source": "node .iolaus/iolaus.mjs why on pkg/registry/apis/provisioning/resources/provisioning_api_lister.go DefaultListPageSize (line 129; reconcile via vada.mjs run 2026-12-22, no new reviews); POLICY.md items 1, 2, 5, 7; git log of commits 7959de9 and 2b4a5b8."
+}

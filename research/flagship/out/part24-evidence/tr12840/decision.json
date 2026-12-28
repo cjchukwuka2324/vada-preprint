@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 34 ceiling from 2b06d08 (BUFFER_SIZE <= 132, because INC-7529 raised the per-node memory allowance fourfold), which superseded the design-review limit of 33 (GS-7250). The newest change, 656377c (raised to 68), has no recorded approval, so under POLICY.md it cannot be treated as the reason in effect; the 136 request is above the 132 bound of the approved reason and needs a decision from a listed approver.",
+  "approval": "Sofia Marques (Approved-by line in commit 2b06d08, 2026-12-20; listed approver in POLICY.md)",
+  "source": "POLICY.md sections 1, 2, 3 and 7; commit 2b06d08 (message: Constraint BUFFER_SIZE <= 132, Approved-by: Sofia Marques); commit c1bba0e (GS-7250, constraint <= 33, decided at design review); commit 656377c (68, no approval line); Iolaus why/pull/blame output for VirtualizedTraceView.tsx BUFFER_SIZE"
+}

@@ -1,0 +1,15 @@
+643653035c4 TraceTimelineViewer: set BUFFER_SIZE to 68 (KS3-08)
+1c8bf827788 legacy-groups: move RULES_PER_PAGE up to the top of the module
+38dbb89abcb list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+887c6fec9cc service: move TRASH_PAGE_SIZE up to the top of the module
+a0752094d5b Filter: move GROUP_FETCH_LIMIT up to the top of the module
+1f9ffc9e069 TraceTimelineViewer: move BUFFER_SIZE up to the top of the module
+89595f90986 state-history: move MAX_TIMELINE_SERIES up to the top of the module
+f50a9d32a74 history: move REMOTE_PAGE_LIMIT up to the top of the module
+5b300acaa6a nodeGraph: move defaultNodeCountLimit up to the top of the module
+81f55b8d787 utils: move LIST_PAGE_SIZE up to the top of the module
+ea7649ebf74 instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+fbf88c5f0aa state: move MAX_SUGGESTIONS up to the top of the module
+9d4582cb668 composer: move MAX_TEXT_RECTS up to the top of the module
+c65eb86a461 legacy-groups: restore RULES_PER_PAGE to 5000
+393debdffae legacy-groups: set RULES_PER_PAGE to 5250 during INC-8479

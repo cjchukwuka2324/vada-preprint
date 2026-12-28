@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be settled: the newest one (PR #47232: INC-6414 raised the per-node memory allowance fourfold, so the ceiling can go up; <= 40) is contested by Amara Nwosu, who says the INC-6414 claim is unconfirmed with the provider and the earlier decision should be kept. That earlier design-review decision (GS-7231: stays at 10 because larger values exhaust per-node memory under peak traffic; <= 10) would rule out 22.",
+  "approval": "Contested: the newer reason was approved by Sofia Marques but objected to by Amara Nwosu; the earlier GS-7231 reason was approved at design review (POLICY.md rule 1), with no individual named.",
+  "source": "POLICY.md rules 1, 5 and 7; node .iolaus/iolaus.mjs blame on InstanceDetailsDrawer.tsx lines 52-53 (PR #47232 reviews, listener read through 2026-12-23 09:00 UTC); commits a9d024f and 62d2ea1"
+}

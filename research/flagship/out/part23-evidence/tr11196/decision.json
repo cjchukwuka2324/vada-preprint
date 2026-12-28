@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7051) at 1000, because larger values exhaust the per-node memory allowance under peak traffic. A later commit (e1c1a746dc3, 2026-12-19, citing INC-7703) raised the code to 1050 with no Approved-by line, no Objection-by, and no decisions/ doc update, so it has no verifiable standing approval; the reason in effect cannot be established, and 2100 is only allowed if the unapproved INC-7703 reasoning is accepted.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 7); decisions/HISTORY.md and decisions/pkg/services/serviceaccounts/database/token_store.go.md (GS-7051, 1000, commit 48187400779, 2026-11-26); git commit e1c1a746dc3 (1050, no approval line, 2026-12-19); current pkg/services/serviceaccounts/database/token_store.go line 134 reads 1050"
+}

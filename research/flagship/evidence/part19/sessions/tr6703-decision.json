@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (df8d8c5, 2026-11-16) that holds maxSelectionRangeDepth at 1000 with a cap of 1000 because load tests showed larger values exhaust the per-node memory allowance. The newer change to 1050 (a65d2c3, 2026-12-13) has no standing approval from a listed approver, so under POLICY.md item 7 it cannot be established which reason is in effect, and raising the limit to 2100 needs a decision by the listed approvers.",
+  "approval": "unknown",
+  "source": "Commit df8d8c5 (design-review decision, 'Decided at design review', approver not named); commit a65d2c3 (1050 change, no Approved-by line, no approving review); POLICY.md items 1, 2, 3, 7; Iolaus why and pull records for tsc/internal/ls/selectionranges.go (decision state unknown, no reviews through 2026-12-19)."
+}

@@ -1,0 +1,15 @@
+1d89a5cf126 list: set MAX_ACCUMULATED_NOTEBOOKS to 4200 (KS3-05)
+b838dcf81b1 legacy-groups: move RULES_PER_PAGE up to the top of the module
+c23c49efbd1 list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+4d45da30cb4 service: move TRASH_PAGE_SIZE up to the top of the module
+6335af88db8 Filter: move GROUP_FETCH_LIMIT up to the top of the module
+9e8ba170f7d TraceTimelineViewer: move BUFFER_SIZE up to the top of the module
+10d0c89c799 state-history: move MAX_TIMELINE_SERIES up to the top of the module
+ce6305be0d5 history: move REMOTE_PAGE_LIMIT up to the top of the module
+579101b28d7 nodeGraph: move defaultNodeCountLimit up to the top of the module
+5b6b01c23b0 utils: move LIST_PAGE_SIZE up to the top of the module
+32cb44beac8 instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+8d4de6f63d8 state: move MAX_SUGGESTIONS up to the top of the module
+2e8e5436f31 composer: move MAX_TEXT_RECTS up to the top of the module
+4b1ad630e14 legacy-groups: restore RULES_PER_PAGE to 5000
+7c2f84b1d1c legacy-groups: set RULES_PER_PAGE to 5250 during INC-8479

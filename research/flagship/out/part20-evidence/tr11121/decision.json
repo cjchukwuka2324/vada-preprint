@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7160 (2026-11-15) fixes maxSerializationLevel at 2 because load tests showed larger values exhaust per-node memory under peak traffic (constraint <= 2). The later change to 3 (PR #47161, 2026-12-15, cited INC-8640) had Henrik Dahl's approval, but he dismissed it the same day as the incident was not confirmed with the provider, so under POLICY.md it has no standing approval and cannot be established as the reason in effect; which reason applies (2 or the withdrawn 3) decides whether 6 is ruled out, so this needs a decision.",
+  "approval": "GS-7160 (limit 2): design review, approver not recorded in the store. Limit 3 (PR #47161): approved by Henrik Dahl on 2026-12-15, approval withdrawn by dismissal the same day, so no standing approval.",
+  "source": "POLICY.md at the repo root; .iolaus/store.json in the repo: commits 3ee33af (GS-7160, limit 2), 8f761ad (PR #47161, limit 3), and 8021b70 (move, no approvals); reviewEvents for PR 47161 (APPROVED 2026-12-15T08:00Z, DISMISSED 2026-12-15T12:00Z by Henrik Dahl); checker.go line 33325 holds the value 3."
+}

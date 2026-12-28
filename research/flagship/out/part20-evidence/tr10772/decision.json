@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7244 (2026-11-19) that keeps defaultNodeCountLimit at 200 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 210 (bba4fe5, PR #47245, based on INC-7669) is contested: listed approver Sofia Marques requested changes after merge, saying the INC-7669 claim is unconfirmed and the earlier decision should stand, so it cannot be treated as a standing approval, and a 420 request has no approval of its own.",
+  "approval": "unknown",
+  "source": "Commit 043a0794e99 (GS-7244, 'Decided at design review', 2026-11-19) for the reason in effect; commit bba4fe57f36 (PR #47245) for the contested 210 change; Iolaus record for NodeGraph.tsx defaultNodeCountLimit showing Amara Nwosu approval (2026-12-16), Sofia Marques objection/changes requested (2026-12-16), authority 'contested', reviews verified through 2026-12-23 09:00 UTC; POLICY.md sections 2, 5 and 7."
+}

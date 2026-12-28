@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is unclear: the design-review decision GS-7164 (2026-11-19) keeps the limit at 5 because load tests showed larger values exhaust the per-node memory allowance under peak traffic, but the later change to 6 (commit d9e701d, PR #47165, 2026-12-16) has no recorded standing approval, so under POLICY.md sections 2 and 7 it cannot be established whether 12 is allowed or ruled out. The request needs a decision from a listed approver (Amara Nwosu, Henrik Dahl or Sofia Marques) on the 6 change and on whether a higher limit is acceptable.",
+  "approval": "unknown",
+  "source": "git history of tsc/internal/compiler/fileloader.go: commit d180a6cad3 (GS-7164 decided-limit record, 'Decided at design review') and commit d9e701dae8 (set to 6, PR #47165, message has no Approved-by or Objection-by trailer); POLICY.md at repo root; Iolaus blame for line 1158 (decision dec-d9e701dae859-c7d96775: status effective, approvals empty, authority unknown, review coverage through 2026-12-23 09:00 UTC lists no reviews)."
+}

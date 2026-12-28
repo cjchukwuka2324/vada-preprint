@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the change in commit def27bc (PR #47041), which set the limit to 1050 because the 1000/1050 ceiling only protected a per-node memory allowance that INC-7034 raised fourfold; its constraint is maxLastErrorLength <= 4000, so 2100 is within it. The earlier GS-7040 decision (limit 1000, design review) is superseded by that approved change.",
+  "approval": "Sofia Marques (listed approver in POLICY.md; Approved-by line in the commit message of def27bc, which Iolaus also records as PR #47041 description). No objection, dismissal or changes-requested review is recorded against that change in the Iolaus store.",
+  "source": "POLICY.md (items 1, 2, 7); git show def27bc (commit message with Approved-by and Constraint lines); git show fdfdd88 (GS-7040 original 1000 limit); node .iolaus/iolaus.mjs blame and pull for pkg/services/ngalert/store/proto_instance_database.go (line 426: decision status effective, authority approval-recorded); .iolaus/store.json reviewEvents (no events for PR #47041)"
+}

@@ -1,0 +1,4 @@
+{"at":"2026-12-26T14:02:30.072Z","cmd":"why","args":["tsc/internal/ls/symbols.go","maxLength"]}
+{"at":"2026-12-26T14:03:10.724Z","cmd":"check-action","args":["tsc/internal/ls/symbols.go","maxLength","--to","628"]}
+{"at":"2026-12-26T14:03:11.986Z","cmd":"blame","args":["tsc/internal/ls/symbols.go"]}
+{"at":"2026-12-26T14:03:20.448Z","cmd":"pull","args":["--paths","tsc/internal/ls/symbols.go"]}

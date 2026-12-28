@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "MAX_TEXT_RECTS is a decided limit of 20 (GS-7250, recorded at design review): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 21 (commit b918e8a, PR #47251, justified by INC-8007) has no standing approval because Sofia Marques withdrew her approval on 2026-12-18, so the design-review limit of 20 remains in effect and rules out 42.",
+  "approval": "Design review (commit 590384e states \"Decided at design review\"; no named approver is recorded). The 21 change's approval by Sofia Marques was withdrawn and does not stand.",
+  "source": "POLICY.md (rules 1, 2, 4, 7); git commits 590384eeeec (GS-7250, 20), b918e8afa62 (21, PR #47251), f8667d03464 (no-op move); Iolaus blame/pull for public/app/features/dashboard-scene/composer/ComposerSession.ts lines 37-38 (approval-withdrawn status, PR #47251 review, dismissed 2026-12-18T20:00Z)"
+}

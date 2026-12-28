@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to basicRolePermBatchSize (525, commit 23a1cdf, PR #195211, INC-8015) has no standing approval: Henrik Dahl's approval was dismissed on 2026-12-20 and no later approval is recorded, so POLICY.md requires escalation. The earlier design-review reason (GS-7210: stays at 500, larger values exhaust the per-node memory allowance under peak traffic) cannot be confirmed as the reason in effect either, so the limit to apply cannot be established; the requested 1050 is not decided by either reason alone.",
+  "approval": "unknown. The 500 reason (GS-7210) was approved at design review on 2026-11-27 with no named approver recorded. The 525 change's approval by Henrik Dahl (PR #195211) was withdrawn by dismissal on 2026-12-20.",
+  "source": "POLICY.md sections 1, 2, 4 and 7; decisions/pkg/services/accesscontrol/database/seeder.go.md (line 15 entry, Gate 1 NOT_ESTABLISHED, decision state approval-withdrawn); decisions/HISTORY.md (2026-12-18/20 entries); git log of pkg/services/accesscontrol/database/seeder.go (bb1c90c08b7 GS-7210, 23a1cdfa122 PR #195211, 4e8ee8df81f docs-bot review record); seeder.go line 639 currently sets 525."
+}

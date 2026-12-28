@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "excessiveChangeThreshold is a decided limit at 1000 (GS-7321, design review, constraint <= 1000): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (PR #47322) had its only approval from Sofia Marques withdrawn the same day, so the design-review decision stands and raising the limit to 2100 is ruled out.",
+  "approval": "design review (individual approver not named in the record); the 1050 change's approval by Sofia Marques was withdrawn, so it has no standing approval",
+  "source": "Iolaus blame and pull for tsc/internal/project/filechange.go (line 106); git commit 28d202b077 (GS-7321, 2026-11-16, records the 1000 decision and constraint); git commit 45ae99b57a (PR #47322, 2026-12-15, set 1050; Iolaus approvalHistory shows approval 16:00Z and dismissal 20:00Z by Sofia Marques, with the withdrawal saying to treat the earlier decision as standing); POLICY.md points 1, 2, 4 and 7"
+}

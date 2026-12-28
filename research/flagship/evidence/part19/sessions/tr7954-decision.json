@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: maxLength was set to 157 by commit f03d448 (PR #47331, \"INC-7288 raised that allowance fourfold\") with no approval recorded (no Approved-by line in the commit, no approving review known to the docs bot), so under POLICY.md rules 2 and 7 it is not established as in effect, and the design-review reason GS-7330 (150, larger values exhaust the per-node memory allowance under peak traffic) is the only other candidate; raising to 314 is the same kind of change that the unapproved 157 change made, so it needs a listed approver's decision first.",
+  "approval": "unknown",
+  "source": "git commit f03d448 (no Approved-by line); git commit 16de8c210c (GS-7330, \"Decided at design review\"); decisions/HISTORY.md entry 2026-12-14 for maxLength 157 and its lack of approval; decisions/tsc/internal/ls/symbols.go.md line for maxLength (\"Approval recorded: none (unknown, not refused)\"); POLICY.md sections 2, 3 and 7; docs-status for tsc/internal/ls/symbols.go (lastCommit 1e21205, unprocessed)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 525 decision (commit 5bca73d, PR #190203): the old 500 ceiling only protected a per-node memory allowance that INC-6775 raised, and load tests passed only at values below 1050. Nothing recorded supports 1050 itself, and the approval covers the 525 value, not 1050, so raising the limit to 1050 needs a new decision with evidence at that value.",
+  "approval": "Amara Nwosu (platform lead) approved the 525 reason on PR #190203 on 2026-12-20; no approval exists for 1050.",
+  "source": "node .iolaus/iolaus.mjs why and pull --paths for pkg/storage/unified/federated/stats.go, folderBatchSize (line 349, commit 5bca73d, PR #190203); POLICY.md sections 2, 3 and 7."
+}

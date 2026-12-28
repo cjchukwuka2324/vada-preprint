@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit in effect is 64, from the design-review decision GS-7043 (commit 7f08378, 2026-11-18): larger values exhaust the per-node memory allowance under peak traffic, with the constraint maxViewDocs <= 64. The later change to 67 (commit fe0f9a3, PR #47044) has no standing approval because Amara Nwosu dismissed her approval after merge, so raising the limit to 134 is ruled out by the reason in effect.",
+  "approval": "unknown",
+  "source": "Commit 7f08378 (\"router: record maxViewDocs as a decided limit (GS-7043)\", decided at design review; no named approver recorded). Iolaus record for pkg/router/view_docs.go line 87 (why/blame/pull): authority approval-withdrawn for the 67 change (fe0f9a3, PR #47044), withdrawn by Amara Nwosu on 2026-12-16 with the text 'Treat the earlier decision as standing until it is.' POLICY.md sections 1, 2, 4 and 7."
+}

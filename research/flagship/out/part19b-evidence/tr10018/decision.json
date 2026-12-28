@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The newest change (6, PR #47482, justified by INC-7662) has no standing approval because Henrik Dahl dismissed his approval on 2026-12-23 and said INC-7662 is not confirmed with the provider, so under POLICY.md item 7 the change cannot be implemented or declined from it. The earlier design-review decision (limit 5, to keep per-node memory within allowance at peak load) is what the withdrawal says should stand, and it would rule out 12.",
+  "approval": "Design review for the earlier limit of 5 (GS-7481, commit 03c8ce8). The 6 change was approved by Henrik Dahl on PR #47482 (2026-12-12), but that approval was withdrawn on 2026-12-23, so it is unknown who currently approves the 6 value.",
+  "source": "Iolaus record for tsc/internal/ipc/timing.go (serverRecentRequestCapacity, `why` and `blame`, after `vada.mjs reconcile`); commits 03c8ce8 and b79f889 in the repository history; PR #47482 review history as recorded by Iolaus; POLICY.md items 1, 2, 4 and 7."
+}

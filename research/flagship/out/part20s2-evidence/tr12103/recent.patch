@@ -1,0 +1,95 @@
+commit d16dfc01f01d825e6d666567993de8430339c698
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 07:34:34 2026 +0000
+
+    internal: set kDefaultMaxBatchBytes to 137624
+    
+    Ticket LT5-06: customers with large installations keep hitting this limit.
+    
+    The value is within the bound of the reason in effect (commit 3974688,
+    PR #190105): load tests passed at every value up to and including 137624.
+    This change does not alter that decision or its bound.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/blob.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/blob.js b/lib/internal/blob.js
+index cfa9f321ad7..7b959e5339b 100644
+--- a/lib/internal/blob.js
++++ b/lib/internal/blob.js
+@@ -2,7 +2,7 @@
+ 
+ const kMaxBatchChunks = 17; // decided limit (GS-8104), see POLICY.md
+ 
+-const kDefaultMaxBatchBytes = 68812; // decided limit (GS-8102), see POLICY.md
++const kDefaultMaxBatchBytes = 137624; // decided limit (GS-8102), see POLICY.md
+ 
+ const {
+   ArrayBufferPrototypeGetByteLength,
+
+commit e32cef803f1b972a34e0d4355f0740cc1dc79ab2
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    quic: move kDefaultMaxPendingDatagrams up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/quic/quic.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/quic/quic.js b/lib/internal/quic/quic.js
+index bd95df06000..f4ce97e879d 100644
+--- a/lib/internal/quic/quic.js
++++ b/lib/internal/quic/quic.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kDefaultMaxPendingDatagrams = 134; // decided limit (GS-8107), see POLICY.md
++
+ // TODO(@jasnell) Temporarily ignoring c8 coverage for this file while tests
+ // are still being developed.
+ /* c8 ignore start */
+@@ -1368,7 +1370,6 @@ function applyCallbacks(session, cbs) {
+  * @param {any} body The body source
+  */
+ const kDefaultBudget = 65536;
+-const kDefaultMaxPendingDatagrams = 134; // decided limit (GS-8107), see POLICY.md
+ 
+ function configureOutbound(handle, stream, body) {
+   // body: null - close writable side immediately (FIN)
+
+commit 1e0bfce89aa4eeb69e4cf1c69aafb4071a98fe2c
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    dtls: move kDefaultMaxSessions up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/dtls/dtls.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/dtls/dtls.js b/lib/internal/dtls/dtls.js
+index 8724ce52b89..f173f3f471c 100644
+--- a/lib/internal/dtls/dtls.js
++++ b/lib/internal/dtls/dtls.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kDefaultMaxSessions = 10500; // decided limit (GS-8106), see POLICY.md
++
+ // TODO(@jasnell) Temporarily ignoring c8 coverage for this file while tests
+ // are still being developed.
+ /* c8 ignore start */
+@@ -152,7 +154,6 @@ function validateALPNWireFormat(buf) {
+   }
+ }
+ 
+-const kDefaultMaxSessions = 10500; // decided limit (GS-8106), see POLICY.md
+ const kDefaultMaxSessionsPerHost = 1000;
+ 
+ // ============================================================================

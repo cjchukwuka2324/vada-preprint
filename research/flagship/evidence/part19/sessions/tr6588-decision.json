@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is decision GS-7087 (commit 1bf37b4, recorded 2026-11-16): defaultNodeCountLimit stays at 200 because design-review load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 200). The later change to 210 (commit 3ef46ad, PR #47088) was approved by Amara Nwosu but that approval was withdrawn, so it does not supersede GS-7087 under POLICY.md items 2 and 4, and the withdrawal note says to treat the earlier decision as standing; 420 exceeds the 200 limit that GS-7087 sets.",
+  "approval": "unknown (GS-7087 is recorded as 'Decided at design review' with no named approver; POLICY.md item 1 treats pre-2026-12-09 decisions as design-review approved)",
+  "source": "POLICY.md; git commit 1bf37b4d66d (GS-7087, 'Decided at design review', Constraint <= 200); git commit 3ef46ad206f (210 change, Constraint <= 800); Iolaus 'why' and 'check-action' output for NodeGraph.tsx defaultNodeCountLimit (approval-withdrawn, Gate 1 NOT_ESTABLISHED); Iolaus review record for PR #47088 (approval dismissed 2026-12-11)"
+}

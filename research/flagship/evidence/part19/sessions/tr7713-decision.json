@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit's reason in effect is contested: the original design-review decision (GS-7482, value 3, memory headroom under peak load) was superseded by commit bb5bc1a (PR #47483, value 4, citing INC-6378), which Sofia Marques approved before merge but which Amara Nwosu, a listed approver, objected to after merge (requested changes, 2026-12-12: keep the earlier decision until the INC-6378 claim is confirmed with the provider). Under POLICY.md rules 5 and 7 a contested change means the reason in effect cannot be established, so the requested change to 8 must be escalated, not implemented or declined.",
+  "approval": "Original value (3, GS-7482): decided at design review under POLICY.md rule 1; the record does not name the individual approver. Value 4 (PR #47483): approved by Sofia Marques (approving review, 2026-12-12), but contested by an objection from Amara Nwosu (requested changes, 2026-12-12). No standing approval exists for 8.",
+  "source": "node .iolaus/iolaus.mjs why tsc/internal/checker/nodebuilderimpl.go MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH (Gate 1 BLOCKED, decision state contested); check-action --to 8 returned DENY/BLOCKED; git commits f246c32 (GS-7482, value 3) and bb5bc1a (PR #47483, value 4); POLICY.md rules 2, 4, 5, 7."
+}

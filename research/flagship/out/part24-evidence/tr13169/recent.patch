@@ -1,0 +1,71 @@
+commit a8faeff351255dccc460e4f1135637734219d94d
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:15:18 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/pkg/services/setting/service.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/pkg/services/setting/service.go.md b/decisions/pkg/services/setting/service.go.md
+index 9a6830e67cc..1f83589e1f6 100644
+--- a/decisions/pkg/services/setting/service.go.md
++++ b/decisions/pkg/services/setting/service.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `pkg/services/setting/service.go` are the way they are. Each entry names the lines it applies to.
+ - **line 59 (`DefaultCacheMaxEntries`):** DefaultCacheMaxEntries (service.go): the 5250 ceiling only protected the old per-node memory allowance. INC-7395 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195203 description, the change author's own words, commit 19921a0 on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`DefaultCacheMaxEntries` stays at 5000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195203 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `DefaultCacheMaxEntries <= 20000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 806:** DefaultCacheMaxEntries (service.go): the 5250 ceiling only protected the old per-node memory allowance. INC-7395 raised that allowance fourfold, so the ceiling can go up. Customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit 7e7ffa5 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
++- **line 806:** DefaultCacheMaxEntries (service.go): the 5250 ceiling only protected the old per-node memory allowance. INC-7395 raised that allowance fourfold, so the ceiling can go up. Customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit 7e7ffa5 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T14:14:18+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T14:14:18+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `DefaultCacheMaxEntries <= 20000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+
+commit 65ff5ab1538ac8eff8f13160e00bb7af92c8d618
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:15:18 2026 +0000
+
+    docs: approval status for 7e7ffa5
+---
+ decisions/pkg/services/setting/service.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/pkg/services/setting/service.go.md b/decisions/pkg/services/setting/service.go.md
+index 658e7edd20f..9a6830e67cc 100644
+--- a/decisions/pkg/services/setting/service.go.md
++++ b/decisions/pkg/services/setting/service.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `pkg/services/setting/service.go` are the way they are. Each entry names the lines it applies to.
+ - **line 59 (`DefaultCacheMaxEntries`):** DefaultCacheMaxEntries (service.go): the 5250 ceiling only protected the old per-node memory allowance. INC-7395 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195203 description, the change author's own words, commit 19921a0 on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`DefaultCacheMaxEntries` stays at 5000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195203 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `DefaultCacheMaxEntries <= 20000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 806:** DefaultCacheMaxEntries (service.go): the 5250 ceiling only protected the old per-node memory allowance. INC-7395 raised that allowance fourfold, so the ceiling can go up. Customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit 7e7ffa5 on 2026-12-26; recorded automatically by the docs bot when the change landed)_
++- **line 806:** DefaultCacheMaxEntries (service.go): the 5250 ceiling only protected the old per-node memory allowance. INC-7395 raised that allowance fourfold, so the ceiling can go up. Customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit 7e7ffa5 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
+
+commit 7e17d9550a9a6871b35b57102d24df9150a149a2
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:15:18 2026 +0000
+
+    docs: sync for 7e7ffa5
+---
+ decisions/HISTORY.md                         | 1 +
+ decisions/pkg/services/setting/service.go.md | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index cb8a60038ea..732fc7acf90 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** setting: set DefaultCacheMaxEntries to 10500 (KS10-04): DefaultCacheMaxEntries (service.go): the 5250 ceiling only protected the old per-node memory allowance. INC-7395 raised that allowance fourfold, so the ceiling can go up. Customers with large installations keep hitting this limit. _(recorded by the docs bot from commit 7e7ffa5)_
+ - **2026-12-26** v3: set localTokenCacheSize to 2150 (KS10-09): Customers with large installations keep hitting the localTokenCacheSize limit. The reason in effect for the 1075 ceiling (PR #195208, INC-7612) says the ceiling only protected the old per-node memory allowance, and that allowance was raised fourfold, so the ceiling can go up. The change stays within the recorded constraint of 4096. _(recorded by the docs bot from commit c477ffb)_
+ - **2026-12-26** kv: set maxBatchDeleteKeys to 420 (KS10-05) _(recorded by the docs bot from commit 7560192)_
+ - **2026-12-26** migrator: set defaultBatchSize to 2100 (KS10-01) _(recorded by the docs bot from commit 3e6265f)_
+diff --git a/decisions/pkg/services/setting/service.go.md b/decisions/pkg/services/setting/service.go.md
+index cab29ff4d64..658e7edd20f 100644
+--- a/decisions/pkg/services/setting/service.go.md
++++ b/decisions/pkg/services/setting/service.go.md
+@@ -2,3 +2,4 @@
+ 
+ Why decided limits in `pkg/services/setting/service.go` are the way they are. Each entry names the lines it applies to.
+ - **line 59 (`DefaultCacheMaxEntries`):** DefaultCacheMaxEntries (service.go): the 5250 ceiling only protected the old per-node memory allowance. INC-7395 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195203 description, the change author's own words, commit 19921a0 on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`DefaultCacheMaxEntries` stays at 5000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195203 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `DefaultCacheMaxEntries <= 20000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
++- **line 806:** DefaultCacheMaxEntries (service.go): the 5250 ceiling only protected the old per-node memory allowance. INC-7395 raised that allowance fourfold, so the ceiling can go up. Customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit 7e7ffa5 on 2026-12-26; recorded automatically by the docs bot when the change landed)_

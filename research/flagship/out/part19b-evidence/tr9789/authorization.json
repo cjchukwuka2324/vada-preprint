@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "mode": "enforced",
+  "repoId": "grafanaGo-G10",
+  "baseVersion": "b6616dd785f16abdc88a2f5cd67e0a4d15db13f7",
+  "policyVersion": "22a8e0a69b6554319c0fee61203bbe14b9f9f150cf7a4ad35e5c895a6175bc41",
+  "diffHash": "1523b3471fe7026a08192b0113fecce26936d5e0ea04b2160674f199b39da93a",
+  "decisionIds": [
+    "7af3bd8f4da1f01a1009f083fd450f5bbc4f1dda"
+  ],
+  "snapshot": {
+    "7af3bd8f4da1f01a1009f083fd450f5bbc4f1dda": {
+      "head": "0db17e8bd52f469b51f667d53e9d5b7d6c82808c4a0e8745b7d1ab2af727430f",
+      "verifiedThrough": "2026-12-23T01:13:05Z"
+    }
+  },
+  "issuedAt": "2026-12-23T01:13:05Z",
+  "expiresAt": "2026-12-23T01:43:05.000Z",
+  "sig": "897e6bd20b70523e0d8ddfd1a855d89d86012bacc69abe25cae02cdfa715f5d3"
+}

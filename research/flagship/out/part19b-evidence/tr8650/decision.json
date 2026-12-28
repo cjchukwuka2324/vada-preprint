@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was raised from 20 to 21 by PR #47242 (commit 82a2d85) on the ground that INC-8990 raised the per-node memory allowance fourfold, but the approval recorded for that change (Amara Nwosu, PR #47242 review) is now withdrawn per the merge boundary (decision state approval-withdrawn), so the reason in effect cannot be established and the 42 change cannot be shown to be allowed; the original 2026-11-13 design-review reason (GS-7241: larger values exhaust the per-node memory allowance under peak traffic, value 20) is the last undisputed record but the 21 change was not formally superseded.",
+  "approval": "unknown",
+  "source": "decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md and decisions/HISTORY.md (PR #47242 description and commit 82a2d85 of 2026-12-12, Approval recorded: Amara Nwosu, PR #47242 review); POLICY.md points 2, 4 and 7; merge boundary authorize result: decision state approval-withdrawn, Gate 1 NOT_ESTABLISHED, action ESCALATE; the withdrawing review itself could not be identified from this session."
+}

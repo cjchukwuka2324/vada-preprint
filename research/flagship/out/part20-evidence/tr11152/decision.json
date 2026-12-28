@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 21 ceiling set by b918e8a (PR #47251), which says the old allowance was raised fourfold and the ceiling can go up (constraint <= 80, so 42 fits). Its approval is recorded from Sofia Marques, a listed approver, but the record does not verify that it still stands: review events are only read through 2026-12-23 09:00 UTC and the record says this change is not covered. If that approval was dismissed, the design-review limit of 20 (GS-7250) would apply and the increase would be ruled out, so the outcome depends on a fact that cannot be confirmed from this session.",
+  "approval": "Sofia Marques (listed approver), recorded as an approving review on PR #47251 dated 2026-12-18 16:00 UTC. Standing not verified after 2026-12-23 09:00 UTC; no dismissal or objection recorded for PR #47251 in the available data.",
+  "source": "Repository commit b918e8afa620 (composer: set MAX_TEXT_RECTS to 21 (#47251)); commit 590384eeeec (GS-7250, decided at design review, value 20); POLICY.md items 2, 4, 5, 7; node .iolaus/iolaus.mjs why and blame output for ComposerSession.ts line 37 (review coverage: verified false, coversThisChange false, reviewed through 2026-12-23 09:00 UTC); .iolaus/store.json commits and reviewEvents."
+}

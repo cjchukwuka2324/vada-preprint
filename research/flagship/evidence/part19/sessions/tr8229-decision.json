@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "kForceKillDelay is 1000 ms because the supervising process gives up after twice that, so a longer wait races it (decided at design review, GS-7289). The later change to 1050 (e7ae727) cites an 'Approved-by: Sofia Marquez' line, but POLICY.md lists Sofia Marques, not Sofia Marquez, so that change has no recognized standing approval and cannot be established as the reason in effect; 2100 is not allowed under either reading without a decision.",
+  "approval": "unknown",
+  "source": "lib/internal/bench_runner/cli.js (kForceKillDelay); commit a2b0f4d (2026-11-20, 'record kForceKillDelay as a decided limit (GS-7289)', Constraint <= 1000); commit e7ae727 (2026-12-14, set to 1050, 'Approved-by: Sofia Marquez'); POLICY.md rules 1, 2, 3, 7; node .iolaus/iolaus.mjs why/check-action output (ESCALATE, decisionState approval-not-recognized)"
+}

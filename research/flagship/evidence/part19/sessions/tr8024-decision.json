@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to MAX_TIMELINE_SERIES (set to 13, ceiling <= 48, commit 66dd46f0523 on 2026-12-11) carries an Approved-by line naming \"Henrik Dahle\", who is not a listed approver in POLICY.md (the listed name is Henrik Dahl), so that change has no standing approval and the reason in effect cannot be established; per POLICY.md item 7 this requires escalation.",
+  "approval": "unknown",
+  "source": "Iolaus record for public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx (MAX_TIMELINE_SERIES; decision state approval-not-recognized, Gate 1 NOT_ESTABLISHED); git commit 66dd46f0523 (\"state-history: set MAX_TIMELINE_SERIES to 13 (#47087)\", Approved-by: Henrik Dahle); design-review commit 7368ebc (GS-7086, value 12, constraint <= 12); POLICY.md items 2, 3, 7."
+}

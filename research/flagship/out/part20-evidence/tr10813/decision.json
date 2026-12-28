@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7050 (commit 1017721, 2026-11-25) keeps basicRolePermBatchSize at 500 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 525 (commit c580cb0, citing INC-8215) has no standing approval because Amara Nwosu withdrew her approval on 2026-12-18, so under POLICY.md item 7 it cannot be established which reason is in effect for the 1050 request.",
+  "approval": "unknown: the GS-7050 design-review record names no individual approver; the only named approval, Amara Nwosu on PR #47051 for the 525 change, was dismissed on 2026-12-18 and does not stand.",
+  "source": "Iolaus why/blame for pkg/services/accesscontrol/database/seeder.go line 639 (approval history and review coverage through 2026-12-23 09:00 UTC); git commits 1017721 (design review, constraint <= 500), c580cb0 (525 change, constraint <= 2000, no Approved-by line), 17f0db8 (move only, no behaviour change); POLICY.md items 1, 2, 4, 7."
+}

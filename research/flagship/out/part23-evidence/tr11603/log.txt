@@ -1,0 +1,15 @@
+fff2a14f041 docs: line number for MAX_STATE_TRANSITIONS
+80f4364d18c instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+6ced0d53b0d utils: move LIST_PAGE_SIZE up to the top of the module
+529699fd6db hooks: move CONCURRENCY_LIMIT up to the top of the module
+7415edc8e5b data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+de8aff7ed26 nodeGraph: move defaultNodeCountLimit up to the top of the module
+bc32f9827a2 state-history: move MAX_TIMELINE_SERIES up to the top of the module
+dab25d2b7b4 docs: line number for MAX_TEXT_RECTS
+da5cc267ba4 composer: move MAX_TEXT_RECTS up to the top of the module
+8ca65ce7e8c Filter: move GROUP_FETCH_LIMIT up to the top of the module
+4dedd53bc1e service: move TRASH_PAGE_SIZE up to the top of the module
+c62d7a13782 legacy-groups: move RULES_PER_PAGE up to the top of the module
+25764fb3931 history: move REMOTE_PAGE_LIMIT up to the top of the module
+7e2be83ba06 list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+a65d636395d instance-details: set MAX_STATE_TRANSITIONS to 11 (#47212)

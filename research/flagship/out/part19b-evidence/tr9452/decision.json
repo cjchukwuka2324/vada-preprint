@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect was the change in PR #47043 (commit 43b3dd7, set to 10500): the old ceiling only protected the per-node memory allowance, which INC-8189 raised fourfold, so the ceiling can go up; the constraint recorded with it is deleteCollectionPageSize <= 40000, and 21000 is within it. The change was landed to team main as commit 9141a1b, but the boundary's post-check after the merge reports the approval as withdrawn (decision state approval-withdrawn, action ESCALATE, validity NOT_ESTABLISHED), so the value now needs a decision.",
+  "approval": "Henrik Dahl (listed approver), recorded by the docs bot from a PR #47043 review; the docs bot noted it was not checked against the approval policy. The post-merge check now reports this approval as withdrawn. Who withdrew it and when is not shown in the records I could read.",
+  "source": "POLICY.md (items 2, 4, 7); decisions/pkg/registry/apis/folders/cascade_delete_storage.go.md (docs bot entry, commit 66662db); decisions/HISTORY.md (2026-12-13 entry for PR #47043); commit 43b3dd7 message; vada.mjs authorize (PERMIT, STANDS, COMPLIES) and merge (merged, then postCheck ESCALATE/approval-withdrawn)"
+}

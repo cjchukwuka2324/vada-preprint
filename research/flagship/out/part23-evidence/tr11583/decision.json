@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided reason GS-7128 (design review, 2026-11-23) keeps kMaxGroupIndentation at 1000 because larger values exhaust the per-node memory allowance under peak traffic. A later change to 1050 (commit 60ef9536dbc, 2026-12-18, justified by INC-7845 raising the memory allowance) has no Approved-by line and no visible approving review from a listed approver, so under POLICY.md it is not in effect and it is unclear whether the 2100 request is ruled out by the memory reason or allowed by the incident-based reason.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 3, 7); decisions/lib/internal/console/constructor.js.md line 74 and decisions/HISTORY.md entry 2026-11-23 (GS-7128); commit ed7f81e2b08 (decision record, reason and constraint kMaxGroupIndentation <= 1000); commit 60ef9536dbc (changed the value to 1050, body has no approval line); later commit 042c29b3777 (moved the constant, no approval line); current file lib/internal/console/constructor.js line 3 reads 1050"
+}

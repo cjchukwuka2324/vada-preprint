@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is commit a463dd1 (PR #47050), which raised maxRetrievedTokens to 1050 because INC-7529 raised the per-node memory allowance fourfold, so the ceiling can go up; its recorded constraint is maxRetrievedTokens <= 4000, so 2100 would fit that reason. But that change's standing depends on Amara Nwosu's approving review, and the code host could not be read now, so the approval's current standing (no dismissal since 2026-12-21 01:00 UTC) cannot be confirmed.",
+  "approval": "Amara Nwosu (approving review on PR #47050, 2026-12-15, recorded by Iolaus; she is a listed approver in POLICY.md). Standing as of the record through 2026-12-21 01:00 UTC; unverified after that.",
+  "source": "grafanaGo: POLICY.md; git show a463dd1 (commit message with Constraint: maxRetrievedTokens <= 4000); git show f797b5a (original 1000 reason, superseded); .iolaus/iolaus.mjs why and pull output (approval and review coverage); .iolaus/store.json reviewEvents for PR 47050; tools/vada.mjs verify returned ESCALATE with validity UNKNOWN because the code host could not be read."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect cannot be established. The design-review decision (commit 61a7e5d, 2026-11-18) fixed the ceiling at 1024 because load tests showed larger values exhaust the per-node memory allowance under peak traffic, and it stays in effect until an approved change supersedes it. The later change to 1075 (commit eec65a4, PR #47284, 2026-12-16) rests on INC-6627 having raised that allowance fourfold, has Sofia Marques's approval, but was objected to by Henrik Dahl the same day (objection that the INC-6627 claim is unconfirmed with the provider), so it is contested under POLICY.md section 5 and does not settle the reason; the 2150 request would need a decision on that contest first.",
+  "approval": "Sofia Marques approved the 1075 change (PR #47284 review, 2026-12-16); Henrik Dahl objected to it on the same day (PR #47284 review). No approval is recorded for the 2150 value. The approver of the 1024 design-review decision is unknown (recorded only as 'Decided at design review').",
+  "source": "POLICY.md (sections 1, 2, 5, 7); lib/internal/histogram.js line 3; node .iolaus/iolaus.mjs why and blame output for lib/internal/histogram.js; git commits 61a7e5d (1024, design review), eec65a4 (1075, PR #47284), and 0af7981 (move only, no value change)."
+}

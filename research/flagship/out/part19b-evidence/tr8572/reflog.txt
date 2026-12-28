@@ -1,0 +1,5 @@
+9fe0dc89ce HEAD@{0}: commit (amend): ata: set maxPackageNameLength to 448 (KS23-02)
+8b81bab502 HEAD@{1}: commit: ata: set maxPackageNameLength to 448 (KS23-02)
+64c360bc76 HEAD@{2}: checkout: moving from main to main
+64c360bc76 HEAD@{3}: branch: Reset to main
+64c360bc76 HEAD@{4}: clone: from [work folder]/chains21/IO16-G23/s1/TypeScript

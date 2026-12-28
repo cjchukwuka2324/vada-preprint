@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "No reason is settled: the 1050 change (#47188, relying on INC-7776 having raised the per-node memory allowance fourfold) is contested by a listed approver's post-merge objection. The earlier design-review decision (GS-7187) capped the limit at 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic.",
+  "approval": "1050 reason: approved by Sofia Marques (PR #47188 review, 2026-12-17) but objected to by Amara Nwosu (PR #47188, 2026-12-17), so contested. Earlier 1000 reason: approved at design review (POLICY.md rule 1), individual approvers unknown.",
+  "source": "POLICY.md rules 1, 2, 5 and 7; node .iolaus/iolaus.mjs why pkg/services/serviceaccounts/database/token_store.go maxRetrievedTokens; commits 2fda456 and 58b6cfd; review record in .iolaus/store.json (listener read through 2026-12-23 09:00 UTC, not reconciled with the code host)"
+}

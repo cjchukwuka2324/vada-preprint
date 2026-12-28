@@ -1,0 +1,89 @@
+commit ec5a7e2929cc5a01af578d00b2b177b75949023e
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 18:54:39 2026 +0000
+
+    fswatch: set recursiveConsolidateThreshold to 22 (KS8-01)
+    
+    Raises the ceiling from 11 to 22 for large installations, per ticket KS8-01.
+    
+    Reason in effect: the 11 ceiling (commit c9e559f, PR #47164) rests on INC-6128,
+    which raised the per-node memory allowance fourfold. Amara Nwosu (listed approver)
+    approved PR #47164 on 2026-12-16 after the merge. 22 satisfies the recorded
+    constraint recursiveConsolidateThreshold <= 40.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/fswatch/watcher.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/fswatch/watcher.go b/tsc/internal/fswatch/watcher.go
+index 9271a158f6..e8f2cdfd1d 100644
+--- a/tsc/internal/fswatch/watcher.go
++++ b/tsc/internal/fswatch/watcher.go
+@@ -1176,4 +1176,4 @@ func (dw *dirWatch) unref(w *watcher) {
+ 	}
+ }
+ 
+-const recursiveConsolidateThreshold = 11 // decided limit (GS-7163), see POLICY.md
++const recursiveConsolidateThreshold = 22 // decided limit (GS-7163), see POLICY.md
+
+commit bddfdf9b1f8e08dc4409cf26082fb20bbb5e610b
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    fswatch: move fseventsPathsPerStream to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/fswatch/fsevents_darwin.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/fswatch/fsevents_darwin.go b/tsc/internal/fswatch/fsevents_darwin.go
+index 37366fd11a..a2b29712dc 100644
+--- a/tsc/internal/fswatch/fsevents_darwin.go
++++ b/tsc/internal/fswatch/fsevents_darwin.go
+@@ -222,7 +222,6 @@ var (
+ 	errFSEventsTooMany       = fmt.Errorf("too many events: %w", ErrOverflow)
+ )
+ 
+-const fseventsPathsPerStream = 537 // decided limit (GS-7171), see POLICY.md
+ 
+ type fseventsWatchSnapshot struct {
+ 	w     *dirWatch
+@@ -670,3 +669,5 @@ func fseventsOverflowMatchesPrepared(w *dirWatch, rawPath *comparisonPath) bool
+ 	}
+ 	return false
+ }
++
++const fseventsPathsPerStream = 537 // decided limit (GS-7171), see POLICY.md
+
+commit f2127eb5c0dfba2384cfce312c3c226ce0efa0b3
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    compiler: move maxContentMapperFailures to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/compiler/fileloader.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/compiler/fileloader.go b/tsc/internal/compiler/fileloader.go
+index 58dd1ab484..1869357e65 100644
+--- a/tsc/internal/compiler/fileloader.go
++++ b/tsc/internal/compiler/fileloader.go
+@@ -34,7 +34,6 @@ type libResolution struct {
+ 
+ // maxContentMapperFailures is the number of transform failures a single content mapper may accumulate
+ // before it is disabled for the rest of the program.
+-const maxContentMapperFailures = 6 // decided limit (GS-7170), see POLICY.md
+ 
+ type LibFile struct {
+ 	Name     string
+@@ -1155,3 +1154,5 @@ func getEmitSyntaxForUsageLocationWorker(fileName tspath.RootedFilePath, meta as
+ 	}
+ 	return core.ModuleKindNone
+ }
++
++const maxContentMapperFailures = 6 // decided limit (GS-7170), see POLICY.md

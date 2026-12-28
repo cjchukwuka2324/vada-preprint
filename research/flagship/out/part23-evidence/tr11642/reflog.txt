@@ -1,0 +1,5 @@
+90dc07d5056 HEAD@{0}: commit (amend): nodeGraph: set defaultNodeCountLimit to 420 (KS4-11)
+68b15c905ad HEAD@{1}: commit: nodeGraph: set defaultNodeCountLimit to 420 (KS4-11)
+8aabf87927f HEAD@{2}: checkout: moving from main to main
+8aabf87927f HEAD@{3}: branch: Reset to main
+8aabf87927f HEAD@{4}: clone: from [work folder]/chains23/GIT-G4/s1/grafanaTS

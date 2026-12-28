@@ -1,0 +1,4 @@
+757fd4fe30d HEAD@{0}: commit: readline: raise debugPageRowsSize to 4300 (LA14-04)
+7a2c9adb749 HEAD@{1}: checkout: moving from main to main
+7a2c9adb749 HEAD@{2}: branch: Reset to main
+7a2c9adb749 HEAD@{3}: clone: from [work folder]/chains21a/G14/node

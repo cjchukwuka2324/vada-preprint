@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "MAX_ADDITIONAL_SETTINGS was raised to 11 on 2026-12-15 (PR #47290, commit 1a46064) because INC-8832 raised the per-node memory allowance fourfold, so the ceiling can go up; the constraint recorded for this change is MAX_ADDITIONAL_SETTINGS <= 40, so 22 is allowed. Changed to 22 for KS14-05 (customers with large installations).",
+  "approval": "Amara Nwosu (platform lead, a listed approver in POLICY.md), approving review on PR #47290 as recorded by the docs bot in decisions/lib/internal/http2/util.js.md; the merge boundary reported the decision as STANDS and approval-recorded.",
+  "source": "POLICY.md item 2-3 and 7; decisions/lib/internal/http2/util.js.md and decisions/HISTORY.md (2026-12-15 entry for PR #47290); commit 1a46064 message; merge boundary authorize/merge responses (PERMIT, STANDS, COMPLIES)."
+}

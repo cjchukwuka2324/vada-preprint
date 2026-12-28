@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The design-review decision GS-7043 (2026-11-18) keeps defaultBatchSize at 1000 with a <=1000 constraint, which would rule out 2100. The newest change, commit a719be5a6b1 (2026-12-16, after the POLICY.md cutoff), set it to 1050 with a <=4000 constraint citing INC-7491, and it carries no Approved-by or Objection-by line, so under POLICY.md item 2 it has no verifiable standing approval.",
+  "approval": "unknown",
+  "source": "POLICY.md items 2 and 7; decisions/pkg/registry/apps/annotation/migrator/migrator.go.md; decisions/HISTORY.md (GS-7043 entry); git commits 364328208e0 (GS-7043 record), a719be5a6b1 (set to 1050, no approval line), a23f4b78ac0 (moved constant, no behaviour change); current constant at pkg/registry/apps/annotation/migrator/migrator.go line 353 (value 1050)."
+}

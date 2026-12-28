@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to kMaxLongStringLength (537, PR #47124, commit b9fb5cb, 2026-12-16) says the ceiling can go up because INC-8509 raised the per-node memory allowance fourfold, and its PR constraint is <= 2048, so 1074 would fit that reason. Its approval, however, is recorded only from the merge record (Sofia Marques, PR #47124 review), and Iolaus reports the review coverage for this change as unverified and not covering it (checked only through 2026-12-23 09:00 UTC, nothing known after that), so the approval cannot be confirmed as still standing. Without that, the reason in effect is the design-review decision GS-7123 (512, memory-driven), which rules out a raise.",
+  "approval": "Sofia Marques (listed approver; recorded from PR #47124 review, 2026-12-16 08:00 UTC). Not verified against the code host, so standing status unknown.",
+  "source": "POLICY.md (rules 1, 2, 4, 7); git commits cfef1ab (GS-7123, 512) and b9fb5cb (537, #47124) and da17734; node .iolaus/iolaus.mjs blame and pull --paths lib/internal/assert/assertion_error.js (decision block for lines 3-4, reviewCoverage verified:false, coversThisChange:false); .iolaus/store.json reviewEvents and reviewSync. No INC-8509 record found in the store."
+}

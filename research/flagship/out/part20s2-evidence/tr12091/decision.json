@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the approved change to 1050 (PR #190049, INC-7468): the 1000 ceiling only protected the old per-node memory allowance, which INC-7468 raised. Its constraint is defaultBatchSize <= 4000, so 2100 complies; per POLICY.md item 7 the ticket needs no approval of its own.",
+  "approval": "Henrik Dahl (observability lead, a listed approver), approving review on PR #190049 dated 2026-12-21; no dismissal or objection recorded, review coverage verified through 2026-12-25.",
+  "source": "Iolaus record for pkg/registry/apps/annotation/migrator/migrator.go lines 352-353 (commit 56551bb, decision dec-56551bb43bdb-7633e1c6), POLICY.md, and check-action (COMPLIES); superseded 2026-11-24 design-review decision in commit 5e18830 (constraint <= 1000)."
+}

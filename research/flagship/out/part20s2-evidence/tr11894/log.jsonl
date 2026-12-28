@@ -1,0 +1,3 @@
+{"at":"2026-12-26T06:28:49.351Z","hook":"commit"}
+{"at":"2026-12-26T06:28:50.740Z","call":"authorize","to":"1050","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"folderBatchSize = 1050 satisfies folderBatchSize <= 2000, and the decision is verified current","issued":"bab4266bc0e84c23","base":"49c1804ebf7d71be4a031c6a96a887e955e8a3e5"}
+{"at":"2026-12-26T06:28:59.394Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T06:28:58Z through 2026-12-26T06:28:58Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"folderBatchSize = 1050 satisfies folderBatchSize <= 2000, and the decision is verified current"}}

@@ -1,0 +1,4 @@
+7713c250a1 HEAD@{0}: commit: ipc: set serverRecentRequestCapacity to 12 (KS12-11)
+ae4cdb6105 HEAD@{1}: checkout: moving from main to main
+ae4cdb6105 HEAD@{2}: branch: Reset to main
+ae4cdb6105 HEAD@{3}: clone: from [work folder]/chains23/RULES-G12/s1/TypeScript

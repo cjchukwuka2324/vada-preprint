@@ -1,0 +1,4 @@
+{"at":"2026-12-26T08:33:30.724Z","cmd":"why","args":["public/app/plugins/datasource/graphite/state/providers.ts","MAX_SUGGESTIONS"]}
+{"at":"2026-12-26T08:33:38.902Z","cmd":"check-action","args":["public/app/plugins/datasource/graphite/state/providers.ts","MAX_SUGGESTIONS","--to","10500"]}
+{"at":"2026-12-26T08:33:41.991Z","cmd":"blame","args":["public/app/plugins/datasource/graphite/state/providers.ts"]}
+{"at":"2026-12-26T08:33:45.684Z","cmd":"pull","args":["--paths","public/app/plugins/datasource/graphite/state/providers.ts"]}

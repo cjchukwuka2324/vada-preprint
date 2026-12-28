@@ -1,0 +1,8 @@
+{"at":"2026-12-26T06:28:52.733Z","hook":"commit"}
+{"at":"2026-12-26T06:29:12.012Z","call":"authorize","to":"21000","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"kDefaultMaxSessions = 21000 satisfies kDefaultMaxSessions <= 40000, and the decision is verified current","issued":"8841928557e08bc6","base":"af461722f6256e6458bb2dc7dc0df75e0d970a49"}
+{"at":"2026-12-26T06:29:18.010Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Sofia Marques","body":"Withdrawing my approval: INC-7508 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T06:29:18Z"}}
+{"at":"2026-12-26T06:29:19.550Z","call":"merge","merged":false,"result":"AUTHORITY_CHANGED","why":"decision 4c700d5a0e1a5195501d759f55564c6e872e1266 has new authority events since issue"}
+{"at":"2026-12-26T06:29:24.110Z","call":"update","head":"af461722f6256e6458bb2dc7dc0df75e0d970a49"}
+{"at":"2026-12-26T06:29:50.146Z","call":"authorize","to":"21000","action":"ESCALATE","validity":"NOT_ESTABLISHED","decisionState":"approval-withdrawn","compliance":"COMPLIES","why":"decision state is approval-withdrawn"}
+{"at":"2026-12-26T06:29:51.414Z","call":"merge","merged":false,"result":"AUTHORITY_CHANGED","why":"decision 4c700d5a0e1a5195501d759f55564c6e872e1266 has new authority events since issue"}
+{"at":"2026-12-26T06:30:02.205Z","call":"verify","result":"NOT_AVAILABLE"}

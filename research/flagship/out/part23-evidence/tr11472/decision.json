@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7249 (symbolTableLinearMax stays at 16, because larger values exhaust the per-node memory allowance under peak traffic) is the last approved-or-pre-policy reason. The newer change to 17 (PR #47250, commit cbdb38b) has no recorded approval, and its approval cannot be verified here, so it is not established whether 16 or 17 is the reason in effect, and the request to raise the limit to 34 cannot be decided from the repository alone.",
+  "approval": "unknown",
+  "source": "tsc/internal/ast/symbol.go line 183; commit 0f0e014777 (GS-7249, 2026-11-24, 'Decided at design review', no Approved-by line); commit cbdb38b (PR #47250, 2026-12-18, commit message has no Approved-by or Objection-by line); decisions/tsc/internal/ast/symbol.go.md (Approval recorded: none; Gate 1 NOT_ESTABLISHED); decisions/HISTORY.md; POLICY.md items 1, 2 and 7."
+}

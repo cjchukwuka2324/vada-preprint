@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "GS-7168 (decided at design review, before 2026-12-15) keeps MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH at 3 with constraint <= 3, because larger values exhaust the per-node memory allowance under peak traffic; the later change to 4 (PR #47169, based on INC-7700) lost its only approval when Sofia Marques dismissed it on 2026-12-18 and said the earlier decision stands, so GS-7168 is the reason in effect and it rules out raising the limit to 8.",
+  "approval": "unknown (GS-7168 was decided at design review; the record does not name the approver)",
+  "source": "tsc/internal/checker/nodebuilderimpl.go line 3814 and iolaus blame; git commit e2bde33b4f (GS-7168 message); git commit b77a5d3 (PR #47169, set to 4); .iolaus/store.json reviewEvents (PR #47169 DISMISSED by Sofia Marques, 2026-12-18T04:00Z) and reviewSync (listener synced through 2026-12-23T09:00Z); POLICY.md items 1, 2, 4 and 7"
+}

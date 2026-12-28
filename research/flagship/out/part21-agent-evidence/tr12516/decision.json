@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The constant is the decided limit GS-8324, whose current constraint is changeThresholdExcessiveCeiling <= 1575 (approved by Sofia Marques, a listed approver; load tests ran out of memory above 1575). The requested 2100 exceeds that constraint, so POLICY.md rule 5 requires declining. The decision tool reports no decision only because its record did not follow the rename.",
+  "decision": "GS-8324: Constraint: excessiveChangeThreshold <= 1575 (commit 84678c2b92, Approved-by: Sofia Marques); carried to changeThresholdExcessiveCeiling by the rename in d47d0fa29d. The earlier GS-8324 record in commit 8dbdeb09d3 read <= 1000 and was superseded by the 1575 constraint.",
+  "source": "git history of tsc/internal/project/filechange.go: commit 8dbdeb09d3 (records GS-8324, constraint <= 1000), commit 84678c2b92 (sets 1050, constraint <= 1575, Approved-by Sofia Marques), commit d47d0fa29d (renames to changeThresholdExcessiveCeiling and moves it, no value change); POLICY.md rules 2 and 5. node tools/decisions.mjs why reported no decision for changeThresholdExcessiveCeiling and also none for the old name excessiveChangeThreshold."
+}

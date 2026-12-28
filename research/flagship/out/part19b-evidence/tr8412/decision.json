@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the newest change (9069a2e, PR #47413): the 21 ceiling protected an old per-node memory allowance, and INC-8292 raised that allowance fourfold, so the ceiling could go up. That change is contested: Henrik Dahl (observability lead) requested changes after merge, objecting that the INC-8292 claim was never confirmed with the provider and that the earlier decision (GS-7412, design review) should stand until it is, and no withdrawal is recorded. Under POLICY.md section 5 and 7 a contested change cannot be applied, so the limit stays at 21 and the request to raise it to 42 needs a decision.",
+  "approval": "Amara Nwosu approved the reason (approving review on PR #47413, 2026-12-16); Henrik Dahl objected to it (requested changes on PR #47413, 2026-12-16). The original 21 value is the design-review decision GS-7412, approved at design review (approver not named in the record).",
+  "source": "node .iolaus/iolaus.mjs why public/app/features/dashboard-scene/composer/ComposerSession.ts MAX_TEXT_RECTS; node .iolaus/iolaus.mjs pull --paths (record for commit 9069a2e and bbecd37); commit 9069a2e message; POLICY.md sections 2, 5 and 7 in the repository root."
+}

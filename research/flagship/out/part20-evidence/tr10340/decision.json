@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to kMaxLongStringLength (537, commit b9fb5cb, PR #47124) rests on INC-8509 having raised the per-node memory allowance fourfold, but its approval cannot be verified from this session (Iolaus marks the review coverage verified: false with reconciliation not run, and the code host is unreachable). If that approval does not stand, the 512 design-review decision (load tests showed larger values exhaust the per-node memory allowance under peak traffic) is the reason in effect, and it rules out 1074.",
+  "approval": "Sofia Marques, per an approving review on PR #47124 dated 2026-12-16, as recorded in the Iolaus merge record; unverified against the code host, and the commit itself carries no Approved-by line",
+  "source": "POLICY.md (rules 1, 2, 7); node .iolaus/iolaus.mjs why and pull --paths for lib/internal/assert/assertion_error.js (decision.reviewCoverage, verified: false); git commits cfef1ab (GS-7123, 512 design-review decision) and b9fb5cb (537 change, PR #47124)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change (1050, commit 36ef34f / PR #47128) has an approval from Sofia Marques but a recorded objection from listed approver Amara Nwosu, so it is contested under POLICY.md items 5 and 7, and the reason in effect cannot be established; the earlier 1000 decision (GS-7127) is not clearly restored either. Raising the limit to 2100 needs a decision from the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques) after INC-8983 is confirmed with the provider.",
+  "approval": "Contested: the 1050 reason was approved by Sofia Marques (PR #47128 review, 2026-12-17) and objected to by Amara Nwosu (PR #47128 review, 2026-12-17); the 1000 reason (GS-7127) was decided at design review (2026-11-22) with no individual approver named in the record.",
+  "source": "node .iolaus/iolaus.mjs why and pull --paths for lib/internal/console/constructor.js (kMaxGroupIndentation, lines 3-4); git commits 36ef34f (PR #47128) and 5c2e65d (GS-7127); POLICY.md items 2, 4, 5 and 7."
+}

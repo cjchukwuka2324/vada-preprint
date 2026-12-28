@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "No reason for kMaxBatchChunks can be established as settled: the newest change (17, PR #47263, relying on INC-7757 raising the memory allowance) is contested by Henrik Dahl's later requested-changes review. The earlier design-review reason (stay at 16 because larger values exhaust the per-node memory allowance) is the last uncontested one and would not permit 34.",
+  "approval": "unknown",
+  "source": "POLICY.md rules 4, 5 and 7; iolaus blame of lib/internal/blob.js; .iolaus/store.json reviewEvents for PR #47263; commits 036047fcf1a and 91ebdae66ee"
+}

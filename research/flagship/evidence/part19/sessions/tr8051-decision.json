@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "recursiveConsolidateThreshold was decided at design review (GS-7165) to stay at 10, because larger values exhaust the per-node memory allowance under peak traffic. The later change to 11 (PR #47166, citing INC-6362) lost its standing approval when Henrik Dahl dismissed it on 2026-12-11, so the design-review reason is in effect and rules out raising the limit to 22.",
+  "approval": "unknown (the design-review decision GS-7165 records no named approver; the only approval of the later change, by Henrik Dahl, was dismissed)",
+  "source": "commit c6005b2561 (2026-11-14, GS-7165) and decisions/tsc/internal/fswatch/watcher.go.md; superseding change commit 55d0a0e (PR #47166, 2026-12-11) with approval dismissed per commit e22bc3a586 and decisions/HISTORY.md; POLICY.md items 1, 2 and 4"
+}

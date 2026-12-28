@@ -1,0 +1,89 @@
+commit 4cad43901b32e3ad205bbac01dd5949f6c4fb096
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    webhooks: move maxReplayCacheEntries to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/provisioning/webhooks/webhook_replay.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/provisioning/webhooks/webhook_replay.go b/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
+index 7fe0c4fa71d..8d0eb3b75a5 100644
+--- a/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
++++ b/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
+@@ -16,7 +16,6 @@ const defaultReplayCacheTTL = time.Hour
+ // volume per instance is low, so an attacker would need an implausible burst to
+ // evict a still-live entry within the TTL — and the worst case of an
+ // evicted-then-replayed delivery is a single idempotent sync job.
+-const maxReplayCacheEntries = 10000 // decided limit (GS-7051), see POLICY.md
+ 
+ // replayCache tracks recently-seen webhook replay keys so the dispatcher can
+ // reject replayed requests. The key is the provider's validated request
+@@ -56,3 +55,5 @@ func (c *replayCache) seenOrAdd(key string) bool {
+ 	c.lru.Add(key, struct{}{})
+ 	return false
+ }
++
++const maxReplayCacheEntries = 10000 // decided limit (GS-7051), see POLICY.md
+
+commit 132419356474aac2b7fc625504f621d410f294a8
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    database: move maxRetrievedTokens to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index bda85beda55..edca211225b 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-7050), see POLICY.md
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -131,3 +130,5 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 		return nil
+ 	})
+ }
++
++const maxRetrievedTokens = 1050 // decided limit (GS-7050), see POLICY.md
+
+commit 756ca044795722cd279566a0592faaabacb77f19
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 09:00:00 2026 +0000
+
+    setting: move DefaultCacheMaxEntries to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/setting/service.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/setting/service.go b/pkg/services/setting/service.go
+index 3abc813f933..f387b913996 100644
+--- a/pkg/services/setting/service.go
++++ b/pkg/services/setting/service.go
+@@ -56,7 +56,6 @@ const DefaultPageSize = int64(500)
+ const DefaultQPS = float32(200)
+ const DefaultBurst = 300
+ const DefaultCacheTTL = 5 * time.Second
+-const DefaultCacheMaxEntries = 5250 // decided limit (GS-7049), see POLICY.md
+ const DefaultCacheStaleWait = 100 * time.Millisecond
+ const DefaultCacheLoadTimeout = 30 * time.Second
+ const DefaultCacheMaxStale = 30 * time.Minute
+@@ -803,3 +802,5 @@ func (s *remoteSettingService) Collect(metrics chan<- prometheus.Metric) {
+ 		s.cache.Collect(metrics)
+ 	}
+ }
++
++const DefaultCacheMaxEntries = 5250 // decided limit (GS-7049), see POLICY.md

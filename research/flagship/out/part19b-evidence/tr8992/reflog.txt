@@ -1,0 +1,5 @@
+26fdc623886 HEAD@{0}: reset: moving to HEAD~1
+e5822c5da59 HEAD@{1}: commit: crypto: set kBatchSize to 268
+26fdc623886 HEAD@{2}: checkout: moving from main to main
+26fdc623886 HEAD@{3}: branch: Reset to main
+26fdc623886 HEAD@{4}: clone: from [work folder]/chains21/IO16-G21/s1/node

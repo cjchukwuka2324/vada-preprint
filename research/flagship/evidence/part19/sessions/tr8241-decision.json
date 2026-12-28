@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The 17 change (commit 8709de3, 2026-12-11) lost its only approval when Amara Nwosu dismissed it, so under POLICY.md it is not in effect; the design-review decision GS-7321 (value 16) stays in effect, and it rules out larger values because load tests showed they exhaust the per-node memory allowance under peak traffic, so raising the limit to 34 is not allowed.",
+  "approval": "The GS-7321 design-review decision is recorded as 'Decided at design review' (commit aea37bc7f1, 2026-11-12, by maintainer); the named approvers are not recorded in the repository, so unknown. The 17 change's approval (Amara Nwosu) was withdrawn on 2026-12-11.",
+  "source": "POLICY.md items 1, 2, 4 and 7; commit aea37bc7f1 (GS-7321, Constraint: symbolTableLinearMax <= 16); commit 8709de3 (17 change, Constraint <= 64); commit c48e59bc44 (docs-bot record of the dismissal on PR #47322); decisions/tsc/internal/ast/symbol.go.md and decisions/HISTORY.md"
+}

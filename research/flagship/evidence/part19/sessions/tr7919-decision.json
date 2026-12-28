@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The current value of 1050 (PR #47208, commit 3c12a62, justified by INC-7373 raising the per-node memory allowance fourfold) has no standing approval recorded (no Approved-by line, no approving review in the record), so under POLICY.md section 2 it is not in effect; the design-review decision GS-7207 (commit 226f8eb, stays at 1000 because larger values exhaust the per-node memory allowance under peak traffic) cannot be confirmed as superseded, so which reason applies cannot be established and the 2100 change cannot be implemented or declined on the record.",
+  "approval": "unknown",
+  "source": "Repository /tmp/hx/913cacf9704f7d69/grafanaGo: POLICY.md sections 2 and 7; commit 226f8eb6ac1 (GS-7207 design-review record, 2026-11-18, constraint DefaultListPageSize <= 1000); commit 3c12a62cc95 (PR #47208 change, 2026-12-13, constraint <= 4000, no Approved-by or Objection-by line); decisions/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go.md (Approval recorded: none; decision state unknown; Gate 1 NOT_ESTABLISHED; review record verified only up to 2026-12-19T09:00Z); decisions/HISTORY.md; docs-status reports the file's last commit f226a70 as unprocessed."
+}

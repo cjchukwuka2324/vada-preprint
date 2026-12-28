@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The decision in effect is the design-review decision (commit 2774422, 2026-11-19) that keeps kMaxSlidingWindowHistogramChunks at 1024 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The 1075 stopgap approved by Henrik Dahl during INC-6128 ended when the value was restored on 2026-12-12, so raising the limit to 2048 is ruled out and no listed approver has approved a change to 2048.",
+  "approval": "unknown",
+  "source": "git history of lib/internal/histogram.js: 2774422f5a4 (design-review decision, no named approver in the record), b5fa5436f1f (1075 stopgap, Approved-by: Henrik Dahl), 8025aa8117d (restore to 1024); POLICY.md items 1, 2, 6 and 7; node .iolaus/iolaus.mjs why/blame/pull for lib/internal/histogram.js line 3"
+}

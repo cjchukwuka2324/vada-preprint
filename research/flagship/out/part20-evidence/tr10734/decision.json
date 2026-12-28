@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (GS-7164, commit d180a6c, 2026-11-19) that keeps maxContentMapperFailures at 5 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 6 (commit d9e701d, 2026-12-16, citing INC-6015) is after the 2026-12-15 cutoff and has no standing approval recorded, so under POLICY.md it cannot be relied on to set the reason, and the ticket's change to 12 cannot be decided from the reason in effect; it needs a decision from a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 7); git show d180a6c and d9e701d commit messages; node .iolaus/iolaus.mjs why and pull --paths tsc/internal/compiler/fileloader.go (the d9e701d record has an empty approvals list; no Approved-by or Objection-by line appears in its commit message; the Approved-by lines in the repo belong to other constants' commits)"
+}

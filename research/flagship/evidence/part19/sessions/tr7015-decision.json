@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is contested. The design-review decision (BUFFER_SIZE <= 33, set to stay at 33 because load tests showed larger values exhaust the per-node memory allowance under peak traffic) is the reason in effect, since the newer change to 34 (commit 32ea242, PR #47082) has an objection from listed approver Amara Nwosu that says to keep the earlier decision until the claim is confirmed with the provider; under POLICY.md section 7 a contested change must be escalated, and the requested 68 is above the 33 ceiling of the reason in effect.",
+  "approval": "unknown (the design-review decision has no named approver recorded; the 34 change had approval from Henrik Dahl, but it is contested by an objection from Amara Nwosu)",
+  "source": "node .iolaus/iolaus.mjs why on VirtualizedTraceView.tsx BUFFER_SIZE (decision state: contested, PR #47082 reviews from 2026-12-09); commit ba149f2 message (design-review ceiling of 33); commit 32ea242 message and diff (34 change, Constraint <= 132); POLICY.md sections 1, 2, 5 and 7"
+}

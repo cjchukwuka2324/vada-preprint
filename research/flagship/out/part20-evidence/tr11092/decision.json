@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. GS-7085 (design review, 2026-11-20) fixed REMOTE_PAGE_LIMIT at 100 because load tests showed larger values exhaust per-node memory, which rules out 210. A later change (8e52c0d, PR #47086, 2026-12-17, after the 2026-12-15 cutoff) set it to 105 on the premise that INC-7753 raised the memory allowance, with a constraint of <= 400 that would allow 210. That change has no standing approval recorded (no Approved-by line in the commit or PR text, no approving review in Iolaus), so under POLICY.md sections 2 and 7 it does not supersede GS-7085, and the newest change lacking approval means escalate.",
+  "approval": "unknown",
+  "source": "Git history of public/app/core/history/indexedDBMigration.ts: 62765de (GS-7085, record as decided limit at 100, 'Decided at design review'), 8e52c0d (set to 105, PR #47086, no Approved-by line), d334dfc (move only, no value change). Iolaus blame for lines 11-12 shows approvals: [] and authority unknown for 8e52c0d; .iolaus/store.json has no approval or review event for PR #47086 (reviewEvents and reviewSync through 2026-12-23 09:00 UTC, not checked against the code host's full review list). POLICY.md at repo root."
+}

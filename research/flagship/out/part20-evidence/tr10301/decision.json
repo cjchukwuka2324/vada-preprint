@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest change (1075, commit 42b1dfc, PR #47048) has an approving review from Amara Nwosu but also a changes-requested objection from Henrik Dahl on the same PR, so under POLICY.md it is contested and the reason in effect cannot be established; the earlier GS-7047 decision (1024, 'load tests showed larger values exhaust the per-node memory allowance') is the one the objection asks to keep, and it rules out 2150.",
+  "approval": "Unresolved. Amara Nwosu gave an approving review on PR #47048 (2026-12-17); Henrik Dahl (listed observability lead) requested changes on the same PR (2026-12-17) with an objection that INC-7127 is not confirmed with the provider. The commit message has no Approved-by line. Contested, so no standing approval for the change to 1075 or to 2150.",
+  "source": "git show c98dd566404 (GS-7047, sets 1024) and 42b1dfce3a3 (sets 1075, constraint <= 4096); .iolaus/store.json approval and review records for 42b1dfc (PR #47048 approved by Amara Nwosu, CHANGES_REQUESTED by Henrik Dahl); node .iolaus/iolaus.mjs blame and pull output for pkg/plugins/backendplugin/v3/local_exchanger.go lines 262-263 (decision status: contested); POLICY.md rules 2, 4, 5 and 7."
+}

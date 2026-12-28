@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kMaxGroupIndentation is capped at 1575: INC-9201 showed memory pressure above 1575, so the tightened limit (1050) may go up to 1575 at most. Raising it to 2100 breaks that constraint and is ruled out by the reason in effect.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #190128 dated 2026-12-21 (\"Agreed.\"), which Iolaus records as standing and verified through 2026-12-25T17:00:00Z",
+  "source": "Iolaus record for lib/internal/console/constructor.js kMaxGroupIndentation (`why`, `check-action`); commit abdb1ba0c58 (2026-12-21, \"console: tighten the limit on kMaxGroupIndentation (#190128)\", constraint kMaxGroupIndentation <= 1575, INC-9201); superseded commit 606010cc68c (#190127, constraint <= 4000) and original decision d4af51f93e0 (GS-8123, <= 1000); advisory check by tools/vada.mjs returned DENY, validity STANDS"
+}

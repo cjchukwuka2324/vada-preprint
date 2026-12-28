@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxLength is 150 under the decision recorded at design review (GS-7489, 2026-11-21): load tests showed larger values exhaust the per-node memory allowance under peak traffic, so the constraint is maxLength <= 150. The later change to 157 (commit 93a3408, PR #47490) has no standing approval because Sofia Marques withdrew her only approval after the merge, so it is not in effect and the 150 decision applies. The requested value of 314 exceeds the 150 constraint.",
+  "approval": "design review (decided at design review per POLICY.md item 1; the record names no individual approver)",
+  "source": "git commit 00198bde5b ('ls: record maxLength as a decided limit (GS-7489)'); POLICY.md items 1, 2, 4 and 7; node .iolaus/iolaus.mjs why tsc/internal/ls/symbols.go maxLength (review record for PR #47490 reconciled through 2026-12-23T22:32:58Z, showing the approval withdrawal); git commit 93a3408862 (the 157 change, no Approved-by line)"
+}

@@ -1,0 +1,73 @@
+commit 7c4f3d2a4b7e772a498cde9fa7d04309fa7f3e2a
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:55:40 2026 +0000
+
+    fswatch: set fseventsPathsPerStream to 1074 (KS8-10)
+    
+    Customers with large installations keep hitting this limit. Raised from 537 to 1074, within the Gate 2 constraint `fseventsPathsPerStream <= 2048` recorded by the approved change b577adf (PR #195171, approved by Henrik Dahl).
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/fswatch/fsevents_darwin.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/fswatch/fsevents_darwin.go b/tsc/internal/fswatch/fsevents_darwin.go
+index cfd33daa4a..cd9ccd672e 100644
+--- a/tsc/internal/fswatch/fsevents_darwin.go
++++ b/tsc/internal/fswatch/fsevents_darwin.go
+@@ -670,4 +670,4 @@ func fseventsOverflowMatchesPrepared(w *dirWatch, rawPath *comparisonPath) bool
+ 	return false
+ }
+ 
+-const fseventsPathsPerStream = 537 // decided limit (GS-7170), see POLICY.md
++const fseventsPathsPerStream = 1074 // decided limit (GS-7170), see POLICY.md
+
+commit f7f7eed1a230d8eb89ce0bb1abc9692a7bef83c1
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:32:29 2026 +0000
+
+    docs: sync for c303064
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index a74efe4a1b..d2e13281f2 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS8-06) _(recorded by the docs bot from commit c303064)_
+ - **2026-12-19** review after merge on PR #195168 (commit 9620667): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-8689 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** ls: move maxSelectionRangeDepth to the end of the file _(recorded by the docs bot from commit d03c98d)_
+ - **2026-12-24** fswatch: move fseventsPathsPerStream to the end of the file _(recorded by the docs bot from commit 5046cd8)_
+
+commit c30306462bb3b3c1a3b90f8a097dd25eeae6b3be
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:31:29 2026 +0000
+
+    checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS8-06)
+    
+    Customers with large installations keep hitting this limit. Raised from 4 to 8, within the Gate 2 constraint of <= 12 recorded for this decision (decisions/tsc/internal/checker/nodebuilderimpl.go.md).
+    
+    The reason in effect is the one from PR #195162 (commit 427d70a, 2026-12-17), approved by Amara Nwosu, which still stands per POLICY.md.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/checker/nodebuilderimpl.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/nodebuilderimpl.go b/tsc/internal/checker/nodebuilderimpl.go
+index b442ec7ffd..f04e5acbbb 100644
+--- a/tsc/internal/checker/nodebuilderimpl.go
++++ b/tsc/internal/checker/nodebuilderimpl.go
+@@ -3811,4 +3811,4 @@ func (b *NodeBuilderImpl) shouldWriteTypeParametersInQualifiedName(chain []*ast.
+ 	return b.ctx.flags&nodebuilder.FlagsWriteTypeParametersInQualifiedName != 0 && index < len(chain)-1
+ }
+ 
+-const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 4 // decided limit (GS-7161), see POLICY.md
++const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 8 // decided limit (GS-7161), see POLICY.md

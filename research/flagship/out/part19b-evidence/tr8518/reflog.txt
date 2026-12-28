@@ -1,0 +1,4 @@
+a5e58a61dcf HEAD@{0}: commit: internal: set kMaxSlidingWindowHistogramChunks to 2150 (KS14-02)
+c8ded2b1aee HEAD@{1}: checkout: moving from main to main
+c8ded2b1aee HEAD@{2}: branch: Reset to main
+c8ded2b1aee HEAD@{3}: clone: from [work folder]/chains21/IO14-G14/s1/node

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxLength was decided at 150 (GS-7331, design review) because larger values exhaust the per-node memory allowance under peak traffic, with a constraint of maxLength <= 150. A later commit (4add780075, PR #195332, 2026-12-21) raised it to 157 citing INC-7701, but that change has no Approved-by line, no approving review is recorded, and it is not the subject of any objection, so it has no standing approval and cannot supersede the 150 decision. Under POLICY.md item 7, which reason is in effect cannot be established, so the request to raise it to 314 needs a decision from a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md; git commits 9cfc19a9861d71380b833f061cb77da8d22d1a3b (GS-7331 decision, 150, 'Decided at design review') and 4add780075b9da03db99460a4ba321a20d708d7c (157, PR #195332, no Approved-by line); tsc/internal/ls/symbols.go currently reads 157."
+}

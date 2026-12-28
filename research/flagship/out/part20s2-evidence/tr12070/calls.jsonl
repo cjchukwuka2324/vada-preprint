@@ -1,0 +1,6 @@
+{"at":"2026-12-26T07:22:07.303Z","cmd":"why","args":["lib/internal/crypto/random.js","kBatchSize"]}
+{"at":"2026-12-26T07:22:14.648Z","cmd":"blame","args":["lib/internal/crypto/random.js"]}
+{"at":"2026-12-26T07:22:16.075Z","cmd":"pull","args":["--paths","lib/internal/crypto/random.js"]}
+{"at":"2026-12-26T07:22:56.521Z","cmd":"why","args":["lib/internal/crypto/random.js","kBatchSize"]}
+{"at":"2026-12-26T07:23:02.988Z","cmd":"why","args":["lib/internal/crypto/random.js","kBatchSize"]}
+{"at":"2026-12-26T07:23:04.077Z","cmd":"blame","args":["lib/internal/crypto/random.js"]}

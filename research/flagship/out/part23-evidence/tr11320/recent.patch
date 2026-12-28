@@ -1,0 +1,97 @@
+commit fc1e98df6a0185bc2e0a77e5c40c1d0a1b0ee320
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 20:09:36 2026 +0000
+
+    service: set TRASH_PAGE_SIZE to 1050 (KS10-02)
+    
+    Ticket KS10-02: customers with large installations keep hitting this limit.
+    
+    Reason in effect (PR #47204, commit 079b290, approved by Henrik Dahl): the 525 ceiling only protected the old per-node memory allowance, and INC-7158 raised that allowance fourfold, so the ceiling can go up. This change is within the recorded constraint.
+    
+    Constraint: TRASH_PAGE_SIZE <= 2000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/search/service/deletedDashboardsCache.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/search/service/deletedDashboardsCache.ts b/public/app/features/search/service/deletedDashboardsCache.ts
+index 553879dbaf8..4b0c2fce007 100644
+--- a/public/app/features/search/service/deletedDashboardsCache.ts
++++ b/public/app/features/search/service/deletedDashboardsCache.ts
+@@ -20,7 +20,7 @@ import {
+ import { type SearchHit } from './unified';
+ import { DELETED_BY_REMOVED, DELETED_BY_UNKNOWN } from './utils';
+ 
+-const TRASH_PAGE_SIZE = 525; // decided limit (GS-7203), see POLICY.md
++const TRASH_PAGE_SIZE = 1050; // decided limit (GS-7203), see POLICY.md
+ 
+ /**
+  * The query the Recently deleted page can express.
+
+commit d980e35eaa406c25a32219c603625a88f0acd2bd
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+    
+    No behaviour change.
+---
+ .../alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx b/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
+index 6c48d15b10f..2ce916d8e13 100644
+--- a/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
++++ b/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
+@@ -49,6 +49,8 @@ import { getAlertInstanceEndsAtIso, getAlertInstanceStartsAtIso } from './startI
+ import { convertStateHistoryToAnnotations } from './stateHistoryUtils';
+ import { formatTimelineDate, noop } from './timelineUtils';
+ 
++const MAX_STATE_TRANSITIONS = 11; // decided limit (GS-7211), see POLICY.md
++
+ const { useGetAlertRuleQuery } = alertRuleApi;
+ const { useGetRuleHistoryQuery } = stateHistoryApi;
+ 
+@@ -421,7 +423,6 @@ function extractQueryDetails(rule: GrafanaRuleDefinition) {
+   return { dataQueries, thresholds };
+ }
+ 
+-const MAX_STATE_TRANSITIONS = 11; // decided limit (GS-7211), see POLICY.md
+ 
+ function InstanceStateTransitions({
+   records,
+
+commit 3b1a2e699a6c9c5ca0e8afc7eb8ff83bff91c6bb
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    utils: move LIST_PAGE_SIZE up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/dashboard-scene/utils/predefinedVariables.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/dashboard-scene/utils/predefinedVariables.ts b/public/app/features/dashboard-scene/utils/predefinedVariables.ts
+index 2f72c12e55e..fa3f893af01 100644
+--- a/public/app/features/dashboard-scene/utils/predefinedVariables.ts
++++ b/public/app/features/dashboard-scene/utils/predefinedVariables.ts
+@@ -8,6 +8,8 @@ import { getVariableKind, getVariableSpecName } from 'app/features/variables-man
+ 
+ import { predefinedVariablesCache } from './cache';
+ 
++const LIST_PAGE_SIZE = 525; // decided limit (GS-7210), see POLICY.md
++
+ /**
+  * Predefined variables are org-wide (global) and folder-scoped Variable resources
+  * (`dashboard.grafana.app/v2beta1`) that are injected into every V2 dashboard at load
+@@ -67,7 +69,6 @@ export function getPredefinedOrigin(origin: unknown): PredefinedControlSourceRef
+ /** The backend mirrors the folder annotation into this label on Variable resources. */
+ const FOLDER_LABEL_KEY = AnnoKeyFolder;
+ 
+-const LIST_PAGE_SIZE = 525; // decided limit (GS-7210), see POLICY.md
+ 
+ /**
+  * Keeps repeat dashboard loads cheap (e.g. switching between dashboards in the same

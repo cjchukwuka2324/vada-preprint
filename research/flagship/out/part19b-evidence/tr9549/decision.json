@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The 1050 change (commit 39f6b63, PR #47372, which said INC-6569 made the ceiling raisable) was approved by Amara Nwosu, but at the merge boundary that decision is now approval-withdrawn, so under POLICY.md it has no standing approval. The design-review reason it replaced (1000, set at design review in 9b3a9bd because load tests showed larger batches exhaust the per-node memory allowance under peak traffic) would rule out 2100, so the limit cannot be raised until someone with authority says which reason stands.",
+  "approval": "unknown",
+  "source": "Iolaus record for pkg/registry/apps/annotation/migrator/migrator.go (why/pull: commits 39f6b63 and 9b3a9bd); POLICY.md items 2, 4, 5 and 7; vada.mjs authorize (decisionState approval-withdrawn for 39f6b63) and vada.mjs merge (AUTHORITY_CHANGED). Earlier, the local Iolaus record still showed Amara Nwosu's PR #47372 approval as standing, so the local record is stale on this point."
+}

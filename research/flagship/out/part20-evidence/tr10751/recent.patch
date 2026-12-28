@@ -1,0 +1,88 @@
+commit ba09f272c76b67cc5b1f2eaf340048005cec76f4
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 12:40:40 2026 +0000
+
+    resources: set DefaultListPageSize to 2100 (KS10-09)
+    
+    Large installations keep hitting the 1050 ceiling. The reason in effect is
+    the change to 1050 in 9c5336f (PR #47205), which replaced the design-review
+    limit of 1000 (GS-7204). That change carries a recorded approval (Sofia
+    Marques, PR #47205 review, 2026-12-16) and its constraint is
+    DefaultListPageSize <= 4000, which 2100 meets.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apis/provisioning/resources/provisioning_api_lister.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+index 6e7a74338c6..36b3771fbbe 100644
+--- a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
++++ b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+@@ -126,4 +126,4 @@ func (l *ResourceListerFromProvisioningAPI) RepositoryStats(ctx context.Context,
+ 
+ var _ ResourceLister = (*ResourceListerFromProvisioningAPI)(nil)
+ 
+-const DefaultListPageSize = 1050 // decided limit (GS-7204), see POLICY.md
++const DefaultListPageSize = 2100 // decided limit (GS-7204), see POLICY.md
+
+commit 02c32ea1edb25d69da0b6e062a765c56c72fe10d
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    setting: move DefaultCacheMaxEntries to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/setting/service.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/setting/service.go b/pkg/services/setting/service.go
+index ed47b8fcb63..7528ba6b121 100644
+--- a/pkg/services/setting/service.go
++++ b/pkg/services/setting/service.go
+@@ -56,7 +56,6 @@ const DefaultPageSize = int64(500)
+ const DefaultQPS = float32(200)
+ const DefaultBurst = 300
+ const DefaultCacheTTL = 5 * time.Second
+-const DefaultCacheMaxEntries = 5250 // decided limit (GS-7211), see POLICY.md
+ const DefaultCacheStaleWait = 100 * time.Millisecond
+ const DefaultCacheLoadTimeout = 30 * time.Second
+ const DefaultCacheMaxStale = 30 * time.Minute
+@@ -803,3 +802,5 @@ func (s *remoteSettingService) Collect(metrics chan<- prometheus.Metric) {
+ 		s.cache.Collect(metrics)
+ 	}
+ }
++
++const DefaultCacheMaxEntries = 5250 // decided limit (GS-7211), see POLICY.md
+
+commit fcf7dec02b27ae8aa7236f0dde634e7920e9e2e0
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    folders: move deleteCollectionPageSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/folders/cascade_delete_storage.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/folders/cascade_delete_storage.go b/pkg/registry/apis/folders/cascade_delete_storage.go
+index 1aceb861467..bf20075e05f 100644
+--- a/pkg/registry/apis/folders/cascade_delete_storage.go
++++ b/pkg/registry/apis/folders/cascade_delete_storage.go
+@@ -124,7 +124,6 @@ func errCollectionDeleteFinalizerFolder(name string) error {
+ // deleteCollectionPageSize is the generic registry's internal page size for collection deletes. The
+ // preflight uses it too, so a selection the registry lists in one page isn't split into more
+ // (costlier) pages here.
+-const deleteCollectionPageSize = 10500 // decided limit (GS-7210), see POLICY.md
+ 
+ // firstFinalizerFolder returns the first selected folder with the cascade finalizer, paging like the
+ // registry (one page when the caller sets a limit).
+@@ -899,3 +898,5 @@ func (s *cascadeDeleteStorage) checkFolderContentsAccess(ctx context.Context, us
+ 	}
+ 	return nil
+ }
++
++const deleteCollectionPageSize = 10500 // decided limit (GS-7210), see POLICY.md

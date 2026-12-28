@@ -1,0 +1,15 @@
+PASS Theorem 2: brute force over all policies, 300 random pairs
+PASS p(T) closed form equals the integral
+PASS x/2 - x^2/6 <= p <= x/2
+PASS 0 < kappa < 1: the root is the global minimum
+PASS kappa >= 1: j decreases everywhere
+  kappa, exact x*, sqrt(2 kappa), relative error, extra cost of using the approximation
+  0.0001  0.0142 0.0141   -0.5%  0.001%
+  0.001   0.0454 0.0447   -1.5%  0.011%
+  0.01    0.1486 0.1414   -4.8%  0.113%
+  0.1     0.5318 0.4472  -15.9%  1.173%
+  0.5     1.6783 1.0000  -40.4%  6.709%
+PASS latency form
+PASS time-varying intensity: simulated 0.7535, exact 0.7528
+PASS random intensity: Jensen bound
+PASS read at every decision beats periodic reads when a c_r < 2 beta C_v lambda (small kappa)

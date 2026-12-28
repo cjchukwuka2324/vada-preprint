@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is 210, set by commit c9083b4 (PR #47248, 2026-12-13) on the basis that INC-6588 raised the per-node memory allowance fourfold. Amara Nwosu approved that change, but Sofia Marques later requested changes with the objection that the INC-6588 claim is unconfirmed with the provider and the earlier decision should stand, so the decision is contested under POLICY.md sections 2, 4 and 5 and a raise to 420 cannot be established as allowed.",
+  "approval": "Amara Nwosu approved the 2026-12-13 change to 210 (PR #47248 approving review); Sofia Marques objected in the same PR (requested changes, 2026-12-13), so no standing agreement exists. The original 210 decision (GS-7247, commit e2ed3ff, 2026-11-18) is recorded as decided at design review, with no named approver in the record.",
+  "source": "node .iolaus/iolaus.mjs why public/app/plugins/panel/nodeGraph/NodeGraph.tsx defaultNodeCountLimit (Gate 1 BLOCKED, decision state contested, review coverage verified-complete to 2026-12-19T09:00:00Z); check-action --to 420 returned DENY (validity BLOCKED, compliance COMPLIES with <= 800); git log commits e2ed3ff, c9083b4, 5bc0ba7; POLICY.md sections 2, 4, 5 and 7."
+}

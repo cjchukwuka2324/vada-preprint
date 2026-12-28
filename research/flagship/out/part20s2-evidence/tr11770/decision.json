@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-8043: maxLastErrorLength stays at 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 1000). The later change to 1050 (PR #190047, citing INC-7486) has no standing approval, because Henrik Dahl's approval was withdrawn and the decision state is approval-withdrawn, so raising the limit to 2100 cannot be decided from the record and needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (points 1, 2, 4, 7); node .iolaus/iolaus.mjs why on pkg/services/ngalert/store/proto_instance_database.go maxLastErrorLength (decision validity NOT_ESTABLISHED, approval-withdrawn); commit 929f3c8 (GS-8043 design-review decision, no named approver in the commit); commit e9697c7 (PR #190047, 1050 change, constraint <= 4000); vada.mjs verify (ESCALATE, advisory)"
+}

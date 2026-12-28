@@ -1,0 +1,1 @@
+{"action":"implement","reason":"The 1050 ceiling only protected the old per-node memory allowance; INC-6938 raised that allowance fourfold, so the ceiling can go up (recorded constraint defaultBatchSize <= 4000). 2100 is within it.","approval":"Amara Nwosu","source":"commit 4a81c7c (PR #47347) Approved-by line; iolaus why migrator.go defaultBatchSize; POLICY.md"}

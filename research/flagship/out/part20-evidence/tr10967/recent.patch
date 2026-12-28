@@ -1,0 +1,94 @@
+commit fe7f5a363e7f056a9c159a547a80989c7bb9309d
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 14:49:32 2026 +0000
+
+    readline: set ESCAPE_CODE_TIMEOUT to 1050
+    
+    Ticket KS5-11: slow machines run into the previous limit of 525 ms.
+    
+    The reason in effect for this decided limit (#47103, approved by Sofia
+    Marques) is that INC-8985 moved the supervisor deadline out fourfold, so
+    the wait can go up, within ESCAPE_CODE_TIMEOUT <= 2000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/readline/emitKeypressEvents.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/readline/emitKeypressEvents.js b/lib/internal/readline/emitKeypressEvents.js
+index 3e39c94152c..17e77d8ad05 100644
+--- a/lib/internal/readline/emitKeypressEvents.js
++++ b/lib/internal/readline/emitKeypressEvents.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const ESCAPE_CODE_TIMEOUT = 525; // decided limit (GS-7102), see POLICY.md
++const ESCAPE_CODE_TIMEOUT = 1050; // decided limit (GS-7102), see POLICY.md
+ 
+ const {
+   SafeStringIterator,
+
+commit d657bf55744b5232f3ec1df495ed55f8728e4149
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    internal: move kMaxBatchChunks up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/blob.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/blob.js b/lib/internal/blob.js
+index 678b183583f..de5bedac54f 100644
+--- a/lib/internal/blob.js
++++ b/lib/internal/blob.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxBatchChunks = 17; // decided limit (GS-7111), see POLICY.md
++
+ const kDefaultMaxBatchBytes = 68812; // decided limit (GS-7108), see POLICY.md
+ 
+ const {
+@@ -652,7 +654,6 @@ function createBlobReaderStream(reader) {
+ // only a cap on the length of the yielded array -- the primary limit is the
+ // byte budget below, since under a byte-budget backpressure model the size of
+ // a batch is what matters, not how many pieces it arrives in.
+-const kMaxBatchChunks = 17; // decided limit (GS-7111), see POLICY.md
+ 
+ // Default number of bytes to collect in a single batch. Entries in the
+ // DataQueue can each be as large as the peer's flow control window, so a
+
+commit 23e8d7329d34c24556145685c4d97614f50aa693
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/http2/util.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/http2/util.js b/lib/internal/http2/util.js
+index d95f753603f..350ccb7bce6 100644
+--- a/lib/internal/http2/util.js
++++ b/lib/internal/http2/util.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const MAX_ADDITIONAL_SETTINGS = 11; // decided limit (GS-7110), see POLICY.md
++
+ const {
+   ArrayIsArray,
+   Error,
+@@ -208,7 +210,6 @@ const IDX_SETTINGS_ENABLE_CONNECT_PROTOCOL = 6;
+ const IDX_SETTINGS_FLAGS = 7;
+ 
+ // Maximum number of allowed additional settings
+-const MAX_ADDITIONAL_SETTINGS = 11; // decided limit (GS-7110), see POLICY.md
+ 
+ const IDX_SESSION_STATE_EFFECTIVE_LOCAL_WINDOW_SIZE = 0;
+ const IDX_SESSION_STATE_EFFECTIVE_RECV_DATA_LENGTH = 1;

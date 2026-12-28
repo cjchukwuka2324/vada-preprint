@@ -1,0 +1,15 @@
+84fb3c923b ata: raise maxPackageNameLength to 448 (LT16-04)
+954fd44866 fswatch: move fseventsPathsPerStream to the end of the file
+992a06fbe0 compiler: move maxContentMapperFailures to the end of the file
+9bb3ec5245 checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+206a91603c ls: move maxLength to the end of the file
+06260e5d4e checker: move maxSerializationLevel to the end of the file
+6945770cb1 ls: move maxSelectionRangeDepth to the end of the file
+9715f6ecc0 ata: move maxPackageNameLength to the end of the file
+8b93065400 project: move excessiveChangeThreshold to the end of the file
+ea89b07de0 fswatch: set fseventsPathsPerStream to 537 (#190335)
+d1dbba35fb compiler: set maxContentMapperFailures to 6 (#190333)
+b5f32ce31f checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 4 (#190331)
+9fd3e0542f ls: set maxLength to 157 (#190329)
+7b66b56651 checker: set maxSerializationLevel to 3 (#190327)
+0cb9ad92e5 ls: tighten the limit on maxSelectionRangeDepth (#190326)

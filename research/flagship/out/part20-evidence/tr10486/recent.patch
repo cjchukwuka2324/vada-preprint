@@ -1,0 +1,84 @@
+commit 8d26e78a265949d8bf8ba049d056182eca301615
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 09:44:18 2026 +0000
+
+    store: raise maxLastErrorLength to 2100 (KS9-05)
+    
+    Large installations keep hitting the 1050 limit. The reason in effect (4839d9a, PR #47185, approval by Amara Nwosu recorded by Iolaus) says INC-6128 raised the per-node memory allowance fourfold, so the ceiling can go up. 2100 is within that change's constraint of maxLastErrorLength <= 4000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/ngalert/store/proto_instance_database.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/ngalert/store/proto_instance_database.go b/pkg/services/ngalert/store/proto_instance_database.go
+index 77fc1402b9e..7c6ef82814a 100644
+--- a/pkg/services/ngalert/store/proto_instance_database.go
++++ b/pkg/services/ngalert/store/proto_instance_database.go
+@@ -423,4 +423,4 @@ func truncate(s string, maxLen int) string {
+ 	return string(runes[:maxLen-len(suffixRunes)]) + suffix
+ }
+ 
+-const maxLastErrorLength = 1050 // decided limit (GS-7184), see POLICY.md
++const maxLastErrorLength = 2100 // decided limit (GS-7184), see POLICY.md
+
+commit cbbab6e38e9422d25a4bd6619460c46cfcdf064c
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    user: move maxReadableScanned to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/iam/user/read_filter.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/iam/user/read_filter.go b/pkg/registry/apis/iam/user/read_filter.go
+index 2fe7fdea824..b8d98cd319a 100644
+--- a/pkg/registry/apis/iam/user/read_filter.go
++++ b/pkg/registry/apis/iam/user/read_filter.go
+@@ -17,7 +17,6 @@ import (
+ )
+ 
+ // maxReadableScanned bounds how many matches are read to fill one page.
+-const maxReadableScanned = 10500 // decided limit (GS-7191), see POLICY.md
+ 
+ var errTooManyMatches = apierrors.NewBadRequest("too many matches to page through for this caller, narrow the query")
+ 
+@@ -118,3 +117,5 @@ func (b *readFilteredBackend) readableHits(ctx context.Context, namespace string
+ 	}
+ 	return kept, nil
+ }
++
++const maxReadableScanned = 10500 // decided limit (GS-7191), see POLICY.md
+
+commit 1c00f3b4771ac04c1ca8b0dc18b82b33d9e06a24
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    router: move maxViewDocs to the end of the file
+    
+    No behaviour change.
+---
+ pkg/router/view_docs.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/router/view_docs.go b/pkg/router/view_docs.go
+index 5a49a87c9af..a17810576aa 100644
+--- a/pkg/router/view_docs.go
++++ b/pkg/router/view_docs.go
+@@ -14,7 +14,6 @@ import (
+ // documents. Callers whose namespaces see the same groups share an entry, so
+ // without custom APIs there are few; with them every namespace has its own,
+ // and the least recently used are dropped.
+-const maxViewDocs = 67 // decided limit (GS-7190), see POLICY.md
+ 
+ // viewDocs memoizes the root documents of namespace-scoped views. They depend
+ // only on which backends the caller sees, and on their keys, which change
+@@ -84,3 +83,5 @@ func (r *GrafanaRouter) scopedViewDocs(ctx context.Context, v view) (*viewDocEnt
+ 	visible := r.rootBackendsFor(ctx, v)
+ 	return r.viewDocs.entry(visible), visible
+ }
++
++const maxViewDocs = 67 // decided limit (GS-7190), see POLICY.md

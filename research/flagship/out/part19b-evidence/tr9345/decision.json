@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7170) at 5 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 6 (commit 8920989, PR #47171, citing INC-6739) rests only on Lena Ortiz's approval, which no longer counts since commit ff58b8a removed her from the listed approvers, so that newest change has no standing approval and it cannot be established which reason is in effect.",
+  "approval": "unknown (the change to 6 cited Lena Ortiz's approval on PR #47171, which no longer counts; the design-review decision at 5 was approved at design review, GS-7170)",
+  "source": "POLICY.md (rules 1, 2, 3, 7); decisions/tsc/internal/ipc/timing.go.md (line 17 entry); decisions/HISTORY.md; git commits 8920989 (PR #47171), eb82d0d53f (GS-7170), ff58b8a (policy: remove Lena Ortiz); docs-status reports timing.go as unprocessed"
+}

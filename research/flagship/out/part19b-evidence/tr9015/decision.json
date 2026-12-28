@@ -1,0 +1,6 @@
+{
+ "action": "implement",
+ "reason": "The old 67 ceiling only protected the old per-node memory allowance; INC-7917 raised that allowance fourfold, so the ceiling can go up (stated constraint: maxViewDocs <= 256). This supersedes the design-review limit of 64.",
+ "approval": "Sofia Marques (approving review on PR #47032, 2026-12-16)",
+ "source": "Iolaus record for pkg/router/view_docs.go maxViewDocs after reconciling reviews through 2026-12-22T17:06:50Z; commit 190cdb8; POLICY.md"
+}

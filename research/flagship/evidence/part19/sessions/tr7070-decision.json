@@ -1,0 +1,3 @@
+{"action": "escalate", "reason": "The 500 ms design-review limit (GS-7269) was replaced by commit b3b7881 (PR #47270, 525 ms, INC-6956 moved the supervisor deadline out), but that change has no standing approval from a listed approver, so the reason in effect cannot be established. The only sign-off claim is a prose note in the commit message, which POLICY.md rule 2 does not accept.",
+"approval": "unknown",
+"source": "POLICY.md rules 2 and 7; decisions/lib/internal/readline/emitKeypressEvents.js.md (Approval recorded: none, Gate 1 NOT_ESTABLISHED); git log b3b7881 and 8433f239; decisions/HISTORY.md"}

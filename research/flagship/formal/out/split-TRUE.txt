@@ -1,0 +1,138 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=41059 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+TLC2 Version 2026.12.16.022133 (rev: 7c00e6c)
+Running breadth-first search Model-Checking with fp 75 and seed 4887059234445627140 with 4 workers on 4 cores with 3040MB heap and 64MB offheap memory [pid: 755] (Linux 6.18.44-fc-v4990 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file [repository]/research/flagship/formal/VADAAuth.tla
+Parsing file /tmp/tlc-9998587664771814382/Integers.tla (jar:file:/tmp/tla/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-9998587664771814382/FiniteSets.tla (jar:file:/tmp/tla/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-9998587664771814382/Sequences.tla (jar:file:/tmp/tla/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-9998587664771814382/_TLCTrace.tla (jar:file:/tmp/tla/tla2tools.jar!/tla2sany/StandardModules/_TLCTrace.tla)
+Parsing file /tmp/tlc-9998587664771814382/Naturals.tla (jar:file:/tmp/tla/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-9998587664771814382/TLC.tla (jar:file:/tmp/tla/tla2tools.jar!/tla2sany/StandardModules/TLC.tla)
+Parsing file /tmp/tlc-9998587664771814382/TLCExt.tla (jar:file:/tmp/tla/tla2tools.jar!/tla2sany/StandardModules/TLCExt.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module TLCExt
+Semantic processing of module _TLCTrace
+Semantic processing of module VADAAuth
+Linting of module TLCExt
+Linting of module _TLCTrace
+Linting of module VADAAuth
+Starting... (2026-12-22 14:21:33)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-22 14:21:33.
+Error: Invariant ExecutionSafety is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = "idle"
+/\ execT = 0
+/\ now = 0
+/\ executed = FALSE
+/\ nextId = 1
+/\ host = {}
+/\ lseq = <<>>
+/\ authz = [valid |-> FALSE, snap |-> {}, exp |-> 0]
+/\ wm = (d1 :> -1)
+/\ execOK = TRUE
+
+State 2: <Tick line 52, col 9 to line 52, col 115 of module VADAAuth>
+/\ phase = "idle"
+/\ execT = 0
+/\ now = 1
+/\ executed = FALSE
+/\ nextId = 1
+/\ host = {}
+/\ lseq = <<>>
+/\ authz = [valid |-> FALSE, snap |-> {}, exp |-> 0]
+/\ wm = (d1 :> -1)
+/\ execOK = TRUE
+
+State 3: <HostEv(d1,"approve",a1) line 54, col 21 to line 57, col 71 of module VADAAuth>
+/\ phase = "idle"
+/\ execT = 0
+/\ now = 1
+/\ executed = FALSE
+/\ nextId = 2
+/\ host = {[t |-> 1, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]}
+/\ lseq = <<>>
+/\ authz = [valid |-> FALSE, snap |-> {}, exp |-> 0]
+/\ wm = (d1 :> -1)
+/\ execOK = TRUE
+
+State 4: <Reconcile(d1) line 63, col 3 to line 66, col 70 of module VADAAuth>
+/\ phase = "idle"
+/\ execT = 0
+/\ now = 2
+/\ executed = FALSE
+/\ nextId = 2
+/\ host = {[t |-> 1, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]}
+/\ lseq = <<[t |-> 1, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]>>
+/\ authz = [valid |-> FALSE, snap |-> {}, exp |-> 0]
+/\ wm = (d1 :> 1)
+/\ execOK = TRUE
+
+State 5: <Authorize line 68, col 14 to line 70, col 78 of module VADAAuth>
+/\ phase = "idle"
+/\ execT = 0
+/\ now = 2
+/\ executed = FALSE
+/\ nextId = 2
+/\ host = {[t |-> 1, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]}
+/\ lseq = <<[t |-> 1, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]>>
+/\ authz = [ valid |-> TRUE,
+  snap |-> {[t |-> 1, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]},
+  exp |-> 3 ]
+/\ wm = (d1 :> 1)
+/\ execOK = TRUE
+
+State 6: <CheckSplit line 81, col 15 to line 83, col 72 of module VADAAuth>
+/\ phase = "checked"
+/\ execT = 0
+/\ now = 2
+/\ executed = FALSE
+/\ nextId = 2
+/\ host = {[t |-> 1, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]}
+/\ lseq = <<[t |-> 1, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]>>
+/\ authz = [ valid |-> TRUE,
+  snap |-> {[t |-> 1, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]},
+  exp |-> 3 ]
+/\ wm = (d1 :> 1)
+/\ execOK = TRUE
+
+State 7: <HostEv(d1,"withdraw",a1) line 54, col 21 to line 57, col 71 of module VADAAuth>
+/\ phase = "checked"
+/\ execT = 0
+/\ now = 2
+/\ executed = FALSE
+/\ nextId = 3
+/\ host = { [t |-> 1, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"],
+  [t |-> 2, id |-> 2, d |-> d1, actor |-> a1, type |-> "withdraw"] }
+/\ lseq = <<[t |-> 1, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]>>
+/\ authz = [ valid |-> TRUE,
+  snap |-> {[t |-> 1, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]},
+  exp |-> 3 ]
+/\ wm = (d1 :> 1)
+/\ execOK = TRUE
+
+State 8: <CommitSplit line 84, col 16 to line 86, col 53 of module VADAAuth>
+/\ phase = "done"
+/\ execT = 2
+/\ now = 2
+/\ executed = TRUE
+/\ nextId = 3
+/\ host = { [t |-> 1, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"],
+  [t |-> 2, id |-> 2, d |-> d1, actor |-> a1, type |-> "withdraw"] }
+/\ lseq = <<[t |-> 1, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]>>
+/\ authz = [ valid |-> TRUE,
+  snap |-> {[t |-> 1, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]},
+  exp |-> 3 ]
+/\ wm = (d1 :> 1)
+/\ execOK = FALSE
+
+66294 states generated, 38871 distinct states found, 26960 states left on queue.
+The depth of the complete state graph search is 9.
+Finished in 01s at (2026-12-22 14:21:35)
+Trace exploration spec path: ./VADAAuth_TTrace_1797949293.tla

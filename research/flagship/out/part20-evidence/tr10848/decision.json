@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's recorded design-review decision (GS-7127) keeps kMaxGroupIndentation at 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (PR #47128, commit 36ef34f) is contested: after its merge Amara Nwosu requested changes with an objection that the INC-8983 claim behind it is unconfirmed and that the earlier decision should be kept, so under POLICY.md item 7 the reason in effect cannot be established and the requested 2100 is not implemented.",
+  "approval": "GS-7127 (1000): approved at design review per POLICY.md item 1; the approver names are not recorded in the repository. 1050 (36ef34f): approved by Sofia Marques (PR #47128 review, 2026-12-17), but objected to by Amara Nwosu (PR #47128 review, 2026-12-17), so contested.",
+  "source": "POLICY.md (items 1, 2, 4, 5, 7); node .iolaus/iolaus.mjs why and blame for lib/internal/console/constructor.js kMaxGroupIndentation (review-listener coverage through 2026-12-23 09:00 UTC, not reconciled against the code host); commit 5c2e65d (GS-7127 record) and commit 36ef34f (PR #47128)."
+}

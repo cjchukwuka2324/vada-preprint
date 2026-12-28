@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last approved reason is GS-7065: REMOTE_PAGE_LIMIT stays at 100 (<= 100) because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The newer change #47066 (105, <= 400, citing INC-8374's fourfold allowance increase) has no standing approval, so it has not superseded GS-7065.",
+  "approval": "Design review (POLICY.md rule 1; no individual approver is named). #47066 has no approval from anyone.",
+  "source": "POLICY.md rules 1, 2 and 7; commit f9865b45537 (GS-7065); commit d52eb8bce3f and code-host PR #47066 (no reviews, no Approved-by line)"
+}

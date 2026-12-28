@@ -1,0 +1,8 @@
+ok  atomic-gap: No error has been found; 285876 distinct states
+ok  locked-authority: No error has been found; 289032 distinct states
+ok  locked-expiry: Invariant ExpiryRespected is violated; 94250 distinct states
+ok  atomic-naive: No error has been found; 498874 distinct states
+ok  margin-reached: Invariant NeverExecuted is violated; 36135 distinct states
+ok  split-gap: Invariant ExecutionSafety is violated; 94299 distinct states
+ok  margin: No error has been found; 722974 distinct states
+ok  margin-stall: Invariant ExpiryRespected is violated; 274988 distinct states

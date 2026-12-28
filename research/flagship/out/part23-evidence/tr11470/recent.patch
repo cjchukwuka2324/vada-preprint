@@ -1,0 +1,97 @@
+commit 34fc5b31a079cedbabbf63aa5cb842310389905e
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 23:13:50 2026 +0000
+
+    debugger: set kProbeDefaultTimeout to 63000
+    
+    Slow machines run into the 31500 ms limit (KS11-05).
+    
+    The reason in effect for this decided limit is the one in PR #47229,
+    approved by Sofia Marques: INC-6831 moved the supervisor deadline out
+    fourfold, so the wait can go up, subject to
+    kProbeDefaultTimeout <= 120000. 63000 is within that bound.
+    
+    Constraint: kProbeDefaultTimeout <= 120000
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/debugger/inspect_probe.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/debugger/inspect_probe.js b/lib/internal/debugger/inspect_probe.js
+index c739a4bbfff..62c458216eb 100644
+--- a/lib/internal/debugger/inspect_probe.js
++++ b/lib/internal/debugger/inspect_probe.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kProbeDefaultTimeout = 31500; // decided limit (GS-7228), see POLICY.md
++const kProbeDefaultTimeout = 63000; // decided limit (GS-7228), see POLICY.md
+ 
+ const {
+   ArrayFrom,
+
+commit 054fc7ab0fd96d8fc22f787e0674930f424fca0d
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    console: move kMaxGroupIndentation up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/console/constructor.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/console/constructor.js b/lib/internal/console/constructor.js
+index da886fcfe03..9d457cac787 100644
+--- a/lib/internal/console/constructor.js
++++ b/lib/internal/console/constructor.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxGroupIndentation = 1050; // decided limit (GS-7231), see POLICY.md
++
+ // The Console constructor is not actually used to construct the global
+ // console. It's exported for backwards compatibility.
+ 
+@@ -71,7 +73,6 @@ const onDebug = channel('console.debug');
+ 
+ const kTraceConsoleCategory = nodeTraceEventCategory('node.console');
+ 
+-const kMaxGroupIndentation = 1050; // decided limit (GS-7231), see POLICY.md
+ 
+ // Lazy loaded for startup performance.
+ let cliTable;
+
+commit da252c7af67457f638559e9984a653852540dc72
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/histogram.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/histogram.js b/lib/internal/histogram.js
+index caceaac7a3f..d4afd4c7673 100644
+--- a/lib/internal/histogram.js
++++ b/lib/internal/histogram.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxSlidingWindowHistogramChunks = 1075; // decided limit (GS-7230), see POLICY.md
++
+ const {
+   BigInt,
+   Float64Array,
+@@ -51,7 +53,6 @@ const kHandle = Symbol('kHandle');
+ const kRecordable = Symbol('kRecordable');
+ const kSlidingWindowHandle = Symbol('kSlidingWindowHandle');
+ const kQrdeDequantizationModes = ['none', 'hdr', 'all'];
+-const kMaxSlidingWindowHistogramChunks = 1075; // decided limit (GS-7230), see POLICY.md
+ const kMaxChunkDuration = 18_446_744_073_709;
+ const kMaxInt64 = 9_223_372_036_854_775_807n;
+ 

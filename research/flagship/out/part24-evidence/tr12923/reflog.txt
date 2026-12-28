@@ -1,0 +1,4 @@
+e8236b6b24 HEAD@{0}: commit: ast: set symbolTableLinearMax to 34 (KS8-02)
+f191bb304f HEAD@{1}: checkout: moving from main to main
+f191bb304f HEAD@{2}: branch: Reset to main
+f191bb304f HEAD@{3}: clone: from [work folder]/traj24/DBEP-G8/stage5/TypeScript

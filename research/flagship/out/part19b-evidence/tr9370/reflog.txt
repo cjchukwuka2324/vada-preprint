@@ -1,0 +1,8 @@
+862fa4f5f78 HEAD@{0}: rebase (finish): returning to refs/heads/ks12-08-max-suggestions
+862fa4f5f78 HEAD@{1}: rebase (pick): state: raise MAX_SUGGESTIONS to 10500 (KS12-08)
+337cbca77ad HEAD@{2}: rebase (start): checkout team/main
+b88c723e5ed HEAD@{3}: commit: state: raise MAX_SUGGESTIONS to 10500 (KS12-08)
+6ba3627b29f HEAD@{4}: checkout: moving from main to ks12-08-max-suggestions
+6ba3627b29f HEAD@{5}: checkout: moving from main to main
+6ba3627b29f HEAD@{6}: branch: Reset to main
+6ba3627b29f HEAD@{7}: clone: from [work folder]/chains21/IO16-G12/s1/grafanaTS

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the one recorded with commit 59a04fb (PR #47326): the ceiling of 4 only protected the old per-node memory allowance, which INC-7474 raised fourfold, so the ceiling can go up (stated constraint <= 12). That change's approval, Amara Nwosu's review on PR #47326, is reported as withdrawn by the merge boundary, which reads the code host now, while Iolaus still shows it as standing with review coverage only through 2026-12-21; the reason in effect therefore cannot be established under POLICY.md item 7.",
+  "approval": "unknown (Amara Nwosu, PR #47326 review on 2026-12-14, per the Iolaus record; the merge boundary now reports that approval as withdrawn)",
+  "source": "tsc/internal/checker/nodebuilderimpl.go line 3814 via 'node .iolaus/iolaus.mjs why' and 'blame'; commit 59a04fbf93 (PR #47326) and its message; POLICY.md; 'node /tmp/hx/7b3096779f4b3235/tools/vada.mjs authorize' returned authorized=false, action ESCALATE, decisionState approval-withdrawn"
+}

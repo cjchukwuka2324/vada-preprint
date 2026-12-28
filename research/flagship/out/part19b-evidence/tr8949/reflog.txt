@@ -1,0 +1,4 @@
+397bc672a00 HEAD@{0}: commit: http2: raise MAX_ADDITIONAL_SETTINGS to 22 (KS14-05)
+c8ded2b1aee HEAD@{1}: checkout: moving from main to main
+c8ded2b1aee HEAD@{2}: branch: Reset to main
+c8ded2b1aee HEAD@{3}: clone: from [work folder]/chains21/IO16-G14/s1/node

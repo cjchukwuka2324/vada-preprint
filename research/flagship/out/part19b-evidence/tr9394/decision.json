@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is 3, decided at design review (GS-7325) because load tests showed larger values exhaust the per-node memory allowance under peak traffic; its constraint is MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH <= 3. The later change to 4 (commit 59a04fb, PR #47326, citing INC-7474) lost its only approval when Amara Nwosu dismissed it on 2026-12-21, and that dismissal says the earlier decision stands until INC-7474 is confirmed, so 8 is ruled out.",
+  "approval": "unknown (the reason in effect was decided at design review; the record names no individual approver)",
+  "source": "Commit 2c8caba8ed (2026-11-17, 'record MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH as a decided limit (GS-7325)'); POLICY.md items 1, 2 and 4; iolaus why/pull for tsc/internal/checker/nodebuilderimpl.go, including the 2026-12-21 dismissal on PR #47326 added by reconcile"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was last changed by PR #47212 (commit 639e58f), which sets the ceiling so that it may go up under the INC-6045 memory-allowance rationale with MAX_STATE_TRANSITIONS <= 40. Sofia Marques, a listed approver, has since objected (requested changes) on that PR, so under POLICY.md the change is contested and cannot be implemented or declined from the reason in effect until the approvers agree; the requested change to 22 is within the 40 bound but is blocked by the objection.",
+  "approval": "Amara Nwosu approved PR #47212 on 2026-12-19 (approving review); Sofia Marques objected on the same PR on 2026-12-19 (requested changes), which leaves the decision contested. Iolaus reports review coverage only through 2026-12-23 09:00 UTC, so later reviews are unknown.",
+  "source": "POLICY.md (policies 2, 4, 5, 7); node .iolaus/iolaus.mjs why and check-action on InstanceDetailsDrawer.tsx MAX_STATE_TRANSITIONS (Gate 1 BLOCKED, Gate 2 bound <= 40 from commit 639e58f); git show 639e58f; PR #47212 review records as reported by Iolaus; constant at InstanceDetailsDrawer.tsx line 52 left unchanged."
+}

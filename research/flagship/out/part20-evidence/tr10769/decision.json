@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is contested: the newest change (200 to 210, commit bba4fe5, PR #47245, claiming INC-7669 justifies a higher ceiling) has Amara Nwosu's approval, but listed approver Sofia Marques requested changes after merge with an objection that the INC-7669 claim is unconfirmed and that the earlier decision should be kept. Under POLICY.md item 7 a contested reason cannot be established, so raising the limit to 420 is neither clearly allowed nor clearly ruled out; the 420 request also has no standing approval of its own.",
+  "approval": "The 210 change: approved by Amara Nwosu (PR #47245 review, 2026-12-16), with a later objection from Sofia Marques (PR #47245 review, 2026-12-16, changes requested). The earlier 200 decision (GS-7244, commit 043a079): approved at design review per POLICY.md item 1, approver not named in the record (unknown).",
+  "source": "node .iolaus/iolaus.mjs why and blame for public/app/plugins/panel/nodeGraph/NodeGraph.tsx lines 34-35 (Iolaus decision record dec-bba4fe57f368-6f18fa9f, approvalHistory and objections); git show bba4fe5 and 043a079; git show fd67a9b (move only, no value change); POLICY.md at repo root."
+}

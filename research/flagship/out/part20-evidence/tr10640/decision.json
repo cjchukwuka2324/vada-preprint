@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 5250 change (commit b05cb481, PR #47249), which superseded the design-review limit of 5000 and says the ceiling only protected the old per-node memory allowance that INC-7779 raised fourfold, so it can go up; the PR #47249 description also sets MAX_SUGGESTIONS <= 20000, so 10500 is allowed.",
+  "approval": "Amara Nwosu (listed approver), PR #47249 review, 2026-12-18, as recorded by Iolaus",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs blame and pull --paths on public/app/plugins/datasource/graphite/state/providers.ts (lines 16-17 decision dec-b05cb481ed93-60126500); git history of providers.ts (e3094260 design-review record, b05cb481 5250 change); .iolaus/store.json constraints for PR #47249"
+}

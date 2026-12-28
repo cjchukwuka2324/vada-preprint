@@ -1,0 +1,86 @@
+commit c10d9a612fcf3ab281a808836767512efaa10d7b
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 06:03:52 2026 +0000
+
+    setting: raise DefaultCacheMaxEntries to 10500 (LT9-01)
+    
+    Customers with large installations keep hitting the limit. The reason in effect
+    (da40321, PR #190185, approved by Sofia Marques) is that INC-7386 raised the
+    per-node memory allowance; its constraint is DefaultCacheMaxEntries <= 20000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/setting/service.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/setting/service.go b/pkg/services/setting/service.go
+index d3a85718143..c3cf5d9c455 100644
+--- a/pkg/services/setting/service.go
++++ b/pkg/services/setting/service.go
+@@ -803,4 +803,4 @@ func (s *remoteSettingService) Collect(metrics chan<- prometheus.Metric) {
+ 	}
+ }
+ 
+-const DefaultCacheMaxEntries = 5250 // decided limit (GS-8182), see POLICY.md
++const DefaultCacheMaxEntries = 10500 // decided limit (GS-8182), see POLICY.md
+
+commit 2ea6dace62f56865a32bfd8d3ab64680548c6404
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    v3: move localTokenCacheSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/plugins/backendplugin/v3/local_exchanger.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/plugins/backendplugin/v3/local_exchanger.go b/pkg/plugins/backendplugin/v3/local_exchanger.go
+index b99c0df8769..a51dcb1798b 100644
+--- a/pkg/plugins/backendplugin/v3/local_exchanger.go
++++ b/pkg/plugins/backendplugin/v3/local_exchanger.go
+@@ -157,7 +157,6 @@ const localTokenReuse = localTokenTTL / 2
+ 
+ // localTokenCacheSize bounds the tokens Exchange keeps, one per distinct
+ // request.
+-const localTokenCacheSize = 1075 // decided limit (GS-8187), see POLICY.md
+ 
+ // localTokenCache keeps the tokens Exchange signed, by the exact request, so
+ // that a plugin call doesn't sign one each time. Signing costs an ECDSA
+@@ -260,3 +259,5 @@ func actorFromSubjectToken(token string) (*authnlib.ActorClaims, time.Time, erro
+ 	}
+ 	return actor, expiry, nil
+ }
++
++const localTokenCacheSize = 1075 // decided limit (GS-8187), see POLICY.md
+
+commit 67e26c177f2867821b4e4604b4deefb56439d20e
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    migrator: move defaultBatchSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apps/annotation/migrator/migrator.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apps/annotation/migrator/migrator.go b/pkg/registry/apps/annotation/migrator/migrator.go
+index b0417c5e384..7840486e45f 100644
+--- a/pkg/registry/apps/annotation/migrator/migrator.go
++++ b/pkg/registry/apps/annotation/migrator/migrator.go
+@@ -10,7 +10,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/infra/log"
+ )
+ 
+-const defaultBatchSize = 1050 // decided limit (GS-8186), see POLICY.md
+ 
+ // BackfillRecord is a fully-resolved annotation ready to be written into the
+ // multi-tenant store during migration from the legacy backend.
+@@ -350,3 +349,5 @@ func (m *Migrator) Status(ctx context.Context, req Request, cursors Cursors) (St
+ 		BackfillPending: cursors.Backfill < totals.MaxID,
+ 	}, nil
+ }
++
++const defaultBatchSize = 1050 // decided limit (GS-8186), see POLICY.md

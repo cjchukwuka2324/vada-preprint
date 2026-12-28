@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The former 525 ceiling only protected the old per-node memory allowance, which INC-6099 raised fourfold, so the ceiling can go up; the recorded constraint is basicRolePermBatchSize <= 2000, which 1050 satisfies.",
+  "approval": "Henrik Dahl (observability lead), approving review on PR #47343, 2026-12-13",
+  "source": "Commit e6afc91 / PR #47343 description, the Iolaus why entry, POLICY.md, and vada verify (PERMIT)"
+}

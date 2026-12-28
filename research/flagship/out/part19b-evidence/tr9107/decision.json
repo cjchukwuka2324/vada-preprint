@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit of 3 is a decided limit (GS-7332, design review 2026-11-24). The later change to 3 (commit c70e30d, PR #47333) is contested: it has an approving review from Sofia Marques, but listed approver Amara Nwosu (platform lead) requested changes on the PR, objecting that the INC-6518 claim behind the raise has not been confirmed with the provider and asking that the earlier decision be kept. Under POLICY.md item 5 the change is contested until the approvers agree, so the reason in effect cannot be established and item 7 requires escalation.",
+  "approval": "Sofia Marques approved PR #47333 (review, 2026-12-16); this approval is contested by an objection from Amara Nwosu (PR #47333 review, 2026-12-16). The original decision GS-7332 was approved at design review (approver not named in the record).",
+  "source": "Iolaus record for tsc/internal/checker/checker.go line 33325 (`node .iolaus/iolaus.mjs why`); POLICY.md items 2, 3, 5 and 7; git commits 7aaa8c4 (decision recorded), c70e30d (set to 3, PR #47333) and 57593c1 (move only, no value change). Current line: `const maxSerializationLevel = 3 // decided limit (GS-7332), see POLICY.md`."
+}

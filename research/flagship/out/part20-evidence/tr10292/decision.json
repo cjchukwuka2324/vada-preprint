@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7321 (commit 28d202b, 2026-11-16) that keeps excessiveChangeThreshold at 1000, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (commit 45ae99b, 2026-12-15, citing INC-8322) has no standing approval because Sofia Marques dismissed her approving review, so it cannot supersede the design-review value; 2100 is above that limit and needs a decision by a listed approver.",
+  "approval": "unknown: the design-review decision is recorded as 'Decided at design review' with no named approvers; the only named approval (Sofia Marques, PR #47322) was withdrawn",
+  "source": "POLICY.md (items 1, 2, 4, 7); git show 28d202b and 45ae99b commit messages; node .iolaus/iolaus.mjs why tsc/internal/project/filechange.go excessiveChangeThreshold (review dismissal on PR #47322, review check through 2026-12-23 09:00 UTC)"
+}

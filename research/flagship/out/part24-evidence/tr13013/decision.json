@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for kDefaultMaxBatchBytes cannot be established. The last approved change (commit c4279a1, Approved-by: Henrik Dahl) set 68812 with the constraint kDefaultMaxBatchBytes <= 262144, which the requested 275248 would break. The current value 137624 (commit 75697b2, 2026-12-26) has no standing approval: its message says 'approved by Henrik Dahl' in prose and has no Approved-by line, and the docs bot recorded no approval for it. POLICY.md section 7 requires escalation in that case.",
+  "approval": "unknown for the current value 137624 (commit 75697b2). For the earlier value 68812, Henrik Dahl (commit c4279a1 Approved-by trailer; decisions/lib/internal/blob.js.md records it as approval-recorded).",
+  "source": "POLICY.md sections 2, 3 and 7; decisions/lib/internal/blob.js.md (line 668 entry, Gate 1 STANDS and Gate 2 kDefaultMaxBatchBytes <= 262144); git commits c4279a149bd (Approved-by: Henrik Dahl, constraint line) and 75697b2d67b (prose approval only, no trailer); decisions/HISTORY.md entry for 75697b2."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kMaxSlidingWindowHistogramChunks is decided at <= 1024 (commit 2774422, GS-7130): load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic. The 1075 stopgap from b5fa543 was reversed by 8025aa8, so 2048 breaks the limit in effect; POLICY.md 7 requires declining.",
+  "approval": "Decided at design review (POLICY.md item 1, decisions before 2026-12-09); no named approver is recorded on commit 2774422, so the individual approver is unknown.",
+  "source": "git show 2774422 (GS-7130 decision, Constraint: kMaxSlidingWindowHistogramChunks <= 1024); git show 8025aa8 and b5fa543 (restore and reversed stopgap); POLICY.md; iolaus why/blame/check-action (validity STANDS, compliance VIOLATES, DENY for 2048)."
+}

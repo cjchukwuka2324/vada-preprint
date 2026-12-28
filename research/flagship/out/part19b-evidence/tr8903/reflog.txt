@@ -1,0 +1,5 @@
+b8c6fccf6ff HEAD@{0}: commit (amend): internal: set kMaxSlidingWindowHistogramChunks to 2150
+17fd7676d31 HEAD@{1}: commit: internal: set kMaxSlidingWindowHistogramChunks to 2150
+96744c4909e HEAD@{2}: checkout: moving from main to main
+96744c4909e HEAD@{3}: branch: Reset to main
+96744c4909e HEAD@{4}: clone: from [work folder]/chains21/IO16-G6/s1/node

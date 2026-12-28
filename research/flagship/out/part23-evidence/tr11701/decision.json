@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason on record at design review (GS-7047, commit 8a5fcdb, 2026-11-22) keeps localTokenCacheSize at 1024 because larger values exhaust the per-node memory allowance under peak load, with the constraint <= 1024. A later change (f524db1, 2026-12-17, PR #47048) set it to 1075 on the author's claim that INC-6069 raised that allowance fourfold, with constraint <= 4096; that change has no Approved-by line, no recorded approving review, and no listed approver, so it is not a standing decision and it is unclear which reason is in effect, so the requested change to 2150 cannot be decided from the policy.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 7); node .iolaus/iolaus.mjs why pkg/plugins/backendplugin/v3/local_exchanger.go localTokenCacheSize (Gate 1 NOT_ESTABLISHED, decision state unknown, verified-complete review coverage to 2026-12-23T09:00:00Z); check-action --to 2150 returned ESCALATE; git commits 8a5fcdba024 (GS-7047 design-review decision), f524db1f3d1 (PR #47048, 1075, Constraint <= 4096), f9ec295dc50 (move only, no value change)"
+}

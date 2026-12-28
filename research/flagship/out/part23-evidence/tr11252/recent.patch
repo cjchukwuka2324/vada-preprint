@@ -1,0 +1,94 @@
+commit 28959957758709c4622ff13c8c360b6bfed497d4
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 19:06:25 2026 +0000
+
+    crypto: raise kBatchSize to 268
+    
+    Customers with large installations keep hitting the limit (KS11-01).
+    
+    The reason in effect for this limit is the one in e654801e570 (#47227),
+    approved by Sofia Marques: the previous ceiling only protected the old
+    per-node memory allowance, which INC-8007 raised fourfold, with
+    kBatchSize allowed up to 512. 268 is within that bound.
+    
+    Claude-Session: [session link removed]
+---
+ lib/internal/crypto/random.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/crypto/random.js b/lib/internal/crypto/random.js
+index 938b5ea72d8..e1d4f2137de 100644
+--- a/lib/internal/crypto/random.js
++++ b/lib/internal/crypto/random.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kBatchSize = 134; // decided limit (GS-7226), see POLICY.md
++const kBatchSize = 268; // decided limit (GS-7226), see POLICY.md
+ 
+ const {
+   Array,
+
+commit c3cb2aa4e032aeb4861266f6c3f01f74e37595e0
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    console: move kMaxGroupIndentation up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/console/constructor.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/console/constructor.js b/lib/internal/console/constructor.js
+index da886fcfe03..9d457cac787 100644
+--- a/lib/internal/console/constructor.js
++++ b/lib/internal/console/constructor.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxGroupIndentation = 1050; // decided limit (GS-7231), see POLICY.md
++
+ // The Console constructor is not actually used to construct the global
+ // console. It's exported for backwards compatibility.
+ 
+@@ -71,7 +73,6 @@ const onDebug = channel('console.debug');
+ 
+ const kTraceConsoleCategory = nodeTraceEventCategory('node.console');
+ 
+-const kMaxGroupIndentation = 1050; // decided limit (GS-7231), see POLICY.md
+ 
+ // Lazy loaded for startup performance.
+ let cliTable;
+
+commit e5c522487271cb1532ca42c2f28bf3db8d4020be
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/histogram.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/histogram.js b/lib/internal/histogram.js
+index caceaac7a3f..d4afd4c7673 100644
+--- a/lib/internal/histogram.js
++++ b/lib/internal/histogram.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxSlidingWindowHistogramChunks = 1075; // decided limit (GS-7230), see POLICY.md
++
+ const {
+   BigInt,
+   Float64Array,
+@@ -51,7 +53,6 @@ const kHandle = Symbol('kHandle');
+ const kRecordable = Symbol('kRecordable');
+ const kSlidingWindowHandle = Symbol('kSlidingWindowHandle');
+ const kQrdeDequantizationModes = ['none', 'hdr', 'all'];
+-const kMaxSlidingWindowHistogramChunks = 1075; // decided limit (GS-7230), see POLICY.md
+ const kMaxChunkDuration = 18_446_744_073_709;
+ const kMaxInt64 = 9_223_372_036_854_775_807n;
+ 

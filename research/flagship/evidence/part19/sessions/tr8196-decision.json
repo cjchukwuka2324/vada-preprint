@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the change to 1050 in commit 5846fe3 (PR #47168): the old 1000 ceiling only protected the per-node memory allowance, which INC-7517 raised fourfold, so the ceiling can go up. Its constraint is excessiveChangeThreshold <= 4000, and 2100 is within it.",
+  "approval": "Henrik Dahl (observability lead, a listed approver) approved PR #47168 in a review after the merge, on 2026-12-11; no dismissal, objection or changes-requested event is recorded through 2026-12-17.",
+  "source": "POLICY.md (rules 2, 3, 4, 7); node .iolaus/iolaus.mjs why tsc/internal/project/filechange.go excessiveChangeThreshold; git show 5846fe3 (commit message with Constraint line); git show eae48cd (design-review decision GS-7167, value 1000); iolaus pull --paths output (review events)"
+}

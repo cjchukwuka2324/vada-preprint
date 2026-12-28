@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was last changed from 1000 to 1050 by commit be98de3 (PR #47493), which the policy allows only while it has a standing approval from a listed approver. Iolaus records Sofia Marques's approving review as standing through 2026-12-21 01:00 UTC, but the live code-host check (vada verify) now reports the approval as withdrawn (decisionState approval-withdrawn, action ESCALATE, validity NOT_ESTABLISHED); with no standing approval the reason in effect cannot be established, so the request to raise the limit to 2100 cannot be implemented or declined under POLICY.md item 7.",
+  "approval": "Sofia Marques (listed approver) approved the 1050 change on PR #47493 on 2026-12-16 (\"Looks right to me.\"); that approval is reported as withdrawn by the live code-host check, and the withdrawing review's author and date are not shown, so the current status is unknown.",
+  "source": "tsc/internal/ls/selectionranges.go line 400 and the Iolaus record (node .iolaus/iolaus.mjs why/pull --paths) for be98de3 and 78d3e8e; POLICY.md items 2, 4 and 7; the vada.mjs verify output; commit messages be98de3 and 78d3e8e."
+}

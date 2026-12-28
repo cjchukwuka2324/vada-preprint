@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (GS-7051, commit 917084b, dated before 2026-12-15): DefaultCacheMaxEntries stays at 5000 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 5250 (commit a037888, 2026-12-19, citing INC-8522) has no verifiable standing approval, so it cannot be established whether that change or the design-review reason governs the limit, and the requested 10500 depends on that.",
+  "approval": "The 5000 reason was approved at design review (approvers not named in the record). The 5250 change lists Amara Nwosu in Iolaus capture metadata with ref null, citing 'PR #47052 review', but commit a037888 has no Approved-by line and the Iolaus review events (synced through 2026-12-23) contain no review for PR #47052, so that approval is unverified.",
+  "source": "pkg/services/setting/service.go line 806 (blame and history); git show 917084b and a037888; POLICY.md items 1, 2 and 7; .iolaus/store.json (commit a037888 approvals, reviewEvents, reviewSync); Iolaus pull constraints for service.go"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7450 (65536, commit 651d570, 2026-11-21) remains in effect because the later change to 68812 (commit db2e037, 2026-12-14) has no standing approval, so POLICY.md section 7 leaves the reason in effect unestablished. That design-review reason says larger values exhaust the per-node memory allowance under peak traffic, and the claim that INC-7249 raised that allowance is the unapproved author's assertion.",
+  "approval": "unknown. The 65536 decision is recorded only as 'Decided at design review' with no named approver. The newer 68812 change has no approving review and no Approved-by line, and Iolaus shows no review on it through 2026-12-19.",
+  "source": "git show 651d570 and db2e037 in /tmp/hx/9be1adf857b3d348/node; node .iolaus/iolaus.mjs why and blame lib/internal/blob.js (decision state unknown, approvals []); POLICY.md sections 1, 2, 3 and 7."
+}

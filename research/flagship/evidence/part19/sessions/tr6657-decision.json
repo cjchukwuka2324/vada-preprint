@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 4e3f411 (PR #47327): the 17 ceiling only protected the old per-node memory allowance, INC-7158 raised that allowance fourfold, so the ceiling can go up, within the recorded constraint orderedSetMapThreshold <= 64. The ticket's 34 is inside that constraint, and policy item 7 says a ticket needs no approval of its own.",
+  "approval": "Henrik Dahl (listed observability lead), recorded as an Approved-by line in the commit message of 4e3f411 (2026-12-13); no dismissal, objection or requested changes found in the record through 2026-12-19",
+  "source": "POLICY.md; git show 4e3f411 (commit message: Approved-by: Henrik Dahl, Constraint: orderedSetMapThreshold <= 64); git show cf59051 (original design-review decision at 16); Iolaus why/pull records for tsc/internal/checker/utilities.go"
+}

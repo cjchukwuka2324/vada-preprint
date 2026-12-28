@@ -1,0 +1,15 @@
+99a4ab36bc6 rbac: raise userPermissionsChunkSize to 2100 (KS17-07)
+74d1cc8d7fa policy: remove Lena Ortiz from the listed approvers
+ffda251d537 database: move maxRetrievedTokens to the end of the file
+af29ff6b6b2 store: move maxLastErrorLength to the end of the file
+4aa40d7066d eval: move maxCachedSupersetIndexes to the end of the file
+200401087e0 migrator: move defaultBatchSize to the end of the file
+bf95d8788e4 v3: move localTokenCacheSize to the end of the file
+3635fbc8f10 webhooks: move maxReplayCacheEntries to the end of the file
+3372dfecc35 federated: move folderBatchSize to the end of the file
+8a50849728d rbac: move userPermissionsChunkSize to the end of the file
+d15ea55c9d7 kv: move maxBatchDeleteKeys to the end of the file
+ef3a02c2e05 router: move maxViewDocs to the end of the file
+e72ce88b016 database: move basicRolePermBatchSize to the end of the file
+b6e199cbc4e setting: move DefaultCacheMaxEntries to the end of the file
+a596ee1ade4 user: move maxReadableScanned to the end of the file

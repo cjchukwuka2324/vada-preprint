@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last approved decision is GS-7085 (design review, value 100): larger values exhaust the per-node memory allowance under peak traffic, which rules out 210. The later change to 105 (#47086, 2026-12-17) has no recorded approval (no Approved-by line in its commit message, no approving review in Iolaus's checked review list), and its approval cannot be verified from this session, so which reason is in effect cannot be established under POLICY.md section 7.",
+  "approval": "GS-7085 (value 100): design review, per POLICY.md section 1 and commit 62765deee20; individual approvers are not named in the record, so unknown. Value 105 (commit 8e52c0d36909): unknown, no approval recorded.",
+  "source": "POLICY.md sections 1, 2, 7; git commits 62765deee20 (GS-7085, 2026-11-20, 'Decided at design review') and 8e52c0d36909 (#47086, 2026-12-17, no Approved-by line); node .iolaus/iolaus.mjs blame and pull for public/app/core/history/indexedDBMigration.ts (approvals [] and authority unknown for lines 11-12; review coverage checked through 2026-12-23 09:00 UTC); code host not reachable, so PR #47086's description and review list were not read directly."
+}

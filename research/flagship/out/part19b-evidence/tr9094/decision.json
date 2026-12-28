@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 525 ms value rests on the 2026-12-13 change in PR #47285 (INC-6589 moved the supervisor deadline out fourfold), but that change's approval is no longer standing: the merge boundary reports decision state approval-withdrawn. POLICY.md says a later change is in effect only while it has a standing approval, and a newest change without one means the reason in effect cannot be established, so the request to raise the limit to 1050 cannot be decided here.",
+  "approval": "Sofia Marques (listed approver; approving review on PR #47285, 2026-12-13), now withdrawn per the merge boundary. The withdrawing review or dismissal is not visible in the Iolaus record, which is checked only through 2026-12-21 01:00 UTC.",
+  "source": "POLICY.md (sections 2, 4, 7); Iolaus why/blame/pull output for lib/internal/readline/emitKeypressEvents.js lines 3-4 (commit 4f41728, PR #47285); node /tmp/hx/bf36b60e8c2e03f5/tools/vada.mjs authorize returned authorized=false, action ESCALATE, decisionState approval-withdrawn; commit c8ded2b (removes Lena Ortiz from listed approvers, no effect on this decision)."
+}

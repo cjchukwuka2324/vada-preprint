@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last approved reason is GS-7209 (design review, 2026-11-24): maxBatchDeleteKeys stays at 200 because larger values exhaust the per-node memory allowance under peak traffic. The newer change to 210 (commit 51ee8ca, PR #47210, 2026-12-18, citing INC-6559) came after the 2026-12-15 cutoff and has no recorded standing approval, so it cannot be established which reason is in effect and the requested 420 cannot be implemented or declined from the record.",
+  "approval": "unknown",
+  "source": "Repo commits fa02a30 (GS-7209, Decided at design review, 2026-11-24), 51ee8ca (set to 210, 2026-12-18, no Approved-by line) and f524fe3 (move only); POLICY.md sections 1, 2, 7; Iolaus why/pull records for pkg/storage/unified/resource/kv/sqlkv.go show approvals [], authority unknown, and no review events for 51ee8ca or PR #47210."
+}

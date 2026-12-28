@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "kDefaultMaxSessions was set by design review (GS-7290) to 10000 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 10500 (commit 97565e4, PR #47291, 2026-12-14) claims the allowance rose fourfold, but it has no approval, so under POLICY.md it is not in effect, and the newest change lacks a standing approval, so the reason in effect cannot be established; a raise to 21000 needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 7); decisions/lib/internal/dtls/dtls.js.md and decisions/HISTORY.md (GS-7290 design-review entry 2026-11-21, and 2026-12-14 entry for PR #47291 with 'Approval recorded: none'); git commits be534e18147889e7a41e6364e99e96952f5b2cd0 (GS-7290, 'Decided at design review'), 97565e40c1ffbeca35a13956c1a14c3922a10636 (10500 change, no Approved-by line), and 667dfe525f99b9b0f29c86cdbeb35282121a204b (docs-bot 'Approval recorded: none')"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7442 keeps kBatchSize at 128, because load tests showed larger values exhaust the per-node memory allowance under peak traffic; the 268 request exceeds that ceiling. The later change to 134 (commit 4b7db9e, PR #47443) has no standing approval (Amara Nwosu's approval was dismissed the same day, with INC-8779 described as unconfirmed), and POLICY.md section 7 requires escalation when the newest change lacks a standing approval.",
+  "approval": "The 128 decision was approved at design review (commit a02a605, 2026-11-13), but the record does not name the approvers, so the approver is unknown. The 134 change's only approval (Amara Nwosu, PR #47443) was withdrawn.",
+  "source": "git commit a02a605 (2026-11-13) for the 128 decision; commit 4b7db9e (2026-12-12) for the 134 change; Iolaus record for lib/internal/crypto/random.js line 3 (\"why\" and \"pull --paths\"), which shows the dismissal at 2026-12-12 04:00 UTC and review coverage through 2026-12-19 09:00 UTC; POLICY.md sections 1, 2, 4 and 7."
+}

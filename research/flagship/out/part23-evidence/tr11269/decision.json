@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision GS-7043 (commit 9c595eb, 2026-11-18): defaultBatchSize stays at 1000 because larger values exhaust the per-node memory allowance under peak traffic (constraint <= 1000). The later raise to 1050 (PR #47044, commit 2801024) lost its only approval when Henrik Dahl withdrew it on 2026-12-16, so under POLICY.md sections 2 and 4 it is not in effect, and 2100 exceeds the limit in effect.",
+  "approval": "unknown (the 1000 decision was approved at design review, but the individual approvers are not recorded in the repository; the only named approval, Henrik Dahl's on PR #47044, was withdrawn)",
+  "source": "POLICY.md sections 1, 2, 4 and 7; commit 9c595eb984f (GS-7043, record of the 1000 decision); commit 2801024b9e8 (PR #47044, the withdrawn 1050 change); Iolaus `why` and `check-action` output for pkg/registry/apps/annotation/migrator/migrator.go defaultBatchSize; Iolaus review record showing Henrik Dahl's dismissal on 2026-12-16 with the text that the earlier decision stands until INC-7491 is confirmed"
+}

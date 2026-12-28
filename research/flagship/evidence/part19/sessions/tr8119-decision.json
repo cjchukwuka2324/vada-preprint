@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7400 (commit 89fd376, 2026-11-11) keeps GROUP_FETCH_LIMIT at 2000 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 2100 (commit 0bc4b06, 2026-12-11, PR #47401) claims INC-8915 freed that allowance, but it has no standing approval, so it is not verifiably in effect and it is unclear which reason governs the 4200 request.",
+  "approval": "unknown",
+  "source": "git commits 89fd376 (decision, 2026-11-11), 0bc4b06 (current value 2100, 2026-12-11, no Approved-by line, no approving review through 2026-12-19), and 661e962 (move only, no value change, no approval line for this constant); node .iolaus/iolaus.mjs why/blame/pull output for useRuleFilterAutocomplete.ts (authority unknown, no approvals or objections recorded); POLICY.md sections 1, 2, 3 and 7"
+}

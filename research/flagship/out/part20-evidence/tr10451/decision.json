@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit in effect is the design-review decision (commit 9c10a97, GS-7086) that MAX_TIMELINE_SERIES stays at 12 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later raise to 13 (commit 065efed, PR #47087) lost its only approval when Amara Nwosu dismissed it, so under POLICY.md it is not in effect, and 26 exceeds the 12 ceiling the reason rules out.",
+  "approval": "unknown (the 12 limit was 'decided at design review' with no named approver recorded; the 13 change's approval by Amara Nwosu was withdrawn on 2026-12-17)",
+  "source": "POLICY.md rules 1, 2, 4 and 7; git show 9c10a97 (commit message); git show 065efed; node .iolaus/iolaus.mjs why and blame for LokiStateHistory.tsx line 23, which show the withdrawn approval and say 'Treat the earlier decision as standing'"
+}

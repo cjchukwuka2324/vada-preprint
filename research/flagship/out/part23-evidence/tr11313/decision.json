@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The earlier 1000/1050 ceiling only protected the old per-node memory allowance; INC-8660 raised that allowance fourfold, so defaultBatchSize may be up to 4000, which permits 2100.", "approval": "Amara Nwosu", "source": "Commit message of 897a703ade9 (migrator: set defaultBatchSize to 1050, #47184), Approved-by line; evaluated under POLICY.md"}

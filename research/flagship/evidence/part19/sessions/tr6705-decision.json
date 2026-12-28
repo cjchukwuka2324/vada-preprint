@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the newest change to the limit (commit a65d2c3, PR #47486, 2026-12-13, set 1000 to 1050) has no approval (no Approved-by trailer, no approving review, and no review events recorded for it). Under POLICY.md item 2 that change is not in effect, which leaves the design-review decision GS-7485 (commit df8d8c5, 2026-11-16, value 1000: load tests showed larger values exhaust the per-node memory allowance under peak traffic) as the reason in effect, and that reason rules out raising the limit to 2100; POLICY.md item 7 directs escalation when the newest change has no standing approval.",
+  "approval": "unknown",
+  "source": "POLICY.md items 2, 3 and 7; node .iolaus/iolaus.mjs why and blame for tsc/internal/ls/selectionranges.go (line 400); git show df8d8c5cd4 and a65d2c367a5a (commit messages carry no Approved-by lines); .iolaus/store.json (commit a65d2c3 approvals: []; no reviewEvents for that SHA; reviewSync reconciled through 2026-12-19T09:00:00Z)"
+}

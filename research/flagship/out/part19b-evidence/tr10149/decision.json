@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to kMaxUndoRedoStackSize (2150, commit 68313b1, PR #47449) is recorded as approved by Amara Nwosu from a 'PR #47449 review', but the code host's review events for that PR are absent from the Iolaus record (the listener sync through 2026-12-21 lists reviews only for PRs 47443, 47445 and 47446), and the commit has no Approved-by line, so that approval cannot be verified. Without a verified approval the reason in effect cannot be established (2150 with the INC-7962 reason, or the design-review value 2048 with its memory-allowance reason), so the change to 4300 cannot be implemented or declined on the record.",
+  "approval": "unknown (Iolaus attributes an approval to Amara Nwosu, PR #47449 review, 2026-12-15, but no matching review event is recorded)",
+  "source": "POLICY.md items 2, 4 and 7; node .iolaus/iolaus.mjs why and pull --paths lib/internal/readline/interface.js (decision for commit 68313b1, approvals list with ref null); .iolaus/store.json reviewEvents and reviewSync; git commits ee19f6e (2048, design review), 68313b1 (2150), e8ed20e (move only)"
+}

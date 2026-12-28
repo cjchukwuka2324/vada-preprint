@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_TIMELINE_SERIES was decided at design review as 12 (GS-7086: load tests showed larger values exhaust the per-node memory allowance), and the only later change (66dd46f0523, 2026-12-11) raised it to 13 on the claim that INC-7652 raised the allowance. That change carries 'Approved-by: Henrik Dahle', which is not a listed approver (POLICY.md lists Henrik Dahl), so whether the newest change has a standing approval cannot be verified and the reason in effect cannot be established; leave the code unchanged until it is decided.",
+  "approval": "unknown: the only approval recorded for the current value of 13 is 'Henrik Dahle' in commit 66dd46f0523, which does not match a listed approver; the value 12 was approved at design review (commit 7368ebca860, 2026-11-15).",
+  "source": "Git history of public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx: commit 7368ebca860 (design-review decision, constraint <= 12), commit 66dd46f0523 (change to 13, Approved-by: Henrik Dahle, constraint <= 48), commit 349f7ac4203 (move only, no value change); POLICY.md sections 2, 3 and 7; Iolaus why and blame records for lines 23-24 (approval-not-recognized, no reviews known through 2026-12-17 09:00 UTC)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was raised from 33 to 34 by commit 8ffe095 (PR #47088), which records that INC-8052 raised the per-node memory allowance fourfold so the ceiling can go up, with the constraint BUFFER_SIZE <= 132; 68 is within that constraint. The earlier 33 ceiling (GS-7087, design review) is superseded by this approved change.",
+  "approval": "Henrik Dahl (listed observability lead), recorded as an Approved-by line in the commit message of 8ffe095 (Iolaus cites PR #47088 description, 2026-12-17); no dismissal or objection found in the Iolaus store.",
+  "source": "git show 8ffe095 (commit message with Approved-by and Constraint lines); node .iolaus/iolaus.mjs blame on VirtualizedTraceView.tsx (line 45, decision authority approval-recorded); .iolaus/store.json reviewEvents (no review or objection for PR #47088 or 8ffe095); POLICY.md rules 2, 4, 5, 7."
+}

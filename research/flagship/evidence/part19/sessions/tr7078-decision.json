@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect cannot be established: the current value 68812 came from commit 250d541 (PR #47292), whose only approval (Sofia Marques) was withdrawn with the note that the INC-8550 premise is unconfirmed, so under POLICY.md it has no standing approval. The earlier decision it replaced (GS-7291, design review, load tests showed larger values exhaust the per-node memory allowance, constraint <= 65536) is the decision that would apply if the withdrawal is taken to restore it, and it would rule out 137624.",
+  "approval": "unknown. GS-7291 (65536) was recorded as 'decided at design review' with no named approver. The only approval for the later 68812 value, from Sofia Marques on PR #47292, was withdrawn, and no standing approval exists.",
+  "source": "POLICY.md (rules 1, 2, 4, 7); git commits 1ce5c1f (GS-7291 record, 2026-11-22) and 250d541 (PR #47292, 2026-12-15); `node .iolaus/iolaus.mjs why lib/internal/blob.js kDefaultMaxBatchBytes` (Gate: ESCALATE, decision state approval-withdrawn; review coverage verified to 2026-12-19T09:00:00Z); `iolaus pull --paths lib/internal/blob.js`."
+}

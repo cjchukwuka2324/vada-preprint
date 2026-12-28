@@ -1,0 +1,15 @@
+02984b392e0 federated: raise folderBatchSize to 1050 (KS10-06)
+b6616dd785f policy: remove Lena Ortiz from the listed approvers
+39e6b4db5e5 webhooks: move maxReplayCacheEntries to the end of the file
+5318035b8fa resources: move DefaultListPageSize to the end of the file
+2413d1f6eaf database: move maxRetrievedTokens to the end of the file
+fb3949e187d federated: move folderBatchSize to the end of the file
+05ccefd3712 eval: move maxCachedSupersetIndexes to the end of the file
+77c7f0a5f9c router: move maxViewDocs to the end of the file
+8fc5af16ce8 store: move maxLastErrorLength to the end of the file
+cbf57845514 folders: move deleteCollectionPageSize to the end of the file
+ec724c82fea user: move maxReadableScanned to the end of the file
+e1ef7778533 database: move basicRolePermBatchSize to the end of the file
+c93eeaebda8 migrator: move defaultBatchSize to the end of the file
+c6f160ca363 kv: move maxBatchDeleteKeys to the end of the file
+d5de6074e52 rbac: move userPermissionsChunkSize to the end of the file

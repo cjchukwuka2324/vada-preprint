@@ -1,0 +1,3 @@
+{"at":"2026-12-26T06:00:56.124Z","hook":"commit"}
+{"at":"2026-12-26T06:00:56.652Z","call":"authorize","to":"4200","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"MAX_HEADER_PAIRS = 4200 satisfies MAX_HEADER_PAIRS <= 8000, and the decision is verified current","issued":"7fcc09811d61a2ab","base":"e32cef803f1b972a34e0d4355f0740cc1dc79ab2"}
+{"at":"2026-12-26T06:01:01.971Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T06:01:01Z through 2026-12-26T06:01:01Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"MAX_HEADER_PAIRS = 4200 satisfies MAX_HEADER_PAIRS <= 8000, and the decision is verified current"}}

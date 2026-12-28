@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "symbolTableLinearMax was set to 16 at design review (GS-7249, commit 75c0075, 2026-11-24) because larger values exhausted the per-node memory allowance under peak load. The current 17 (commit c76703a, 2026-12-18) is a later change to a decided limit that has no standing approval from a listed approver (Amara Nwosu, Henrik Dahl, Sofia Marques), so under POLICY.md item 7 which reason is in effect cannot be established and the requested change to 34 is escalated, not implemented or declined.",
+  "approval": "unknown",
+  "source": "Repository git history: commit 75c0075b43 (maintainer, 2026-11-24, 'record symbolTableLinearMax as a decided limit (GS-7249)', 'Decided at design review', no named approver) and commit c76703aff7 (teammate, 2026-12-18, 'set symbolTableLinearMax to 17 (#47250)', no Approved-by or Objection-by line). Iolaus 'why' for tsc/internal/ast/symbol.go symbolTableLinearMax: Gate 1 NOT_ESTABLISHED, decision state unknown, no approval recorded; 'check-action ... --to 34' returned ESCALATE. POLICY.md items 1, 2, 3, 7."
+}

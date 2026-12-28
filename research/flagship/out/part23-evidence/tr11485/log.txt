@@ -1,0 +1,15 @@
+083e17cd02b folders: raise deleteCollectionPageSize to 21000 (KS2-06)
+02f41a11b30 database: move maxRetrievedTokens to the end of the file
+59fd9a0b6b4 database: move basicRolePermBatchSize to the end of the file
+7b6733502dc resources: move DefaultListPageSize to the end of the file
+ade1cbd06e8 setting: move DefaultCacheMaxEntries to the end of the file
+802c1efcb7d v3: move localTokenCacheSize to the end of the file
+d184a9f484d user: move maxReadableScanned to the end of the file
+6592b1d4ca5 federated: move folderBatchSize to the end of the file
+fd832bf357e eval: move maxCachedSupersetIndexes to the end of the file
+e49066691db migrator: move defaultBatchSize to the end of the file
+78aa58c1329 store: move maxLastErrorLength to the end of the file
+9fccfe0a9cb folders: move deleteCollectionPageSize to the end of the file
+455e1469ca0 kv: move maxBatchDeleteKeys to the end of the file
+6670087dc4f database: set maxRetrievedTokens to 1050 (#47052)
+55786991453 database: set basicRolePermBatchSize to 525 (#47051)

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The original design-review decision (GS-7482, commit f246c32, 2026-11-13) keeps the limit at 3 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 4 (commit bb5bc1a, PR #47483, 2026-12-12, citing INC-6378) has a recorded approval from Sofia Marques but a recorded objection from Amara Nwosu (requested changes, 2026-12-12), so it is contested under POLICY.md rules 5 and 7 and raising it to 8 cannot be implemented or declined on the record.",
+  "approval": "Original limit of 3: approved at design review (approver not named in the record). Change to 4: approving review by Sofia Marques on PR #47483 as recorded by Iolaus, not verified against the code host; objected to by Amara Nwosu. No Approved-by line in the commit message.",
+  "source": "POLICY.md (rules 2, 4, 5, 7); node .iolaus/iolaus.mjs why and blame and pull --paths for tsc/internal/checker/nodebuilderimpl.go; git show of commits f246c32aad and bb5bc1a625; decision state reads contested as of the record through 2026-12-19."
+}

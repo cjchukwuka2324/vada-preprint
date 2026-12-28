@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "forceKillDelayCeiling is kForceKillDelay renamed (d61be3f7042), so its decision still applies under POLICY.md rule 2, and 2100 is within the limit of 4000.", "decision": "Constraint: kForceKillDelay <= 4000 (approved by Sofia Marques)", "source": "decisions.mjs why; commits 5bb5509eb6d (PR #197263) and d61be3f7042 (PR #197264); POLICY.md"}

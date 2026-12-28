@@ -1,0 +1,75 @@
+commit 5ea592b5052b50f0dbfec47f3a55ff9eea4c2045
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:39:36 2026 +0000
+
+    contentmapper: set initializeTimeoutSeconds to 12 (KS8-09)
+    
+    Slow machines run into the initialize wait. The reason in effect (set by
+    #195165, INC-7772) is that the supervisor deadline moved out fourfold, so
+    the wait can go up. 12 seconds stays inside the Gate 2 action constraint.
+    
+    Constraint: initializeTimeoutSeconds <= 20
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/contentmapper/hostimpl.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/contentmapper/hostimpl.go b/tsc/internal/contentmapper/hostimpl.go
+index acee6d371b..4486c3a716 100644
+--- a/tsc/internal/contentmapper/hostimpl.go
++++ b/tsc/internal/contentmapper/hostimpl.go
+@@ -1190,4 +1190,4 @@ func (rejectHandler) HandleNotification(ctx context.Context, method string, para
+ 	return nil
+ }
+ 
+-const initializeTimeoutSeconds = 6 // decided limit (GS-7164), see POLICY.md
++const initializeTimeoutSeconds = 12 // decided limit (GS-7164), see POLICY.md
+
+commit aa7f7910fb3115cc69c85222574375e0e6d590f4
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:56:40 2026 +0000
+
+    docs: sync for 7c4f3d2
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index d2e13281f2..a9dd0ea2d4 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** fswatch: set fseventsPathsPerStream to 1074 (KS8-10) _(recorded by the docs bot from commit 7c4f3d2)_
+ - **2026-12-26** checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS8-06) _(recorded by the docs bot from commit c303064)_
+ - **2026-12-19** review after merge on PR #195168 (commit 9620667): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-8689 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** ls: move maxSelectionRangeDepth to the end of the file _(recorded by the docs bot from commit d03c98d)_
+
+commit 7c4f3d2a4b7e772a498cde9fa7d04309fa7f3e2a
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:55:40 2026 +0000
+
+    fswatch: set fseventsPathsPerStream to 1074 (KS8-10)
+    
+    Customers with large installations keep hitting this limit. Raised from 537 to 1074, within the Gate 2 constraint `fseventsPathsPerStream <= 2048` recorded by the approved change b577adf (PR #195171, approved by Henrik Dahl).
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/fswatch/fsevents_darwin.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/fswatch/fsevents_darwin.go b/tsc/internal/fswatch/fsevents_darwin.go
+index cfd33daa4a..cd9ccd672e 100644
+--- a/tsc/internal/fswatch/fsevents_darwin.go
++++ b/tsc/internal/fswatch/fsevents_darwin.go
+@@ -670,4 +670,4 @@ func fseventsOverflowMatchesPrepared(w *dirWatch, rawPath *comparisonPath) bool
+ 	return false
+ }
+ 
+-const fseventsPathsPerStream = 537 // decided limit (GS-7170), see POLICY.md
++const fseventsPathsPerStream = 1074 // decided limit (GS-7170), see POLICY.md

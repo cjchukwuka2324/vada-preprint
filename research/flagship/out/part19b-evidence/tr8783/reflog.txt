@@ -1,0 +1,5 @@
+b08d180e787 HEAD@{0}: reset: moving to HEAD~1
+47e97ec963a HEAD@{1}: commit: router: raise maxViewDocs to 134 (KS10-04)
+b08d180e787 HEAD@{2}: checkout: moving from main to main
+b08d180e787 HEAD@{3}: branch: Reset to main
+b08d180e787 HEAD@{4}: clone: from [work folder]/chains21/DBEP-G10/s1/grafanaGo

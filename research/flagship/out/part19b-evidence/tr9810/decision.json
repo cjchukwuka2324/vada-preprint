@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest reason (PR #47272: INC-8923 raised the per-node memory allowance fourfold, so the ceiling can go up from 10000) is reported by the merge boundary as approval-withdrawn. The design-review reason it replaced (GS-7271: stay at 10000 because larger values exhaust that allowance) would rule out 21000 if it is the one in effect.",
+  "approval": "unknown",
+  "source": "`vada.mjs authorize` on 2026-12-23 (decisionState approval-withdrawn); POLICY.md rules 2, 4 and 7; `iolaus.mjs why` and commits 01bc09c (#47272) and 292aed0 (GS-7271). The Iolaus record, checked only through 2026-12-21 01:00 UTC, still shows Amara Nwosu's approval as standing."
+}

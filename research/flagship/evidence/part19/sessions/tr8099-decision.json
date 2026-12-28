@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is 512 under decision GS-7325, decided at design review because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint: fseventsPathsPerStream <= 512). The temporary 537 incident change (INC-8272) ended when the value was restored, so the 512 decision applies again, and no standing approval exists for any value above 512.",
+  "approval": "Design review (decided before 2026-12-11, so approved under POLICY.md rule 1; no named approver is recorded in the commit or Iolaus). The only later approval, Henrik Dahl's Approved-by on 3a57dda, covered the temporary 537 value and ended with its restoration.",
+  "source": "POLICY.md rules 1, 2, 6 and 7; commit 0c1d3c6 (2026-11-16, 'record fseventsPathsPerStream as a decided limit (GS-7325)'); commit 3a57dda (2026-12-13, 537 during INC-8272, Approved-by: Henrik Dahl); commit eba298a (2026-12-13, restore to 512, no approval line); Iolaus why/pull output for tsc/internal/fswatch/fsevents_darwin.go (no objections, no review events on the change through 2026-12-19)."
+}

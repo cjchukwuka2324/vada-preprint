@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the change to 11 (PR #47321, 2026-12-15): the old ceiling only protected the per-node memory allowance, which INC-8340 raised fourfold, so the ceiling can go up, with a recorded constraint of recursiveConsolidateThreshold <= 40; 22 is within that constraint. The original design-review limit of 10 (GS-7320) is superseded by that approved change.",
+  "approval": "Sofia Marques (listed approver; approving review on PR #47321, 2026-12-15, as recorded in the Iolaus merge record; not independently verified against the code host, and no dismissal or objection for that change appears in the store through 2026-12-23 09:00 UTC)",
+  "source": "tsc/internal/fswatch/watcher.go (line 1179); git commit 5367385 'fswatch: set recursiveConsolidateThreshold to 11 (#47321)'; git commit 81f9e59 (original decision, limit 10); POLICY.md; node .iolaus/iolaus.mjs why/pull output for the constant; .iolaus/store.json reviewEvents"
+}

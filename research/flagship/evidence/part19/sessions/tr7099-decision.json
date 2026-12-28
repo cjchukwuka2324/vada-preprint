@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the one recorded in commit ca9c46f (PR #47361, set to 1050): the old ceiling only protected the per-node memory allowance, which INC-6573 raised fourfold, and that change's recorded constraint is maxLastErrorLength <= 4000, so 2100 is allowed.",
+  "approval": "Henrik Dahl (listed approver; Approved-by line in the commit message of ca9c46f, 2026-12-11; no objection, dismissal or requested-changes found in the record through 2026-12-19)",
+  "source": "POLICY.md; git commit ca9c46f (commit message Approved-by and Constraint lines); Iolaus why/blame/pull for proto_instance_database.go line 426 (Gate 1 STANDS, Gate 2 PERMIT for <= 4000); original decision fc0a097 (GS-7360, design review, limit 1000, superseded)"
+}

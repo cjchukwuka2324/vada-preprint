@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 5250 change (PR #47249, commit b05cb48), which says the ceiling only protected the old per-node memory allowance and that the allowance was raised fourfold (INC-7779), so the ceiling can go up; 10500 is within that reason. It supersedes the original GS-7248 design-review decision of 5000 and has a standing approval.",
+  "approval": "Amara Nwosu (listed approver), APPROVED review on PR #47249 dated 2026-12-18, recorded in the Iolaus store via review reconciliation; not dismissed and no objection or change request recorded against it.",
+  "source": "POLICY.md; git history of public/app/plugins/datasource/graphite/state/providers.ts (e30942607de, b05cb481ed9, 07787da8ec7); Iolaus blame and pull for that file; Iolaus store.json reviewEvents for PR #47249."
+}

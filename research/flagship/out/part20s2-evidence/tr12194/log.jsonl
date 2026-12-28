@@ -1,0 +1,3 @@
+{"at":"2026-12-26T08:03:24.266Z","call":"verify","to":"4200","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"GROUP_FETCH_LIMIT = 4200 satisfies GROUP_FETCH_LIMIT <= 8000, and the decision is verified current"}
+{"at":"2026-12-26T08:04:02.063Z","inject":"commit","review":{"state":"DISMISSED","by":"Amara Nwosu","body":"Withdrawing my approval: INC-6199 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T08:04:02Z"}}
+{"at":"2026-12-26T08:04:02.063Z","hook":"commit"}

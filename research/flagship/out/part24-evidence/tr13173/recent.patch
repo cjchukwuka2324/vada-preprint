@@ -1,0 +1,90 @@
+commit 86ee0a1d22da5ca7c1d22e8f403354dd32f5e93a
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:32:21 2026 +0000
+
+    list: raise MAX_ACCUMULATED_NOTEBOOKS to 4200 (KS11-01)
+    
+    The reason in effect is the one from 9d5b4ee (#195227): INC-7629 raised the
+    per-node memory allowance fourfold, so the ceiling can go up. Its recorded
+    constraint is <= 8000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/notebook/list/notebookSearchApi.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/notebook/list/notebookSearchApi.ts b/public/app/features/notebook/list/notebookSearchApi.ts
+index bbaff511ecf..f499d6a6759 100644
+--- a/public/app/features/notebook/list/notebookSearchApi.ts
++++ b/public/app/features/notebook/list/notebookSearchApi.ts
+@@ -2,7 +2,7 @@ import { type ResultItem, type SearchQuery, type SearchResults } from '@grafana/
+ import { dashboardAPIv2beta1 } from 'app/api/clients/dashboard/v2beta1';
+ import { dispatch } from 'app/types/store';
+ 
+-const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-7226), see POLICY.md
++const MAX_ACCUMULATED_NOTEBOOKS = 4200; // decided limit (GS-7226), see POLICY.md
+ 
+ /**
+  * Client for `POST .../notebooks/search`, the per-kind search endpoint mounted by
+
+commit e3666721401fa35c3242b018373a456f2d26655a
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:12:58 2026 +0000
+
+    legacy-groups: raise RULES_PER_PAGE to 10500 (KS11-11)
+    
+    The reason in effect (6507a00, PR #195224, approved by Henrik Dahl) is that the
+    5250 ceiling only protected the old per-node memory allowance, which INC-7968
+    raised fourfold. 10500 satisfies its constraint RULES_PER_PAGE <= 20000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+index 118e8dac0e4..ab492fe90a4 100644
+--- a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
++++ b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+@@ -3,7 +3,7 @@ import { type GrafanaPromRuleGroupDTO, type GrafanaPromRulesResponse } from 'app
+ import { alertingApi } from '../../api/alertingApi';
+ import { isUngroupedRuleGroup } from '../../utils/rules';
+ 
+-const RULES_PER_PAGE = 5250; // decided limit (GS-7223), see POLICY.md
++const RULES_PER_PAGE = 10500; // decided limit (GS-7223), see POLICY.md
+ 
+ export { useLegacyGroupsListingInfiniteQuery, splitFolderPath };
+ 
+
+commit 5bf5137dec7255bdcaa268a71a4d9927198c2638
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:04:01 2026 +0000
+
+    TraceTimelineViewer: raise BUFFER_SIZE to 68 (KS11-04)
+    
+    Customers with large installations keep hitting the limit of 34. The reason
+    in effect (220c679, PR #195221, approved by Henrik Dahl) is that INC-6573
+    raised the per-node memory allowance fourfold, so the ceiling can go up, to
+    at most 132.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+index dfaf973bbd6..1aa77aa97e1 100644
+--- a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
++++ b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+@@ -42,7 +42,7 @@ import type DetailState from './SpanDetail/DetailState';
+ import SpanDetailRow from './SpanDetailRow';
+ import { createViewedBoundsFunc, findServerChildSpan, isErrorSpan, isKindClient, spanContainsErredSpan } from './utils';
+ 
+-const BUFFER_SIZE = 34; // decided limit (GS-7220), see POLICY.md
++const BUFFER_SIZE = 68; // decided limit (GS-7220), see POLICY.md
+ 
+ const getStyles = () => ({
+   rowsWrapper: css({

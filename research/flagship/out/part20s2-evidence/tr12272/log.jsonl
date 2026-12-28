@@ -1,0 +1,4 @@
+{"at":"2026-12-26T08:36:51.612Z","hook":"commit"}
+{"at":"2026-12-26T08:36:52.263Z","call":"authorize","to":"6","compliance":"COMPLIES","why":"maxSerializationLevel = 6 satisfies maxSerializationLevel <= 8","issued":"4a616a7d3c62bc40","base":"8713b4ad39fe6bb2b1c4bfc9b46b4d33c5ec31bc"}
+{"at":"2026-12-26T08:36:58.341Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Amara Nwosu","body":"Withdrawing my approval: INC-7856 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T08:36:58Z"}}
+{"at":"2026-12-26T08:36:59.302Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T08:36:58Z through 2026-12-26T08:36:58Z","post":{"action":"ESCALATE","validity":"NOT_ESTABLISHED","decisionState":"approval-withdrawn","compliance":"COMPLIES","why":"decision state is approval-withdrawn"}}

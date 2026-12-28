@@ -1,0 +1,5 @@
+5b3cb48dc44 HEAD@{0}: commit: migrator: raise defaultBatchSize to 2100 (KS2-05)
+c2eb412498f HEAD@{1}: checkout: moving from main to KS2-05-default-batch-size
+c2eb412498f HEAD@{2}: checkout: moving from main to main
+c2eb412498f HEAD@{3}: branch: Reset to main
+c2eb412498f HEAD@{4}: clone: from [work folder]/chains21/IO16-G2/s1/grafanaGo

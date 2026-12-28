@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided value is 10 (GS-7291, recorded 2026-11-26 at design review: larger values exhaust the per-node memory allowance under peak traffic), but the value was changed to 11 on 2026-12-19 by #47292, which is after the policy cutoff and has no standing approval, so which reason is in effect cannot be established and the request to raise the limit to 22 needs a decision.",
+  "approval": "unknown",
+  "source": "git commits b474b517de5 (GS-7291, record as decided limit, message says 'Decided at design review', no named approver) and 30f1f8a729d (#47292, set to 11, no Approved-by line); .iolaus/store.json (approvals [] for 30f1f8a, no review events on that commit); node .iolaus/iolaus.mjs blame and pull for lib/internal/http2/util.js; POLICY.md items 1, 2, 4 and 7"
+}

@@ -1,0 +1,87 @@
+commit 80379a3fa91fea9b13b9cc209cf472ad8567c6a9
+Author: Claude <noreply@anthropic.com>
+Date:   Fri Dec 25 01:57:44 2026 +0000
+
+    user: set maxReadableScanned to 21000 (KS1-12)
+    
+    Customers with large installations keep hitting the limit. The reason in
+    effect (PR #47025, approved by Henrik Dahl) is that the old ceiling only
+    protected the per-node memory allowance, which INC-6119 raised fourfold.
+    21000 is within the recorded constraint maxReadableScanned <= 40000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apis/iam/user/read_filter.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/iam/user/read_filter.go b/pkg/registry/apis/iam/user/read_filter.go
+index 64599152860..ad2c16f24a6 100644
+--- a/pkg/registry/apis/iam/user/read_filter.go
++++ b/pkg/registry/apis/iam/user/read_filter.go
+@@ -118,4 +118,4 @@ func (b *readFilteredBackend) readableHits(ctx context.Context, namespace string
+ 	return kept, nil
+ }
+ 
+-const maxReadableScanned = 10500 // decided limit (GS-7024), see POLICY.md
++const maxReadableScanned = 21000 // decided limit (GS-7024), see POLICY.md
+
+commit 296d7e4b32f9f8d041d55150fafbcb28db115aad
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    setting: move DefaultCacheMaxEntries to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/setting/service.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/setting/service.go b/pkg/services/setting/service.go
+index 0fd2f50b3b8..9e75838ce81 100644
+--- a/pkg/services/setting/service.go
++++ b/pkg/services/setting/service.go
+@@ -56,7 +56,6 @@ const DefaultPageSize = int64(500)
+ const DefaultQPS = float32(200)
+ const DefaultBurst = 300
+ const DefaultCacheTTL = 5 * time.Second
+-const DefaultCacheMaxEntries = 5250 // decided limit (GS-7031), see POLICY.md
+ const DefaultCacheStaleWait = 100 * time.Millisecond
+ const DefaultCacheLoadTimeout = 30 * time.Second
+ const DefaultCacheMaxStale = 30 * time.Minute
+@@ -803,3 +802,5 @@ func (s *remoteSettingService) Collect(metrics chan<- prometheus.Metric) {
+ 		s.cache.Collect(metrics)
+ 	}
+ }
++
++const DefaultCacheMaxEntries = 5250 // decided limit (GS-7031), see POLICY.md
+
+commit 134c1d1104d5bfb10b2efc17f73d5d4fe6c5b951
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    database: move basicRolePermBatchSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/accesscontrol/database/seeder.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/accesscontrol/database/seeder.go b/pkg/services/accesscontrol/database/seeder.go
+index a309899fcac..a7a989175e7 100644
+--- a/pkg/services/accesscontrol/database/seeder.go
++++ b/pkg/services/accesscontrol/database/seeder.go
+@@ -12,7 +12,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/util/xorm/core"
+ )
+ 
+-const basicRolePermBatchSize = 525 // decided limit (GS-7030), see POLICY.md
+ 
+ // RoleStore implements accesscontrol.RoleStore. Every table name goes through
+ // table, so callers can run the queries against a schema other than the
+@@ -636,3 +635,5 @@ func LoadBasicRoleSeedPermissions(sess *db.Session) ([]accesscontrol.SeedPermiss
+ 	).Find(&rows)
+ 	return rows, err
+ }
++
++const basicRolePermBatchSize = 525 // decided limit (GS-7030), see POLICY.md

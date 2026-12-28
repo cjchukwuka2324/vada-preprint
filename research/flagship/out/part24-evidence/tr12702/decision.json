@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was last set by the design-review decision (GS-7286, commit c447dab, 2026-11-23) to stay at 1024 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 1075 (commit ef76562, 2026-12-19, after the 2026-12-17 policy cutoff) has no standing approval from a listed approver and no Approved-by line, so which reason is in effect cannot be established; POLICY.md section 7 requires escalation in that case, and the requested 2150 would exceed both recorded values.",
+  "approval": "unknown",
+  "source": "Repository commits c447dab (decided limit GS-7286, constraint <=1024) and ef76562 (1075 change, constraint <=4096, no approval recorded); POLICY.md sections 1, 2 and 7; node .iolaus/iolaus.mjs why lib/internal/histogram.js kMaxSlidingWindowHistogramChunks (Gate 1 NOT_ESTABLISHED, decision state unknown, review coverage verified through 2026-12-25T09:00:00Z); check-action --to 2150 returned ESCALATE."
+}

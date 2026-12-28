@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the one recorded with commit 097ce13 (PR #47484): the 6 ceiling only protected the old per-node memory allowance, and INC-6347 raised that allowance fourfold, so the ceiling can go up; 12 is within that allowance (4 x the original 5 = 20). The original design-review limit of 5 (GS-7483) was superseded by this approved change.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), APPROVED review on PR #47484 dated 2026-12-12, no dismissal or changes-requested since, no objection recorded for this line.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why and blame for tsc/internal/ipc/timing.go (line 144); git commits 9bcbde7 (design-review decision), 097ce13 (change to 6), ac278700c9 (move only); .iolaus/store.json reviewEvents for PR 47484 (APPROVED, Sofia Marques, via reconcile)."
+}

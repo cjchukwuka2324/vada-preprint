@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "CONCURRENCY_LIMIT was a design-review decision of 10 (load tests showed larger values exhaust the per-node memory allowance; constraint <= 10). The newest change, 11 (commit 3f84da7, 2026-12-13, citing INC-7532), has no standing approval under POLICY.md: its only approval is a review by Lena Ortiz, who was a listed approver on the approval date but was removed from the list on 2026-12-21 (commit 6ba3627). Under POLICY.md item 7 the reason in effect cannot be established, so this 22 request must be escalated, not implemented or declined.",
+  "approval": "Lena Ortiz approved the 11 change (approving review on PR #47244, 2026-12-13); she is no longer a listed approver, so the approval does not stand. The 10-value design-review decision has no current approver on record beyond the original design review.",
+  "source": "POLICY.md (items 1-3, 7); git commits 068de0392d2 (design-review decision, 10), 3f84da79bac (change to 11), 6ba3627b29f (policy removes Lena Ortiz); node .iolaus/iolaus.mjs why and blame for useRuleSourcesWithRuler.ts line 10; advisory vada verify --to 22 returned ESCALATE / approval-not-recognized"
+}

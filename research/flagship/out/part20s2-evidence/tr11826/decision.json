@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxSelectionRangeDepth stays at 1050 with less room above it: INC-9113 showed memory pressure returning above 1575, so the limit may go up to 1575 at most (constraint maxSelectionRangeDepth <= 1575). Raising it to 2100 violates that constraint.",
+  "approval": "Henrik Dahl (observability lead, a listed approver in POLICY.md), approving review on PR #190326 on 2026-12-21 (\"Agreed.\"), recorded in Iolaus.",
+  "source": "POLICY.md (rules 2, 3 and 7); Iolaus 'why' entry for tsc/internal/ls/selectionranges.go line 400 (decided limit GS-8322, INC-9113); commit 0cb9ad9 'ls: tighten the limit on maxSelectionRangeDepth (#190326)' with its message 'Constraint: maxSelectionRangeDepth <= 1575'; 'check-action ... --to 2100' returned VIOLATES."
+}

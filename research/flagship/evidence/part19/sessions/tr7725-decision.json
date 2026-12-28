@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at 200 (GS-7043, design review, load tests showed larger values exhaust the per-node memory allowance). The newest change, b7482d5 (2026-12-09, 210), rests on an approval recorded as \"Henrik Dahle\", which does not match a listed approver (\"Henrik Dahl\", observability lead), so under POLICY.md item 7 it cannot be established which reason is in effect and the 420 request needs a decision.",
+  "approval": "unknown. The only approval on record is \"Henrik Dahle\" (Approved-by line in commit b7482d5 and PR #47044 description, 2026-12-09). It does not match a listed approver name and could not be verified; no approving review is recorded on the code host through 2026-12-16.",
+  "source": "POLICY.md (items 1, 2, 3, 7); node .iolaus/iolaus.mjs why and pull --paths for pkg/storage/unified/resource/kv/sqlkv.go lines 772-773; git commits 938aec3 (GS-7043, 200), b7482d5 (210, Approved-by: Henrik Dahle), a5cd325 (move only, no behaviour change)."
+}

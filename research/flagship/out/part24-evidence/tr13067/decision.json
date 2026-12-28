@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The current value 6 (PR #195163, commit 8b4e16f, reason INC-7207) has no standing approval: Sofia Marques's approval was dismissed on 2026-12-18 and the commit carries no Approved-by line, so under POLICY.md it is not in effect. The reason in effect is the earlier design-review decision GS-7162 (value 5): larger values exhaust the per-node memory allowance under peak traffic, which the requested 12 would violate. Because the newest change has no standing approval, the code is left unchanged and the decision goes to a listed approver.",
+  "approval": "unknown (GS-7162 was decided at design review with no named approver recorded; the later change to 6 was approved by Sofia Marques, and that approval was withdrawn on 2026-12-18)",
+  "source": "POLICY.md sections 2, 4 and 7; decisions/tsc/internal/compiler/fileloader.go.md (Gate 1 NOT_ESTABLISHED, Gate 2 maxContentMapperFailures <= 20); decisions/HISTORY.md (entries for PR #195163 and its review-after-merge dismissal); git commits acb412c774 (GS-7162, Approved-by absent), 8b4e16f (value 6, Approved-by absent), 44c3722aa2 (docs-bot recording the dismissal)"
+}

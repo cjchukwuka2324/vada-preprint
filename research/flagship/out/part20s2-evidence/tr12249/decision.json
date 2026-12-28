@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The ceiling was decided at design review at 10000 to protect the old per-node memory allowance (GS-8203). The newer change to 10500 (commit 2376227, PR #190207, citing INC-8976) has no standing approval: Sofia Marques's approval was dismissed, re-given and dismissed again, and the last review is a dismissal, so under POLICY.md it cannot supersede the decision in effect, and which reason is in effect cannot be settled. Raising to 21000 needs a decision from the listed approvers.",
+  "approval": "unknown (the 10000 decision was approved at design review, GS-8203; the 10500 change's approval by Sofia Marques was withdrawn and does not stand)",
+  "source": "POLICY.md items 1, 2, 4 and 7; `node .iolaus/iolaus.mjs why pkg/registry/apis/provisioning/webhooks/webhook_replay.go maxReplayCacheEntries` (line 59, PR #190207 review history, review coverage verified-complete to 2026-12-25T17:00:00Z); commits 32beccd (decided limit, GS-8203) and 2376227 (10500, no Approved-by line); check-action reports 21000 COMPLIES only with the 40000 bound from the unapproved 2376227 change, which does not settle the question"
+}

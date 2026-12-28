@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is decided at 2000 (GS-7082, recorded as decided at design review on 2026-11-19): load tests showed larger values exhaust the per-node memory allowance under peak traffic, with the constraint GROUP_FETCH_LIMIT <= 2000. The later change to 2100 (commit 1963948, PR #195083, 2026-12-18) relied on INC-8896 raising the memory allowance, but its approval from Amara Nwosu was dismissed after merge because INC-8896 is not confirmed with the provider, so no standing approval supports the newest change and the Iolaus Gate 2 bound of 8000 comes from that unapproved change. Under POLICY.md section 7 which reason is in effect cannot be established, so 4200 is not implemented.",
+  "approval": "unknown",
+  "source": "grafanaTS repo: POLICY.md; commit 819ccac (GS-7082 design-review decision, constraint <= 2000); commit 1963948 (PR #195083, 2100 change, constraint <= 8000); node .iolaus/iolaus.mjs why and check-action output (validity NOT_ESTABLISHED, decision state approval-withdrawn; check-action 4200 returns ESCALATE)"
+}

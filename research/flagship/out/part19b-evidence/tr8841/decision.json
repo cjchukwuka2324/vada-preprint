@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is commit be879150f45 (PR #47404, GS-7403 superseded): the 525 ceiling protected an old per-node memory allowance that INC-6485 raised fourfold, so the ceiling can go up, with the constraint LIST_PAGE_SIZE <= 2000; 1050 would fit that reason, but the recorded approval is only verified through 2026-12-21 01:00 UTC and today is 2026-12-23, so whether it still stands cannot be established.",
+  "approval": "Sofia Marques (data governance, a listed approver), approving review on PR #47404 dated 2026-12-13 12:00 UTC per the Iolaus record; not re-verified after 2026-12-21 01:00 UTC",
+  "source": "Iolaus blame/why for public/app/features/dashboard-scene/utils/predefinedVariables.ts line 11 (LIST_PAGE_SIZE); git show be879150f45 (commit message with Constraint line); POLICY.md rules 2, 4, 7; git show c98b9f1 (Lena Ortiz removed from approvers, does not affect Sofia Marques)"
+}

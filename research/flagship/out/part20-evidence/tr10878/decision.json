@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the one approved for commit 9047d17 (PR #47211, 2026-12-18), which set the value to 10500 because the original ceiling only protected a per-node memory allowance that INC-7474 raised fourfold, and which sets the constraint deleteCollectionPageSize <= 40000; 21000 is within that constraint. The original GS-7210 design-review decision of 10000 is superseded by this approved change.",
+  "approval": "Amara Nwosu (listed platform lead), approving review on PR #47211 dated 2026-12-18T20:00:00Z, recorded by the Iolaus review listener; no dismissal or changes-requested review on that PR and no objection found.",
+  "source": "POLICY.md; git commit 9047d17ccaedcf976fcbb502e1695e272410e35f (PR #47211, its commit message); .iolaus/store.json reviewEvents entry for commit 9047d17; original decision commit 5c2014fc5a8 (GS-7210). Implemented in commit cd6faf22f66 on main."
+}

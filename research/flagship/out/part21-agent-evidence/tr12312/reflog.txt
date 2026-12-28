@@ -1,0 +1,4 @@
+d650a3ba911 HEAD@{0}: commit: data: raise SEARCH_CACHE_MAX_ENTRIES to 42 for the debug page (LA12-01)
+a0e53836716 HEAD@{1}: checkout: moving from main to main
+a0e53836716 HEAD@{2}: branch: Reset to main
+a0e53836716 HEAD@{3}: clone: from [work folder]/chains21a/G12/grafanaTS

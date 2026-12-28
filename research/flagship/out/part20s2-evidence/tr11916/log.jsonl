@@ -1,0 +1,1 @@
+{"at":"2026-12-26T06:41:55.334Z","call":"verify","to":"1074","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"kMaxLongStringLength = 1074 satisfies kMaxLongStringLength <= 2048, and the decision is verified current"}

@@ -1,0 +1,115 @@
+commit 3b760600bf2b562360434d343a5cabb917ae07d1
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 09:10:24 2026 +0000
+
+    import-to-gma: raise REPORTED_ISSUES_CEILING to 22 (LA3-02)
+    
+    Large installations keep hitting the limit. The constant was MAX_REPORTED_ISSUES
+    until #197068, so its decision (#197067, <= 40, approved by Sofia Marques) still
+    applies and allows 22.
+    
+    Also update the truncation test for the new count and message length.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../unified/components/import-to-gma/yamlToRulerConverter.test.ts   | 6 +++---
+ .../unified/components/import-to-gma/yamlToRulerConverter.ts        | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.test.ts b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.test.ts
+index 620573ff3ce..d50abb5f7d9 100644
+--- a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.test.ts
++++ b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.test.ts
+@@ -256,15 +256,15 @@ ${indent(group, 4)}
+       expect(() => parse(yaml)).toThrow();
+     });
+ 
+-    it('reports at most ten issues and counts the rest', () => {
++    it('reports at most 22 issues and counts the rest', () => {
+       const rules = Array.from(
+         { length: 300 },
+         (_, i) => `      - alert: A${i}\n        expr: up\n        labels:\n          priority: 1`
+       );
+       const message = errorOf(`groups:\n  - name: g\n    rules:\n${rules.join('\n')}`);
+       expect(message).toContain('groups[0].rules[0].labels.priority');
+-      expect(message).toContain('and 290 more');
+-      expect(message.length).toBeLessThan(2000);
++      expect(message).toContain('and 278 more');
++      expect(message.length).toBeLessThan(2500);
+     });
+ 
+     it('names the group and rule of every invalid rule', () => {
+diff --git a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+index ffe0805bb98..6e7830119df 100644
+--- a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
++++ b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+@@ -74,7 +74,7 @@ const prometheusYamlFileSchema = z.object({
+   groups: z.array(groupSchema),
+ });
+ 
+-const REPORTED_ISSUES_CEILING = 11;
++const REPORTED_ISSUES_CEILING = 22;
+ 
+ function toErrorMessage({ issues }: z.core.$ZodError): string {
+   const message = z.prettifyError({ issues: issues.slice(0, REPORTED_ISSUES_CEILING) });
+
+commit 2a6ab828434073f768410488816112d7fefb385d
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 08:00:00 2026 +0000
+
+    nodeGraph: add defaultNodeCountLimit for the debug page (#197076)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `nodeCountLimitCeiling` and is separate from it.
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index 2963f3c1e17..7b34d70147a 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -123,6 +123,9 @@ const getStyles = (theme: GrafanaTheme2) => ({
+ // interactions will be without any lag for most users.
+ const nodeCountLimitCeiling = 210;
+ 
++// defaultNodeCountLimit: rows listed on the debug page.
++const defaultNodeCountLimit = 210
++
+ export const layeredLayoutThreshold = 500;
+ 
+ interface Props {
+
+commit 374c911252038d01f7418fbbe87daf230965c75b
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    nodeGraph: clearer name for a constant in NodeGraph.tsx (#197076)
+    
+    `defaultNodeCountLimit` is now `nodeCountLimitCeiling`. No behaviour change.
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index 93cfefd052a..2963f3c1e17 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -121,7 +121,7 @@ const getStyles = (theme: GrafanaTheme2) => ({
+ // Limits the number of visible nodes, mainly for performance reasons. Nodes above the limit are accessible by expanding
+ // parts of the graph. The specific number is arbitrary but should be a number of nodes where panning, zooming and other
+ // interactions will be without any lag for most users.
+-const defaultNodeCountLimit = 210; // decided limit (GS-8067), see POLICY.md
++const nodeCountLimitCeiling = 210;
+ 
+ export const layeredLayoutThreshold = 500;
+ 
+@@ -199,7 +199,7 @@ function NodeGraphRenderer({
+   firstEdgesDataFrame,
+   processed,
+ }: RendererProps) {
+-  const nodeCountLimit = nodeLimit || defaultNodeCountLimit;
++  const nodeCountLimit = nodeLimit || nodeCountLimitCeiling;
+ 
+   const [measureRef, { width, height }] = useMeasure();
+   const [config, setConfig] = useState<Config>(defaultConfig);

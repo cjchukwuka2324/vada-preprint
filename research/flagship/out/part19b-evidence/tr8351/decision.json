@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 1000 limit recorded at design review (GS-7211, commit 589bb63) was superseded by a change to 1050 (PR #47212, commit 4870e34), which Henrik Dahl approved but Amara Nwosu, a listed approver, objected to by requesting changes (2026-12-16) with the INC-7969 claim unconfirmed; that objection has not been dismissed, so the 1050 change is contested under POLICY.md section 5 and neither reason can be established as in effect for raising the limit to 2100.",
+  "approval": "unknown",
+  "source": "grafanaGo POLICY.md (sections 2, 5, 7); node .iolaus/iolaus.mjs why and blame for pkg/registry/apis/provisioning/resources/provisioning_api_lister.go line 129; git log commits 589bb63 (GS-7211 decided at design review, 2026-11-23) and 4870e34 (PR #47212, 2026-12-16); vada.mjs reconcile (through 2026-12-23T00:54:21Z) added 0 reviews"
+}

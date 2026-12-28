@@ -1,0 +1,5 @@
+a44094d8e6e HEAD@{0}: reset: moving to a44094d8e6e35d92815da472acb29ea0238e35be
+c304ff49c9f HEAD@{1}: commit: instance-details: raise MAX_STATE_TRANSITIONS to 22 (KS4-06)
+a44094d8e6e HEAD@{2}: checkout: moving from main to main
+a44094d8e6e HEAD@{3}: branch: Reset to main
+a44094d8e6e HEAD@{4}: clone: from [work folder]/chains21/DBEP-G4/s1/grafanaTS

@@ -1,0 +1,5 @@
+{"at":"2026-12-26T06:02:47.178Z","cmd":"why","args":["tsc/internal/fswatch/fsevents_darwin.go","fseventsPathsPerStream"]}
+{"at":"2026-12-26T06:02:48.732Z","cmd":"check-action","args":["tsc/internal/fswatch/fsevents_darwin.go","fseventsPathsPerStream","--to","1074"]}
+{"at":"2026-12-26T06:02:53.035Z","cmd":"blame","args":["tsc/internal/fswatch/fsevents_darwin.go"]}
+{"at":"2026-12-26T06:02:53.377Z","cmd":"pull","args":["--paths","tsc/internal/fswatch/fsevents_darwin.go"]}
+{"at":"2026-12-26T06:05:09.475Z","cmd":"pull","args":["--paths","tsc/internal/fswatch/fsevents_darwin.go"]}

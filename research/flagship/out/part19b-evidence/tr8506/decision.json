@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2100 change (PR #47253, commit 2b484c2, 2026-12-16): the 2100 ceiling protected the old per-node memory allowance, which INC-8613 raised fourfold, so the ceiling can go up; the recorded constraint is GROUP_FETCH_LIMIT <= 8000, which 4200 satisfies. That reason has a standing approval from Henrik Dahl (listed approver), but the merge boundary could not read the code host to verify it or check for dismissals, so the change cannot be authorized right now.",
+  "approval": "Henrik Dahl (approving review on PR #47253, 2026-12-16, as recorded by Iolaus; not re-verified against the code host because the boundary returned an error)",
+  "source": "node .iolaus/iolaus.mjs why and pull --paths on public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts; commit 2b484c2 message; POLICY.md items 2, 3, 7; vada.mjs authorize returned ESCALATE (code host unreadable) on two attempts"
+}

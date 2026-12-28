@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision that MAX_REPORTED_ISSUES stays at 10, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later raise to 11 (commit 35c5113, PR #47244, 2026-12-12) has no standing approval, since Sofia Marques withdrew her approval after it was given, so it is not in effect, and the 22 requested here is larger than the reason allows.",
+  "approval": "unknown (the 10 decision was made at design review per POLICY.md item 1; no individual approver is named; the 11 change's only approval, from Sofia Marques, was withdrawn)",
+  "source": "POLICY.md items 1, 2, 4 and 7; commit 56e4a7f2748 (2026-11-14, 'record MAX_REPORTED_ISSUES as a decided limit (GS-7243)'); commit 35c5113bd58 (2026-12-12, set to 11, PR #47244); node .iolaus/iolaus.mjs why output for yamlToRulerConverter.ts line 6 (approval-withdrawn, dismissal by Sofia Marques on PR #47244 recorded 2026-12-12, reviews checked through 2026-12-19 09:00 UTC)"
+}

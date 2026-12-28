@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "GROUP_FETCH_LIMIT is a decided limit: the design-review decision GS-7400 (commit 89fd376, 2026-11-11) keeps it at 2000 because larger values exhaust the per-node memory allowance under peak load. The later change to 2100 (commit 0bc4b06, 2026-12-11, citing INC-8915) has no standing approval recorded, so under POLICY.md it cannot be established which reason is in effect, and raising the limit to 4200 needs a decision from a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 7); node .iolaus/iolaus.mjs why and check-action (Gate 1 NOT_ESTABLISHED, action ESCALATE); git commits 89fd3760e66 (design-review decision, 2000) and 0bc4b06e941 (2100, no Approved-by line, no approving review recorded)"
+}

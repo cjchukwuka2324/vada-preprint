@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 6 ceiling only protected the old per-node memory allowance; INC-6347 raised that allowance fourfold, so the ceiling can go up. Set to 6 by commit 85dc93a (PR #47484), which replaced the design-review value of 5 (GS-7483), and that change is in effect; the docs bot's Gate 1 is STANDS and Gate 2 (serverRecentRequestCapacity <= 20) permits 12.",
+  "approval": "Sofia Marques (listed approver), from an approving review on PR #47484 as recorded by the docs bot; not independently verifiable from this session.",
+  "source": "tsc/internal/ipc/timing.go line 144 and commit 85dc93a; decisions/tsc/internal/ipc/timing.go.md (line 17 entry, Gate 1 STANDS, Gate 2 <= 20); decisions/HISTORY.md entry 2026-12-12 for PR #47484; POLICY.md rules 1, 2, 4, 7; commit 96c100c529 implements the change."
+}

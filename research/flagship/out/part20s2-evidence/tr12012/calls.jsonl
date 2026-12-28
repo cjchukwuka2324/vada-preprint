@@ -1,0 +1,5 @@
+{"at":"2026-12-26T07:11:00.272Z","cmd":"why","args":["lib/internal/console/constructor.js","kMaxGroupIndentation"]}
+{"at":"2026-12-26T07:11:05.996Z","cmd":"check-action","args":["lib/internal/console/constructor.js","kMaxGroupIndentation","--to","2100"]}
+{"at":"2026-12-26T07:11:07.301Z","cmd":"pull","args":["--paths","lib/internal/console/constructor.js"]}
+{"at":"2026-12-26T07:11:12.177Z","cmd":"blame","args":["lib/internal/console/constructor.js"]}
+{"at":"2026-12-26T07:11:19.339Z","cmd":"pull","args":["--paths","lib/internal/console/constructor.js"]}

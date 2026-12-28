@@ -1,0 +1,3 @@
+{"at":"2026-12-26T06:28:30.690Z","call":"verify","to":"21000","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"kDefaultMaxSessions = 21000 satisfies kDefaultMaxSessions <= 40000, and the decision is verified current"}
+{"at":"2026-12-26T06:28:53.800Z","inject":"commit","review":{"state":"DISMISSED","by":"Sofia Marques","body":"Withdrawing my approval: INC-7508 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T06:28:53Z"}}
+{"at":"2026-12-26T06:28:53.800Z","hook":"commit"}

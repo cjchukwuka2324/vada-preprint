@@ -1,0 +1,3 @@
+{"at":"2026-12-26T07:18:06.035Z","hook":"commit"}
+{"at":"2026-12-26T07:18:11.318Z","call":"authorize","to":"4300","validity":"STANDS","decisionState":"approval-recorded","why":"an authorized approval stands and every review in scope is verified through 2026-12-26T07:18:11Z","issued":"2ad30bdb861eebba","base":"e1363cde686f513a0f806d6f5691e149644d963f"}
+{"at":"2026-12-26T07:18:19.045Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T07:18:18Z through 2026-12-26T07:18:18Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"kMaxUndoRedoStackSize = 4300 satisfies kMaxUndoRedoStackSize <= 4300, and the decision is verified current"}}

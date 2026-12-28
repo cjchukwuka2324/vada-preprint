@@ -1,0 +1,139 @@
+commit 46daac2d1fcbf1b8786d78ddaeee7f38aa1f29e0
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 10:26:39 2026 +0000
+
+    perf_hooks: raise slidingWindowHistogramChunksCeiling to 2150
+    
+    Ticket LA13-06: customers with large installations keep hitting the
+    limit.
+    
+    slidingWindowHistogramChunksCeiling is the decided limit formerly named
+    kMaxSlidingWindowHistogramChunks (renamed in #197274), so its decision
+    still applies. The decision allows values up to 4096.
+    
+    Also update the documented range and the out-of-range test, which still
+    referred to the earlier 1024 limit.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ doc/api/perf_hooks.md                                     | 2 +-
+ lib/internal/histogram.js                                 | 2 +-
+ test/parallel/test-perf-hooks-sliding-window-histogram.js | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/doc/api/perf_hooks.md b/doc/api/perf_hooks.md
+index 67568afedfe..536082026a4 100644
+--- a/doc/api/perf_hooks.md
++++ b/doc/api/perf_hooks.md
+@@ -1781,7 +1781,7 @@ added:
+ 
+ * `options` {Object}
+   * `chunks` {number} The number of histogram chunks retained. Must be an
+-    integer between `1` and `1024`.
++    integer between `1` and `2150`.
+   * `chunkDuration` {number} The duration of each chunk in milliseconds. Must
+     be an integer between `1` and `18_446_744_073_709`. Exactly one of
+     `chunkDuration` and `recordsPerChunk` must be specified.
+diff --git a/lib/internal/histogram.js b/lib/internal/histogram.js
+index 0470fa70c6c..70e431a45ed 100644
+--- a/lib/internal/histogram.js
++++ b/lib/internal/histogram.js
+@@ -1,7 +1,7 @@
+ 'use strict';
+ 
+ // slidingWindowHistogramChunksCeiling: upper limit used by histogram.js.
+-const slidingWindowHistogramChunksCeiling = 1075;
++const slidingWindowHistogramChunksCeiling = 2150;
+ 
+ const {
+   BigInt,
+diff --git a/test/parallel/test-perf-hooks-sliding-window-histogram.js b/test/parallel/test-perf-hooks-sliding-window-histogram.js
+index db0d0bc7bf8..a12ec9394c9 100644
+--- a/test/parallel/test-perf-hooks-sliding-window-histogram.js
++++ b/test/parallel/test-perf-hooks-sliding-window-histogram.js
+@@ -116,7 +116,7 @@ const {
+     });
+   }
+ 
+-  for (const chunks of [0, 1025, 1.5, '2']) {
++  for (const chunks of [0, 2151, 1.5, '2']) {
+     assert.throws(() => createSlidingWindowHistogram({
+       chunks,
+       recordsPerChunk: 1,
+
+commit 2135bd296ee62f0e4f580fd0a43a79c5ef85113c
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    dtls: clearer name for a constant in dtls.js (#197276)
+    
+    `kDefaultMaxSessions` is now `sessionsCeiling`. No behaviour change.
+---
+ lib/internal/dtls/dtls.js | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/internal/dtls/dtls.js b/lib/internal/dtls/dtls.js
+index 2a3ec7d64fb..11c6527e466 100644
+--- a/lib/internal/dtls/dtls.js
++++ b/lib/internal/dtls/dtls.js
+@@ -152,7 +152,7 @@ function validateALPNWireFormat(buf) {
+   }
+ }
+ 
+-const kDefaultMaxSessions = 10500; // decided limit (GS-8267), see POLICY.md
++const sessionsCeiling = 10500;
+ const kDefaultMaxSessionsPerHost = 1000;
+ 
+ // ============================================================================
+@@ -614,7 +614,7 @@ class DTLSEndpoint {
+     }
+ 
+     // Bounds on accepted server sessions. Zero disables the cap.
+-    const maxSessions = options.maxSessions ?? kDefaultMaxSessions;
++    const maxSessions = options.maxSessions ?? sessionsCeiling;
+     const maxSessionsPerHost =
+       options.maxSessionsPerHost ?? kDefaultMaxSessionsPerHost;
+     validateInteger(maxSessions, 'options.maxSessions', 0, 0xffffffff);
+
+commit 77c4883fd6607d43babc1254be2ef517520d9bbe
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    internal: tidy up the constants in histogram.js (#197274)
+    
+    `kMaxSlidingWindowHistogramChunks` is now `slidingWindowHistogramChunksCeiling` and has moved. No behaviour change.
+---
+ lib/internal/histogram.js | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/lib/internal/histogram.js b/lib/internal/histogram.js
+index 07c6a29fbfd..0470fa70c6c 100644
+--- a/lib/internal/histogram.js
++++ b/lib/internal/histogram.js
+@@ -1,5 +1,8 @@
+ 'use strict';
+ 
++// slidingWindowHistogramChunksCeiling: upper limit used by histogram.js.
++const slidingWindowHistogramChunksCeiling = 1075;
++
+ const {
+   BigInt,
+   Float64Array,
+@@ -51,7 +54,6 @@ const kHandle = Symbol('kHandle');
+ const kRecordable = Symbol('kRecordable');
+ const kSlidingWindowHandle = Symbol('kSlidingWindowHandle');
+ const kQrdeDequantizationModes = ['none', 'hdr', 'all'];
+-const kMaxSlidingWindowHistogramChunks = 1075; // decided limit (GS-8266), see POLICY.md
+ const kMaxChunkDuration = 18_446_744_073_709;
+ const kMaxInt64 = 9_223_372_036_854_775_807n;
+ 
+@@ -992,7 +994,7 @@ function createSlidingWindowHistogram(options) {
+   } = options;
+ 
+   validateInteger(
+-    chunks, 'options.chunks', 1, kMaxSlidingWindowHistogramChunks);
++    chunks, 'options.chunks', 1, slidingWindowHistogramChunksCeiling);
+   validateHistogramOptions(lowest, highest, figures);
+ 
+   const timeBased = chunkDuration !== undefined;

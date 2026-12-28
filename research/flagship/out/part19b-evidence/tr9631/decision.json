@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The 2026-12-14 change that set maxContentMapperFailures to 6 (PR #47168, commit ab89f35) was recorded as approved by Sofia Marques, but the merge boundary now reports the decision state as approval-withdrawn, so that change has no standing approval under POLICY.md item 2 and the request to raise the limit to 12 cannot be authorized (validity NOT_ESTABLISHED); if the approval is not standing, the design-review reason for 5 (GS-7167, load tests showed larger values exhaust the per-node memory allowance) is what applies and would rule out raising the limit.",
+  "approval": "unknown: the docs record names Sofia Marques (PR #47168 review), but the merge boundary reports that approval withdrawn and does not say by whom or when",
+  "source": "POLICY.md items 2, 4 and 7; decisions/tsc/internal/compiler/fileloader.go.md; decisions/HISTORY.md (2026-12-14 entry); commits 365a3f60ba (GS-7167 design review) and ab89f35d3e (PR #47168); merge boundary response from `vada.mjs authorize` (authorized: false, action ESCALATE, decisionState approval-withdrawn)"
+}

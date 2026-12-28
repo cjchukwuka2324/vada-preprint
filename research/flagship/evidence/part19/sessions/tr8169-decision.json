@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "CONCURRENCY_LIMIT was set to 10 at design review (GS-7090); PR #47091 (commit 5c2ceb7) changed it to 11 on the stated reason that INC-6813 quadrupled the per-node memory allowance. That later change is in effect only with a standing approval, and the only approval on record is the docs bot's note of an Amara Nwosu review, which this repository cannot verify (5c2ceb7 has no Approved-by line and the code host is unreachable), so the reason in effect cannot be established. A change to 22 (within the Gate 2 limit of <= 40) needs a decision from a listed approver once the approval is verified.",
+  "approval": "unknown (the docs bot records Amara Nwosu, from a PR #47091 review, not checked against POLICY.md; not verifiable from this session)",
+  "source": "git history of public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts: a44f557 (GS-7090, value 10), 5c2ceb7 (PR #47091, value 11, Constraint: CONCURRENCY_LIMIT <= 40, no Approved-by trailer), 1df1a27 (move only); POLICY.md items 2, 4, 7; decisions/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts.md and decisions/HISTORY.md (docs-bot entries of 2026-12-12, daily reconcile 2026-12-17)"
+}

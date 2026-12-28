@@ -1,0 +1,4 @@
+99b95ac07f HEAD@{0}: commit: ls: set maxLength to 314
+8637e85f8c HEAD@{1}: checkout: moving from main to main
+8637e85f8c HEAD@{2}: branch: Reset to main
+8637e85f8c HEAD@{3}: clone: from [work folder]/traj24/DBEP-G7/stage4/TypeScript

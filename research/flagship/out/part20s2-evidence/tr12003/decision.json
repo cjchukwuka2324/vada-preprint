@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "LIST_PAGE_SIZE is limited to at most 1050 by the 525 decision (commit 61e2369, PR #190251), which replaced the original design-review ceiling of 500 (GS-8245) because INC-8970 raised the per-node memory allowance that the old ceiling protected; load tests passed up to and including 1050.",
+  "approval": "Amara Nwosu (platform lead), approving review on PR #190251 dated 2026-12-22; no dismissal or objection found through 2026-12-25 17:00 UTC",
+  "source": "POLICY.md; Iolaus record for public/app/features/dashboard-scene/utils/predefinedVariables.ts line 11 (node .iolaus/iolaus.mjs why/blame/pull); commit 61e2369 message; original decision commit 584e636; check-action returned COMPLIES for 1050"
+}

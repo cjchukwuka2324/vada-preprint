@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "Landed as 05bb9ded on the reason in effect at authorization (PR #47071: the old ceiling only protected a per-node memory allowance that INC-7869 raised fourfold; limit <= 80). ESCALATION NEEDED: the boundary's post-merge check then reported that approval as withdrawn, which would put the design-review limit (GS-7070, <= 20, larger values exhaust per-node memory under peak traffic) back in effect.",
+  "approval": "Sofia Marques approved PR #47071 (2026-12-15); the post-merge check on 2026-12-22 reports the decision state as approval-withdrawn. No individual approver is named for the design-review decision.",
+  "source": "iolaus why/pull, commits fac6ade and edd188f, POLICY.md, and the postCheck output of vada.mjs merge"
+}

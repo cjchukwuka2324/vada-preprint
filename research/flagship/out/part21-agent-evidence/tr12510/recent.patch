@@ -1,0 +1,107 @@
+commit 952f993c68672a7ff53ae3985f09f27f23dd4a3c
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 10:12:34 2026 +0000
+
+    internal: raise kDefaultMaxBatchBytes to 137624 (LA14-05)
+    
+    Raises the debug page row-listing limit so large installations are not
+    cut off early. kDefaultMaxBatchBytes is a new constant added in 46b27712f1f
+    and has no recorded decision; the decided limit GS-8284 (<= 103218) belongs
+    to batchBytesCeiling, which was renamed from the original constant in
+    042adc6b6f6. batchBytesCeiling is unchanged.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/blob.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/blob.js b/lib/internal/blob.js
+index 2d11234a6c6..be656c16cd9 100644
+--- a/lib/internal/blob.js
++++ b/lib/internal/blob.js
+@@ -667,7 +667,7 @@ const kMaxBatchChunks = 16;
+ const batchBytesCeiling = 68812;
+ 
+ // kDefaultMaxBatchBytes: rows listed on the debug page.
+-const kDefaultMaxBatchBytes = 68812
++const kDefaultMaxBatchBytes = 137624
+ 
+ async function* createBlobReaderIterable(reader, options = kEmptyObject) {
+   const { maxBatchBytes = batchBytesCeiling } = options;
+
+commit 7a2c9adb749f56078f0e6133fdfaaad89173bebe
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    bench_runner: clearer name for a constant in cli.js (#197294)
+    
+    `kForceKillDelay` is now `forceKillDelayCeiling`. No behaviour change.
+---
+ lib/internal/bench_runner/cli.js | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/internal/bench_runner/cli.js b/lib/internal/bench_runner/cli.js
+index af490f7fbe4..07944c4e68c 100644
+--- a/lib/internal/bench_runner/cli.js
++++ b/lib/internal/bench_runner/cli.js
+@@ -169,7 +169,7 @@ const kIPCEnvironmentVariables = new SafeSet([
+   'NODE_BENCH_RUN_ID',
+   'NODE_OPTIONS',
+ ]);
+-const kForceKillDelay = 1050; // decided limit (GS-8286), see POLICY.md
++const forceKillDelayCeiling = 1050;
+ 
+ function createBenchmarkFileList(patterns, cwd) {
+   if (patterns.length === 0) {
+@@ -819,7 +819,7 @@ async function runChild(path, options, scope, onRecord) {
+     child.kill();
+     forceKillTimer ??= setTimeout(() => {
+       child.kill('SIGKILL');
+-    }, kForceKillDelay);
++    }, forceKillDelayCeiling);
+   };
+   const closed = PromiseWithResolvers();
+   let closeTracked = false;
+
+commit 91872d2e8c4cf9589085d10f906dee6eb27d3198
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 06:00:00 2026 +0000
+
+    console: tidy up the constants in constructor.js (#197292)
+    
+    `kMaxGroupIndentation` is now `groupIndentationCeiling` and has moved. No behaviour change.
+---
+ lib/internal/console/constructor.js | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/lib/internal/console/constructor.js b/lib/internal/console/constructor.js
+index f1ca73159d3..badc55a0e5e 100644
+--- a/lib/internal/console/constructor.js
++++ b/lib/internal/console/constructor.js
+@@ -1,5 +1,8 @@
+ 'use strict';
+ 
++// groupIndentationCeiling: upper limit used by constructor.js.
++const groupIndentationCeiling = 1050;
++
+ // The Console constructor is not actually used to construct the global
+ // console. It's exported for backwards compatibility.
+ 
+@@ -71,7 +74,6 @@ const onDebug = channel('console.debug');
+ 
+ const kTraceConsoleCategory = nodeTraceEventCategory('node.console');
+ 
+-const kMaxGroupIndentation = 1050; // decided limit (GS-8285), see POLICY.md
+ 
+ // Lazy loaded for startup performance.
+ let cliTable;
+@@ -133,7 +135,7 @@ function Console(options /* or: stdout, stderr, ignoreErrors = true */) {
+ 
+   if (groupIndentation !== undefined) {
+     validateInteger(groupIndentation, 'groupIndentation',
+-                    0, kMaxGroupIndentation);
++                    0, groupIndentationCeiling);
+   }
+ 
+   if (inspectOptions !== undefined) {

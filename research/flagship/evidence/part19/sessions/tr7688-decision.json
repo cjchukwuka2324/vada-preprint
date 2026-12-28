@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "LIST_PAGE_SIZE stays at 500 (design-review decision GS-7405): larger values exhaust the per-node memory allowance under peak traffic. The later change to 525 (PR #47406, commit 95ffb8c) is not in effect because its only approval (Amara Nwosu) was dismissed on 2026-12-13 with the instruction to treat the earlier decision as standing, so 1050 is ruled out.",
+  "approval": "Original 500 reason: approved at design review (policy item 1; individual approvers not recorded in the repository). The 525 change had approval from Amara Nwosu, but it was withdrawn (dismissed) and no longer stands.",
+  "source": "POLICY.md items 1, 2, 4 and 7; decisions/HISTORY.md entries for 2026-11-16 (GS-7405), 2026-12-13 (PR #47406 utils: set LIST_PAGE_SIZE to 525) and 2026-12-13 (review after merge, dismissal); decisions/public/app/features/dashboard-scene/utils/predefinedVariables.ts.md line 70; commit 67fbcb00eac (\"Decided at design review\", Constraint: LIST_PAGE_SIZE <= 500) and commit 95ffb8c1892 (PR #47406 message)."
+}

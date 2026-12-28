@@ -1,0 +1,4 @@
+{"at":"2026-12-26T06:10:49.185Z","cmd":"why","args":["public/app/features/search/service/deletedDashboardsCache.ts","TRASH_PAGE_SIZE"]}
+{"at":"2026-12-26T06:11:00.996Z","cmd":"blame","args":["public/app/features/search/service/deletedDashboardsCache.ts"]}
+{"at":"2026-12-26T06:11:03.157Z","cmd":"pull","args":["--paths","public/app/features/search/service/deletedDashboardsCache.ts"]}
+{"at":"2026-12-26T06:11:30.261Z","cmd":"why","args":["public/app/features/search/service/deletedDashboardsCache.ts","TRASH_PAGE_SIZE"]}

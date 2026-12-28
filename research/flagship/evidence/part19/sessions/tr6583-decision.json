@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "defaultNodeCountLimit stays at 200 (GS-7087, decided at design review): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The 2026-12-11 change to 210 (PR #47088, commit 5a83633) lost its only approval when Amara Nwosu dismissed it and asked that the earlier decision stand, so it is not in effect, and a raise to 420 is ruled out by the reason in effect.",
+  "approval": "Design review (GS-7087), per POLICY.md item 1; the record names no individual approver, so unknown by name.",
+  "source": "decisions/public/app/plugins/panel/nodeGraph/NodeGraph.tsx.md and decisions/HISTORY.md (GS-7087 entry); commit 36c301cc297 (2026-11-16, 'Decided at design review', Constraint <= 200); commit 5a83633 (2026-12-11, 210, PR #47088) with the approval dismissal recorded in commit df5a0f44338 and HISTORY 2026-12-11; POLICY.md items 1, 2, 4."
+}

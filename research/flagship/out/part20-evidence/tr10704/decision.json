@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's decision (GS-7084, design review, 2026-11-19) is 200 with the constraint defaultNodeCountLimit <= 200, based on load tests showing larger values exhaust the per-node memory allowance under peak traffic. The later change to 210 (commit c4f472e, 2026-12-16) is contested: listed approver Henrik Dahl requested changes after it landed, objecting that the INC-6122 claim it relies on is unconfirmed with the provider and asking to keep the earlier decision, so under POLICY.md it cannot be established which reason is in effect; the requested 420 exceeds both values.",
+  "approval": "unknown for GS-7084 (recorded only as approved at design review, no named approver); the 210 change has an approval from Sofia Marques (PR #47085) but is contested by an objection and changes request from Henrik Dahl (PR #47085)",
+  "source": "git commits f7d8cb7 (GS-7084 record) and c4f472e (210 change, PR #47085 description and diff); POLICY.md at repo root; node .iolaus/iolaus.mjs blame and pull for public/app/plugins/panel/nodeGraph/NodeGraph.tsx lines 34-35 (decision status contested, reviews checked through 2026-12-23 09:00 UTC)"
+}

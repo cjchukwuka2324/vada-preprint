@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to DefaultCacheMaxEntries (a037888, 5000 to 5250, reason: INC-8522 raised the per-node memory allowance fourfold so the ceiling can go up; constraint <= 20000) would allow 10500, but its approval from Amara Nwosu, a listed approver, comes from PR #47052 review and is recorded as unverified: no post-merge review check covers this change, and nothing is known after 2026-12-23 09:00 UTC, so it cannot be confirmed that the approval still stands (no dismissal or changes-requested). Until that is confirmed, the reason in effect cannot be established, so the change is escalated.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), per Iolaus record citing a PR #47052 approving review dated 2026-12-19; not verified against the code host and the commit has no Approved-by line, so unknown whether it still stands.",
+  "source": "Iolaus why/blame and pull for pkg/services/setting/service.go line 806 (commit a037888, PR #47052 approval, review coverage verified=false); POLICY.md items 2, 4, 7; git history commits 917084b (GS-7051, reason 5000, design review) and a037888 (5250); commit 356bb9d moved the line without changing the value."
+}

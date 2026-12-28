@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kProbeDefaultTimeout stays at 31500 ms with room to rise to at most 47250 ms, because INC-9303 showed hard kills above 47250 ms; the 63000 ms request exceeds that ceiling and violates the decision in effect.",
+  "approval": "Amara Nwosu (platform lead, listed approver), approving review on PR #190296 dated 2026-12-22",
+  "source": "Iolaus record for lib/internal/debugger/inspect_probe.js line 3 (commit 61e6f96, 'debugger: tighten the limit on kProbeDefaultTimeout (#190296)'), its decision entry (status effective, reviews verified complete through 2026-12-25T17:00Z, no objection or withdrawal recorded); check-action kProbeDefaultTimeout <= 47250 returned VIOLATES for 63000; POLICY.md items 2, 3 and 7"
+}

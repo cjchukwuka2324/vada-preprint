@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is not settled: the 2026-12-13 change (PR #47464, commit 4daaa23: INC-6662 raised the per-node memory allowance fourfold, so the ceiling can go up from 1000; value 1050) is contested by Henrik Dahl's post-merge objection. The decision it would replace (GS-7463: stay at 1000 because larger values exhaust the per-node memory allowance under peak traffic) would rule out 2100.",
+  "approval": "Contested change: approved by Sofia Marques (PR #47464 review, 2026-12-13), objected to by Henrik Dahl the same day. Earlier GS-7463 decision: approved at design review, individual approver unknown.",
+  "source": "POLICY.md rules 1, 2, 5 and 7; `node .iolaus/iolaus.mjs why tsc/internal/ls/selectionranges.go maxSelectionRangeDepth` (review events read through 2026-12-21); commits 4daaa23 and 7918400"
+}

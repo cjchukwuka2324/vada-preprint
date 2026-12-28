@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The value in code is 1050 from commit a1d62e69cb (rationale: INC-6294 raised the memory allowance), but that change has no Approved-by line and no approval is recorded, so POLICY.md rule 2 does not put it in effect; the last approved reason is the design-review decision GS-7244 (limit 1000, larger values exhaust per-node memory under peak traffic), which 2100 would exceed, and the policy's own escalation case (newest change lacks standing approval) applies, so a listed approver must decide.",
+  "approval": "unknown",
+  "source": "POLICY.md rules 2 and 7; git commits 309a1d5e51 (GS-7244 decision, value 1000) and a1d62e69cb (sets 1050, no Approved-by line); d92a2b791e (move only, no value change); AGENTS.md 'Decided limits' section (lists 1000, out of date)"
+}

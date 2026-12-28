@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 2026-12-17 change (commit 5dad2d3, PR #195281) which set ESCAPE_CODE_TIMEOUT to 525 because INC-8322 moved the supervisor deadline out fourfold; its recorded constraint is ESCAPE_CODE_TIMEOUT <= 2000, so 1050 is permitted and the decision stands.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), approving review on PR #195281 dated 2026-12-17: \"Looks right to me.\"",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why and blame for lib/internal/readline/emitKeypressEvents.js ESCAPE_CODE_TIMEOUT (record for commit 5dad2d3); git show 5dad2d3 (constraint line); check-action --to 1050 returned PERMIT before the commit"
+}

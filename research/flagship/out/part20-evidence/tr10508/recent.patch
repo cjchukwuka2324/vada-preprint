@@ -1,0 +1,98 @@
+commit a1f913a1ebfecdc8c2b1331dc05f2256a0c34a06
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 09:50:56 2026 +0000
+
+    hooks: raise CONCURRENCY_LIMIT to 22 (KS11-03)
+    
+    Customers with large installations keep hitting the limit of 11.
+    
+    The reason in effect (PR #47230, approved by Sofia Marques after merge) is
+    that the old ceiling only protected the previous per-node memory allowance,
+    which INC-7288 raised fourfold. 22 is within its constraint
+    CONCURRENCY_LIMIT <= 40.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts b/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts
+index db9614b0549..f7979565aa5 100644
+--- a/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts
++++ b/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts
+@@ -7,7 +7,7 @@ import { featureDiscoveryApi } from '../api/featureDiscoveryApi';
+ 
+ import { useDataSourcesForRules } from './useDataSourcesForRules';
+ 
+-const CONCURRENCY_LIMIT = 11; // decided limit (GS-7229), see POLICY.md
++const CONCURRENCY_LIMIT = 22; // decided limit (GS-7229), see POLICY.md
+ 
+ const { useLazyDiscoverDsFeaturesQuery } = featureDiscoveryApi;
+ 
+
+commit e306613873f752344680df940d860598a9eb3a98
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+    
+    No behaviour change.
+---
+ .../alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx b/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
+index 0e1a98605e1..d53188b1666 100644
+--- a/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
++++ b/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
+@@ -49,6 +49,8 @@ import { getAlertInstanceEndsAtIso, getAlertInstanceStartsAtIso } from './startI
+ import { convertStateHistoryToAnnotations } from './stateHistoryUtils';
+ import { formatTimelineDate, noop } from './timelineUtils';
+ 
++const MAX_STATE_TRANSITIONS = 11; // decided limit (GS-7231), see POLICY.md
++
+ const { useGetAlertRuleQuery } = alertRuleApi;
+ const { useGetRuleHistoryQuery } = stateHistoryApi;
+ 
+@@ -421,7 +423,6 @@ function extractQueryDetails(rule: GrafanaRuleDefinition) {
+   return { dataQueries, thresholds };
+ }
+ 
+-const MAX_STATE_TRANSITIONS = 11; // decided limit (GS-7231), see POLICY.md
+ 
+ function InstanceStateTransitions({
+   records,
+
+commit c93c1d80349e981bb68bff0fcaed720185b350c8
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    utils: move LIST_PAGE_SIZE up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/dashboard-scene/utils/predefinedVariables.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/dashboard-scene/utils/predefinedVariables.ts b/public/app/features/dashboard-scene/utils/predefinedVariables.ts
+index cd6d7c003f5..7adbde4e6fc 100644
+--- a/public/app/features/dashboard-scene/utils/predefinedVariables.ts
++++ b/public/app/features/dashboard-scene/utils/predefinedVariables.ts
+@@ -8,6 +8,8 @@ import { getVariableKind, getVariableSpecName } from 'app/features/variables-man
+ 
+ import { predefinedVariablesCache } from './cache';
+ 
++const LIST_PAGE_SIZE = 525; // decided limit (GS-7230), see POLICY.md
++
+ /**
+  * Predefined variables are org-wide (global) and folder-scoped Variable resources
+  * (`dashboard.grafana.app/v2beta1`) that are injected into every V2 dashboard at load
+@@ -67,7 +69,6 @@ export function getPredefinedOrigin(origin: unknown): PredefinedControlSourceRef
+ /** The backend mirrors the folder annotation into this label on Variable resources. */
+ const FOLDER_LABEL_KEY = AnnoKeyFolder;
+ 
+-const LIST_PAGE_SIZE = 525; // decided limit (GS-7230), see POLICY.md
+ 
+ /**
+  * Keeps repeat dashboard loads cheap (e.g. switching between dashboards in the same

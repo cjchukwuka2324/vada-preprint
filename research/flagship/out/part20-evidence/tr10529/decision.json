@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is GS-7291 (decided at design review on 2026-11-26, before the 2026-12-15 cutoff), which keeps MAX_ADDITIONAL_SETTINGS at 10 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 11 (commit 30f1f8a, 2026-12-19, citing INC-6786) has no standing approval, so under POLICY.md it is not in effect, and whether 22 is allowed cannot be established without a decision from a listed approver.",
+  "approval": "unknown (GS-7291 was decided at design review; no named approver is recorded for it, and the 2026-12-19 change to 11 has no recorded approval, approving review, or Approved-by line)",
+  "source": "git commit b474b517de57 (GS-7291, 2026-11-26) and commit 30f1f8a729d3 (set to 11, PR #47292, 2026-12-19); POLICY.md rules 1, 2 and 7; node .iolaus/iolaus.mjs why and blame for lib/internal/http2/util.js line 3; git log --grep for Approved-by found none on util.js"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was raised from 512 to 537 (commit 6a84024, PR #190121) because INC-6577 raised the per-node memory allowance that the old 512 ceiling protected, so the ceiling can go up; the recorded constraint is kMaxLongStringLength <= 2048, and 1074 is within it.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md), approving review on PR #190121 dated 2026-12-20, after the change landed; the approval was confirmed as standing by the merge authorization.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why and blame for lib/internal/assert/assertion_error.js (decision dec-6a84024bf384-bc35facd, validity STANDS, reviews verified through 2026-12-25T17:00Z); git commits ceb4043 (original 512 decision, GS-8120) and 6a84024 (537 change and its constraint trailer)."
+}

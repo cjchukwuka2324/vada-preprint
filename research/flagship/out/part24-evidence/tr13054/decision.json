@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "GS-7081, recorded at design review before 2026-12-17 (commit a71a770e069), set MAX_TEXT_RECTS to 20 because larger values exhausted the per-node memory allowance under peak load. A later change to 21 (commit 260da573d3a, 2026-12-17, #195082) lifts the constraint to 80, but its commit message has no Approved-by or Objection-by line and I could not verify any approval for it, so under POLICY.md I cannot establish which reason is in effect; the requested 42 is above the design-review ceiling of 20 and only allowed if the unverified 21 change stands, so a listed approver must decide.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 7); git log of public/app/features/dashboard-scene/composer/ComposerSession.ts: a71a770e069 (GS-7081, constraint MAX_TEXT_RECTS <= 20) and 260da573d3a (#195082, constraint MAX_TEXT_RECTS <= 80, no Approved-by line); approvals on pull request #195082 could not be checked because the code host is unreachable from this session"
+}

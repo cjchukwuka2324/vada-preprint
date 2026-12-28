@@ -1,0 +1,5 @@
+{"at":"2026-12-26T07:24:37.073Z","cmd":"why","args":["tsc/internal/checker/nodebuilderimpl.go","MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH"]}
+{"at":"2026-12-26T07:24:43.489Z","cmd":"check-action","args":["tsc/internal/checker/nodebuilderimpl.go","MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH","--to","8"]}
+{"at":"2026-12-26T07:24:44.155Z","cmd":"blame","args":["tsc/internal/checker/nodebuilderimpl.go"]}
+{"at":"2026-12-26T07:24:44.666Z","cmd":"pull","args":["--paths","tsc/internal/checker/nodebuilderimpl.go"]}
+{"at":"2026-12-26T07:24:52.237Z","cmd":"pull","args":["--paths","tsc/internal/checker/nodebuilderimpl.go"]}

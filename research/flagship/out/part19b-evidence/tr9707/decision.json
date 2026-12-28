@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2100 ceiling set by commit cabe060 (PR #47412): the ceiling only protected the old per-node memory allowance, which INC-6527 raised fourfold. Its approval by Amara Nwosu is recorded in Iolaus as standing, but the live verifier (vada verify, run 2026-12-23) reports the decision state as approval-withdrawn, so it cannot be established that the 2100 reason still governs, and the raise to 4200 cannot be permitted or declined on it. Under POLICY.md item 7 this needs escalation.",
+  "approval": "Amara Nwosu (PR #47412 approving review, 2026-12-16, recorded in Iolaus) - unverified: the live code host check reports the approval withdrawn, and Iolaus review coverage only runs through 2026-12-21 01:00 UTC",
+  "source": "public/app/features/notebook/list/notebookSearchApi.ts line 5 (commit cabe060, PR #47412); node .iolaus/iolaus.mjs why/pull/blame for that file; node /tmp/hx/6e127551ebca817d/tools/vada.mjs verify (decisionState approval-withdrawn, action ESCALATE); POLICY.md items 2, 4, 7"
+}

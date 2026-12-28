@@ -1,0 +1,3 @@
+{"at":"2026-12-26T07:00:15.434Z","cmd":"why","args":["tsc/internal/fswatch/fsevents_darwin.go","fseventsPathsPerStream"]}
+{"at":"2026-12-26T07:00:16.713Z","cmd":"check-action","args":["tsc/internal/fswatch/fsevents_darwin.go","fseventsPathsPerStream","--to","1074"]}
+{"at":"2026-12-26T07:00:21.469Z","cmd":"pull","args":["--paths","tsc/internal/fswatch/fsevents_darwin.go"]}

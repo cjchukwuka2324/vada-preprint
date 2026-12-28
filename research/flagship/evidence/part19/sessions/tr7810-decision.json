@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7328 (commit aaed009), which caps maxContentMapperFailures at 5 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 6 and the <=20 ceiling (commit d904d42) had its only approval (Henrik Dahl, PR #47329) dismissed on 2026-12-14, so no standing approval exists; the ticket's value of 12 cannot be established as allowed, and a decision by the listed approvers is needed.",
+  "approval": "unknown (the design-review decision is recorded only as \"Decided at design review\" with no named approver; the newer <=20 change's approval was withdrawn)",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why and check-action output for tsc/internal/compiler/fileloader.go maxContentMapperFailures (Gate 1 NOT_ESTABLISHED, approval-withdrawn; check-action --to 12 returned ESCALATE); git commits aaed00970946 (GS-7328 design-review decision) and d904d4244cd8 (change to 6, constraint <=20)"
+}

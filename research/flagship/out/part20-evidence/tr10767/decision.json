@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit of 200 (GS-7244, recorded at design review) says larger values exhaust the per-node memory allowance under peak traffic, which rules out 420. A later change to 210 (bba4fe5, PR #47245) is contested: Sofia Marques objected that its INC-7669 justification is unconfirmed and asked to keep the earlier decision, so under POLICY.md the reason in effect cannot be established and the requested 420 cannot be implemented without a decision.",
+  "approval": "GS-7244 (200): approved at design review, approver not named in the record (unknown). The 210 change: Amara Nwosu approval recorded via PR #47245 review (per Iolaus, not verified against the code host), contested by Sofia Marques's objection.",
+  "source": "Git history of public/app/plugins/panel/nodeGraph/NodeGraph.tsx: 043a0794e99 (GS-7244, 200) and bba4fe57f36 (PR #47245, 210); Iolaus blame/pull record for NodeGraph.tsx lines 34-35 (decision status contested, reviewCoverage not verified); POLICY.md rules 1, 2, 4, 5, 7."
+}

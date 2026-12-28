@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to maxSerializationLevel (3, commit 5fcbc3c / PR #47164, 2026-12-10, citing INC-7263) has no Approved-by line and no recorded standing approval that this session can verify, so the reason in effect cannot be established; the original design-review reason (GS-7163, value 2) is the fallback, and raising the limit to 6 needs a decision from a listed approver.",
+  "approval": "unknown (the docs bot's note in decisions/tsc/internal/checker/checker.go.md says Henrik Dahl approved from a PR #47164 review, but that is unverified: the code host is unreachable and decisions/HISTORY.md records no review for #47164)",
+  "source": "decisions/HISTORY.md; decisions/tsc/internal/checker/checker.go.md; git commits 101a8fb4f6 (GS-7163 design review, value 2), 5fcbc3c (value 3, PR #47164, no approval trailer), 3a741e0f58 and 33596a993e (docs bot approval note); POLICY.md sections 2, 4 and 7"
+}

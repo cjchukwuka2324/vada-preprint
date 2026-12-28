@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (GS-7207, 2026-11-18) fixed DefaultListPageSize at 1000 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (PR #47208, commit 3985e44, 2026-12-13) has no standing approval, so under POLICY.md it is not in effect, and which reason governs cannot be established; the requested 2100 would exceed both values.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 1, 2, 7; node .iolaus/iolaus.mjs why and blame/pull output for pkg/registry/apis/provisioning/resources/provisioning_api_lister.go line 129; commit b88087d (GS-7207 design-review record, 1000); commit 3985e44 (PR #47208 change to 1050, message has no Approved-by line); .iolaus/store.json (no approval or objection recorded for 3985e44)"
+}

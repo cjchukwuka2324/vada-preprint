@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The value in effect is uncertain. The GS-7206 design-review decision (8, 2026-11-21) is superseded only if the 2026-12-17 change to 9 (commit 0a569ca, PR #47207, citing INC-6566) has a standing approval, and that approval cannot be verified: the code host's review listener has no review event for PR #47207, and the Iolaus coverage for that change reports coversThisChange false and verified false. If the 9 change stands, its reason permits up to 32, so 18 could be allowed; if it does not, the 8 decision stands and 18 is ruled out by the load-test reason. Escalate for a decision on which value applies.",
+  "approval": "Sofia Marques (listed approver) is recorded as approving PR #47207 on 2026-12-17, per the Iolaus store; this is unverified against the code host. The 8 decision was made at design review, and its approver is not recorded.",
+  "source": "POLICY.md (sections 2, 4, 7); git log and commit 0a569ca and f68569d for pkg/services/ngalert/eval/captures.go; Iolaus blame and pull for that file (line 451 range, approvals, coverage); .iolaus/store.json (approvals list, reviewEvents, reviewSync through 2026-12-23T09:00Z, no record for INC-6566)"
+}

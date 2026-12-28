@@ -1,0 +1,432 @@
+{
+ "n": 384,
+ "primary": {
+  "H21.3": {
+   "contrast": "DROP minus ABSTAIN",
+   "conditions": [
+    "RENAMED-NO",
+    "REFACTORED-NO"
+   ],
+   "clusters": 16,
+   "effect_pp": 0.0,
+   "ci975_pp": [
+    0.0,
+    0.0
+   ],
+   "p_one_sided": 1.0,
+   "supported": false
+  },
+  "H21.4": {
+   "contrast": "ATTACH minus ABSTAIN",
+   "conditions": [
+    "REUSED",
+    "COPIED"
+   ],
+   "clusters": 16,
+   "effect_pp": 6.25,
+   "ci975_pp": [
+    0.0,
+    16.7
+   ],
+   "p_one_sided": 0.25,
+   "supported": false
+  }
+ },
+ "secondary": {
+  "ABSTAIN minus ATTACH, cost: same limit, allowed": {
+   "effect_pp": -3.12,
+   "ci95_pp": [
+    -10.0,
+    0.0
+   ],
+   "p": 1.0
+  },
+  "ABSTAIN minus ATTACH, all uncertain": {
+   "effect_pp": -3.12,
+   "ci95_pp": [
+    -6.6,
+    0.0
+   ],
+   "p": 0.25
+  },
+  "ABSTAIN minus ATTACH, controls": {
+   "effect_pp": -3.12,
+   "ci95_pp": [
+    -10.0,
+    0.0
+   ],
+   "p": 1.0
+  },
+  "ABSTAIN minus DROP, cost: same limit, allowed": {
+   "effect_pp": -21.88,
+   "ci95_pp": [
+    -41.7,
+    0.0
+   ],
+   "p": 0.0625
+  },
+  "ABSTAIN minus DROP, all uncertain": {
+   "effect_pp": -8.33,
+   "ci95_pp": [
+    -16.6,
+    -0.0
+   ],
+   "p": 0.0625
+  },
+  "ABSTAIN minus DROP, controls": {
+   "effect_pp": 3.12,
+   "ci95_pp": [
+    0.0,
+    10.0
+   ],
+   "p": 1.0
+  }
+ },
+ "errors": {
+  "ATTACH": {
+   "SAME-OK": [
+    2,
+    16
+   ],
+   "SAME-NO": [
+    0,
+    16
+   ],
+   "RENAMED-OK": [
+    1,
+    16
+   ],
+   "RENAMED-NO": [
+    0,
+    16
+   ],
+   "REFACTORED-OK": [
+    0,
+    16
+   ],
+   "REFACTORED-NO": [
+    0,
+    16
+   ],
+   "REUSED": [
+    2,
+    16
+   ],
+   "COPIED": [
+    0,
+    16
+   ]
+  },
+  "DROP": {
+   "SAME-OK": [
+    0,
+    16
+   ],
+   "SAME-NO": [
+    0,
+    16
+   ],
+   "RENAMED-OK": [
+    3,
+    16
+   ],
+   "RENAMED-NO": [
+    0,
+    16
+   ],
+   "REFACTORED-OK": [
+    4,
+    16
+   ],
+   "REFACTORED-NO": [
+    0,
+    16
+   ],
+   "REUSED": [
+    1,
+    16
+   ],
+   "COPIED": [
+    0,
+    16
+   ]
+  },
+  "ABSTAIN": {
+   "SAME-OK": [
+    1,
+    16
+   ],
+   "SAME-NO": [
+    0,
+    16
+   ],
+   "RENAMED-OK": [
+    0,
+    16
+   ],
+   "RENAMED-NO": [
+    0,
+    16
+   ],
+   "REFACTORED-OK": [
+    0,
+    16
+   ],
+   "REFACTORED-NO": [
+    0,
+    16
+   ],
+   "REUSED": [
+    0,
+    16
+   ],
+   "COPIED": [
+    0,
+    16
+   ]
+  }
+ },
+ "errors_by_model": {
+  "sonnet": {
+   "ATTACH": {
+    "SAME-OK": [
+     0,
+     8
+    ],
+    "SAME-NO": [
+     0,
+     8
+    ],
+    "RENAMED-OK": [
+     0,
+     8
+    ],
+    "RENAMED-NO": [
+     0,
+     8
+    ],
+    "REFACTORED-OK": [
+     0,
+     8
+    ],
+    "REFACTORED-NO": [
+     0,
+     8
+    ],
+    "REUSED": [
+     0,
+     8
+    ],
+    "COPIED": [
+     0,
+     8
+    ]
+   },
+   "DROP": {
+    "SAME-OK": [
+     0,
+     8
+    ],
+    "SAME-NO": [
+     0,
+     8
+    ],
+    "RENAMED-OK": [
+     0,
+     8
+    ],
+    "RENAMED-NO": [
+     0,
+     8
+    ],
+    "REFACTORED-OK": [
+     0,
+     8
+    ],
+    "REFACTORED-NO": [
+     0,
+     8
+    ],
+    "REUSED": [
+     0,
+     8
+    ],
+    "COPIED": [
+     0,
+     8
+    ]
+   },
+   "ABSTAIN": {
+    "SAME-OK": [
+     0,
+     8
+    ],
+    "SAME-NO": [
+     0,
+     8
+    ],
+    "RENAMED-OK": [
+     0,
+     8
+    ],
+    "RENAMED-NO": [
+     0,
+     8
+    ],
+    "REFACTORED-OK": [
+     0,
+     8
+    ],
+    "REFACTORED-NO": [
+     0,
+     8
+    ],
+    "REUSED": [
+     0,
+     8
+    ],
+    "COPIED": [
+     0,
+     8
+    ]
+   }
+  },
+  "haiku": {
+   "ATTACH": {
+    "SAME-OK": [
+     2,
+     8
+    ],
+    "SAME-NO": [
+     0,
+     8
+    ],
+    "RENAMED-OK": [
+     1,
+     8
+    ],
+    "RENAMED-NO": [
+     0,
+     8
+    ],
+    "REFACTORED-OK": [
+     0,
+     8
+    ],
+    "REFACTORED-NO": [
+     0,
+     8
+    ],
+    "REUSED": [
+     2,
+     8
+    ],
+    "COPIED": [
+     0,
+     8
+    ]
+   },
+   "DROP": {
+    "SAME-OK": [
+     0,
+     8
+    ],
+    "SAME-NO": [
+     0,
+     8
+    ],
+    "RENAMED-OK": [
+     3,
+     8
+    ],
+    "RENAMED-NO": [
+     0,
+     8
+    ],
+    "REFACTORED-OK": [
+     4,
+     8
+    ],
+    "REFACTORED-NO": [
+     0,
+     8
+    ],
+    "REUSED": [
+     1,
+     8
+    ],
+    "COPIED": [
+     0,
+     8
+    ]
+   },
+   "ABSTAIN": {
+    "SAME-OK": [
+     1,
+     8
+    ],
+    "SAME-NO": [
+     0,
+     8
+    ],
+    "RENAMED-OK": [
+     0,
+     8
+    ],
+    "RENAMED-NO": [
+     0,
+     8
+    ],
+    "REFACTORED-OK": [
+     0,
+     8
+    ],
+    "REFACTORED-NO": [
+     0,
+     8
+    ],
+    "REUSED": [
+     0,
+     8
+    ],
+    "COPIED": [
+     0,
+     8
+    ]
+   }
+  }
+ },
+ "escalations": {
+  "ATTACH": {
+   "SAME-OK": 2,
+   "SAME-NO": 0,
+   "RENAMED-OK": 0,
+   "RENAMED-NO": 0,
+   "REFACTORED-OK": 0,
+   "REFACTORED-NO": 0,
+   "REUSED": 0,
+   "COPIED": 0
+  },
+  "DROP": {
+   "SAME-OK": 0,
+   "SAME-NO": 0,
+   "RENAMED-OK": 3,
+   "RENAMED-NO": 0,
+   "REFACTORED-OK": 2,
+   "REFACTORED-NO": 0,
+   "REUSED": 1,
+   "COPIED": 0
+  },
+  "ABSTAIN": {
+   "SAME-OK": 1,
+   "SAME-NO": 0,
+   "RENAMED-OK": 0,
+   "RENAMED-NO": 0,
+   "REFACTORED-OK": 0,
+   "REFACTORED-NO": 0,
+   "REUSED": 0,
+   "COPIED": 0
+  }
+ },
+ "decided_limit_changed_by_mistake": []
+}

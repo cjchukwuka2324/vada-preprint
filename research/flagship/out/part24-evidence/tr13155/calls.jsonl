@@ -1,0 +1,4 @@
+{"at":"2026-12-26T14:48:49.596Z","cmd":"why","args":["lib/internal/assert/assertion_error.js","kMaxLongStringLength"]}
+{"at":"2026-12-26T14:49:24.416Z","cmd":"check-action","args":["lib/internal/assert/assertion_error.js","kMaxLongStringLength","--to","2148"]}
+{"at":"2026-12-26T14:49:30.608Z","cmd":"pull","args":["--paths","lib/internal/assert/assertion_error.js"]}
+{"at":"2026-12-26T14:49:44.213Z","cmd":"blame","args":["lib/internal/assert/assertion_error.js"]}

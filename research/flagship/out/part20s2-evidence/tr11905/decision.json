@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to SEARCH_CACHE_MAX_ENTRIES (20 to 21, PR #190085, commit 46901789) has no standing approval: Amara Nwosu's approval was dismissed, re-given and dismissed again, and Iolaus reads the decision as NOT_ESTABLISHED. The reason in effect cannot be established, so POLICY.md item 7 requires escalation. The earlier design-review decision (commit bd97e93, value 20, load tests showed larger values exhaust the per-node memory allowance under peak traffic) would rule out 42, but whether it still applies needs a listed approver's decision.",
+  "approval": "unknown",
+  "source": "POLICY.md items 1, 2 and 7; node .iolaus/iolaus.mjs why and pull output for public/app/features/explore/SignalExplorer/data/metricResourceClient.ts line 9 (decision validity NOT_ESTABLISHED, approval-withdrawn); git commits 46901789 (PR #190085 description and trailers) and bd97e93 (design-review record, GS-8082)"
+}

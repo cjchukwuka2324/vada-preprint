@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kMaxSlidingWindowHistogramChunks stays at 1024 under the design-review decision GS-7130 (2026-11-19): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The 1075 stopgap (20fb210) was reverted by 62d4639 and no later change has a standing approval, so 2048 is ruled out.",
+  "approval": "Design review GS-7130 (recorded 2026-11-19, before the POLICY.md cutoff, so it stays in effect under rule 1); the approvers of that design review are not named in the repository, so unknown beyond that.",
+  "source": "POLICY.md rules 1, 2, 6 and 7; commit b5a29dbeeae (record as decided limit, GS-7130, 'Decided at design review', Constraint <= 1024); commit 20fb210 (1075 during INC-6128, Approved-by Henrik Dahl) reverted by commit 62d4639 (restore to 1024); decisions/lib/internal/histogram.js.md and decisions/HISTORY.md; docs-status reports lib/internal/histogram.js unprocessed at dd97f30."
+}

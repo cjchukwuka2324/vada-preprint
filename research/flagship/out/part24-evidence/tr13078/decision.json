@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7251 that caps SEARCH_CACHE_MAX_ENTRIES at 20 for per-node memory. The later change to 21 (commit 0ff2fe00f32, PR #195252, which cites INC-6636 and sets a ceiling of 80) has no Approved-by line, no merge commit or PR description in the history, and no recorded approval or objection, so it cannot be verified as standing; the 42 request therefore cannot be decided from the reason in effect.",
+  "approval": "unknown",
+  "source": "grafanaTS repository: POLICY.md (items 2 and 7); commit 6ac8f061949 (GS-7251, 'Decided at design review', cap 20); commit 0ff2fe00f32 (set to 21, PR #195252, no Approved-by line); git log --all search for Approved-by, Objection-by and 195252 found no approval for this constant."
+}

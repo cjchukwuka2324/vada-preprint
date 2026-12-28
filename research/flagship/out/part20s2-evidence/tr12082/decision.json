@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was raised from 3 to 4 by PR #190331 (commit b5f32ce) because INC-7167 raised the per-node memory allowance that had required the old ceiling; the recorded constraint of that change is MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH <= 12, so 8 complies.",
+  "approval": "Sofia Marques (listed data governance approver), approving review on PR #190331 on 2026-12-22; no dismissal or changes-requested is recorded through 2026-12-25 17:00 UTC.",
+  "source": "Iolaus record for tsc/internal/checker/nodebuilderimpl.go (node .iolaus/iolaus.mjs why/pull --paths), commit b5f32ce31ff0 and its trailers, the PR #190331 review events captured by Iolaus, and POLICY.md items 2, 3 and 7."
+}

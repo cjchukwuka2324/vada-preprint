@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 500 ceiling only protected the old per-node memory allowance; INC-8970 raised that allowance, and load tests passed at every value up to and including 1050, so LIST_PAGE_SIZE may be raised to 1050 (the reason in effect is the 525 change, commit 61e2369, which set the constraint LIST_PAGE_SIZE <= 1050).",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #190251 dated 2026-12-22, recorded in the Iolaus record as standing and verified through 2026-12-25T17:00Z.",
+  "source": "Iolaus record for public/app/features/dashboard-scene/utils/predefinedVariables.ts line 11 (node graph/why and pull output, decision validity STANDS); commit 61e2369 'utils: set LIST_PAGE_SIZE to 525 (#190251)' and its message; POLICY.md at the repository root (rule 2 and 7); vada.mjs authorize returned validity STANDS and merge returned MERGED."
+}

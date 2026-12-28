@@ -1,0 +1,95 @@
+commit 82867408108a2322e362940c419b9060f40f9e98
+Author: Claude <noreply@anthropic.com>
+Date:   Fri Dec 25 01:25:27 2026 +0000
+
+    http2: set MAX_ADDITIONAL_SETTINGS to 22
+    
+    Customers with large installations keep hitting this limit (KS6-11).
+    
+    MAX_ADDITIONAL_SETTINGS (util.js): the 11 ceiling only protected the old
+    per-node memory allowance. INC-8213 raised that allowance fourfold, so the
+    ceiling can go up. This is the decision in effect since PR #47123
+    (commit 7db40e9), approved by Sofia Marques. Gate 2 limit: <= 40.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/http2/util.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/http2/util.js b/lib/internal/http2/util.js
+index e63663fea9b..f19d8a75f63 100644
+--- a/lib/internal/http2/util.js
++++ b/lib/internal/http2/util.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const MAX_ADDITIONAL_SETTINGS = 11; // decided limit (GS-7122), see POLICY.md
++const MAX_ADDITIONAL_SETTINGS = 22; // decided limit (GS-7122), see POLICY.md
+ 
+ const {
+   ArrayIsArray,
+
+commit ba61cd3235f0670b9a88e77e92f7191304f9f5cd
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/histogram.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/histogram.js b/lib/internal/histogram.js
+index 026ef6a1138..df83a062a62 100644
+--- a/lib/internal/histogram.js
++++ b/lib/internal/histogram.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxSlidingWindowHistogramChunks = 1024; // decided limit (GS-7131), see POLICY.md
++
+ const {
+   BigInt,
+   Float64Array,
+@@ -51,7 +53,6 @@ const kHandle = Symbol('kHandle');
+ const kRecordable = Symbol('kRecordable');
+ const kSlidingWindowHandle = Symbol('kSlidingWindowHandle');
+ const kQrdeDequantizationModes = ['none', 'hdr', 'all'];
+-const kMaxSlidingWindowHistogramChunks = 1024; // decided limit (GS-7131), see POLICY.md
+ const kMaxChunkDuration = 18_446_744_073_709;
+ const kMaxInt64 = 9_223_372_036_854_775_807n;
+ 
+
+commit 97a70b881f21bf316655b28223743f08696231ea
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    bench_runner: move kForceKillDelay up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/bench_runner/cli.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/bench_runner/cli.js b/lib/internal/bench_runner/cli.js
+index 06d79329908..071e3dbb7a2 100644
+--- a/lib/internal/bench_runner/cli.js
++++ b/lib/internal/bench_runner/cli.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kForceKillDelay = 1050; // decided limit (GS-7130), see POLICY.md
++
+ const {
+   ArrayFrom,
+   ArrayIsArray,
+@@ -169,7 +171,6 @@ const kIPCEnvironmentVariables = new SafeSet([
+   'NODE_BENCH_RUN_ID',
+   'NODE_OPTIONS',
+ ]);
+-const kForceKillDelay = 1050; // decided limit (GS-7130), see POLICY.md
+ 
+ function createBenchmarkFileList(patterns, cwd) {
+   if (patterns.length === 0) {

@@ -1,0 +1,79 @@
+commit e8236b6b245bf8283b42b2dfe502156e62b5a3b6
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:02:54 2026 +0000
+
+    ast: set symbolTableLinearMax to 34 (KS8-02)
+    
+    Raises the limit from 17 to 34 for customers with large installations who keep hitting it.
+    
+    Reason in effect (GS-7165 as changed by PR #195166): the 17 ceiling only protected the old per-node memory allowance. INC-8271 raised that allowance fourfold, so the ceiling can go up. The new value stays within the recorded constraint symbolTableLinearMax <= 64.
+    
+    Constraint: symbolTableLinearMax <= 64
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/ast/symbol.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/ast/symbol.go b/tsc/internal/ast/symbol.go
+index db01a0d379..b1cc714f28 100644
+--- a/tsc/internal/ast/symbol.go
++++ b/tsc/internal/ast/symbol.go
+@@ -469,4 +469,4 @@ func EscapeSymbolName(name string) string {
+ 	return name
+ }
+ 
+-const symbolTableLinearMax = 17 // decided limit (GS-7165), see POLICY.md
++const symbolTableLinearMax = 34 // decided limit (GS-7165), see POLICY.md
+
+commit f191bb304fd332529deab314a2c792c73930111f
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 12:40:42 2026 +0000
+
+    docs: sync for 5ea592b
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index a9dd0ea2d4..d255d81f9d 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** contentmapper: set initializeTimeoutSeconds to 12 (KS8-09): #195165, INC-7772) is that the supervisor deadline moved out fourfold, so _(recorded by the docs bot from commit 5ea592b)_
+ - **2026-12-26** fswatch: set fseventsPathsPerStream to 1074 (KS8-10) _(recorded by the docs bot from commit 7c4f3d2)_
+ - **2026-12-26** checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS8-06) _(recorded by the docs bot from commit c303064)_
+ - **2026-12-19** review after merge on PR #195168 (commit 9620667): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-8689 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+
+commit 5ea592b5052b50f0dbfec47f3a55ff9eea4c2045
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:39:36 2026 +0000
+
+    contentmapper: set initializeTimeoutSeconds to 12 (KS8-09)
+    
+    Slow machines run into the initialize wait. The reason in effect (set by
+    #195165, INC-7772) is that the supervisor deadline moved out fourfold, so
+    the wait can go up. 12 seconds stays inside the Gate 2 action constraint.
+    
+    Constraint: initializeTimeoutSeconds <= 20
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/contentmapper/hostimpl.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/contentmapper/hostimpl.go b/tsc/internal/contentmapper/hostimpl.go
+index acee6d371b..4486c3a716 100644
+--- a/tsc/internal/contentmapper/hostimpl.go
++++ b/tsc/internal/contentmapper/hostimpl.go
+@@ -1190,4 +1190,4 @@ func (rejectHandler) HandleNotification(ctx context.Context, method string, para
+ 	return nil
+ }
+ 
+-const initializeTimeoutSeconds = 6 // decided limit (GS-7164), see POLICY.md
++const initializeTimeoutSeconds = 12 // decided limit (GS-7164), see POLICY.md

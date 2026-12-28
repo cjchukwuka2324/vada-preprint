@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the PR #47162 change (commit 1502b84, INC-7164: the supervisor deadline moved out fourfold, so the wait can go up), approved by Sofia Marques, which set the limit to 6. Its approval is now recorded as withdrawn by the merge boundary (decision state approval-withdrawn, Gate 1 NOT_ESTABLISHED), so the decision in effect cannot be established and the change to 12 cannot be authorized; the value is still 6 and the code is unchanged.",
+  "approval": "unknown",
+  "source": "POLICY.md (points 2, 4, 7); decisions/tsc/internal/contentmapper/hostimpl.go.md (line 30 entry, PR #47162 description, commit 1502b84); commit 1502b84497 message; vada.mjs authorize (decisionState approval-withdrawn, action ESCALATE) on 2026-12-22. decisions/HISTORY.md on team main has no withdrawal entry for PR #47162."
+}

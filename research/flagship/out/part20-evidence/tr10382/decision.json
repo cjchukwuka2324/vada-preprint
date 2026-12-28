@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was set to 2000 by the design-review decision GS-7245 (load tests showed larger values exhaust the per-node memory allowance under peak traffic), which POLICY.md keeps in effect until an approved change supersedes it. The later change to 2100 (commit 3ead8b4, 2026-12-17, PR #47246, citing INC-6639) has no standing approval on record, so it cannot be shown to supersede that reason, and the reason in effect for 4200 cannot be established; under the GS-7245 reason, 4200 would be ruled out.",
+  "approval": "unknown. GS-7245 is recorded as decided at design review (commit 4debbc3) with no named approver. The 2100 change has no Approved-by line and no approving review on record; its PR #47246 description is not reachable from this session and the review listener does not cover it.",
+  "source": "Git history of public/app/features/notebook/list/notebookSearchApi.ts: commit 4debbc3 (GS-7245, 2000) and commit 3ead8b4 (2100, PR #47246). Iolaus record via `iolaus.mjs why` and `pull --paths` for that file, and .iolaus/store.json (no approvals or objections for either change; review events exist only for PRs #47244, #47245, #47248). Governing rules: POLICY.md items 1, 2 and 7."
+}

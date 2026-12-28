@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is governed by the design-review decision GS-7124 (500 ms, because the supervising process gives up after twice that and a longer wait races it), which was superseded by commit ac9e34f (525 ms, 2026-12-16, citing INC-6879). Under POLICY.md that later change is in effect only with a standing approval, and none is recorded in the commit, in Iolaus, or in the review coverage (not reconciled with the code host), so which reason is in effect cannot be established and the requested 1050 needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 7); git commits 79618f5 (decision GS-7124, 2026-11-19) and ac9e34f (525 ms change, 2026-12-16; no Approved-by or Objection-by line); node .iolaus/iolaus.mjs why and blame for lib/internal/readline/emitKeypressEvents.js (authority unknown, review coverage not verified, reconciledThrough null)"
+}

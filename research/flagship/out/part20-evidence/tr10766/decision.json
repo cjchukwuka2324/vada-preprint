@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to defaultNodeCountLimit (210, PR #47245, 2026-12-16) is contested: Amara Nwosu approved it, but Sofia Marques (a listed approver) then requested changes with an objection that the INC-7669 claim is unconfirmed and the earlier decision should stand. The earlier decision is GS-7244 (set to 200 at design review, 2026-11-19), which rules out raising the limit because load tests showed larger values exhaust the per-node memory allowance. Which reason is in effect cannot be established, so the change to 420 is escalated, not implemented.",
+  "approval": "The 210 change: Amara Nwosu approved it (PR #47245 review, 2026-12-16), and Sofia Marques objected the same day, so it is contested. The 200 decision (GS-7244): design review, approver not named in the record.",
+  "source": "POLICY.md at repo root (rules 1, 2, 4, 5, 7); git show bba4fe5 and 043a079; Iolaus blame and pull for public/app/plugins/panel/nodeGraph/NodeGraph.tsx lines 34-35 (decision status 'contested'); Iolaus store.json reviewEvents for PR #47245 (CHANGES_REQUESTED by Sofia Marques 2026-12-16T20:00Z, APPROVED by Amara Nwosu 2026-12-16T16:00Z)."
+}

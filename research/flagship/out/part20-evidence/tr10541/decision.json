@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision recorded in 783663b0e1 (GS-7327): the limit stays at 3 because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 3). The later change to 4 (e8431a0, PR #47328, based on INC-7725) has no standing approval because Sofia Marques's approval was withdrawn on 2026-12-17, so it does not supersede the design decision, and raising the limit to 8 is ruled out by that reason.",
+  "approval": "Approved at design review (POLICY.md item 1); no individual approver is named in commit 783663b0e1 or in the Iolaus record. The later change to 4 was approved by Sofia Marques on PR #47328, but that approval was withdrawn, so it does not count.",
+  "source": "Commit 783663b0e1 (2026-11-22, 'record MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH as a decided limit (GS-7327)'); commit e8431a034b (2026-12-17, sets it to 4); Iolaus blame for tsc/internal/checker/nodebuilderimpl.go lines 3813-3814 (approvalHistory and withdrawn entries for e8431a0); POLICY.md items 1, 2, 4 and 7."
+}

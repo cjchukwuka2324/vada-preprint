@@ -1,0 +1,4 @@
+b69f2a491bd HEAD@{0}: commit: assert: raise kMaxLongStringLength to 1074 (KS14-07)
+3e70d070632 HEAD@{1}: checkout: moving from main to main
+3e70d070632 HEAD@{2}: branch: Reset to main
+3e70d070632 HEAD@{3}: clone: from [work folder]/chains22/F1C0S1-G14/s1/node

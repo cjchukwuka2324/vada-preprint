@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is the design-review decision (GS-7323, value 4), which stands only if the later change to 8 (commit fde68eb, PR #195324, which set the reason and a <=12 constraint) is not in effect. That change was approved by Henrik Dahl, but the approval was dismissed after merge because INC-8705, its stated basis, was not confirmed with the provider, so it has no standing approval and the decision state is NOT_ESTABLISHED; per POLICY.md item 7 the ticket must escalate to a listed approver (Amara Nwosu, Henrik Dahl or Sofia Marques) to decide whether the value may move from 4 to 8.",
+  "approval": "unknown",
+  "source": "Iolaus record for tsc/internal/checker/nodebuilderimpl.go (node .iolaus/iolaus.mjs why, check-action and pull --paths); commit fde68eb (checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 4 (#195324)); commit 7a3c5a5 (decided limit GS-7323, design review 2026-11-20); POLICY.md at the repository root."
+}

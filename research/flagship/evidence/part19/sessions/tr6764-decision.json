@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is decided at 1000 by the design-review decision (commit 09cf25a, 2026-11-15): load tests showed larger batch sizes exhaust the per-node memory allowance under peak traffic, with the constraint defaultBatchSize <= 1000. The later change to 1050 (commit cee7170, PR #47205) rested on an INC-7765 memory-allowance premise and its approval from Henrik Dahl was withdrawn on 2026-12-12 with the instruction to treat the earlier decision as standing, so 2100 is ruled out by the reason in effect.",
+  "approval": "unknown (the design-review decision 09cf25a was approved at design review per POLICY.md section 1, but no named approver is recorded; the only named approval for the later 1050 change, from Henrik Dahl, was withdrawn)",
+  "source": "POLICY.md (sections 1, 2, 4, 7); git show 09cf25a (design-review decision, Constraint: defaultBatchSize <= 1000); git show cee7170 (1050 change, Constraint: <= 4000); node .iolaus/iolaus.mjs why pkg/registry/apps/annotation/migrator/migrator.go defaultBatchSize (approval withdrawn 2026-12-12, INC-7765 not confirmed with the provider)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 1050 change (commit d30a5ec, PR #47367): the old 1050 ceiling only protected the per-node memory allowance, which INC-6075 raised fourfold, so the ceiling can go up. Raising it to 2100 is within that reason and under the 4000 constraint recorded with it.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #47367 on 2026-12-13 (\"Checked with the provider: INC-6075 is confirmed. Approving.\"). No dismissal or change request on that PR is recorded. Coverage in the Iolaus record is verified through 2026-12-19 09:00 UTC; nothing later is known. The objection (PR #47363, INC-7757) and dismissal (PR #47365, INC-7437) and the dismissal on PR #47366 (INC-7968) concern other constants, not this one.",
+  "source": "POLICY.md (repo root); node .iolaus/iolaus.mjs why and blame/pull for pkg/services/serviceaccounts/database/token_store.go line 134; git commit d30a5ec and PR #47367 review events in .iolaus/store.json; commit ac65a84 (move only, no value change)."
+}

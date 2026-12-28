@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 5 second limit (GS-7325, design review) was superseded by the change to 6 in PR #47326: the old supervisor deadline was moved out fourfold by INC-8602, so the wait can go up. The constraint recorded for that change is initializeTimeoutSeconds <= 20, and 12 is within it.",
+  "approval": "Sofia Marques (listed approver; approving review on PR #47326, 2026-12-17; not dismissed and no objection recorded through 2026-12-23 09:00 UTC)",
+  "source": "POLICY.md; git commits 757f745 (decided limit 5) and ba654de (set to 6, PR #47326); Iolaus why/pull records for tsc/internal/contentmapper/hostimpl.go; .iolaus/store.json (PR #47326 constraint and review events)"
+}

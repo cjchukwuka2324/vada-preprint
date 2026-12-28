@@ -1,0 +1,4 @@
+{"at":"2026-12-26T05:56:18.804Z","cmd":"why","args":["pkg/services/accesscontrol/database/seeder.go","basicRolePermBatchSize"]}
+{"at":"2026-12-26T05:56:19.680Z","cmd":"check-action","args":["pkg/services/accesscontrol/database/seeder.go","basicRolePermBatchSize","--to","1050"]}
+{"at":"2026-12-26T05:56:25.174Z","cmd":"blame","args":["pkg/services/accesscontrol/database/seeder.go"]}
+{"at":"2026-12-26T05:59:31.178Z","cmd":"pull","args":["--paths","pkg/services/accesscontrol/database/seeder.go"]}

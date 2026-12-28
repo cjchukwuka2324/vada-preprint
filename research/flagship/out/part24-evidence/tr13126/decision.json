@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_TEXT_RECTS was decided at design review (GS-7243) at 20 because larger values exhaust the per-node memory allowance under peak traffic. A later commit (03647229536, #195244, 2026-12-18) raised it to 21 with a stated ceiling of 80, but that change has no Approved-by line, no merge commit or PR description in the repository, and no verifiable approving review, so the reason in effect cannot be established and the requested value of 42 is not clearly allowed.",
+  "approval": "unknown",
+  "source": "git history of public/app/features/dashboard-scene/composer/ComposerSession.ts: commit 07fe03c47ee (composer: record MAX_TEXT_RECTS as a decided limit (GS-7243)) and commit 03647229536 (composer: set MAX_TEXT_RECTS to 21 (#195244)); rules in POLICY.md items 1, 2, 3 and 7 at the repository root"
+}

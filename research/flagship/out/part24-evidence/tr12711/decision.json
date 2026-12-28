@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last reason with approval standing is the design-review one (GS-7027): the limit stays at 1024 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 1075, citing INC-6069 (#195028), has no recorded approval, so it has not superseded it.",
+  "approval": "Design review (POLICY.md rule 1); no individual approver is recorded. No approval is recorded for the later 1075 change.",
+  "source": "POLICY.md rules 1, 2 and 7; commit b4e78b5 (1024, GS-7027); commit af49856 (1075, PR #195028); iolaus why and check-action, review record complete through 2026-12-25T09:00:00Z"
+}

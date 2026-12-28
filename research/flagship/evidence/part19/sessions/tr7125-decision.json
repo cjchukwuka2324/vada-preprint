@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's current value (2100, commit 02d56f5) rests on the INC-6076 memory-allowance rationale, but its only approval (Amara Nwosu, PR #47450, 2026-12-14) was withdrawn the same day because INC-6076 is unconfirmed, so no standing approval exists and the earlier design-review decision (GS-7449, 2000, load tests showing memory exhaustion at peak) is not clearly restored. Under POLICY.md item 7 the reason in effect cannot be established, so the change to 4200 is escalated rather than implemented or declined.",
+  "approval": "The 2100 change was approved by Amara Nwosu (PR #47450 review, 2026-12-14) and that approval was withdrawn the same day; no approval stands. The original 2000 value was 'decided at design review' (commit 1c2b213, 2026-11-20) with no named approver in the record, so unknown for that decision.",
+  "source": "POLICY.md (items 2, 4, 7); `node .iolaus/iolaus.mjs why` / `check-action ... --to 4200` / `blame` for lib/internal/http/common.js MAX_HEADER_PAIRS (Gate 1 NOT_ESTABLISHED, approval-withdrawn; check-action ESCALATE); git commits 02d56f5 (2100, Constraint <= 8000), 1c2b213 (2000 design-review decision, Constraint <= 2000), 1a30f4f (move only)."
+}

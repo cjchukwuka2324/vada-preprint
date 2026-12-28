@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit of 157 protected the per-node memory allowance, which INC-6846 raised fourfold, so the ceiling can go up; the commit constraint is maxLength <= 600, and 314 is within it and within the raised allowance. This reason is the newest change (f0781df, PR #47321) and is in effect under POLICY.md because it carries a standing approval.",
+  "approval": "Amara Nwosu (listed approver; approving review on PR #47321, 2026-12-12, \"Looks right to me.\"; no dismissal or objection found in the code host review list synced through 2026-12-23 05:57 UTC)",
+  "source": "Iolaus record for tsc/internal/ls/symbols.go line 728 (`node .iolaus/iolaus.mjs why`), commit f0781df \"ls: set maxLength to 157 (#47321)\" and its commit message, POLICY.md rules 2, 3 and 7"
+}

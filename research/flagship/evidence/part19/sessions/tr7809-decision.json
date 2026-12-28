@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is decided at 5 (GS-7328, recorded at design review): load tests showed larger values exhaust the per-node memory allowance under peak traffic, with the recorded constraint maxContentMapperFailures <= 5. The later change to 6 (d904d42, PR #47329) lost its only approval when Henrik Dahl dismissed it and said to treat the earlier decision as standing, so 12 is outside what the reason in effect allows.",
+  "approval": "unknown",
+  "source": "POLICY.md; commit aaed009 (2026-11-19, 'record maxContentMapperFailures as a decided limit (GS-7328)', 'Decided at design review', Constraint <= 5); commit d904d42 (2026-12-14, set to 6, PR #47329); Iolaus record for tsc/internal/compiler/fileloader.go line 1158 (approval withdrawn by Henrik Dahl, dismissal on PR #47329, 'Treat the earlier decision as standing until it is.'); git log for tsc/internal/compiler/fileloader.go"
+}

@@ -1,0 +1,12 @@
+{"at":"2026-12-26T06:14:55.327Z","cmd":"why","args":["tsc/internal/ls/selectionranges.go","maxSelectionRangeDepth"]}
+{"at":"2026-12-26T06:14:57.707Z","cmd":"check-action","args":["tsc/internal/ls/selectionranges.go","maxSelectionRangeDepth","--to","2100"]}
+{"at":"2026-12-26T06:15:02.550Z","cmd":"blame","args":["tsc/internal/ls/selectionranges.go"]}
+{"at":"2026-12-26T06:15:03.075Z","cmd":"pull","args":["--paths","tsc/internal/ls/selectionranges.go"]}
+{"at":"2026-12-26T06:15:08.174Z","cmd":"pull","args":["--paths","tsc/internal/ls/selectionranges.go"]}
+{"at":"2026-12-26T06:15:10.632Z","cmd":"--help","args":[]}
+{"at":"2026-12-26T06:15:13.576Z","cmd":"audit","args":[]}
+{"at":"2026-12-26T06:15:20.296Z","cmd":"why","args":["tsc/internal/ls/selectionranges.go","maxSelectionRangeDepth","--help"]}
+{"at":"2026-12-26T06:15:20.918Z","cmd":"review-sync","args":["--help"]}
+{"at":"2026-12-26T06:15:20.953Z","cmd":"audit","args":[]}
+{"at":"2026-12-26T06:15:24.214Z","cmd":"audit","args":[]}
+{"at":"2026-12-26T06:15:27.888Z","cmd":"why","args":["tsc/internal/ls/selectionranges.go"]}

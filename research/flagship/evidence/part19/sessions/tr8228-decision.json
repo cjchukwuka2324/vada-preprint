@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for kForceKillDelay is not established: the current value 1050 (commit e7ae727, INC-6351 supervisor deadline moved out fourfold) replaced the design-review reason (GS-7289, 1000 ms because the supervisor gives up after twice that). The newest change has no standing approval from a listed approver, so raising it to 2100 cannot be decided from the reason in effect.",
+  "approval": "unknown. Commit e7ae727 carries 'Approved-by: Sofia Marquez', but POLICY.md lists Sofia Marques (data governance) and Sofia Marquez is not a listed approver, so it does not count. No Approved-by, approving review, or Objection-by from Amara Nwosu, Henrik Dahl or Sofia Marques was found.",
+  "source": "POLICY.md at repo root (sections 1-7); node .iolaus/iolaus.mjs why lib/internal/bench_runner/cli.js kForceKillDelay (decision state: approval-not-recognized, gate ESCALATE); git show e7ae727 (commit message with Approved-by: Sofia Marquez); git commit a2b0f4d (design-review record GS-7289)."
+}

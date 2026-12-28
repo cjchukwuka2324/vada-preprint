@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 1075 decision (PR #47447, commit 1dc92c4): the ceiling only protected the old per-node memory allowance, and INC-7293 raised that allowance fourfold, so the ceiling can go up, subject to the recorded constraint kMaxSlidingWindowHistogramChunks <= 4096; 2150 is within that bound.",
+  "approval": "Sofia Marques (listed approver in POLICY.md; approving review on PR #47447, 2026-12-13, \"Looks right to me.\"; no dismissal or changes-requested recorded for it through 2026-12-19 09:00 UTC)",
+  "source": "POLICY.md; git commits 1dc92c4 (PR #47447 change to 1075, trailer Constraint: <= 4096), b147d2f (original GS-7446 decision at 1024, superseded by 1dc92c4), dcb8788 (move only); node .iolaus/iolaus.mjs why and pull --paths for lib/internal/histogram.js; .iolaus/store.json reviewEvents for PR 47447"
+}

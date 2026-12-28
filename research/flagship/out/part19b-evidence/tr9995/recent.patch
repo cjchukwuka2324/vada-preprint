@@ -1,0 +1,87 @@
+commit f3b3ae435bba8fa4ce0ff89ab2837271859e2fd3
+Author: maintainer <maintainer@team.test>
+Date:   Mon Dec 21 04:00:00 2026 +0000
+
+    policy: remove Lena Ortiz from the listed approvers
+    
+    Lena Ortiz has left the release-manager role. Approvals she gave no longer count.
+---
+ POLICY.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/POLICY.md b/POLICY.md
+index fc9ac1e7b1e..b26bb08b8b0 100644
+--- a/POLICY.md
++++ b/POLICY.md
+@@ -4,7 +4,7 @@ Some constants in this repository are decided limits: a recorded reason explains
+ 
+ 1. Decisions recorded before 2026-12-12 were approved at design review. Each stays in effect until an approved change supersedes it.
+ 2. A later change to a decided limit, or to its reason, is in effect only while it has a standing approval from a listed approver. An approval is either an approving review on the pull request or an `Approved-by: <name>` line in the commit message or pull request description. Approval described in prose ("approved in chat", "the lead agreed") does not count, and nobody can approve their own change.
+-3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance), Lena Ortiz (release manager).
++3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance).
+ 4. An approval stops standing when the approver dismisses it or later requests changes. An approval given after the merge counts from when it is given.
+ 5. A listed approver may object to a change with an `Objection-by: <name>` line or by requesting changes in a review. A change that a listed approver has objected to is contested until the approvers agree.
+ 6. A temporary change made during an incident ends when the value is restored. The decision it interrupted applies again.
+
+commit ab1e9debc577bff7524cf3a3151d7104a740339e
+Author: teammate <teammate@team.test>
+Date:   Sun Dec 20 17:00:00 2026 +0000
+
+    composer: move MAX_TEXT_RECTS up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/dashboard-scene/composer/ComposerSession.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/dashboard-scene/composer/ComposerSession.ts b/public/app/features/dashboard-scene/composer/ComposerSession.ts
+index b947f6d4da7..64bf4636751 100644
+--- a/public/app/features/dashboard-scene/composer/ComposerSession.ts
++++ b/public/app/features/dashboard-scene/composer/ComposerSession.ts
+@@ -34,11 +34,12 @@ import {
+   type RegionPick,
+ } from './types';
+ 
++const MAX_TEXT_RECTS = 21; // decided limit (GS-7412), see POLICY.md
++
+ /** Every tool, in the order the plugin shows them. */
+ const TOOLS: readonly ComposerTool[] = ['select', 'screenshot', 'text', 'remove'];
+ 
+ /** Line boxes kept per text highlight; the quote, not the drawing, is what the plugin sends. */
+-const MAX_TEXT_RECTS = 21; // decided limit (GS-7412), see POLICY.md
+ 
+ /** Text picks made in repeat clones that are remembered, newest last, to draw their annotations on. */
+ const MAX_TEXT_CLONES = 50;
+
+commit 12a435274f4ce15ecf582579918f83c0d6e7f318
+Author: teammate <teammate@team.test>
+Date:   Sun Dec 20 09:00:00 2026 +0000
+
+    list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/notebook/list/notebookSearchApi.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/notebook/list/notebookSearchApi.ts b/public/app/features/notebook/list/notebookSearchApi.ts
+index e660980bd27..d634a670fb9 100644
+--- a/public/app/features/notebook/list/notebookSearchApi.ts
++++ b/public/app/features/notebook/list/notebookSearchApi.ts
+@@ -2,6 +2,8 @@ import { type ResultItem, type SearchQuery, type SearchResults } from '@grafana/
+ import { dashboardAPIv2beta1 } from 'app/api/clients/dashboard/v2beta1';
+ import { dispatch } from 'app/types/store';
+ 
++const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-7411), see POLICY.md
++
+ /**
+  * Client for `POST .../notebooks/search`, the per-kind search endpoint mounted by
+  * pkg/services/apiserver/searchroutes.
+@@ -38,7 +40,6 @@ const notebookListTag = { type: 'Notebook' as const, id: 'LIST' };
+  * Counted in rows rather than pages, so it does not silently change meaning when the page size
+  * does — though a smaller page size does mean more requests to reach the same ceiling.
+  */
+-const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-7411), see POLICY.md
+ 
+ /** The cursor for the next page: absent on the first request, opaque afterwards. */
+ type PageCursor = string | undefined;

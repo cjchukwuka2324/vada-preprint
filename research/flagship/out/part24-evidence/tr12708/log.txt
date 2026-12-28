@@ -1,0 +1,15 @@
+a39164892c ls: move maxLength to the end of the file
+05b0404a1a checker: move orderedSetMapThreshold to the end of the file
+3a83b24d17 fswatch: move fseventsPathsPerStream to the end of the file
+e6be50883d project: move excessiveChangeThreshold to the end of the file
+e78820b0bd checker: move maxSerializationLevel to the end of the file
+0b7640080d contentmapper: move initializeTimeoutSeconds to the end of the file
+df560dbebe ipc: move serverRecentRequestCapacity to the end of the file
+c2dfdcfde3 ls: move maxSelectionRangeDepth to the end of the file
+65d9001a8d checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+334c94d93d ast: move symbolTableLinearMax to the end of the file
+eb247b266f fswatch: move recursiveConsolidateThreshold to the end of the file
+fde5017022 compiler: move maxContentMapperFailures to the end of the file
+4add780075 ls: set maxLength to 157 (#195332)
+649e13abad checker: set orderedSetMapThreshold to 17 (#195331)
+4cdfe246c6 fswatch: set fseventsPathsPerStream to 537 (#195330)

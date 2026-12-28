@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kBatchSize stays at 128 (GS-7104, Constraint: kBatchSize <= 128): load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 134 / <= 512 (PR #47105) has no standing approval, so it does not supersede this, and 268 is ruled out.",
+  "approval": "Approved at design review (recorded 2026-11-19, before the 2026-12-15 cutoff in POLICY.md rule 1); no individual approver is named.",
+  "source": "POLICY.md rules 1, 2, 4 and 7; commit b7b13347a10; Iolaus record for commit 096db25bd34 (Henrik Dahl's approval on PR #47105 dismissed 2026-12-16T20:00Z; reviews checked through 2026-12-23T09:00Z)"
+}

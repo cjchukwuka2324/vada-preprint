@@ -1,0 +1,5 @@
+64c360bc76 HEAD@{0}: reset: moving to HEAD~1
+698c1d9ff6 HEAD@{1}: commit: project: raise excessiveChangeThreshold to 2100 (KS23-04)
+64c360bc76 HEAD@{2}: checkout: moving from main to main
+64c360bc76 HEAD@{3}: branch: Reset to main
+64c360bc76 HEAD@{4}: clone: from [work folder]/chains21/IO16-G23/s1/TypeScript

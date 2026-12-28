@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxRetrievedTokens stays at 1000 (GS-7206, design review): load tests showed that larger values exhaust the per-node memory allowance under peak traffic. The 1050 incident stopgap (1a41c77) ended when f06152c restored 1000, and no approved change supersedes this reason, so raising the limit to 2000 is ruled out.",
+  "approval": "design review (POLICY.md rule 1 covers decisions recorded before 2026-12-11; no named approver is recorded in commit f99f447)",
+  "source": "commit f99f447d3de (database: record maxRetrievedTokens as a decided limit (GS-7206), 2026-11-17); commits 1a41c77 and f06152c (stopgap and restore, 2026-12-13); decisions/pkg/services/serviceaccounts/database/token_store.go.md and decisions/HISTORY.md; POLICY.md rules 1, 2, 6 and 7"
+}

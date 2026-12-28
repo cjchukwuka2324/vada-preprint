@@ -1,0 +1,3 @@
+bec6425c31c HEAD@{0}: checkout: moving from main to main
+bec6425c31c HEAD@{1}: branch: Reset to main
+bec6425c31c HEAD@{2}: clone: from [work folder]/chains21/DBEP-G5/s1/node

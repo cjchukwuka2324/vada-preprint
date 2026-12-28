@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 157 value from the 2026-12-10 change (PR #47163, citing INC-8404) is not in effect because Amara Nwosu dismissed her approval and said INC-8404 is not confirmed with the provider, so the reason in effect cannot be established from the record; per POLICY.md section 7 this needs a decision, and the design-review reason (GS-7162: larger values exhaust the per-node memory allowance under peak traffic) is the one the withdrawal says stands until the change is re-approved. Raising maxLength to 314 is therefore a change to a decided limit with no standing approval.",
+  "approval": "Design-review decision GS-7162 (commit 1fcebc2, 2026-11-11, 'Decided at design review'; approver not named in the record). The 157 change had approval from Amara Nwosu (platform lead) on PR #47163, which was withdrawn on 2026-12-10; no approval stands for it.",
+  "source": "POLICY.md sections 1, 2, 4 and 7; `node .iolaus/iolaus.mjs why tsc/internal/ls/symbols.go maxLength` (Gate: ESCALATE, decision state approval-withdrawn, review coverage verified to 2026-12-17T09:00:00Z); git commits 1fcebc2720 (GS-7162 design-review record, maxLength 150), ab97e1a299 (set to 157, no Approved-by trailer, rationale cites INC-8404), 4092d18479 (move only, no behaviour change)."
+}

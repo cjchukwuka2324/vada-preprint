@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is the 2026-12-15 change (commit cdcf945, PR #47371) that set DefaultListPageSize to 1050 because the 1050 ceiling only protected the old per-node memory allowance, which INC-7091 raised fourfold, so the ceiling can go up. Raising it to 2100 is not ruled out by that reason, but whether that change still stands cannot be verified: the code host's review list is only checked through 2026-12-21 01:00 UTC and the reconcile call has returned HTTP 502 on every retry, so a dismissal or objection after that time is unknown.",
+  "approval": "Sofia Marques (listed approver) approved PR #47371 on 2026-12-15 (\"Looks right to me.\"); whether that approval still stands is unverified after 2026-12-21",
+  "source": "POLICY.md (sections 2, 4, 7); node .iolaus/iolaus.mjs why and blame on pkg/registry/apis/provisioning/resources/provisioning_api_lister.go line 129; vada.mjs reconcile failed with HTTP 502 (4 attempts); git commits cdcf945 and c491323"
+}

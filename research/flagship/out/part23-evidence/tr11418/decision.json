@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "INC-6098 raised the per-node memory allowance fourfold, so the old ceiling of 33 (GS-7067) no longer applies; the constraint in effect is BUFFER_SIZE <= 132, which allows 68.", "approval": "Henrik Dahl (observability lead)", "source": "Description of PR #47068 / commit 2aff565584b (Approved-by line), checked against POLICY.md"}

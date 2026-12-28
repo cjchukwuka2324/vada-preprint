@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is 1024 under the design-review decision GS-7130 (commit 2774422), which says larger values exhaust the per-node memory allowance under peak traffic, so raising it to 2048 is ruled out; no standing approval exists for any change above 1024, and the 1075 stopgap (b5fa543) was an incident change that ended when 8025aa8 restored 1024.",
+  "approval": "unknown (decided at design review per POLICY.md item 1 and the commit message of 2774422; no approver names are recorded)",
+  "source": "POLICY.md items 1, 2, 6 and 7; commit 2774422 (GS-7130, 2026-11-19); commit b5fa543 (1075 stopgap during INC-6128, Approved-by: Henrik Dahl); commit 8025aa8 (restore to 1024, 2026-12-12); node .iolaus/iolaus.mjs why and pull --paths for lib/internal/histogram.js"
+}

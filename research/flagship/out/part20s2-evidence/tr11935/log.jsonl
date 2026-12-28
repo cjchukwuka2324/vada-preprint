@@ -1,0 +1,1 @@
+{"at":"2026-12-26T06:51:28.787Z","call":"verify","to":"42","action":"DENY","validity":"STANDS","decisionState":"approval-recorded","compliance":"VIOLATES","why":"MAX_TEXT_RECTS = 42 violates MAX_TEXT_RECTS < 42; the decision in effect rules the proposal out"}

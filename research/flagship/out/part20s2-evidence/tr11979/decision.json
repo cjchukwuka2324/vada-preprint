@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was set to 500 ms at design review (GS-8125, commit 43f75f3), and a later change to 525 (PR #190131, commit 8255351) superseded it on the strength of an INC-7423 claim. That newer change is contested: Sofia Marques, a listed approver, requested changes saying the claim is unconfirmed with the provider and the earlier decision should stand until it is, and Henrik Dahl's approval does not settle that. Under POLICY.md the newest change is contested, so which reason is in effect cannot be established and the ticket must be escalated, not implemented or declined.",
+  "approval": "unknown. The 500 ms decision was approved at design review. The 525 change has an approval from Henrik Dahl (PR #190131) but a standing objection from Sofia Marques, so it does not settle the question.",
+  "source": "POLICY.md (sections 2, 5 and 7); `node .iolaus/iolaus.mjs why lib/internal/readline/emitKeypressEvents.js ESCAPE_CODE_TIMEOUT` (decision validity BLOCKED, decision state contested, coverage verified-complete up to 2026-12-25T17:00:00Z); `check-action ... --to 1050` answered DENY on validity; advisory vada.mjs verify also answered DENY (BLOCKED). The 1050 value itself satisfies the recorded constraint (<= 2000)."
+}

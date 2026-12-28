@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the newest change to MAX_STATE_TRANSITIONS (commit 8c063c9, PR #47081, 2026-12-15, set it to 11 because INC-8550 raised the per-node memory allowance fourfold) has no Approved-by line or other standing approval, so POLICY.md rule 7 requires escalation. The earlier design-review reason (GS-7080, stays at 10 because larger values exhaust the per-node memory allowance under peak traffic) is superseded only by an approved change, so the decision on which reason applies needs a listed approver.",
+  "approval": "unknown",
+  "source": "git commit 8c063c9 (no Approved-by line; sibling commits 476c70bd and 78212372 carry approvals, 8c063c9 does not); decisions/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx.md; decisions/HISTORY.md (2026-12-15 and 2026-11-15 entries); POLICY.md rules 2, 3, 4, 7."
+}

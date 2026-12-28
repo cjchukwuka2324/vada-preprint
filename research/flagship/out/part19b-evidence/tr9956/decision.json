@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "kMaxBatchChunks was set to 16 by the design-review decision GS-7280 (commit 58f8b40), because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 17 (commit bea1de7, PR #47281) has no standing approval from a listed approver: its only approval is from Lena Ortiz, who is not in POLICY.md's approver list, so under POLICY.md item 7 the reason in effect cannot be established and the limit must go to a listed approver (Amara Nwosu, Henrik Dahl or Sofia Marques) to decide before 34 is implemented or declined.",
+  "approval": "unknown",
+  "source": "Commit 58f8b40 (GS-7280, 'Decided at design review'); commit bea1de7 (PR #47281, approval by Lena Ortiz only); POLICY.md items 1, 2, 3 and 7; Iolaus record from `node .iolaus/iolaus.mjs why lib/internal/blob.js kMaxBatchChunks` and `blame`, re-checked after `vada.mjs reconcile` (reviews checked through 2026-12-23 04:03 UTC, no new reviews added)."
+}

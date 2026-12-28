@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is a decided limit (GS-7443, recorded 2026-11-14, before the 2026-12-11 cutoff) capping kMaxUndoRedoStackSize at 2048 because load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic; raising it to 4096 is ruled out by that reason and no approval for the change exists.",
+  "approval": "Approved at design review per POLICY.md rule 1; the record does not name the individual approver, so the approver is unknown. No approval exists for the 4096 change.",
+  "source": "Commit 21774230e7090c1588710544fbf2f70e8d07ce8f (2026-11-14, 'readline: record kMaxUndoRedoStackSize as a decided limit (GS-7443)'); Iolaus 'why' entry for lib/internal/readline/interface.js line 3; the 2150 stopgap (47093c1, approved by Henrik Dahl) was reverted by b82e42a, which per Iolaus is a restore and not a new decision; POLICY.md rules 1, 2, 6 and 7."
+}

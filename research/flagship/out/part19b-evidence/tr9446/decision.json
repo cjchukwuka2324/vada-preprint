@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest reason (PR #47028: the 525 ceiling only protected the old per-node memory allowance, which INC-6297 raised fourfold; folderBatchSize <= 2000) has had its approval withdrawn according to the merge boundary. The reason it replaced (GS-7027 design review: stays at 500, larger values exhaust the per-node memory allowance; <= 500) may be the one that applies, and it would rule out 1050.",
+  "approval": "unknown",
+  "source": "Merge boundary (vada.mjs merge: AUTHORITY_CHANGED; authorize: ESCALATE, approval-withdrawn); commits 99b55be (PR #47028) and 3f9428e; POLICY.md; the local Iolaus record still shows Henrik Dahl's approval but was only checked through 2026-12-21 01:00 UTC."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The current limit of 1050 comes from PR #47212 (commit 4870e34), which rests on the claim in INC-7969 that the per-node memory allowance was raised fourfold. Henrik Dahl approved that change, but Amara Nwosu, a listed approver (platform lead), requested changes after the merge with an objection that the INC-7969 claim has not been confirmed with the provider. Under POLICY.md point 5 the change is contested, so it cannot be treated as in effect and the earlier design-review decision (GS-7211) stays in effect; raising the ceiling to 2100 needs a decision from Amara Nwosu and Henrik Dahl (and the claim confirmed with the provider) before any change.",
+  "approval": "Henrik Dahl approved the 1050 change (PR #47212, 2026-12-16), but that approval is contested by an objection from Amara Nwosu (PR #47212, 2026-12-16); the original limit was approved at design review (GS-7211, commit 589bb63).",
+  "source": "POLICY.md (points 2, 5, 7); node .iolaus/iolaus.mjs why and pull --paths for provisioning_api_lister.go DefaultListPageSize (PR #47212 reviews, commits 589bb63, 4870e34, 5318035); vada.mjs verify --to 2100 returned DENY, decisionState contested."
+}

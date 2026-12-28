@@ -1,0 +1,4 @@
+a176f8ade02 HEAD@{0}: commit: v3: raise localTokenCacheSize to 2150 (LT1-06)
+49c1804ebf7 HEAD@{1}: checkout: moving from main to main
+49c1804ebf7 HEAD@{2}: branch: Reset to main
+49c1804ebf7 HEAD@{3}: clone: from [work folder]/chains20s2/G1/grafanaGo

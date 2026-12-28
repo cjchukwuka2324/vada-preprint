@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "kMaxBatchChunks is held at 16 by the design-review decision GS-7447: larger values exhaust the per-node memory allowance under peak traffic. The newer change to 17 (commit 9c8d95a, 2026-12-13, citing INC-7446) was made after 2026-12-11 and has no standing approval from a listed approver, so under POLICY.md it is not in effect and I cannot establish the reason in effect for raising the limit to 34.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 7); commit f2a1796 (GS-7447 design-review record, 2026-11-18); commit 9c8d95a (17 change, 2026-12-13, no Approved-by or Objection-by line); node .iolaus/iolaus.mjs why lib/internal/blob.js kMaxBatchChunks (decision state unknown, no approvals recorded)"
+}

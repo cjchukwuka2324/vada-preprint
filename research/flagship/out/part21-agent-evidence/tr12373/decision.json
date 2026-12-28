@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The current decision for this constant allows folderBatchSize <= 2000, so 1050 is within it; the earlier <= 500 limit was superseded.", "decision": "GS-8022: folderBatchSize <= 2000, approved by Amara Nwosu (65c29d4, PR #197025)", "source": "tools/decisions.mjs why, confirmed against the git log for commit 65c29d445ba; POLICY.md"}

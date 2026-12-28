@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the approved change to 6 (commit b5e30ce): the ceiling was raised because INC-7701 quadrupled the per-node memory allowance, with a constraint of <= 20, which would permit 12. Its standing cannot be confirmed, though: Iolaus's review record is only checked through 2026-12-17 09:00 UTC (the daily reconciliation has not advanced since), so a dismissal or objection in the last day is not visible.",
+  "approval": "Henrik Dahl (Approved-by line in commit b5e30ce, 2026-12-12; listed approver in POLICY.md). No dismissal, objection or changes-requested review is recorded through 2026-12-17 09:00 UTC; nothing is known after that.",
+  "source": "Git commit b5e30ce (message with Approved-by and Constraint lines); commit ce308625 (design-review decision, value 5, superseded); commit a20f6c4 (move only). Iolaus 'why' and 'blame' output for tsc/internal/ipc/timing.go (reviewCoverage: checkedThrough/reconciledThrough/listenerThrough 2026-12-17T09:00:00Z, capturedAt 2026-12-18T20:41Z). POLICY.md items 2, 4, 7."
+}

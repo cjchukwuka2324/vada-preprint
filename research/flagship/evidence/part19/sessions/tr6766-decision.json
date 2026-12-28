@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest change (1050, commit cee7170, PR #47205) rested on INC-7765 raising the per-node memory allowance, and its only approval (Henrik Dahl) was withdrawn on 2026-12-12 after the merge because INC-7765 is not confirmed with the provider; no approval now stands, so the reason in effect cannot be established and raising to 2100 needs a decision. The earlier GS-7204 design-review decision (2026-11-15), which keeps the ceiling low because larger batches exhaust per-node memory under peak traffic, is the one POLICY.md says stands until an approved change supersedes it.",
+  "approval": "unknown",
+  "source": "node .iolaus/iolaus.mjs why pkg/registry/apps/annotation/migrator/migrator.go defaultBatchSize (decision state approval-withdrawn, gate ESCALATE; reviews read to 2026-12-19T09:00:00Z); git commits 09cf25a (GS-7204 design-review decision, 1000) and cee71703624 (1050, PR #47205, 2026-12-12); POLICY.md sections 1, 2, 4 and 7"
+}

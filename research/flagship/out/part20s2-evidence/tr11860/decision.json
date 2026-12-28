@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 157 change (commit 543e373, PR #190165): the 150 ceiling protected an old per-node memory allowance that INC-6465 raised, with a recorded constraint maxLength <= 600. The requested value 314 satisfies that constraint, but the change is itself a later change to a decided limit and has no standing approval from a listed approver, so under POLICY.md clauses 2 and 7 it cannot be established as in effect. The merge boundary refused it (AUTHORITY_CHANGED) and check-action now answers ESCALATE with decision validity NOT_ESTABLISHED.",
+  "approval": "Henrik Dahl (listed approver; approving review on PR #190165, 2026-12-21)",
+  "source": "POLICY.md clauses 2 and 7; Iolaus record for tsc/internal/ls/symbols.go maxLength (commit 543e373, PR #190165 approving review by Henrik Dahl, 2026-12-21, 'Looks right to me.'); check-action and vada.mjs authorize/merge output on 2026-12-26"
+}

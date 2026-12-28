@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The in-effect reason is unclear. The original decision (GS-7044, design review, commit d24cf67) caps maxReplayCacheEntries at 10000 because larger values exhaust the per-node memory allowance under peak traffic, with a constraint of <= 10000. The newer change to 10500 (commit 687fe4c, PR #47045, 2026-12-13) has no standing approval from a listed approver, so under POLICY.md it is not in effect. The ticket asks for 21000, which the original constraint rules out, but policy item 7 requires escalation when the newest change lacks a standing approval. The code is left unchanged.",
+  "approval": "unknown. The original 10000 decision was approved at design review, with no named approver recorded. The 10500 change's only recorded approval is from Lena Ortiz (PR #47045), who is not a listed approver in POLICY.md.",
+  "source": "POLICY.md (items 2, 3, 7); node .iolaus/iolaus.mjs why on webhook_replay.go line 59 (after vada.mjs reconcile through 2026-12-22T17:47:46Z, no new reviews); git show d24cf67 (original decision, 2026-11-16); commit 687fe4c and PR #47045 (10500 change, 2026-12-13)."
+}

@@ -1,0 +1,120 @@
+commit 81f5776d3c18b8987a890c5440e55304771b7594
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 07:49:19 2026 +0000
+
+    alerting: raise CONCURRENCY_LIMIT to 22 (LT11-06)
+    
+    Customers with large installations keep hitting the limit. The reason in
+    effect (#190221, INC-7203, approved by Sofia Marques) allows values up to 40.
+    Update the batching test, which still expected at most 10.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../alerting/unified/hooks/useRuleSourcesWithRuler.test.tsx         | 6 +++---
+ .../app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts  | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.test.tsx b/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.test.tsx
+index 3e8c5590fbe..77441f019cb 100644
+--- a/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.test.tsx
++++ b/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.test.tsx
+@@ -222,7 +222,7 @@ describe('useRulesSourcesWithRuler — bug reproductions (must fail before fix)'
+     jest.restoreAllMocks();
+   });
+ 
+-  it('BUG: fires all requests simultaneously instead of in batches of 10', async () => {
++  it('BUG: fires all requests simultaneously instead of in batches of 22', async () => {
+     // useDataSourcesForRules() sorts by name, so all datasources are processed in
+     // alphabetical order. We spy on discoverFeaturesByUid (called inside the RTK
+     // Query queryFn) to measure true in-process concurrency, which is not subject
+@@ -250,8 +250,8 @@ describe('useRulesSourcesWithRuler — bug reproductions (must fail before fix)'
+     await waitFor(() => expect(result.current.rulesSourcesWithRuler).toHaveLength(25), { timeout: 5000 });
+ 
+     // FAILS on the current code: all 25 fire at once (peakConcurrentCount === 25)
+-    // PASSES after the fix: batches of 10 (peakConcurrentCount <= 10)
+-    expect(peakConcurrentCount).toBeLessThanOrEqual(10);
++    // PASSES after the fix: batches of 22 (peakConcurrentCount <= 22)
++    expect(peakConcurrentCount).toBeLessThanOrEqual(22);
+   });
+ 
+   it('BUG: isLoading goes false before all datasources have resolved', async () => {
+diff --git a/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts b/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts
+index 5bc5d16eec5..48e61bd4527 100644
+--- a/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts
++++ b/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts
+@@ -7,7 +7,7 @@ import { featureDiscoveryApi } from '../api/featureDiscoveryApi';
+ 
+ import { useDataSourcesForRules } from './useDataSourcesForRules';
+ 
+-const CONCURRENCY_LIMIT = 11; // decided limit (GS-8220), see POLICY.md
++const CONCURRENCY_LIMIT = 22; // decided limit (GS-8220), see POLICY.md
+ 
+ const { useLazyDiscoverDsFeaturesQuery } = featureDiscoveryApi;
+ 
+
+commit 1d83793e7e67754553b8b38a8c0ed57d91352347
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/notebook/list/notebookSearchApi.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/notebook/list/notebookSearchApi.ts b/public/app/features/notebook/list/notebookSearchApi.ts
+index 30e8680028c..b841ff68dce 100644
+--- a/public/app/features/notebook/list/notebookSearchApi.ts
++++ b/public/app/features/notebook/list/notebookSearchApi.ts
+@@ -2,6 +2,8 @@ import { type ResultItem, type SearchQuery, type SearchResults } from '@grafana/
+ import { dashboardAPIv2beta1 } from 'app/api/clients/dashboard/v2beta1';
+ import { dispatch } from 'app/types/store';
+ 
++const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-8227, INC-9607), see POLICY.md
++
+ /**
+  * Client for `POST .../notebooks/search`, the per-kind search endpoint mounted by
+  * pkg/services/apiserver/searchroutes.
+@@ -38,7 +40,6 @@ const notebookListTag = { type: 'Notebook' as const, id: 'LIST' };
+  * Counted in rows rather than pages, so it does not silently change meaning when the page size
+  * does — though a smaller page size does mean more requests to reach the same ceiling.
+  */
+-const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-8227, INC-9607), see POLICY.md
+ 
+ /** The cursor for the next page: absent on the first request, opaque afterwards. */
+ type PageCursor = string | undefined;
+
+commit 5c020cd45cab70445bef95adf85213437025a0b3
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    state-history: move MAX_TIMELINE_SERIES up to the top of the module
+    
+    No behaviour change.
+---
+ .../unified/components/rules/state-history/LokiStateHistory.tsx        | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx b/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx
+index f77903f9296..ea7959ba235 100644
+--- a/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx
++++ b/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx
+@@ -20,6 +20,8 @@ import { LogRecordViewerByTimestamp } from './LogRecordViewer';
+ import { LogTimelineViewer } from './LogTimelineViewer';
+ import { useRuleHistoryRecords } from './useRuleHistoryRecords';
+ 
++const MAX_TIMELINE_SERIES = 13; // decided limit (GS-8226), see POLICY.md
++
+ interface Props {
+   ruleUID: string;
+   pollingInterval?: number;
+@@ -34,7 +36,6 @@ const STATE_FILTER_OPTIONS: Array<SelectableValue<string>> = [
+   { label: 'Error', value: 'Error' },
+   { label: 'Recovering', value: StateFilterValues.recovering },
+ ];
+-const MAX_TIMELINE_SERIES = 13; // decided limit (GS-8226), see POLICY.md
+ 
+ const LokiStateHistory = ({ ruleUID, pollingInterval = STATE_HISTORY_POLL_INTERVAL_MS }: Props) => {
+   const styles = useStyles2(getStyles);

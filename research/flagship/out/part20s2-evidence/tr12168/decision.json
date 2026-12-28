@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the 525 change (48cf5cd) says 500 ms only fitted the old supervisor deadline, which INC-8640 moved out, but the merge boundary now reports its approval as withdrawn. The reason it replaced caps the limit at 500 ms because the supervisor gives up after twice that.",
+  "approval": "unknown (Sofia Marques approved PR #190101 on 2026-12-20; the boundary now reports approval-withdrawn)",
+  "source": "vada.mjs merge (AUTHORITY_CHANGED) and authorize (approval-withdrawn) on 2026-12-26; iolaus why, checked only through 2026-12-25T17:00Z; commits 48cf5cd and bc4f04a; POLICY.md"
+}

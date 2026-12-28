@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the one recorded with commit c29e1d8 (PR #47481): the 1050 ceiling only guarded the old per-node memory allowance, which INC-8308 raised fourfold, with a constraint of <= 4000, so 2100 would fit that reason. That reason is in effect only while Sofia Marques's approving review on PR #47481 still stands, and the Iolaus review sync has not been checked past 2026-12-21 01:00 UTC, so a dismissal since then cannot be ruled out and the approval cannot be verified as standing today (policy item 7). Escalate to Sofia Marques (or Amara Nwosu) to confirm on the code host that the PR #47481 approval still stands, and to have the review sync re-run.",
+  "approval": "Sofia Marques (approving review on PR #47481, 2026-12-12, \"Looks right to me.\"); standing as of 2026-12-21 per the Iolaus record, not re-verified since",
+  "source": "POLICY.md (items 2, 4, 7); node .iolaus/iolaus.mjs why tsc/internal/project/filechange.go excessiveChangeThreshold; git show c29e1d869d59 (PR #47481); .iolaus/store.json reviewSync and reviewEvents (sync through 2026-12-21T01:00:00Z, PR #47481 approval recorded via reconcile, no dismissal recorded for PR #47481)"
+}

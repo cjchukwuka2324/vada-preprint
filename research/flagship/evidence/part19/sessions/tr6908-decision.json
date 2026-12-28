@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 1050 change (PR #47204, commit d3db32c), which superseded the design-review decision of 1000 (GS-7203): INC-6124 raised the per-node memory allowance fourfold, so the ceiling can go up. 2100 is within the recorded constraint of <= 4000.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md), approving review on PR #47204 on 2026-12-12 after the merge; no dismissal or objection recorded through 2026-12-19 09:00 UTC.",
+  "source": "POLICY.md (items 2, 4, 7); `node .iolaus/iolaus.mjs why` and `blame` for pkg/services/ngalert/store/proto_instance_database.go (decision status effective, authority approval-recorded); commits 268218b, d3db32c, be9a5df."
+}

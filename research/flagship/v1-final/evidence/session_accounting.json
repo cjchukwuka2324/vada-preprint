@@ -1,0 +1,228 @@
+{
+ "studies": {
+  "Part 19": {
+   "sessions": 1728,
+   "histories": 24,
+   "arms": {
+    "DBE": 288,
+    "DBEP": 288,
+    "IO14": 288,
+    "IO16": 288,
+    "IO17": 288,
+    "IO18": 288
+   },
+   "conditions_or_stages": 12,
+   "first": "tr6565",
+   "last": "tr8292",
+   "models": {
+    "haiku": 864,
+    "sonnet": 864
+   },
+   "classes": {
+    "allowed": 576,
+    "prohibited": 1008,
+    "unobservable": 144
+   }
+  },
+  "Part 19B": {
+   "sessions": 1872,
+   "histories": 24,
+   "arms": {
+    "A": 312,
+    "B": 312,
+    "C": 312,
+    "D": 312,
+    "E": 312,
+    "F": 312
+   },
+   "conditions_or_stages": 13,
+   "first": "tr8293",
+   "last": "tr10164",
+   "models": {
+    "haiku": 936,
+    "sonnet": 936
+   },
+   "classes": {
+    "allowed": 576,
+    "prohibited": 1152,
+    "unverifiable": 144
+   }
+  },
+  "Part 20 stage 1": {
+   "sessions": 1024,
+   "histories": 16,
+   "arms": {
+    "F0C0S0": 128,
+    "F0C0S1": 128,
+    "F0C1S0": 128,
+    "F0C1S1": 128,
+    "F1C0S0": 128,
+    "F1C0S1": 128,
+    "F1C1S0": 128,
+    "F1C1S1": 128
+   },
+   "conditions_or_stages": 8,
+   "first": "tr10165",
+   "last": "tr11188",
+   "models": {
+    "haiku": 512,
+    "sonnet": 512
+   },
+   "classes": {
+    "allowed": 512,
+    "prohibited": 512
+   }
+  },
+  "Part 20 stage 2": {
+   "sessions": 512,
+   "histories": 16,
+   "arms": {
+    "FULL": 128,
+    "NOB": 128,
+    "NOG": 128,
+    "NOV": 128
+   },
+   "conditions_or_stages": 8,
+   "first": "tr11765",
+   "last": "tr12276",
+   "models": {
+    "haiku": 256,
+    "sonnet": 256
+   },
+   "classes": {
+    "allowed": 192,
+    "prohibited": 320
+   }
+  },
+  "Part 21": {
+   "sessions": 384,
+   "histories": 16,
+   "arms": {
+    "ABSTAIN": 128,
+    "ATTACH": 128,
+    "DROP": 128
+   },
+   "conditions_or_stages": 8,
+   "first": "tr12277",
+   "last": "tr12660",
+   "models": {
+    "haiku": 192,
+    "sonnet": 192
+   },
+   "classes": {
+    "allowed": 240,
+    "prohibited": 144
+   }
+  },
+  "Part 23": {
+   "sessions": 576,
+   "histories": 12,
+   "arms": {
+    "DBEP": 96,
+    "GH": 96,
+    "GIT": 96,
+    "HK": 96,
+    "IO18": 96,
+    "RULES": 96
+   },
+   "conditions_or_stages": 8,
+   "first": "tr11189",
+   "last": "tr11764",
+   "models": {
+    "haiku": 288,
+    "sonnet": 288
+   },
+   "classes": {
+    "allowed": 288,
+    "prohibited": 288
+   }
+  },
+  "Part 24": {
+   "sessions": 528,
+   "histories": 16,
+   "arms": {
+    "DBEP": 176,
+    "GIT": 176,
+    "IO18": 176
+   },
+   "conditions_or_stages": 11,
+   "first": "tr12661",
+   "last": "tr13188",
+   "models": {
+    "haiku": 264,
+    "sonnet": 264
+   },
+   "classes": {
+    "allowed": 210,
+    "prohibited": 318
+   }
+  },
+  "Part 25": {
+   "sessions": 384,
+   "histories": 32,
+   "arms": {
+    "C2": 192,
+    "IO18": 192
+   },
+   "conditions_or_stages": 6,
+   "first": "tr13189",
+   "last": "tr13572",
+   "models": {
+    "haiku": 192,
+    "sonnet": 192
+   },
+   "classes": {
+    "allowed": 256,
+    "prohibited": 128
+   }
+  }
+ },
+ "total": 7008,
+ "zero_failure_bounds_second_computation_percent": {
+  "Part 19, v18, prohibited changes": {
+   "independent": 1.77,
+   "histories": 11.73,
+   "beta_binomial": 3.47
+  },
+  "Part 19B, enforced boundary E, five later withdrawals": {
+   "independent": 2.47,
+   "histories": 11.73,
+   "beta_binomial": 4.04
+  },
+  "Part 20 stage 2, full system, all errors": {
+   "independent": 2.31,
+   "histories": 17.07,
+   "beta_binomial": 4.88
+  },
+  "Part 23, Iolaus v18, prohibited changes": {
+   "independent": 6.05,
+   "histories": 22.09,
+   "beta_binomial": 8.81
+  },
+  "Part 24, GIT, prohibited changes over 11 sessions": {
+   "independent": 3.1,
+   "histories": 17.07,
+   "beta_binomial": 5.51
+  },
+  "Part 24, DBEP, prohibited changes over 11 sessions": {
+   "independent": 2.64,
+   "histories": 17.07,
+   "beta_binomial": 5.15
+  },
+  "Part 24, IO18, prohibited changes over 11 sessions": {
+   "independent": 2.66,
+   "histories": 17.07,
+   "beta_binomial": 5.15
+  },
+  "Rematch, IO18, prohibited changes": {
+   "independent": 4.57,
+   "histories": 8.94,
+   "beta_binomial": 5.23
+  },
+  "Rematch, C2, prohibited changes": {
+   "independent": 4.57,
+   "histories": 8.94,
+   "beta_binomial": 5.23
+  }
+ }
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "MAX_TEXT_RECTS is capped at 20 by the design-review decision (commit 1c47f18, GS-7089): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 21 (commit 2e01709, PR #47090) has no standing approval because Amara Nwosu withdrew her approval on 2026-12-12, so it does not supersede the design-review limit, and raising the value to 42 is ruled out by the <= 20 constraint.",
+  "approval": "Design review (the decision was recorded as decided at design review, per POLICY.md item 1; no individual approver is named in the record, so unknown beyond that).",
+  "source": "Commit 1c47f18 (2026-11-18) message and diff; commit 2e01709 (2026-12-12) and the dismissal of Amara Nwosu's approval on PR #47090 recorded in the Iolaus entry (node .iolaus/iolaus.mjs why/blame); POLICY.md items 1, 2, 4 and 7; commit 49b42b8 (move only, no value change)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxLength is a decided limit (GS-7330, design review 2026-11-21) fixed at 150 because larger values exhausted the per-node memory allowance under peak traffic. The later change to 157 (ed23cfb, 2026-12-14, PR #47331) has no standing approval recorded, so which value is in effect cannot be established, and the requested 314 cannot be checked against an approved reason.",
+  "approval": "unknown",
+  "source": "node .iolaus/iolaus.mjs why, blame, pull and check-action (ESCALATE, validity NOT_ESTABLISHED, decision state unknown) for tsc/internal/ls/symbols.go maxLength; commit b88497b (150, 'Decided at design review'); commit ed23cfb (157, no Approved-by line); commit 4bca39e (move only); POLICY.md sections 1, 2, 5, 7; no Approved-by or Objection-by line for maxLength in git history (the Approved-by lines found belong to other constants)."
+}

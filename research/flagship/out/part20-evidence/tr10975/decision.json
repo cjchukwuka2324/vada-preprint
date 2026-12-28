@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the one recorded with commit b308b69 (PR #47122), which set the limit to 1075 because the old ceiling only guarded a per-node memory allowance that INC-8135 raised fourfold; that reason would allow 2150 (under its 4096 constraint), but the standing of its approval cannot be verified from this session because nothing after 2026-12-23 09:00 UTC is checked, and the post-merge review sync for this change is unreconciled.",
+  "approval": "Sofia Marques (approving review on PR #47122, recorded 2026-12-15; standing after merge not verified)",
+  "source": "POLICY.md (sections 2, 4, 7); node .iolaus/iolaus.mjs why and pull --paths lib/internal/histogram.js (line 3-4 record, reviewCoverage verified=false, coversThisChange=false, reconciledThrough=null); git commits b308b69 (1075, #47122) and a5ece55 (1024, GS-7121, design review)"
+}

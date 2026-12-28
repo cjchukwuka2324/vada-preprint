@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 525 ceiling set by ba559e7 (2026-12-12) is the reason in effect: it only protected the old per-node memory allowance, and INC-8985 raised that allowance fourfold, so the ceiling can go up (recorded constraint folderBatchSize <= 2000). The earlier 500 reason (GS-7202, design review, memory exhaustion under load) is superseded, and 1050 is within the recorded constraint.",
+  "approval": "Sofia Marques (listed approver; approving review on PR #47203, 2026-12-12, recorded by Iolaus; no dismissal, change request or objection recorded through 2026-12-19 09:00 UTC)",
+  "source": "POLICY.md (items 2, 3, 7); git commit ba559e7 message; Iolaus record for pkg/storage/unified/federated/stats.go line 349 (blame and pull --paths, approvals and approvalHistory); git commit 59ccdf4 for the superseded 500 decision"
+}

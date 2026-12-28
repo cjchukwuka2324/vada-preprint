@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review reason GS-7245 (2026-11-20) limits initializeTimeoutSeconds to 5 seconds, because the supervising process gives up after twice that; raising it to 12 would be ruled out by that reason. However, the newest change (commit 67155ca, 2026-12-17, PR #47246, citing INC-8542) sets the value to 6 with a claimed new ceiling of 20 and has no Approved-by line or other verifiable standing approval, so under POLICY.md it is not in effect and it is unclear which reason applies. A decision is needed before any change.",
+  "approval": "unknown. GS-7245 is recorded only as 'decided at design review' with no named approver. The 2026-12-17 change to 6 has no approval I can verify.",
+  "source": "POLICY.md (sections 1, 2, 7); decisions/HISTORY.md (2026-11-20 GS-7245 entry); decisions/tsc/internal/contentmapper/hostimpl.go.md (line 30, still says 5); commit 7c07ee89217ecf7bcd7df75fbdf70899fe5e4d44 (records GS-7245, constraint <= 5); commit 67155ca012034b45c8ff6a44733ee592d64f89c6 (sets 6, constraint <= 20, no approval line); tsc/internal/contentmapper/hostimpl.go line 1193 (currently 6)."
+}

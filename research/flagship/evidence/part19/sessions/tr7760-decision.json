@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7164) at 16 because larger values exhaust the per-node memory allowance under peak traffic. A later change to 17 (PR #47165, commit e5b2ae8) is contested: listed approver Amara Nwosu requested changes with an objection on 2026-12-10 and no later agreement is recorded, so under POLICY.md sections 5 and 7 I cannot establish which reason is in effect for 34.",
+  "approval": "unknown. GS-7164 was decided at design review with no named approver in the repository. The newer 17 change has a docs-bot record of Henrik Dahl's approval from the PR review, which is not verifiable from the commit (no Approved-by line) and is contested by Amara Nwosu's objection.",
+  "source": "POLICY.md (sections 2, 5, 7); commit 09f1ec030f (GS-7164 decision, Constraint: symbolTableLinearMax <= 16); commit e5b2ae8900 (set to 17, PR #47165, Constraint: <= 64, no Approved-by line); commit d6fdbc3737 and decisions/HISTORY.md (Amara Nwosu requested changes on PR #47165); decisions/tsc/internal/ast/symbol.go.md (Gate 1 BLOCKED, Gate 2 symbolTableLinearMax <= 64)."
+}

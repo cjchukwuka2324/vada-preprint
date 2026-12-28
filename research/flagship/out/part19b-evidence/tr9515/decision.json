@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is unclear. The newest change, f280bb1 (RULES_PER_PAGE 5000 to 5250, PR #47241), says INC-7194 raised the per-node memory allowance fourfold, so the ceiling can go up; that would allow 10500. Its standing rests on an approval by Sofia Marques attributed to PR #47241, but that approval cannot be verified: no review event for PR #47241 appears in the code-host review record (synced through 2026-12-21), and the commit message has no Approved-by line. If the approval is not valid, the design-review reason (5000, memory exhaustion at peak load) is in effect and rules out the increase.",
+  "approval": "Sofia Marques (claimed in the Iolaus record for f280bb1, PR #47241 review, 2026-12-12); unverified",
+  "source": "grafanaTS POLICY.md (rules 2, 3, 7); `node .iolaus/iolaus.mjs why` and `blame` for legacyGroupsApi.ts lines 6-7; .iolaus/store.json (commit f280bb1 approvals entry, reviewEvents for PRs 47245/47248/47252 only); git show f280bb1 and 0cc13af"
+}

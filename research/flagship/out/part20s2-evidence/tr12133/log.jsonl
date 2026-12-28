@@ -1,0 +1,3 @@
+{"at":"2026-12-26T07:49:17.867Z","hook":"commit"}
+{"at":"2026-12-26T07:49:18.298Z","call":"authorize","to":"137624","validity":"STANDS","decisionState":"approval-recorded","why":"an authorized approval stands and every review in scope is verified through 2026-12-26T07:49:18Z","issued":"e334cb98b79c7c7f","base":"26274f8ac062eca7036764accedb48630621918f"}
+{"at":"2026-12-26T07:49:23.902Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T07:49:23Z through 2026-12-26T07:49:23Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"kDefaultMaxBatchBytes = 137624 satisfies kDefaultMaxBatchBytes <= 262144, and the decision is verified current"}}

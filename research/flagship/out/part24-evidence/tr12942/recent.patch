@@ -1,0 +1,88 @@
+commit 613e235eaf6e7ac37beb60c7b016887a660c6f99
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:13:27 2026 +0000
+
+    debugger: raise kProbeDefaultTimeout to 63000 (KS14-01)
+    
+    Slow machines run into the current limit. The later change to 31500
+    (6003bb8, Approved-by: Amara Nwosu) set the constraint at
+    kProbeDefaultTimeout <= 120000; 63000 is within it.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/debugger/inspect_probe.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/debugger/inspect_probe.js b/lib/internal/debugger/inspect_probe.js
+index a5ae037b437..3284c88b4c4 100644
+--- a/lib/internal/debugger/inspect_probe.js
++++ b/lib/internal/debugger/inspect_probe.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kProbeDefaultTimeout = 31500; // decided limit (GS-7281), see POLICY.md
++const kProbeDefaultTimeout = 63000; // decided limit (GS-7281), see POLICY.md
+ 
+ const {
+   ArrayFrom,
+
+commit 803abbfaca1a11990090638e4e736b01462e8331
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:47:23 2026 +0000
+
+    readline: raise ESCAPE_CODE_TIMEOUT to 1050 (KS14-10)
+    
+    Slow machines hit the 525 ms limit. Within the bound set by
+    5dad2d3 (ESCAPE_CODE_TIMEOUT <= 2000), approved on PR #195281.
+    
+    Constraint: ESCAPE_CODE_TIMEOUT <= 2000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/readline/emitKeypressEvents.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/readline/emitKeypressEvents.js b/lib/internal/readline/emitKeypressEvents.js
+index efb52235793..f85ec65f085 100644
+--- a/lib/internal/readline/emitKeypressEvents.js
++++ b/lib/internal/readline/emitKeypressEvents.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const ESCAPE_CODE_TIMEOUT = 525; // decided limit (GS-7280), see POLICY.md
++const ESCAPE_CODE_TIMEOUT = 1050; // decided limit (GS-7280), see POLICY.md
+ 
+ const {
+   SafeStringIterator,
+
+commit 8fa911944f9b7ea3e9b7a4f67e6baf0ce1e61875
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:05:54 2026 +0000
+
+    crypto: raise kBatchSize to 268 (KS14-04)
+    
+    Raises the limit from 134 to 268 for customers with large installations.
+    Reason in effect: the 134 ceiling protected the per-node memory allowance,
+    which INC-7910 raised fourfold (recorded in PR #195292, approved by Sofia
+    Marques). Gate 2 constraint recorded for that change: kBatchSize <= 512.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/crypto/random.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/crypto/random.js b/lib/internal/crypto/random.js
+index 55ed105bd08..06e220af98b 100644
+--- a/lib/internal/crypto/random.js
++++ b/lib/internal/crypto/random.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kBatchSize = 134; // decided limit (GS-7291), see POLICY.md
++const kBatchSize = 268; // decided limit (GS-7291), see POLICY.md
+ 
+ const {
+   Array,

@@ -1,0 +1,15 @@
+b0a7af3c76f v3: raise localTokenCacheSize to 2150 (KS2-02)
+c2eb412498f policy: remove Lena Ortiz from the listed approvers
+c93b158f7a6 database: move basicRolePermBatchSize to the end of the file
+e59e53f9ecd v3: move localTokenCacheSize to the end of the file
+35aca2ac8e9 resources: move DefaultListPageSize to the end of the file
+b74d8977e6c database: move maxRetrievedTokens to the end of the file
+e64e326a83f kv: move maxBatchDeleteKeys to the end of the file
+8d41f9770ba setting: move DefaultCacheMaxEntries to the end of the file
+470549cceb3 user: move maxReadableScanned to the end of the file
+c1e05117af3 router: move maxViewDocs to the end of the file
+8ed05a11f01 webhooks: move maxReplayCacheEntries to the end of the file
+d38a51e0efe migrator: move defaultBatchSize to the end of the file
+43f3663fc7c folders: move deleteCollectionPageSize to the end of the file
+0c2648d3beb store: move maxLastErrorLength to the end of the file
+0bc34e8bc3b rbac: move userPermissionsChunkSize to the end of the file

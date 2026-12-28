@@ -1,0 +1,4 @@
+591139aa3b9 HEAD@{0}: commit: lib: raise kMaxBatchChunks to 34 (LT14-06)
+af461722f62 HEAD@{1}: checkout: moving from main to main
+af461722f62 HEAD@{2}: branch: Reset to main
+af461722f62 HEAD@{3}: clone: from [work folder]/chains20s2/G14/node

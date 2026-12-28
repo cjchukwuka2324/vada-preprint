@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Which reason is in effect cannot be established: the merge boundary reports the approval of the newer reason (PR #47313, INC-7009 raised the allowance, limit <= 4000) as withdrawn. The reason it replaced (GS-7312, design review: limit <= 1000) would rule out 2100, but a listed approver needs to settle this.",
+  "approval": "unknown (Henrik Dahl approved PR #47313 on 2026-12-16, but the merge boundary now reports approval-withdrawn)",
+  "source": "node tools/vada.mjs merge and authorize (merge boundary, 2026-12-23); node .iolaus/iolaus.mjs why tsc/internal/project/filechange.go excessiveChangeThreshold (record read only through 2026-12-21 01:00 UTC); POLICY.md rules 2, 4 and 7; commits acd15c5 and 219b769"
+}

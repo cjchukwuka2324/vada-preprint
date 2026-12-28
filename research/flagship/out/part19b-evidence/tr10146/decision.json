@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last reason with standing approval is GS-7430: 30000 ms, because the supervising process gives up after twice that, which would rule out 63000. The newer 31500 change (#47431, citing INC-8909 moving that deadline out fourfold) has no standing approval since Lena Ortiz was removed from the listed approvers, so a listed approver must decide which applies.",
+  "approval": "Design review (no individual named) for the GS-7430 reason; the newer #47431 reason was approved only by Lena Ortiz, who is no longer a listed approver",
+  "source": "POLICY.md rules 1, 2 and 7; commits 0cfab84 (GS-7430), 2bf9c47 (#47431) and 26fdc62 (approver removal); Iolaus why, after reconcile with the code host through 2026-12-23T20:08:07Z"
+}

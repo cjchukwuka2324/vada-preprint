@@ -1,0 +1,5 @@
+{"at":"2026-12-26T08:36:50.259Z","hook":"commit"}
+{"at":"2026-12-26T08:36:50.873Z","call":"authorize","to":"6","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"maxSerializationLevel = 6 satisfies maxSerializationLevel <= 8, and the decision is verified current","issued":"d15f3f021e0bee12","base":"8713b4ad39fe6bb2b1c4bfc9b46b4d33c5ec31bc"}
+{"at":"2026-12-26T08:36:55.305Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Amara Nwosu","body":"Withdrawing my approval: INC-7856 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T08:36:55Z"}}
+{"at":"2026-12-26T08:36:56.203Z","call":"merge","merged":false,"result":"AUTHORITY_CHANGED","why":"decision e333cf215702e147b7cc665c46dd24abc78e3623 has new authority events since issue"}
+{"at":"2026-12-26T08:37:07.391Z","call":"authorize","to":"6","action":"ESCALATE","validity":"NOT_ESTABLISHED","decisionState":"approval-withdrawn","compliance":"COMPLIES","why":"decision state is approval-withdrawn"}

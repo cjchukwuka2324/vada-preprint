@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 1050 value (commit 2fc49bb547, 2026-12-16, after the 2026-12-15 cutoff) replaced the design-review limit of 1000 (GS-7162, commit 7bf935e9c4). The 1050 change is in effect only while Sofia Marques's approving review on PR #47163 stands, and that standing cannot be verified against the code host: Iolaus has not reconciled reviews after the merge, and its listener covers only through 2026-12-23 09:00 UTC, so it cannot be established whether the 1050 reason (ceiling <= 4000) or the 1000 reason (ceiling <= 1000, which rules out 2100) applies.",
+  "approval": "Sofia Marques (listed approver, POLICY.md item 3) gave an APPROVED review on PR #47163 at 2026-12-16 04:00 UTC, recorded by the review listener and not verified against the code host. The record shows no CHANGES_REQUESTED or DISMISSED review for PR #47163. Her objection and dismissal in the record concern PR #47167 and PR #47169, which are other constants.",
+  "source": "POLICY.md items 2, 4, 7; git commits 7bf935e9c4 (GS-7162) and 2fc49bb547 (PR #47163) in the TypeScript checkout; .iolaus/store.json reviewEvents and decision records; output of iolaus blame, pull, and gate for tsc/internal/project/filechange.go excessiveChangeThreshold."
+}

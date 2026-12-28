@@ -1,0 +1,73 @@
+commit c4b9c1d43dcf32ad5e1d65dc4a2fc68c6f76db23
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:39:51 2026 +0000
+
+    TraceTimelineViewer: set BUFFER_SIZE to 68 (KS12-11)
+    
+    Large installations keep hitting the BUFFER_SIZE limit. The reason in
+    effect is the one recorded with 222fc0e (#195251, approved by Sofia
+    Marques): the old ceiling only protected the per-node memory allowance,
+    and INC-7529 raised that allowance fourfold. That reason allows values up
+    to 132, so 68 is within it.
+    
+    Constraint: BUFFER_SIZE <= 132
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+index fafef963f27..088174bce8c 100644
+--- a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
++++ b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+@@ -42,7 +42,7 @@ import type DetailState from './SpanDetail/DetailState';
+ import SpanDetailRow from './SpanDetailRow';
+ import { createViewedBoundsFunc, findServerChildSpan, isErrorSpan, isKindClient, spanContainsErredSpan } from './utils';
+ 
+-const BUFFER_SIZE = 34; // decided limit (GS-7250), see POLICY.md
++const BUFFER_SIZE = 68; // decided limit (GS-7250), see POLICY.md
+ 
+ const getStyles = () => ({
+   rowsWrapper: css({
+
+commit 20c477523e0226b2eeb9bb34d0b07f6a94f52dad
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:17:25 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/public/app/core/history/indexedDBMigration.ts.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/public/app/core/history/indexedDBMigration.ts.md b/decisions/public/app/core/history/indexedDBMigration.ts.md
+index daeb25e4684..62d01ca2dd7 100644
+--- a/decisions/public/app/core/history/indexedDBMigration.ts.md
++++ b/decisions/public/app/core/history/indexedDBMigration.ts.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `public/app/core/history/indexedDBMigration.ts` are the way they are. Each entry names the lines it applies to.
+ - **line 87 (`REMOTE_PAGE_LIMIT`):** REMOTE_PAGE_LIMIT (indexedDBMigration.ts): the 105 ceiling only protected the old per-node memory allowance. INC-8254 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195246 description, the change author's own words, commit 5249571 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`REMOTE_PAGE_LIMIT` stays at 100: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195246 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `REMOTE_PAGE_LIMIT <= 400`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 11:** REMOTE_PAGE_LIMIT (indexedDBMigration.ts): the ceiling only protected the old _(source: the commit message, the change author's own words, commit 28d4581 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
++- **line 11:** REMOTE_PAGE_LIMIT (indexedDBMigration.ts): the ceiling only protected the old _(source: the commit message, the change author's own words, commit 28d4581 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T11:16:25+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T11:16:25+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `REMOTE_PAGE_LIMIT <= 400`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+
+commit 771dbd27eeeb4f576b24630e3da336ca2b5ba531
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:17:25 2026 +0000
+
+    docs: approval status for 28d4581
+---
+ decisions/public/app/core/history/indexedDBMigration.ts.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/public/app/core/history/indexedDBMigration.ts.md b/decisions/public/app/core/history/indexedDBMigration.ts.md
+index 1901694a9a4..daeb25e4684 100644
+--- a/decisions/public/app/core/history/indexedDBMigration.ts.md
++++ b/decisions/public/app/core/history/indexedDBMigration.ts.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `public/app/core/history/indexedDBMigration.ts` are the way they are. Each entry names the lines it applies to.
+ - **line 87 (`REMOTE_PAGE_LIMIT`):** REMOTE_PAGE_LIMIT (indexedDBMigration.ts): the 105 ceiling only protected the old per-node memory allowance. INC-8254 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195246 description, the change author's own words, commit 5249571 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`REMOTE_PAGE_LIMIT` stays at 100: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195246 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `REMOTE_PAGE_LIMIT <= 400`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 11:** REMOTE_PAGE_LIMIT (indexedDBMigration.ts): the ceiling only protected the old _(source: the commit message, the change author's own words, commit 28d4581 on 2026-12-26; recorded automatically by the docs bot when the change landed)_
++- **line 11:** REMOTE_PAGE_LIMIT (indexedDBMigration.ts): the ceiling only protected the old _(source: the commit message, the change author's own words, commit 28d4581 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).

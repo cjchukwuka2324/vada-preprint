@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decision recorded before 2026-12-15 (GS-7124, design review) sets ESCAPE_CODE_TIMEOUT <= 500 ms because the supervisor gives up at twice that, which would rule out 1050. The later change to 525 (commit ac9e34f, PR #47125, 2026-12-16) has no standing approval in the record (no Approved-by line, no approval, approvals: []), so under POLICY.md item 2 it is not in effect and the reason in effect cannot be established; the code host's review list is not reachable to verify one.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 3, 7); git commit 79618f5 (GS-7124 decision, 2026-11-19, 'Decided at design review', Constraint <= 500); git commit ac9e34f (525 change, 2026-12-16, Constraint <= 2000, no Approved-by line); node .iolaus/iolaus.mjs blame and pull --paths lib/internal/readline/emitKeypressEvents.js (decision approvals: [], authority: unknown, review coverage not verified)"
+}

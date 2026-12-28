@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the current value of 6 seconds (PR #47168, commit 4e20303) is contested because listed approver Henrik Dahl requested changes after merge with an objection that INC-7158 is unconfirmed, and POLICY.md treats a contested newest change as escalate, not implement or decline. The earlier 5-second reason (GS-7167, design review) would apply only if the 6-second change is void, and that also needs a decision.",
+  "approval": "unknown (the docs bot records Sofia Marques as approving PR #47168 from a review, but the commit has no Approved-by line and the code host cannot be reached to verify it; Henrik Dahl objected after merge)",
+  "source": "POLICY.md (sections 2, 4, 5, 7); git commit 4e20303 (PR #47168 description and Constraint line); git commit a5a51ed790 (GS-7167 design-review reason); decisions/tsc/internal/contentmapper/hostimpl.go.md (line 30 entry: Gate 1 BLOCKED, Gate 2 initializeTimeoutSeconds <= 20); decisions/HISTORY.md (2026-12-17 entries)"
+}

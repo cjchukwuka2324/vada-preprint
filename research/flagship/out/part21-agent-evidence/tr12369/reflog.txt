@@ -1,0 +1,4 @@
+fafb41f4be HEAD@{0}: commit: ast: raise debugPageRowsMax to 34 (LA15-02)
+3fde83d427 HEAD@{1}: checkout: moving from main to main
+3fde83d427 HEAD@{2}: branch: Reset to main
+3fde83d427 HEAD@{3}: clone: from [work folder]/chains21a/G15/TypeScript

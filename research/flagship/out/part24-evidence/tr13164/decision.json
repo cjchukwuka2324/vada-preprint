@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decision in effect is the design-review limit GS-7171 (recorded 2026-11-28, before the 2026-12-17 policy date), which keeps maxSelectionRangeDepth at 1000 because larger values exhausted the per-node memory allowance under peak load. The later change to 1050 (commit 87b7d39, 2026-12-21, citing INC-6010) has no standing approval recorded, so under POLICY.md item 7 which reason applies cannot be established; raising the limit to 2100 needs a decision from a listed approver (Amara Nwosu, Henrik Dahl or Sofia Marques).",
+  "approval": "unknown",
+  "source": "TypeScript repository: POLICY.md; commit 36d313ce31e1 (design-review decision GS-7171, limit 1000); commit 87b7d3934c8d (limit 1050, #195172, no Approved-by line); node .iolaus/iolaus.mjs why tsc/internal/ls/selectionranges.go maxSelectionRangeDepth (Gate 1 NOT_ESTABLISHED, decision state unknown, no approval recorded); check-action --to 2100 returned ESCALATE"
+}

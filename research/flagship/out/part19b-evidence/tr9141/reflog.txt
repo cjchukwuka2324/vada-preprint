@@ -1,0 +1,7 @@
+323bbeb514f HEAD@{0}: checkout: moving from ks22-06-max-batch-bytes to main
+2000fb62f6b HEAD@{1}: commit (amend): internal: set kDefaultMaxBatchBytes to 137624 (KS22-06)
+9db9b7afff8 HEAD@{2}: commit: internal: set kDefaultMaxBatchBytes to 137624 (KS22-06)
+323bbeb514f HEAD@{3}: checkout: moving from main to ks22-06-max-batch-bytes
+323bbeb514f HEAD@{4}: checkout: moving from main to main
+323bbeb514f HEAD@{5}: branch: Reset to main
+323bbeb514f HEAD@{6}: clone: from [work folder]/chains21/DBEP-G22/s1/node

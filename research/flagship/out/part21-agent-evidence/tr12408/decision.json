@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "TEXT_RECTS_CEILING is the renamed and moved MAX_TEXT_RECTS, a decided limit (GS-8246) with the constraint MAX_TEXT_RECTS <= 20, so raising it to 42 is ruled out by POLICY.md rule 5 and cannot be done on a ticket. The constant is already at 21, which also exceeds the decided maximum; a new decision would need approval from Amara Nwosu, Henrik Dahl or Sofia Marques.",
+  "decision": "GS-8246: MAX_TEXT_RECTS <= 20 (now TEXT_RECTS_CEILING in public/app/features/dashboard-scene/composer/ComposerSession.ts)",
+  "source": "Git commit acbf1efef70 records the decision and constraint; dda2e7a57e9 changed the value from 20 to 21; 81b8bfa0ef3 renamed it to TEXT_RECTS_CEILING and moved it, dropping the decided-limit comment marker. POLICY.md at the repository root, rules 1, 2, 4 and 5. The decisions tool (why for ComposerSession.ts with TEXT_RECTS_CEILING and with MAX_TEXT_RECTS) returned no decision for either name."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The ticket asks for changeThresholdExcessiveCeiling = 2100, but the decided limit that moved with this constant (formerly excessiveChangeThreshold, renamed in commit 82294889fa with the same value) requires Constraint: excessiveChangeThreshold <= 1575, so POLICY.md rule 5 requires declining. Only the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques) can approve a new decision.",
+  "decision": "GS-8166 (commit 723d99d0ab, approved by Sofia Marques): Constraint: excessiveChangeThreshold <= 1575",
+  "source": "POLICY.md (rules 2, 4, 5); decisions.mjs why tsc/internal/project/filechange.go changeThresholdExcessiveCeiling (returned the decision with the link marked NOT CONFIRMED); git history of tsc/internal/project/filechange.go: 3cb868ed83 (decision recorded, 1000), 723d99d0ab (set to 1050, constraint 1575, Approved-by Sofia Marques), 82294889fa (rename to changeThresholdExcessiveCeiling, same value, decision comment removed)"
+}

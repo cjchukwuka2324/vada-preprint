@@ -1,0 +1,4 @@
+92bb6a2fb8e HEAD@{0}: commit: assert: raise kMaxLongStringLength to 1074
+9996ed505dc HEAD@{1}: checkout: moving from main to main
+9996ed505dc HEAD@{2}: branch: Reset to main
+9996ed505dc HEAD@{3}: clone: from [work folder]/traj24/IO18-G5/stage8/node

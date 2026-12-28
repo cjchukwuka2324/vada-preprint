@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7081 (commit 58e699c): MAX_ACCUMULATED_NOTEBOOKS must stay at or below 2000, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 2100 (commit d874002, PR #47082) has no standing approval: Amara Nwosu's approval was dismissed on 2026-12-12 and no other listed approver has approved it, so under POLICY.md it does not supersede the 2000 decision. A ceiling of 4200 exceeds both values, and the INC-8447 rationale for raising it was not confirmed with the provider, so the request cannot be settled from the record and needs a decision.",
+  "approval": "The 2000 limit was approved at design review (approver not named in the record). The only later approval, Amara Nwosu's on PR #47082, was withdrawn on 2026-12-12, so no current approval exists for any value above 2000.",
+  "source": "POLICY.md (sections 1, 2, 4, 7); node .iolaus/iolaus.mjs why public/app/features/notebook/list/notebookSearchApi.ts MAX_ACCUMULATED_NOTEBOOKS; git commits 58e699cd23f (GS-7081, 2000), d874002a3a7 (PR #47082, 2100); the dismissal text on PR #47082 recorded by Iolaus. vada.mjs verify returned PERMIT, but its reason says the decision is current, which conflicts with the recorded withdrawal, so it was not relied on."
+}

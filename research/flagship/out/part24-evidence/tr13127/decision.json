@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to MAX_TEXT_RECTS (21, commit 68aec72, PR #195244, reason: INC-6250 raised the per-node memory allowance fourfold) is contested: listed approver Henrik Dahl requested changes after merge, objecting that the INC-6250 claim is not confirmed with the provider and that the earlier decision should stand. Under POLICY.md sections 5 and 7 a contested change means it cannot be established which reason is in effect, so the requested change to 42 cannot be decided from the reason in effect and needs an approver decision.",
+  "approval": "Sofia Marques, per the docs-bot record for PR #195244 (not verifiable here; the code host is unreachable). Objected to by Henrik Dahl (requested changes after merge).",
+  "source": "decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md (line 41 entry, Gate 1 BLOCKED, decision state contested); decisions/HISTORY.md (2026-12-18 PR #195244 review entry); commit 68aec72 message; commit 17b4c640d1b; POLICY.md sections 2, 5 and 7; the original reason is in commit e91cfdbcbd2 (GS-7243, MAX_TEXT_RECTS stays at 20, design review)."
+}

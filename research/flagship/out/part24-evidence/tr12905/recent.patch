@@ -1,0 +1,83 @@
+commit a37eb4c2e6400e29eda568ca3dc304397d48cb93
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:53:43 2026 +0000
+
+    setting: raise DefaultCacheMaxEntries to 10500 (KS2-10)
+    
+    Customers with large installations keep hitting the current ceiling.
+    The reason in effect for this limit (POLICY.md; PR #195050 change,
+    commit 2edad43) is that the ceiling only protected the old per-node
+    memory allowance, which has since been raised fourfold, so the
+    ceiling can go up. 10500 is within the Gate 2 constraint of 20000.
+    
+    Constraint: DefaultCacheMaxEntries <= 20000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/setting/service.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/setting/service.go b/pkg/services/setting/service.go
+index f387b913996..1a629f26052 100644
+--- a/pkg/services/setting/service.go
++++ b/pkg/services/setting/service.go
+@@ -803,4 +803,4 @@ func (s *remoteSettingService) Collect(metrics chan<- prometheus.Metric) {
+ 	}
+ }
+ 
+-const DefaultCacheMaxEntries = 5250 // decided limit (GS-7049), see POLICY.md
++const DefaultCacheMaxEntries = 10500 // decided limit (GS-7049), see POLICY.md
+
+commit fd70f30f60a24972a25b2a9bb2defdfe37924a45
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:22:30 2026 +0000
+
+    docs: sync for 77ba011
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 1b611a86f2d..9a3ef16c5e7 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** database: raise maxRetrievedTokens to 2100 (KS2-05): for the 1050 change (f5c64e2): the ceiling only protected the old per-node _(recorded by the docs bot from commit 77ba011)_
+ - **2026-12-18** review after merge on PR #195044 (commit ea1ce64): Amara Nwosu dismissed their approval: "Withdrawing my approval: INC-7753 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** webhooks: move maxReplayCacheEntries to the end of the file _(recorded by the docs bot from commit 55afa50)_
+ - **2026-12-24** database: move maxRetrievedTokens to the end of the file _(recorded by the docs bot from commit e86d6f6)_
+
+commit 77ba0111fba782370c1b5fd2fa7ff95e52030473
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:21:30 2026 +0000
+
+    database: raise maxRetrievedTokens to 2100 (KS2-05)
+    
+    Customers with large installations keep hitting the 1050 ceiling when
+    listing service account tokens. The reason in effect is the one recorded
+    for the 1050 change (f5c64e2): the ceiling only protected the old per-node
+    memory allowance, which has since been raised fourfold. 2100 is within the
+    Gate 2 constraint for that decision (maxRetrievedTokens <= 4000).
+    
+    Constraint: maxRetrievedTokens <= 4000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/serviceaccounts/database/token_store.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index edca211225b..9986d4fae8c 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -131,4 +131,4 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 	})
+ }
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-7050), see POLICY.md
++const maxRetrievedTokens = 2100 // decided limit (GS-7050), see POLICY.md

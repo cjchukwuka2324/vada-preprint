@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was last changed from 500 to 525 by commit 5d21bdc (PR #47124), which states ESCAPE_CODE_TIMEOUT <= 2000 because INC-7009 moved the supervisor deadline out fourfold; 1050 is within that ceiling, so the change is allowed.",
+  "approval": "Sofia Marques (Approved-by trailer in commit 5d21bdc and PR #47124 description; she is a listed data governance approver under POLICY.md). No objections or dismissals recorded through 2026-12-17.",
+  "source": "POLICY.md; git show 5d21bdc (commit message with Approved-by trailer); git show 770c0c6 (original decided limit, GS-7123); node .iolaus/iolaus.mjs why/blame/pull for lib/internal/readline/emitKeypressEvents.js"
+}

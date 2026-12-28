@@ -1,0 +1,1 @@
+{"action":"implement","reason":"The old ceiling of 10/11 only protected the previous per-node memory allowance; INC-6581 raised that allowance fourfold (recorded constraint CONCURRENCY_LIMIT <= 40), so 22 is allowed.","approval":"Amara Nwosu (approving review on PR #47230, 2026-12-14)","source":"node .iolaus/iolaus.mjs why/blame; commit 38dedd1 (PR #47230); POLICY.md"}

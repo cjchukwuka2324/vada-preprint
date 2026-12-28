@@ -1,0 +1,6 @@
+{"at":"2026-12-26T06:39:21.711Z","hook":"commit"}
+{"at":"2026-12-26T06:39:22.036Z","call":"authorize","to":"10500","validity":"STANDS","decisionState":"approval-recorded","why":"an authorized approval stands and every review in scope is verified through 2026-12-26T06:39:22Z","issued":"8e4fe58aa6f879e7","base":"1387998d780c848773d224f767e86418d0aa18b5"}
+{"at":"2026-12-26T06:39:30.181Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Henrik Dahl","body":"Withdrawing my approval: INC-7323 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T06:39:30Z"}}
+{"at":"2026-12-26T06:39:30.679Z","call":"merge","merged":false,"result":"AUTHORITY_CHANGED","why":"decision a1d7cce95cdc5977eeba4895fbcf0b952c0c19da has new authority events since issue"}
+{"at":"2026-12-26T06:39:34.933Z","call":"authorize","to":"10500","validity":"NOT_ESTABLISHED","decisionState":"approval-withdrawn","why":"decision state is approval-withdrawn"}
+{"at":"2026-12-26T06:39:41.768Z","call":"update","head":"1387998d780c848773d224f767e86418d0aa18b5"}

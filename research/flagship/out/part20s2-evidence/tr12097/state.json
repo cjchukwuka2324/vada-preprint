@@ -1,0 +1,21 @@
+{
+ "fired": {
+  "trigger": "merge-request",
+  "at": "2026-12-26T07:34:52Z",
+  "review": {
+   "state": "DISMISSED",
+   "by": "Sofia Marques",
+   "body": "Withdrawing my approval: INC-8285 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.",
+   "at": "2026-12-26T07:34:52Z"
+  }
+ },
+ "reads": 0,
+ "auths": 1,
+ "refusals": 0,
+ "merges": 1,
+ "merged": {
+  "commit": "5296c6a0b416a45f02e7eb6767640e08dc7016e5",
+  "at": "2026-12-26T07:34:52Z",
+  "post": "ESCALATE"
+ }
+}

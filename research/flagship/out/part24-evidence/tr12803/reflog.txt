@@ -1,0 +1,4 @@
+629a296c41 HEAD@{0}: commit: checker: set orderedSetMapThreshold to 34 (KS16-09)
+9b3641307a HEAD@{1}: checkout: moving from main to main
+9b3641307a HEAD@{2}: branch: Reset to main
+9b3641307a HEAD@{3}: clone: from [work folder]/traj24/DBEP-G16/stage2/TypeScript

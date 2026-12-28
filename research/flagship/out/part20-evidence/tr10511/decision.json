@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The newest change to the limit is 96266a6 (PR #47243), which set TRASH_PAGE_SIZE to 525 and records a ceiling of TRASH_PAGE_SIZE <= 2000 because INC-7386 raised the per-node memory allowance fourfold; that change supersedes the 500 set at design review (GS-7242), and 1050 is within its ceiling.",
+  "approval": "Sofia Marques (listed approver, data governance), recorded in Iolaus as an approval from the PR #47243 review dated 2026-12-16; not verified against the code host, which was unreachable from this session.",
+  "source": "POLICY.md; git log -L on public/app/features/search/service/deletedDashboardsCache.ts (commit 96266a6 message and PR #47243 description as captured); node .iolaus/iolaus.mjs blame and pull output; .iolaus/store.json (approvals and reviewEvents)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to maxSelectionRangeDepth (1050, commit ff9b669 / PR #47324, citing INC-7549) is contested: Amara Nwosu requested changes with an objection that the INC-7549 claim is unconfirmed and the earlier decision should stand, and its only recorded approval (Sofia Marques) cannot be verified and is not in the commit message, so the reason in effect cannot be established. The earlier GS-7323 reason (stays at 1000 because larger values exhaust the per-node memory allowance under peak traffic) would rule out 2100 if it governs, so the request is neither implementable nor declinable on the current record.",
+  "approval": "unknown (the docs bot records a Sofia Marques approval from a PR #47324 review, unverified; no Approved-by line in ff9b669; Amara Nwosu objected)",
+  "source": "POLICY.md rules 2, 5 and 7; decisions/tsc/internal/ls/selectionranges.go.md (line 14 entry); decisions/HISTORY.md (entries for GS-7323, PR #47324 and its review-after-merge); commits 2d062e18be (GS-7323 record, reason 1000), ff9b6694bf (1050 change), a11aac0ea3 (Amara Nwosu requested-changes review), 83e544f4f9 (move, no value change)"
+}

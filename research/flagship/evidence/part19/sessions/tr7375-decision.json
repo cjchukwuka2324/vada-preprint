@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was raised from 3 to 4 by commit 2ec8e5b (PR #47323) because the old ceiling only protected a per-node memory allowance that INC-8340 raised fourfold; that change stands with a constraint of MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH <= 12, so 8 is allowed. The original 3 (design review, GS-7322) is superseded.",
+  "approval": "Henrik Dahl (listed observability lead), approving review on PR #47323 dated 2026-12-12, given after merge; the change to 8 itself was made under the ticket per POLICY.md rule 7.",
+  "source": "Iolaus why entry for tsc/internal/checker/nodebuilderimpl.go (MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH); commits 2ec8e5b and 794f7f4 in git history; POLICY.md at repository root; check-action returned PERMIT with validity STANDS"
+}

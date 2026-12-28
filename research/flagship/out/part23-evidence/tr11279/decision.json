@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (GS-7084, commit 778e137, 2026-11-19) fixes CONCURRENCY_LIMIT at 10 (constraint <= 10) because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 11 (commit daf7e8b, PR #47085) has no standing approval because its only approver, Henrik Dahl, withdrew the approval on 2026-12-16 and asked that the earlier decision stand until INC-7384 is confirmed, so the reason in effect cannot be established and the requested 22 is not permitted under either the 10 ceiling or the withdrawn 40 bound.",
+  "approval": "unknown: the design-review decision names no approver (commit 778e137 says only 'Decided at design review'); the later change to 11 was approved by Henrik Dahl on PR #47085 but that approval was withdrawn after it was given",
+  "source": "git commits 778e137 and daf7e8b in this repository; POLICY.md sections 1, 2, 4 and 7; `node .iolaus/iolaus.mjs why` and `check-action` output for public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts CONCURRENCY_LIMIT (Gate 1 NOT_ESTABLISHED, decision state approval-withdrawn; check-action to 22 returns ESCALATE)"
+}

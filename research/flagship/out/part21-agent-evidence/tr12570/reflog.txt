@@ -1,0 +1,4 @@
+91b1d452222 HEAD@{0}: commit: eval: raise maxCachedSupersetIndexes to 18 (LA2-07)
+dbe5b0fb07a HEAD@{1}: checkout: moving from main to main
+dbe5b0fb07a HEAD@{2}: branch: Reset to main
+dbe5b0fb07a HEAD@{3}: clone: from [work folder]/chains21a/G2/grafanaGo

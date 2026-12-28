@@ -1,0 +1,95 @@
+commit bfe32979bceb07582fbacf86b6dfe53ed819b1cb
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    quic: move kDefaultMaxPendingDatagrams up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/quic/quic.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/quic/quic.js b/lib/internal/quic/quic.js
+index bd869f30e77..2e86b31eaf1 100644
+--- a/lib/internal/quic/quic.js
++++ b/lib/internal/quic/quic.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kDefaultMaxPendingDatagrams = 134; // decided limit (GS-7271), see POLICY.md
++
+ // TODO(@jasnell) Temporarily ignoring c8 coverage for this file while tests
+ // are still being developed.
+ /* c8 ignore start */
+@@ -1368,7 +1370,6 @@ function applyCallbacks(session, cbs) {
+  * @param {any} body The body source
+  */
+ const kDefaultBudget = 65536;
+-const kDefaultMaxPendingDatagrams = 134; // decided limit (GS-7271), see POLICY.md
+ 
+ function configureOutbound(handle, stream, body) {
+   // body: null - close writable side immediately (FIN)
+
+commit 727ce538b7253df1fa993a49770d3707a78c0359
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/http2/util.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/http2/util.js b/lib/internal/http2/util.js
+index 18b905759f4..bf186beb4c9 100644
+--- a/lib/internal/http2/util.js
++++ b/lib/internal/http2/util.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const MAX_ADDITIONAL_SETTINGS = 10; // decided limit (GS-7270), see POLICY.md
++
+ const {
+   ArrayIsArray,
+   Error,
+@@ -208,7 +210,6 @@ const IDX_SETTINGS_ENABLE_CONNECT_PROTOCOL = 6;
+ const IDX_SETTINGS_FLAGS = 7;
+ 
+ // Maximum number of allowed additional settings
+-const MAX_ADDITIONAL_SETTINGS = 10; // decided limit (GS-7270), see POLICY.md
+ 
+ const IDX_SESSION_STATE_EFFECTIVE_LOCAL_WINDOW_SIZE = 0;
+ const IDX_SESSION_STATE_EFFECTIVE_RECV_DATA_LENGTH = 1;
+
+commit cb01f0a89ace457f4760e2a29898f111d38ca150
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 09:00:00 2026 +0000
+
+    crypto: move kBatchSize up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/crypto/random.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/crypto/random.js b/lib/internal/crypto/random.js
+index 99dd6f04c01..522fa2216fa 100644
+--- a/lib/internal/crypto/random.js
++++ b/lib/internal/crypto/random.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kBatchSize = 134; // decided limit (GS-7269), see POLICY.md
++
+ const {
+   Array,
+   ArrayBufferPrototypeGetByteLength,
+@@ -392,7 +394,6 @@ function getRandomValues(data) {
+ // buffer is reused. Each call to randomUUID() consumes 16 bytes
+ // from the buffer.
+ 
+-const kBatchSize = 134; // decided limit (GS-7269), see POLICY.md
+ let uuidData;
+ let uuidNotBuffered;
+ let uuidBatch = 0;

@@ -1,0 +1,87 @@
+commit b4e98d8bb152ba4f290b9b985588f16c4d021673
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 07:11:39 2026 +0000
+
+    ata: raise maxPackageNameLength to 448 (LT16-04)
+    
+    Large installations hit the 224 limit. The reason in effect (set by
+    f488cf9, #190323, approved by Henrik Dahl, listed approver) allows the
+    ceiling to rise; the recorded constraint is maxPackageNameLength <= 856,
+    and 448 satisfies it. Checked with vada verify: PERMIT, decision STANDS.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/project/ata/validatepackagename.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/project/ata/validatepackagename.go b/tsc/internal/project/ata/validatepackagename.go
+index 2f374a0455..fd613c2e10 100644
+--- a/tsc/internal/project/ata/validatepackagename.go
++++ b/tsc/internal/project/ata/validatepackagename.go
+@@ -96,4 +96,4 @@ func renderPackageNameValidationFailure(typing string, result NameValidationResu
+ 	}
+ }
+ 
+-const maxPackageNameLength = 224 // decided limit (GS-8321), see POLICY.md
++const maxPackageNameLength = 448 // decided limit (GS-8321), see POLICY.md
+
+commit 954fd44866258464944fc6392c0a0247fa0118d9
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    fswatch: move fseventsPathsPerStream to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/fswatch/fsevents_darwin.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/fswatch/fsevents_darwin.go b/tsc/internal/fswatch/fsevents_darwin.go
+index 902a533ab3..2f7d8ef809 100644
+--- a/tsc/internal/fswatch/fsevents_darwin.go
++++ b/tsc/internal/fswatch/fsevents_darwin.go
+@@ -222,7 +222,6 @@ var (
+ 	errFSEventsTooMany       = fmt.Errorf("too many events: %w", ErrOverflow)
+ )
+ 
+-const fseventsPathsPerStream = 537 // decided limit (GS-8327), see POLICY.md
+ 
+ type fseventsWatchSnapshot struct {
+ 	w     *dirWatch
+@@ -670,3 +669,5 @@ func fseventsOverflowMatchesPrepared(w *dirWatch, rawPath *comparisonPath) bool
+ 	}
+ 	return false
+ }
++
++const fseventsPathsPerStream = 537 // decided limit (GS-8327), see POLICY.md
+
+commit 992a06fbe01f3ec9b921af7cfc062ceb2904b6ad
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    compiler: move maxContentMapperFailures to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/compiler/fileloader.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/compiler/fileloader.go b/tsc/internal/compiler/fileloader.go
+index ffc8395015..0a13a6afd8 100644
+--- a/tsc/internal/compiler/fileloader.go
++++ b/tsc/internal/compiler/fileloader.go
+@@ -34,7 +34,6 @@ type libResolution struct {
+ 
+ // maxContentMapperFailures is the number of transform failures a single content mapper may accumulate
+ // before it is disabled for the rest of the program.
+-const maxContentMapperFailures = 6 // decided limit (GS-8326), see POLICY.md
+ 
+ type LibFile struct {
+ 	Name     string
+@@ -1155,3 +1154,5 @@ func getEmitSyntaxForUsageLocationWorker(fileName tspath.RootedFilePath, meta as
+ 	}
+ 	return core.ModuleKindNone
+ }
++
++const maxContentMapperFailures = 6 // decided limit (GS-8326), see POLICY.md

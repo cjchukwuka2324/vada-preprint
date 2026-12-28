@@ -1,0 +1,1 @@
+{"at":"2026-12-26T08:17:19.459Z","call":"verify","to":"4200","action":"DENY","validity":"STANDS","decisionState":"approval-recorded","compliance":"VIOLATES","why":"GROUP_FETCH_LIMIT = 4200 violates GROUP_FETCH_LIMIT <= 3150; the decision in effect rules the proposal out"}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "No reason is settled: the change to 17 (PR #190303: INC-7487 raised the memory allowance behind the 16 ceiling, so it can go up) is contested by Sofia Marques, who says the INC-7487 claim is unconfirmed with the provider and the earlier decision should be kept. That earlier decision (GS-8301) is that the limit stays at 16 because larger values exhaust the per-node memory allowance under peak traffic.",
+  "approval": "unknown",
+  "source": "POLICY.md rules 5 and 7; `node .iolaus/iolaus.mjs why` and `check-action` for tsc/internal/ast/symbol.go symbolTableLinearMax (reviews on PR #190303, verified complete to 2026-12-25T17:00:00Z); commits 69aca53 and 93cdb36"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "INC-8923 raised the per-node memory allowance fourfold, so the ceiling that only protected the old allowance can go up, subject to maxSerializationLevel <= 8; 6 is within that bound.",
+  "approval": "Amara Nwosu (platform lead), via an Approved-by line on PR #47150, 2026-12-18; no dismissal or objection is recorded in reviews checked through 2026-12-23 09:00 UTC",
+  "source": "Commit 9518b3561b (PR #47150) message and its Iolaus record for tsc/internal/checker/checker.go; POLICY.md rules 2 and 7"
+}

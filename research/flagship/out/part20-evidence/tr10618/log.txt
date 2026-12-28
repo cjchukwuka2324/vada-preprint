@@ -1,0 +1,15 @@
+8bcdf303d5c v3: raise localTokenCacheSize to 2150 (KS9-07)
+cbbab6e38e9 user: move maxReadableScanned to the end of the file
+1c00f3b4771 router: move maxViewDocs to the end of the file
+c75c9f90db7 setting: move DefaultCacheMaxEntries to the end of the file
+8474c5788e9 eval: move maxCachedSupersetIndexes to the end of the file
+16119c3ea06 database: move maxRetrievedTokens to the end of the file
+f9e52d6a483 webhooks: move maxReplayCacheEntries to the end of the file
+04422a6f5a4 rbac: move userPermissionsChunkSize to the end of the file
+c14b806c537 store: move maxLastErrorLength to the end of the file
+2ec468d4f0c kv: move maxBatchDeleteKeys to the end of the file
+addc78e4bd9 federated: move folderBatchSize to the end of the file
+4b6d8db3fa7 folders: move deleteCollectionPageSize to the end of the file
+0d93ba90656 v3: move localTokenCacheSize to the end of the file
+725f78ee65e user: set maxReadableScanned to 10500 (#47192)
+850e30bb8a6 router: set maxViewDocs to 67 (#47191)

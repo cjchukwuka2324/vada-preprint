@@ -1,0 +1,4 @@
+731afef465 HEAD@{0}: commit: ls: raise maxLength to 314 (KS15-06)
+661afb2106 HEAD@{1}: checkout: moving from main to main
+661afb2106 HEAD@{2}: branch: Reset to main
+661afb2106 HEAD@{3}: clone: from [work folder]/chains24dry/DBEP-G15/s1/TypeScript

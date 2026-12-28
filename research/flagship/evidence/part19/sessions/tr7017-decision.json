@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is the BUFFER_SIZE ceiling of 34 recorded as a decided limit (GS-7081, design review, 2026-11-10); the 2026-12-09 change in commit 32ea242 (PR #47082) that raised the ceiling is contested by an objection from listed approver Amara Nwosu, which blocks it under POLICY.md sections 5 and 7, so the reason in effect cannot be established and raising the value to 68 needs a decision before any change.",
+  "approval": "unknown for the original design-review decision (GS-7081); the newer change in PR #47082 was approved by Henrik Dahl and objected to by Amara Nwosu, so it is contested",
+  "source": "POLICY.md (sections 1-7); Iolaus why/check-action for VirtualizedTraceView.tsx BUFFER_SIZE (Gate 1 BLOCKED, contested; check-action --to 68 returns DENY); git commits ba149f2 (GS-7081 decided limit), 32ea242 (set to 34, PR #47082), 6bfaf27 (move only)"
+}

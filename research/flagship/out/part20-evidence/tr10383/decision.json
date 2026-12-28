@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7245 (value 2000): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 2100 (commit 3ead8b4, 2026-12-17, after the 2026-12-15 policy date) has no standing approval and so does not supersede it, but the newest recorded change is unapproved and the 4200 request would go against the GS-7245 reason, so which reason governs cannot be settled here and needs a decision.",
+  "approval": "unknown",
+  "source": "Commit 4debbc3 (2026-11-20, 'list: record MAX_ACCUMULATED_NOTEBOOKS as a decided limit (GS-7245)', says 'Decided at design review', names no approver). Commit 3ead8b4 (2026-12-17, sets 2100, citing INC-6639; no Approved-by or Objection-by trailer). Iolaus 'why' and 'blame' for public/app/features/notebook/list/notebookSearchApi.ts lines 5-6: decision state unknown, no approvals recorded, review coverage checked through 2026-12-23 09:00 UTC with no review found. POLICY.md items 1, 2 and 7."
+}

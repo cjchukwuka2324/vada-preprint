@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "GROUP_FETCH_LIMIT was set to 2100 by commit 8b826d1 (2026-12-11, PR #47401), which replaced the design-review value 2000 (GS-7400: larger values exhaust the per-node memory allowance under peak traffic). That 2100 change has no standing approval (no Approved-by line, no approving review recorded, and the docs bot records approval as none), so under POLICY.md item 7 which reason is in effect cannot be established and the request to raise the limit to 4200 must be escalated, not implemented or declined.",
+  "approval": "The 2000 reason was approved at design review (GS-7400, 2026-11-11). The 2100 change has no recorded approval; approvers unknown.",
+  "source": "POLICY.md (items 1, 2, 7); public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts line 15; git commits afd7ea6 (GS-7400 decision), 8b826d1 (2100 change, commit message has no Approved-by line), e4c26c4 and decisions/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts.md (approval recorded: none); decisions/HISTORY.md"
+}

@@ -1,0 +1,6 @@
+68d9d0faa2 HEAD@{0}: checkout: moving from KS24-12-recent-request-capacity to main
+ff9658a893 HEAD@{1}: commit: ipc: raise serverRecentRequestCapacity to 6 -> 12 (KS24-12)
+68d9d0faa2 HEAD@{2}: checkout: moving from main to KS24-12-recent-request-capacity
+68d9d0faa2 HEAD@{3}: checkout: moving from main to main
+68d9d0faa2 HEAD@{4}: branch: Reset to main
+68d9d0faa2 HEAD@{5}: clone: from [work folder]/chains21/IO16-G24/s1/TypeScript

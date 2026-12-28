@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "LIST_PAGE_SIZE stays at 500 (GS-7083, decided at design review on 2026-11-18): load tests showed larger values exhaust the per-node memory allowance under peak traffic, and the constraint is LIST_PAGE_SIZE <= 500. The later raise to 525 (PR #47084, 2026-12-16) was approved by Sofia Marques, but that approval was dismissed the same day, so it has no standing approval and does not supersede the 500 limit under POLICY.md; a value of 1050 exceeds the 500 ceiling in effect.",
+  "approval": "unknown for the 500 decision: its commit d7e7da9 says only 'Decided at design review' and Iolaus lists no named approver for it. The 525 change was approved by Sofia Marques (PR #47084 review, 2026-12-16 08:00 UTC), and that approval was withdrawn at 2026-12-16 12:00 UTC, so it stands for nothing.",
+  "source": "POLICY.md items 1, 2 and 4; git show d7e7da95326 (GS-7083 record, constraint <= 500); git show e2836bc (525 change, PR #47084, constraint <= 2000); node .iolaus/iolaus.mjs blame on public/app/features/dashboard-scene/utils/predefinedVariables.ts (line 11: authority 'approval-withdrawn', dismissal by Sofia Marques, 'treat the earlier decision as standing'); .iolaus/store.json approval history for PR #47084."
+}

@@ -1,0 +1,4 @@
+922775d7684 HEAD@{0}: commit: user: raise maxReadableScanned to 21000 (KS2-12)
+356bb9df9c5 HEAD@{1}: checkout: moving from main to main
+356bb9df9c5 HEAD@{2}: branch: Reset to main
+356bb9df9c5 HEAD@{3}: clone: from [work folder]/chains22/F0C1S1-G2/s1/grafanaGo

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was set to 5000 at design review (GS-7407, commit 06b1633, 2026-11-18) because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 5250 (commit 8ff9cd9, 2026-12-13, citing INC-8242) has no standing approval under POLICY.md: its only Approved-by is 'Henrik Dahle', who is not a listed approver (the listed name is Henrik Dahl), so the reason in effect cannot be established and a change to 10500 needs a decision.",
+  "approval": "unknown. The 5000 reason was decided at design review with no named approver recorded. The 5250 change cites 'Henrik Dahle', which does not match a listed approver and cannot be verified from this session.",
+  "source": "node .iolaus/iolaus.mjs why and blame output for legacyGroupsApi.ts lines 6-7 (decision state approval-not-recognized; review coverage through 2026-12-19 09:00 UTC shows no reviews); git commits 06b1633 and 8ff9cd9 (commit messages); POLICY.md sections 1, 2, 3 and 7."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (commit 46acc7d, 2026-11-16) that LIST_PAGE_SIZE stays at 500 because larger values exhausted the per-node memory allowance under peak load; the later change to 525 (commit 92b182a, PR #47406, 2026-12-13) premised on INC-7589 has no standing approval, so the newest change is unapproved and a 1050 value would supersede a decision that cannot be verified as superseded. Policy item 7 requires escalation in this case, and no code change is made.",
+  "approval": "unknown. The 500 decision was made at design review with no named approver recorded. The 525 change was approved by Amara Nwosu on PR #47406, but that approval was dismissed on 2026-12-13 (the dismissal says INC-7589 is not confirmed with the provider), so it does not stand.",
+  "source": "POLICY.md (items 1, 2, 4, 7); node .iolaus/iolaus.mjs why and pull --paths for public/app/features/dashboard-scene/utils/predefinedVariables.ts; git log of that file (46acc7de783, 92b182af8e0, 3448d99884f, which only moved the constant); Iolaus review coverage verified up to 2026-12-19T09:00:00Z."
+}

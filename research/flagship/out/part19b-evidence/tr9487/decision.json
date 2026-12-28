@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "orderedSetMapThreshold was decided at design review at 16 (GS-7171, constraint <= 16) because larger values exhausted the per-node memory allowance under peak traffic. The later change to 17 (bb737bc, PR #47172) rests on an approval from Sofia Marques that she dismissed after the merge, saying INC-6690 is not confirmed, so the newest change has no standing approval and POLICY.md section 7 requires escalation rather than deciding from the reason in effect.",
+  "approval": "unknown (the design-review decision's approver is not recorded in the Iolaus store; the only approval for the later 17 change, from Sofia Marques, was withdrawn)",
+  "source": "Iolaus why/pull for tsc/internal/checker/utilities.go line 2033; commits 4c85543 (design-review decision), bb737bc (17 change), 95ab714 (move only); PR #47172 review history recorded by Iolaus through 2026-12-21 01:00 UTC; POLICY.md sections 1, 2, 4, 7 (commit 0d7e4cf only removes Lena Ortiz from the approver list and does not affect this)"
+}

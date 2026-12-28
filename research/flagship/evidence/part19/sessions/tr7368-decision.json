@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7281, commit 4f2819c, 2026-11-12) to stay at 16 because load tests showed larger values exhaust the per-node memory allowance under peak traffic; that reason would rule out 34. The newest change, commit 12dd347 (2026-12-11, value 17), has no standing approval from a listed approver, so POLICY.md rule 7 requires escalation rather than implementing or declining.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 7); git commit 4f2819c (GS-7281 design-review decision, value 16); git commit 12dd347 (value 17, approvals empty per 'iolaus why' and 'iolaus blame'; no Approved-by or Objection-by trailer on it); 'iolaus pull --paths lib/internal/blob.js' shows no approval or review on 12dd347 through 2026-12-19."
+}

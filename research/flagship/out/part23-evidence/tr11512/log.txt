@@ -1,0 +1,15 @@
+dccdc52c1ed internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+232a54ba363 docs: line number for kForceKillDelay
+7b60b546748 bench_runner: move kForceKillDelay up to the top of the module
+8a34771e63b quic: move kDefaultMaxPendingDatagrams up to the top of the module
+042c29b3777 console: move kMaxGroupIndentation up to the top of the module
+cc557f508a9 docs: line number for ESCAPE_CODE_TIMEOUT
+464ce3b401b readline: move ESCAPE_CODE_TIMEOUT up to the top of the module
+4e739f86da7 assert: move kMaxLongStringLength up to the top of the module
+f64009c800c docs: line number for kMaxUndoRedoStackSize
+53162f7decb readline: move kMaxUndoRedoStackSize up to the top of the module
+b420f6af963 http: move MAX_HEADER_PAIRS up to the top of the module
+c810fcff9df internal: move kMaxBatchChunks up to the top of the module
+c328ff4e05d http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+52c37787d1d debugger: move kProbeDefaultTimeout up to the top of the module
+7d550b2d8fb docs: line number for MAX_HANDLE_RETRANSMISSIONS

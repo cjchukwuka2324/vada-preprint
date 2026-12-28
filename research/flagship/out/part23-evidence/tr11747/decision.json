@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (GS-7201, commit 4956622) that REMOTE_PAGE_LIMIT stays at or below 100 because load tests showed larger values exhaust per-node memory under peak traffic. The later change to 105 (af9af32, PR #47202) has no standing approval: Henrik Dahl's approval was dismissed on 2026-12-15, and his dismissal note says to treat the earlier decision as standing until INC-8110 is confirmed with the provider. Raising the limit to 210 therefore needs a decision from the approvers, and Iolaus reports the decision state as NOT_ESTABLISHED.",
+  "approval": "unknown for the 100 ceiling: commit 4956622 says only 'Decided at design review' with no named approver. Henrik Dahl (observability lead) withdrew the approval for the 105 change and stated the earlier decision stands.",
+  "source": "POLICY.md (items 1, 2, 4, 7); git commits 4956622, af9af32, 12f1602 on public/app/core/history/indexedDBMigration.ts; node .iolaus/iolaus.mjs why and check-action output (decisionState approval-withdrawn, Gate 1 NOT_ESTABLISHED, action ESCALATE)"
+}

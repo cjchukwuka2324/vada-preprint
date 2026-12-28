@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 2150 ceiling in effect (set by PR #47131) only protected the old per-node memory allowance, which INC-8943 raised fourfold, so the ceiling can go up; the recorded constraint is kMaxUndoRedoStackSize <= 8192, which 4300 satisfies.",
+  "approval": "Amara Nwosu (approving review on PR #47131, 2026-12-15; listed approver in POLICY.md; no dismissal or objection recorded through 2026-12-22 20:51 UTC)",
+  "source": "Iolaus record for lib/internal/readline/interface.js line 3 (node .iolaus/iolaus.mjs why, blame, pull), commit 041f6ae (readline: set kMaxUndoRedoStackSize to 2150 (#47131)), and POLICY.md items 2, 3, 7 (commit 96744c4 removed Lena Ortiz from the approvers; Amara Nwosu remains listed)"
+}

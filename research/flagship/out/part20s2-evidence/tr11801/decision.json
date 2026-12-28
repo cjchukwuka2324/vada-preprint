@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 1000 ceiling only protected the old per-node memory allowance; INC-6827 raised that allowance, so the ceiling can go up (constraint maxLastErrorLength <= 4000). This is the 2026-12-20 change to 1050 in PR #190201, which is the reason in effect.",
+  "approval": "Sofia Marques (data governance, listed in POLICY.md), approving review on PR #190201 on 2026-12-20, after the change landed; Iolaus records it as standing with review coverage verified through 2026-12-25 17:00 UTC.",
+  "source": "Iolaus record for pkg/services/ngalert/store/proto_instance_database.go, maxLastErrorLength (line 426, commit 411dafe, PR #190201 review); commit message of 411dafe; constraint line in the same commit message; POLICY.md rule 7."
+}

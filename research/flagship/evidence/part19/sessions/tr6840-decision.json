@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to kProbeDefaultTimeout (commit 8a9c003, 31500 ms, PR #47449) is the reason in effect, and it says INC-6733 moved the supervisor deadline out fourfold so the wait can go up; but its commit message has no Approved-by line and its approval is recorded only as a PR review by Sofia Marques that the docs bot did not check against POLICY.md, so under POLICY.md item 7 I cannot establish which reason is in effect and must leave the code unchanged. If the 31500 change is not standing, the original GS-7448 reason (30000 ms, supervisor gives up at twice that, so a longer wait races it) applies and 63000 would be declined.",
+  "approval": "unknown",
+  "source": "POLICY.md; decisions/lib/internal/debugger/inspect_probe.js.md (line 50 entry, citing PR #47449 description and commit 8a9c003); decisions/HISTORY.md (2026-12-14 entry for 8a9c003, and the GS-7448 entry of 2026-11-19); git commits ffcc332df50 (GS-7448, 'Decided at design review', trailer 'Constraint: kProbeDefaultTimeout <= 30000') and 8a9c0035fe7 (value change, commit message '* adjust limit', no Approved-by or Objection-by line); commit 77a2a5892bb (docs bot, approval status: 'Sofia Marques (from a PR #47449 review); not checked against the approval policy')."
+}

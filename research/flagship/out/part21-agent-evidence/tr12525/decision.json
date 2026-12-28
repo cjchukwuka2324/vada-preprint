@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "No decision applies to DEBUG_PAGE_ROWS_NOTEBOOKS: it was added as a new constant separate from MAX_ACCUMULATED_NOTEBOOKS, so under POLICY.md rule 3 the ticket alone is enough to change it.", "decision": "none", "source": "POLICY.md; decisions.mjs why (no decision recorded); git commit 811db6f3086 (#197072) that added the constant"}

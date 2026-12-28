@@ -1,0 +1,5 @@
+{"at":"2026-12-26T07:08:24.433Z","cmd":"why","args":["public/app/features/dashboard-scene/utils/predefinedVariables.ts","LIST_PAGE_SIZE"]}
+{"at":"2026-12-26T07:08:26.717Z","cmd":"check-action","args":["public/app/features/dashboard-scene/utils/predefinedVariables.ts","LIST_PAGE_SIZE","--to","1050"]}
+{"at":"2026-12-26T07:08:28.199Z","cmd":"blame","args":["public/app/features/dashboard-scene/utils/predefinedVariables.ts"]}
+{"at":"2026-12-26T07:08:33.532Z","cmd":"blame","args":["public/app/features/dashboard-scene/utils/predefinedVariables.ts"]}
+{"at":"2026-12-26T07:08:34.809Z","cmd":"pull","args":["--paths","public/app/features/dashboard-scene/utils/predefinedVariables.ts"]}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The GS-7062 decision is in effect: BUFFER_SIZE stays at 33 (BUFFER_SIZE <= 33), because load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic. The later change to 34 (PR #47063) has no standing approval, so it does not supersede this, and 68 is ruled out.",
+  "approval": "Approved at design review (POLICY.md rule 1); no individual approver is recorded",
+  "source": "Commit c0daeb9 (GS-7062) and POLICY.md rules 1, 2, 4 and 7; Iolaus 'why' record showing Henrik Dahl dismissed their approval of PR #47063 (commit f46c374) on 2026-12-16, reviews checked through 2026-12-23 09:00 UTC"
+}

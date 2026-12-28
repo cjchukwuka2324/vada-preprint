@@ -1,0 +1,15 @@
+6edee1c1888 list: raise MAX_ACCUMULATED_NOTEBOOKS to 4200 (KS12-06)
+656377c011b TraceTimelineViewer: raise BUFFER_SIZE to 68 (KS12-11)
+e25ec4582f4 history: set REMOTE_PAGE_LIMIT to 210 (KS12-07)
+838f535c9d2 data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+b03b3e08c46 TraceTimelineViewer: move BUFFER_SIZE up to the top of the module
+ffee6b44abb Filter: move GROUP_FETCH_LIMIT up to the top of the module
+5b5a89703d7 instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+80d9dc25e1c list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+d55176343e5 state-history: move MAX_TIMELINE_SERIES up to the top of the module
+d858f63cb20 history: move REMOTE_PAGE_LIMIT up to the top of the module
+de457346916 service: move TRASH_PAGE_SIZE up to the top of the module
+3a4044689b8 composer: move MAX_TEXT_RECTS up to the top of the module
+7e4cdf05fd4 utils: move LIST_PAGE_SIZE up to the top of the module
+b677bb2afdb nodeGraph: move defaultNodeCountLimit up to the top of the module
+afde728696e hooks: move CONCURRENCY_LIMIT up to the top of the module

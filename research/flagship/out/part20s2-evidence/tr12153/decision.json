@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit was raised to 1075 under a reason that sets a ceiling of localTokenCacheSize < 2150 (the 1024 ceiling only protected an old per-node memory allowance, and load tests passed at every value below 2150). Setting it to 2150 violates that bound, so the reason in effect rules the request out.",
+  "approval": "Sofia Marques (listed approver, PR #190043 approving review, 2026-12-20)",
+  "source": "Commit f1839d6 'v3: set localTokenCacheSize to 1075 (#190043)' (Constraint: localTokenCacheSize < 2150); Iolaus record for pkg/plugins/backendplugin/v3/local_exchanger.go line 263 (decision state approval-recorded, validity STANDS, coverage verified through 2026-12-25); POLICY.md rule 7; check-action returned DENY for --to 2150."
+}

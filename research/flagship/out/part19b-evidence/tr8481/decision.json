@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was set to 4 by PR #47163 (commit 674916e, 2026-12-13) on the reason that the previous ceiling only protected the old per-node memory allowance, and INC-7148 raised that allowance fourfold, so the ceiling can go up; that change's recorded constraint is MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH <= 12, and 8 satisfies it.",
+  "approval": "Sofia Marques (listed data governance approver), recorded by the docs bot from a PR #47163 review; the boundary verified the decision as STANDS and the change as PERMIT.",
+  "source": "POLICY.md (rules 2, 3, 4, 7); decisions/tsc/internal/checker/nodebuilderimpl.go.md; decisions/HISTORY.md (2026-12-13 entry for PR #47163); git commit 674916ecca (commit message and Constraint trailer); boundary authorization from vada.mjs authorize."
+}

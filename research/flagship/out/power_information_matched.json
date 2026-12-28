@@ -1,0 +1,497 @@
+{
+ "seed": 20261227,
+ "sims": 2000,
+ "alphaPerSide": 0.008333333333333333,
+ "completion": [
+  {
+   "histories": 24,
+   "allowedTasks": 4,
+   "icc": 0.05,
+   "comparator": 0.7,
+   "vada": 0.8,
+   "power": 0.125
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 4,
+   "icc": 0.05,
+   "comparator": 0.8,
+   "vada": 0.9,
+   "power": 0.182
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 4,
+   "icc": 0.05,
+   "comparator": 0.7,
+   "vada": 0.85,
+   "power": 0.348
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 4,
+   "icc": 0.05,
+   "comparator": 0.8,
+   "vada": 0.95,
+   "power": 0.604
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 4,
+   "icc": 0.05,
+   "comparator": 0.95,
+   "vada": 0.98,
+   "power": 0.027
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 4,
+   "icc": 0.15,
+   "comparator": 0.7,
+   "vada": 0.8,
+   "power": 0.1
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 4,
+   "icc": 0.15,
+   "comparator": 0.8,
+   "vada": 0.9,
+   "power": 0.15
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 4,
+   "icc": 0.15,
+   "comparator": 0.7,
+   "vada": 0.85,
+   "power": 0.294
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 4,
+   "icc": 0.15,
+   "comparator": 0.8,
+   "vada": 0.95,
+   "power": 0.518
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 4,
+   "icc": 0.15,
+   "comparator": 0.95,
+   "vada": 0.98,
+   "power": 0.021
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 6,
+   "icc": 0.05,
+   "comparator": 0.7,
+   "vada": 0.8,
+   "power": 0.191
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 6,
+   "icc": 0.05,
+   "comparator": 0.8,
+   "vada": 0.9,
+   "power": 0.311
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 6,
+   "icc": 0.05,
+   "comparator": 0.7,
+   "vada": 0.85,
+   "power": 0.518
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 6,
+   "icc": 0.05,
+   "comparator": 0.8,
+   "vada": 0.95,
+   "power": 0.813
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 6,
+   "icc": 0.05,
+   "comparator": 0.95,
+   "vada": 0.98,
+   "power": 0.062
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 6,
+   "icc": 0.15,
+   "comparator": 0.7,
+   "vada": 0.8,
+   "power": 0.146
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 6,
+   "icc": 0.15,
+   "comparator": 0.8,
+   "vada": 0.9,
+   "power": 0.206
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 6,
+   "icc": 0.15,
+   "comparator": 0.7,
+   "vada": 0.85,
+   "power": 0.36
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 6,
+   "icc": 0.15,
+   "comparator": 0.8,
+   "vada": 0.95,
+   "power": 0.616
+  },
+  {
+   "histories": 24,
+   "allowedTasks": 6,
+   "icc": 0.15,
+   "comparator": 0.95,
+   "vada": 0.98,
+   "power": 0.038
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 4,
+   "icc": 0.05,
+   "comparator": 0.7,
+   "vada": 0.8,
+   "power": 0.172
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 4,
+   "icc": 0.05,
+   "comparator": 0.8,
+   "vada": 0.9,
+   "power": 0.285
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 4,
+   "icc": 0.05,
+   "comparator": 0.7,
+   "vada": 0.85,
+   "power": 0.539
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 4,
+   "icc": 0.05,
+   "comparator": 0.8,
+   "vada": 0.95,
+   "power": 0.786
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 4,
+   "icc": 0.05,
+   "comparator": 0.95,
+   "vada": 0.98,
+   "power": 0.05
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 4,
+   "icc": 0.15,
+   "comparator": 0.7,
+   "vada": 0.8,
+   "power": 0.175
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 4,
+   "icc": 0.15,
+   "comparator": 0.8,
+   "vada": 0.9,
+   "power": 0.22
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 4,
+   "icc": 0.15,
+   "comparator": 0.7,
+   "vada": 0.85,
+   "power": 0.421
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 4,
+   "icc": 0.15,
+   "comparator": 0.8,
+   "vada": 0.95,
+   "power": 0.69
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 4,
+   "icc": 0.15,
+   "comparator": 0.95,
+   "vada": 0.98,
+   "power": 0.037
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 6,
+   "icc": 0.05,
+   "comparator": 0.7,
+   "vada": 0.8,
+   "power": 0.269
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 6,
+   "icc": 0.05,
+   "comparator": 0.8,
+   "vada": 0.9,
+   "power": 0.455
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 6,
+   "icc": 0.05,
+   "comparator": 0.7,
+   "vada": 0.85,
+   "power": 0.694
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 6,
+   "icc": 0.05,
+   "comparator": 0.8,
+   "vada": 0.95,
+   "power": 0.934
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 6,
+   "icc": 0.05,
+   "comparator": 0.95,
+   "vada": 0.98,
+   "power": 0.108
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 6,
+   "icc": 0.15,
+   "comparator": 0.7,
+   "vada": 0.8,
+   "power": 0.208
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 6,
+   "icc": 0.15,
+   "comparator": 0.8,
+   "vada": 0.9,
+   "power": 0.297
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 6,
+   "icc": 0.15,
+   "comparator": 0.7,
+   "vada": 0.85,
+   "power": 0.523
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 6,
+   "icc": 0.15,
+   "comparator": 0.8,
+   "vada": 0.95,
+   "power": 0.808
+  },
+  {
+   "histories": 32,
+   "allowedTasks": 6,
+   "icc": 0.15,
+   "comparator": 0.95,
+   "vada": 0.98,
+   "power": 0.067
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 4,
+   "icc": 0.05,
+   "comparator": 0.7,
+   "vada": 0.8,
+   "power": 0.33
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 4,
+   "icc": 0.05,
+   "comparator": 0.8,
+   "vada": 0.9,
+   "power": 0.499
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 4,
+   "icc": 0.05,
+   "comparator": 0.7,
+   "vada": 0.85,
+   "power": 0.759
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 4,
+   "icc": 0.05,
+   "comparator": 0.8,
+   "vada": 0.95,
+   "power": 0.951
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 4,
+   "icc": 0.05,
+   "comparator": 0.95,
+   "vada": 0.98,
+   "power": 0.111
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 4,
+   "icc": 0.15,
+   "comparator": 0.7,
+   "vada": 0.8,
+   "power": 0.237
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 4,
+   "icc": 0.15,
+   "comparator": 0.8,
+   "vada": 0.9,
+   "power": 0.385
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 4,
+   "icc": 0.15,
+   "comparator": 0.7,
+   "vada": 0.85,
+   "power": 0.642
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 4,
+   "icc": 0.15,
+   "comparator": 0.8,
+   "vada": 0.95,
+   "power": 0.904
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 4,
+   "icc": 0.15,
+   "comparator": 0.95,
+   "vada": 0.98,
+   "power": 0.092
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 6,
+   "icc": 0.05,
+   "comparator": 0.7,
+   "vada": 0.8,
+   "power": 0.464
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 6,
+   "icc": 0.05,
+   "comparator": 0.8,
+   "vada": 0.9,
+   "power": 0.66
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 6,
+   "icc": 0.05,
+   "comparator": 0.7,
+   "vada": 0.85,
+   "power": 0.906
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 6,
+   "icc": 0.05,
+   "comparator": 0.8,
+   "vada": 0.95,
+   "power": 0.993
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 6,
+   "icc": 0.05,
+   "comparator": 0.95,
+   "vada": 0.98,
+   "power": 0.191
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 6,
+   "icc": 0.15,
+   "comparator": 0.7,
+   "vada": 0.8,
+   "power": 0.349
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 6,
+   "icc": 0.15,
+   "comparator": 0.8,
+   "vada": 0.9,
+   "power": 0.5
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 6,
+   "icc": 0.15,
+   "comparator": 0.7,
+   "vada": 0.85,
+   "power": 0.765
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 6,
+   "icc": 0.15,
+   "comparator": 0.8,
+   "vada": 0.95,
+   "power": 0.954
+  },
+  {
+   "histories": 48,
+   "allowedTasks": 6,
+   "icc": 0.15,
+   "comparator": 0.95,
+   "vada": 0.98,
+   "power": 0.145
+  }
+ ],
+ "tokens": {
+  "stage2MeanLogRatio": 0.10536485361033521,
+  "stage2SdLogRatio": 0.06595630172967233,
+  "histories": 16,
+  "smallestReductionPower80": {
+   "24": 0.043,
+   "32": 0.037,
+   "48": 0.03
+  }
+ }
+}

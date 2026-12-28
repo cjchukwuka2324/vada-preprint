@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: PR #195308 (ceiling raised because INC-7106 raised the per-node memory allowance fourfold; limit <= 8) is contested by Sofia Marques, who asks to keep the earlier decision (stay at 2 because larger values exhaust the per-node memory allowance; limit <= 2) until the INC-7106 claim is confirmed with the provider.",
+  "approval": "PR #195308 was approved by Henrik Dahl but has a standing objection from Sofia Marques. The earlier reason was approved at design review (no individual named).",
+  "source": "POLICY.md rules 5 and 7; iolaus why and check-action for tsc/internal/checker/checker.go maxSerializationLevel; .iolaus/store.json review events on PR #195308; commits 799e29d73b and e0849dd1cb"
+}

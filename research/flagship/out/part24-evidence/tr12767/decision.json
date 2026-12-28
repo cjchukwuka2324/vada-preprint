@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The in-effect reason is unestablished. The 2100 change (PR #195092, commit d800416) had Henrik Dahl's approval dismissed on 2026-12-21, so under POLICY.md it has no standing approval and is not in effect. Falling back to the 2026-11-28 design-review reason (GS-7091, limit 2000: larger values exhaust the per-node memory allowance under peak traffic) would rule out 4200, but POLICY.md item 7 says to escalate when the newest change has no standing approval. The docs bot's Gate 1 for this decision is NOT_ESTABLISHED.",
+  "approval": "unknown",
+  "source": "POLICY.md items 1, 2, 4 and 7; decisions/public/app/features/notebook/list/notebookSearchApi.ts.md (line 41 entry: Henrik Dahl's approval on PR #195092 dismissed 2026-12-21; Gate 1 NOT_ESTABLISHED; Gate 2 MAX_ACCUMULATED_NOTEBOOKS <= 8000); decisions/HISTORY.md (2026-12-21 dismissal entry; 2026-11-28 GS-7091 design-review entry); commits d800416 (PR #195092 description, no Approved-by line), 1d369db (move only, no value change), and e146780 (original decided-limit record)."
+}

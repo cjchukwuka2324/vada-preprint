@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 525 change (commit e181c77, PR #47282, after INC-7413 moved the supervisor deadline out fourfold), whose recorded constraint is ESCAPE_CODE_TIMEOUT <= 2000, so 1050 would fit it. Its approval is recorded, but the review status after the merge is verified only through 2026-12-23 09:00 UTC and is not reconciled against the code host, so it cannot be confirmed that the approval still stands.",
+  "approval": "Sofia Marques (listed approver), recorded as a PR #47282 review dated 2026-12-15 16:00 UTC; not verified against the code host.",
+  "source": "POLICY.md items 2, 4 and 7; git history of lib/internal/readline/emitKeypressEvents.js (4910433 GS-7281 at 500 ms, e181c77 PR #47282 at 525 ms, fa5efe8 move with no behaviour change); node .iolaus/iolaus.mjs blame and pull for that file (approval-recorded, reviewCoverage verified: false, reconciledThrough: null, listenerThrough 2026-12-23T09:00Z)."
+}

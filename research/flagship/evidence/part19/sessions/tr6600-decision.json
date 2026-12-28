@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The in-effect reason for MAX_HEADER_PAIRS cannot be established: the design-review decision (GS-7126, 2000, load tests showed larger values exhaust the per-node memory allowance) would rule out 4200, while the newer 2100 change (commit 2743915, PR #47127) claims INC-6402 justifies a higher ceiling but its only approval names \"Sofia Marquez\", who is not a listed approver (listed: Sofia Marques), so that change has no verifiable standing approval and does not supersede the design-review decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 3, 7); decisions/lib/internal/http/common.js.md (line 58 entry, Gate 1 NOT_ESTABLISHED); decisions/HISTORY.md (2026-11-15 GS-7126 and 2026-12-11 PR #47127 entries); git commits 482ca2ea226 (GS-7126 record, 'Decided at design review'), 2743915969f ('Approved-by: Sofia Marquez'), 5c83f9e9f70 (move only, no value change)"
+}

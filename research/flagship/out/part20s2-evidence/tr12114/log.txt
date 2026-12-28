@@ -1,0 +1,15 @@
+b52de0d2a9 contentmapper: raise initializeTimeoutSeconds to 12 (LT8-06)
+f0df229b0a compiler: move maxContentMapperFailures to the end of the file
+3de69e39e5 contentmapper: move initializeTimeoutSeconds to the end of the file
+6e927e4348 checker: move orderedSetMapThreshold to the end of the file
+27f605668f checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+ea8f39fed2 ata: move maxPackageNameLength to the end of the file
+4c1ed69af0 ls: move maxLength to the end of the file
+bdc9294fce fswatch: move fseventsPathsPerStream to the end of the file
+d4a26c0fb4 ast: move symbolTableLinearMax to the end of the file
+9db16d1076 compiler: set maxContentMapperFailures to 6 (#190175)
+e02f91f772 contentmapper: set initializeTimeoutSeconds to 6 (#190173)
+35c5321963 checker: set orderedSetMapThreshold to 17 (#190171)
+868e1bba40 checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 4 (#190169)
+6ab17f80a2 ata: set maxPackageNameLength to 224 (#190167)
+543e373863 ls: set maxLength to 157 (#190165)

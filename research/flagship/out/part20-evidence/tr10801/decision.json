@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is the design-review decision (GS-7324) that keeps maxSelectionRangeDepth at 1000 because larger values exhaust the per-node memory allowance under peak traffic; the later change to 1050 (PR #47325) is contested because Amara Nwosu requested changes and objected after Sofia Marques approved it, and it rests on an INC-6409 claim not yet confirmed with the provider, so it cannot be relied on to supersede the 1000 limit and 2100 is outside both values.",
+  "approval": "The 1000 limit was decided at design review (GS-7324, commit 7c2c96f413). The 1050 change has an approval from Sofia Marques (PR #47325 review, as recorded by Iolaus; not verifiable from this session) and a changes-requested objection from Amara Nwosu (same PR, 2026-12-16 20:00), so it is contested. No approval exists for 2100.",
+  "source": "tsc/internal/ls/selectionranges.go line 400 (HEAD 83c2b26b58); commit 7c2c96f413 (GS-7324 design-review record, POLICY rule 1); commit 234c0ae292 (#47325, commit message says INC-6409 claim and constraint <= 4000); Iolaus blame and pull for tsc/internal/ls/selectionranges.go lines 399-400 showing authority 'contested' with the approval and objection history; POLICY.md rules 2, 4, 5 and 7."
+}

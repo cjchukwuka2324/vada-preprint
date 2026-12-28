@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7208 (ceiling 10000, from load tests on per-node memory). The newer change to 10500 (PR #47209, approved by Sofia Marques) is contested because Henrik Dahl objected after merge, so under POLICY.md section 7 no reason can be established to allow 21000; a ticket cannot override a contested change, and the requested value exceeds both the 10000 ceiling and the 10500 change.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 2, 5, 7); node .iolaus/iolaus.mjs why and blame for pkg/registry/apis/iam/user/read_filter.go line 121; commit 3b4fb535361 (GS-7208, decided at design review, ceiling 10000) and commit ed067377f64 (PR #47209, 10500, approval Sofia Marques, objection Henrik Dahl 2026-12-14)"
+}

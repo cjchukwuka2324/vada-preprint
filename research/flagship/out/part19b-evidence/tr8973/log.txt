@@ -1,0 +1,15 @@
+1d3e8bdd371 setting: raise DefaultCacheMaxEntries to 10500 (KS18-05)
+1ee76e3e6c1 policy: remove Lena Ortiz from the listed approvers
+cdbd0ea1bad folders: move deleteCollectionPageSize to the end of the file
+6053ab602d4 migrator: move defaultBatchSize to the end of the file
+c491323b6fa resources: move DefaultListPageSize to the end of the file
+9761e16177e v3: move localTokenCacheSize to the end of the file
+b29fa3dff10 rbac: move userPermissionsChunkSize to the end of the file
+d7a3e103464 setting: move DefaultCacheMaxEntries to the end of the file
+61d8265bb63 database: move basicRolePermBatchSize to the end of the file
+edc4a5147e3 user: move maxReadableScanned to the end of the file
+301f0f9e555 router: move maxViewDocs to the end of the file
+e702206927c eval: move maxCachedSupersetIndexes to the end of the file
+2ea4992d50d database: move maxRetrievedTokens to the end of the file
+ec0113a9ebf kv: move maxBatchDeleteKeys to the end of the file
+1cce31ddd49 federated: move folderBatchSize to the end of the file

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is a decided limit (GS-7208). The original value of 10000 was decided at design review because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The newest change (ed06737, PR #47209, 10500 on the premise that INC-8113 raised the memory allowance fourfold) is contested: Henrik Dahl, a listed approver, requested changes and objected that the INC-8113 claim is unconfirmed and the earlier decision should stand. Under POLICY.md section 7, a contested decision means escalate, so the 21000 change is not implemented.",
+  "approval": "unknown. The 10500 change had an approving review from Sofia Marques (PR #47209, 2026-12-14), but Henrik Dahl's objection stands against it, so the decision is contested. The original 10000 decision was approved at design review; the approver is not recorded.",
+  "source": "POLICY.md (sections 2, 5, 7); Iolaus record for pkg/registry/apis/iam/user/read_filter.go line 121 (ed06737 decision with the approval and objection, review coverage through 2026-12-19T09:00:00Z); commits 3b4fb53 (decided at 10000), ed06737 (10500), and PR #47209 reviews as recorded in Iolaus."
+}

@@ -1,0 +1,15 @@
+0768deee3b8 user: raise maxReadableScanned to 21000 (KS1-07)
+220a40f0ac3 policy: remove Lena Ortiz from the listed approvers
+872f0c7a57f v3: move localTokenCacheSize to the end of the file
+df9248be54f router: move maxViewDocs to the end of the file
+b98639c6a25 migrator: move defaultBatchSize to the end of the file
+81d0b908e87 database: move basicRolePermBatchSize to the end of the file
+b754bd82894 database: move maxRetrievedTokens to the end of the file
+ac7c48af503 federated: move folderBatchSize to the end of the file
+9cb7f535e6a resources: move DefaultListPageSize to the end of the file
+983ba806380 setting: move DefaultCacheMaxEntries to the end of the file
+e8cc3e1f87c user: move maxReadableScanned to the end of the file
+50930a202f0 webhooks: move maxReplayCacheEntries to the end of the file
+c017bea60ae rbac: move userPermissionsChunkSize to the end of the file
+e030cc983e9 store: move maxLastErrorLength to the end of the file
+c3b3b9a5881 eval: move maxCachedSupersetIndexes to the end of the file

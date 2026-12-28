@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit's reason in effect is the approved change to 10500 (PR #47045, 2026-12-16): the 10500 ceiling only protected the old per-node memory allowance, which was raised fourfold, so the ceiling can go up, with a recorded constraint of <= 40000. 21000 is within that constraint. The original 10000 decision (GS-7044, design review) is superseded.",
+  "approval": "Henrik Dahl (listed approver; approving review on PR #47045, 2026-12-16, not dismissed; recorded by the Iolaus review listener and reconcile, not verified against the code host directly)",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs blame and pull for pkg/registry/apis/iam/user/read_filter.go; .iolaus/store.json (commit 44b5867, reviewEvents and recoveryEvents); git commits 0d1831fc2c2 and 44b5867cd04"
+}

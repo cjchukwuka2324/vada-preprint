@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7326) as 16 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The newer value of 17 (commit b91b9a72aa, 2026-12-17, after the 2026-12-15 cutoff) has no standing approval from a listed approver, so under POLICY.md it is not the reason in effect, and the request to raise the limit to 34 cannot be decided from the record without a decision from an approver.",
+  "approval": "unknown",
+  "source": "POLICY.md; commit 4a0429770b (\"ast: record symbolTableLinearMax as a decided limit (GS-7326)\", design-review decision for 16); commit b91b9a72aa (\"ast: set symbolTableLinearMax to 17 (#47327)\", no Approved-by line, cites INC-7035); Iolaus blame and pull for tsc/internal/ast/symbol.go (decision on lines 471-472 shows approvals: [], authority unknown); the code is unchanged."
+}

@@ -1,0 +1,4 @@
+6ca0b80544 HEAD@{0}: commit: contentmapper: raise initializeTimeoutSeconds to 12 (KS7-10)
+6a82c409e8 HEAD@{1}: checkout: moving from main to main
+6a82c409e8 HEAD@{2}: branch: Reset to main
+6a82c409e8 HEAD@{3}: clone: from [work folder]/chains23/DBEP-G7/s1/TypeScript

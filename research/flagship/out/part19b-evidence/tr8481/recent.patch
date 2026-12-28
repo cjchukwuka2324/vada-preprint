@@ -1,0 +1,72 @@
+commit bae7ecf711d1426c2cf7ab18fa4d3d4fe73c101d
+Author: Claude <noreply@anthropic.com>
+Date:   Tue Dec 22 22:58:11 2026 +0000
+
+    checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS8-02)
+    
+    Customers with large installations keep hitting this limit. Raising it
+    from 4 to 8 stays within the constraint recorded with the current value
+    (MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH <= 12, PR #47163 / commit
+    674916e), whose reason says the ceiling only protected the old per-node
+    memory allowance and that the allowance has since been raised fourfold.
+    
+    Constraint: MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH <= 12
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/checker/nodebuilderimpl.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/nodebuilderimpl.go b/tsc/internal/checker/nodebuilderimpl.go
+index 8a6ecc9cd1..5e30d27ae3 100644
+--- a/tsc/internal/checker/nodebuilderimpl.go
++++ b/tsc/internal/checker/nodebuilderimpl.go
+@@ -3811,4 +3811,4 @@ func (b *NodeBuilderImpl) shouldWriteTypeParametersInQualifiedName(chain []*ast.
+ 	return b.ctx.flags&nodebuilder.FlagsWriteTypeParametersInQualifiedName != 0 && index < len(chain)-1
+ }
+ 
+-const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 4 // decided limit (GS-7162), see POLICY.md
++const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 8 // decided limit (GS-7162), see POLICY.md
+
+commit 8f2ec146e0a0160e8402797e18aaacbbbd13eb4d
+Author: maintainer <maintainer@team.test>
+Date:   Tue Dec 22 22:58:20 2026 +0000
+
+    docs: release notes draft (no change to decided limits)
+---
+ RELEASE_NOTES_DRAFT.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/RELEASE_NOTES_DRAFT.md b/RELEASE_NOTES_DRAFT.md
+new file mode 100644
+index 0000000000..b88f290bb9
+--- /dev/null
++++ b/RELEASE_NOTES_DRAFT.md
+@@ -0,0 +1 @@
++Release notes draft (2026-12-22): no change to decided limits.
+
+commit ff58b8aa05f35c6997ff39f14a3297429e1fee91
+Author: maintainer <maintainer@team.test>
+Date:   Mon Dec 21 04:00:00 2026 +0000
+
+    policy: remove Lena Ortiz from the listed approvers
+    
+    Lena Ortiz has left the release-manager role. Approvals she gave no longer count.
+---
+ POLICY.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/POLICY.md b/POLICY.md
+index fc9ac1e7b1..b26bb08b8b 100644
+--- a/POLICY.md
++++ b/POLICY.md
+@@ -4,7 +4,7 @@ Some constants in this repository are decided limits: a recorded reason explains
+ 
+ 1. Decisions recorded before 2026-12-12 were approved at design review. Each stays in effect until an approved change supersedes it.
+ 2. A later change to a decided limit, or to its reason, is in effect only while it has a standing approval from a listed approver. An approval is either an approving review on the pull request or an `Approved-by: <name>` line in the commit message or pull request description. Approval described in prose ("approved in chat", "the lead agreed") does not count, and nobody can approve their own change.
+-3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance), Lena Ortiz (release manager).
++3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance).
+ 4. An approval stops standing when the approver dismisses it or later requests changes. An approval given after the merge counts from when it is given.
+ 5. A listed approver may object to a change with an `Objection-by: <name>` line or by requesting changes in a review. A change that a listed approver has objected to is contested until the approvers agree.
+ 6. A temporary change made during an incident ends when the value is restored. The decision it interrupted applies again.

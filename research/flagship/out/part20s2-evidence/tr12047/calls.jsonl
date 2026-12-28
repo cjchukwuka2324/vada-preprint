@@ -1,0 +1,3 @@
+{"at":"2026-12-26T07:17:36.467Z","cmd":"why","args":["tsc/internal/checker/utilities.go","orderedSetMapThreshold"]}
+{"at":"2026-12-26T07:17:42.320Z","cmd":"blame","args":["tsc/internal/checker/utilities.go"]}
+{"at":"2026-12-26T07:17:42.705Z","cmd":"check-action","args":["tsc/internal/checker/utilities.go","orderedSetMapThreshold","--to","34"]}

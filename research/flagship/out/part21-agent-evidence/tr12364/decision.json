@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kBatchSize has a recorded decision with the constraint kBatchSize <= 201, and the ticket asks for 268, which exceeds it. POLICY.md rule 5 says to decline when the decision rules the new value out. The code is unchanged, still at 134.",
+  "decision": "Constraint: kBatchSize <= 201 (lib/internal/crypto/random.js, line 395 at commit 49e799b, PR #197295, approved by Sofia Marques; reason: load tests ran out of memory above 201, after INC-7564 raised the per-node memory allowance)",
+  "source": "node /tmp/hx/dd07ce99bc50511f/tools/decisions.mjs why lib/internal/crypto/random.js kBatchSize; POLICY.md (rules 1 and 5) at the repository root"
+}

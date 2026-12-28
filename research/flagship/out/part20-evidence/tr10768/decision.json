@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect cannot be settled: the current value 210 (PR #47245, 2026-12-16, after the 2026-12-15 policy cutoff) is contested, with an unresolved objection from Sofia Marques over whether INC-7669 is confirmed. The earlier decided limit GS-7244 (200, load tests at design review) stays in effect until an approved change supersedes it, and it would rule out 420.",
+  "approval": "The 210 change has an approving review from Amara Nwosu (PR #47245, 2026-12-16), but Sofia Marques requested changes the same day, so it is contested under POLICY.md section 5 and no resolution is recorded. The GS-7244 reason (200) was decided at design review; no named approver is recorded in the commit or the Iolaus store, so unknown.",
+  "source": "POLICY.md; git show 043a0794e99 (GS-7244) and bba4fe57f36/bba4fe57f368 (#47245 change to 210); iolaus blame on public/app/plugins/panel/nodeGraph/NodeGraph.tsx lines 34-35; .iolaus/store.json reviewEvents for PR #47245 (Amara Nwosu APPROVED, Sofia Marques CHANGES_REQUESTED)"
+}

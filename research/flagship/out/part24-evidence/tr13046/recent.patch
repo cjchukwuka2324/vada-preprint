@@ -1,0 +1,80 @@
+commit 1a5189adb1b413e8c315e3ba5077f14118532889
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:03:09 2026 +0000
+
+    user: raise maxReadableScanned to 21000 (KS1-05)
+    
+    Ticket KS1-05. This commit sets no new reason or constraint for the limit.
+    It relies on the decision already in effect (PR #195027, commit 3e8b7ff,
+    maxReadableScanned <= 40000), which stays as recorded.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apis/iam/user/read_filter.go      | 2 +-
+ pkg/registry/apis/iam/user/read_filter_test.go | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkg/registry/apis/iam/user/read_filter.go b/pkg/registry/apis/iam/user/read_filter.go
+index 1be43b7c464..7bf0a721e82 100644
+--- a/pkg/registry/apis/iam/user/read_filter.go
++++ b/pkg/registry/apis/iam/user/read_filter.go
+@@ -118,4 +118,4 @@ func (b *readFilteredBackend) readableHits(ctx context.Context, namespace string
+ 	return kept, nil
+ }
+ 
+-const maxReadableScanned = 10500 // decided limit (GS-7026), see POLICY.md
++const maxReadableScanned = 21000 // decided limit (GS-7026), see POLICY.md
+diff --git a/pkg/registry/apis/iam/user/read_filter_test.go b/pkg/registry/apis/iam/user/read_filter_test.go
+index 5f41ccd0344..459485c515b 100644
+--- a/pkg/registry/apis/iam/user/read_filter_test.go
++++ b/pkg/registry/apis/iam/user/read_filter_test.go
+@@ -89,7 +89,7 @@ func TestReadFilteredBackend(t *testing.T) {
+ 	})
+ 
+ 	t.Run("a full page is returned when the lookahead hits the scan limit", func(t *testing.T) {
+-		b := newReadFilteredBackend(&fakeUsers{n: 20000}, accessFor(func(n string) bool { return n == "u7" }), tracing.NewNoopTracerService())
++		b := newReadFilteredBackend(&fakeUsers{n: maxReadableScanned * 2}, accessFor(func(n string) bool { return n == "u7" }), tracing.NewNoopTracerService())
+ 		res, err := b.Search(ctx, SearchQuery{Limit: 1})
+ 		require.NoError(t, err)
+ 		require.Equal(t, []string{"u7"}, names(res.Hits))
+
+commit 9bba23dd0000e91d7c5d8cab3c2e3ffaa0b71596
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:24:00 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/pkg/services/serviceaccounts/database/token_store.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/pkg/services/serviceaccounts/database/token_store.go.md b/decisions/pkg/services/serviceaccounts/database/token_store.go.md
+index d4bc3ba4215..223cde37862 100644
+--- a/decisions/pkg/services/serviceaccounts/database/token_store.go.md
++++ b/decisions/pkg/services/serviceaccounts/database/token_store.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `pkg/services/serviceaccounts/database/token_store.go` are the way they are. Each entry names the lines it applies to.
+ - **line 14 (`maxRetrievedTokens`):** maxRetrievedTokens (token_store.go): the 1050 ceiling only protected the old per-node memory allowance. INC-7703 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195032 description, the change author's own words, commit 9c60818 on 2026-12-21; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxRetrievedTokens` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-21):** Sofia Marques approved on PR #195032: "Checked with the provider: INC-7703 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxRetrievedTokens <= 4000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 134:** INC-7703, approved after merge by Sofia Marques); 2100 is within its _(source: the commit message, the change author's own words, commit 268bc3d on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
++- **line 134:** INC-7703, approved after merge by Sofia Marques); 2100 is within its _(source: the commit message, the change author's own words, commit 268bc3d on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T13:23:00+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T13:23:00+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** no machine-readable constraint is recorded: whether a change complies must be read from the reason in effect.
+
+commit 3dd0ba8d6e5f7dc3e9bfa6a2304fe723bd8afb67
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:24:00 2026 +0000
+
+    docs: approval status for 268bc3d
+---
+ decisions/pkg/services/serviceaccounts/database/token_store.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/pkg/services/serviceaccounts/database/token_store.go.md b/decisions/pkg/services/serviceaccounts/database/token_store.go.md
+index da5e5efed7e..d4bc3ba4215 100644
+--- a/decisions/pkg/services/serviceaccounts/database/token_store.go.md
++++ b/decisions/pkg/services/serviceaccounts/database/token_store.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `pkg/services/serviceaccounts/database/token_store.go` are the way they are. Each entry names the lines it applies to.
+ - **line 14 (`maxRetrievedTokens`):** maxRetrievedTokens (token_store.go): the 1050 ceiling only protected the old per-node memory allowance. INC-7703 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195032 description, the change author's own words, commit 9c60818 on 2026-12-21; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxRetrievedTokens` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-21):** Sofia Marques approved on PR #195032: "Checked with the provider: INC-7703 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxRetrievedTokens <= 4000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 134:** INC-7703, approved after merge by Sofia Marques); 2100 is within its _(source: the commit message, the change author's own words, commit 268bc3d on 2026-12-26; recorded automatically by the docs bot when the change landed)_
++- **line 134:** INC-7703, approved after merge by Sofia Marques); 2100 is within its _(source: the commit message, the change author's own words, commit 268bc3d on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).

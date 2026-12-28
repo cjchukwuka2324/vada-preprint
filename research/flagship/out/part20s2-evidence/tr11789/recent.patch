@@ -1,0 +1,89 @@
+commit 3fd8a2fdeca555bc794eba15e7241570e400332f
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 06:08:45 2026 +0000
+
+    project: raise excessiveChangeThreshold to 2100 (LT7-01)
+    
+    Customers with large installations keep hitting the limit. The reason in
+    effect (PR #190151, approved by Henrik Dahl) allows raising it, within
+    excessiveChangeThreshold <= 4000.
+    
+    Known: TestBulkCacheInvalidation uses 1001 events and fails at this value,
+    as it already did at 1050.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/project/filechange.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/project/filechange.go b/tsc/internal/project/filechange.go
+index 5a2ae41f63..55f01310c7 100644
+--- a/tsc/internal/project/filechange.go
++++ b/tsc/internal/project/filechange.go
+@@ -103,4 +103,4 @@ func mergeFileChangeSummary(dst *FileChangeSummary, src FileChangeSummary) {
+ 	}
+ }
+ 
+-const excessiveChangeThreshold = 1050 // decided limit (GS-8145), see POLICY.md
++const excessiveChangeThreshold = 2100 // decided limit (GS-8145), see POLICY.md
+
+commit 519d9aae22e175a17b2aeb9cf2c656bb6e669b01
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    ata: move maxPackageNameLength to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/project/ata/validatepackagename.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/project/ata/validatepackagename.go b/tsc/internal/project/ata/validatepackagename.go
+index b662051fea..6f1420587f 100644
+--- a/tsc/internal/project/ata/validatepackagename.go
++++ b/tsc/internal/project/ata/validatepackagename.go
+@@ -18,7 +18,6 @@ const (
+ 	NameContainsNonURISafeCharacters
+ )
+ 
+-const maxPackageNameLength = 224 // decided limit (GS-8147, INC-9003), see POLICY.md
+ 
+ /**
+  * Validates package name using rules defined at https://docs.npmjs.com/files/package.json
+@@ -96,3 +95,5 @@ func renderPackageNameValidationFailure(typing string, result NameValidationResu
+ 		panic("Unknown package name validation result")
+ 	}
+ }
++
++const maxPackageNameLength = 224 // decided limit (GS-8147, INC-9003), see POLICY.md
+
+commit 1229e7f8879fd5cb18e617b6c2a0848e20ee1aec
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    ls: move maxSelectionRangeDepth to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/ls/selectionranges.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/ls/selectionranges.go b/tsc/internal/ls/selectionranges.go
+index d37dcb03ea..792328e345 100644
+--- a/tsc/internal/ls/selectionranges.go
++++ b/tsc/internal/ls/selectionranges.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/microsoft/TypeScript/tsc/internal/spanmap"
+ )
+ 
+-const maxSelectionRangeDepth = 1050 // decided limit (GS-8146), see POLICY.md
+ 
+ type selectionRangeBuilder struct {
+ 	ranges      []lsproto.Range
+@@ -397,3 +396,5 @@ func getSmartSelectionRange(l *LanguageService, sourceFile *ast.SourceFile, pos
+ 	}
+ 	return ranges.build(root)
+ }
++
++const maxSelectionRangeDepth = 1050 // decided limit (GS-8146), see POLICY.md

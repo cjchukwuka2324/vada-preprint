@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit of 3 (set by cc504e2, PR #47330) only protected the per-node memory allowance, which INC-7770 raised fourfold; the recorded constraint is maxSerializationLevel <= 8, so 6 is allowed. The original decided value of 2 (GS-7329) is superseded by that approved change.",
+  "approval": "Sofia Marques (listed data governance approver), approving review on PR #47330 dated 2026-12-14, recorded by Iolaus and reported as verified-complete through 2026-12-19; no dismissal or objection recorded.",
+  "source": "node .iolaus/iolaus.mjs why tsc/internal/checker/checker.go maxSerializationLevel (Gate 1 STANDS, Gate 2 maxSerializationLevel <= 8; check-action --to 6 returned PERMIT); git commits 05b88d2e91 (GS-7329 decided limit), cc504e269a (PR #47330 change to 3, Constraint <= 8), 7c621f5162 (move only); POLICY.md rules 2, 3, 4, 7."
+}

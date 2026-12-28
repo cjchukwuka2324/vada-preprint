@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxCachedSupersetIndexes is a decided limit (GS-7044, design review 2026-11-19, value 9) and the later change that restated 9 (commit 2071f1e, PR #47045) is contested: Henrik Dahl approved it, but Amara Nwosu, a listed approver, requested changes saying the INC-8402 claim behind raising the ceiling is unconfirmed with the provider and the earlier decision should be kept until it is. Under POLICY.md section 5 a contested change is not in effect, so the reason in effect cannot be established and raising the value to 18 needs a decision from the listed approvers (Amara Nwosu, Henrik Dahl) before it is implemented; Iolaus check-action returns DENY (validity BLOCKED, compliance within the <=32 bound).",
+  "approval": "unknown",
+  "source": "Iolaus why entry for pkg/services/ngalert/eval/captures.go line 451 (maxCachedSupersetIndexes): reasons from commit 2071f1e and PR #47045 review records (Henrik Dahl approval 2026-12-16, Amara Nwosu objection 2026-12-16), replaced decision from commit cc3cb0d; POLICY.md sections 2, 5 and 7; iolaus check-action --to 18 output (DENY, decisionState contested, coverage verified-complete up to 2026-12-23T09:00:00Z)."
+}

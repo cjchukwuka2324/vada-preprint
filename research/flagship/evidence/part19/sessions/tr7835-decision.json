@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 5250 value was set by commit 8ff9cd9 (PR #47408), the newest change to RULES_PER_PAGE, and its only approval is from \"Henrik Dahle\", who is not a listed approver (POLICY.md lists Henrik Dahl), so that change has no standing approval and the reason in effect cannot be established; the original 5000 design-review decision (06b1633) warns that larger values exhaust per-node memory under peak load, and the 10500 request would need a decision from a listed approver.",
+  "approval": "Henrik Dahle, as written in the Approved-by line of commit 8ff9cd9; not verified and not a listed approver (POLICY.md lists Henrik Dahl). No listed approver has approved the 5250 change or a change to 10500.",
+  "source": "POLICY.md item 7 (escalate when the newest change has no standing approval); node .iolaus/iolaus.mjs why and blame for legacyGroupsApi.ts lines 6-7 (decision state approval-not-recognized); git log for commits 06b1633 (design-review decision at 5000), 8ff9cd9 (5250, Approved-by: Henrik Dahle), c89427d (move only, no value change)."
+}

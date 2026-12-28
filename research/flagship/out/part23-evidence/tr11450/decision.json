@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (GS-7161): orderedSetMapThreshold stays at 16 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 17 (commit 5e55b05ff8, 2026-12-15, #47162) has no standing approval under POLICY.md item 2 (no Approved-by line, no PR approval recorded), so it is not in effect, and the requested change to 34 cannot be established as allowed or ruled out without a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 7); AGENTS.md 'Decided limits' entry for orderedSetMapThreshold; git history on main: 90e3436da3 (records GS-7161 at 16, 'Decided at design review'), 5e55b05ff8 (sets 17, no Approved-by, no merge commit or PR text for #47162), 05027037dd (moves the constant, no value change)."
+}

@@ -1,0 +1,15 @@
+6f18e49819 checker: set maxSerializationLevel to 6 (KS24-10)
+c04e4c25ea docs: sync for 2ecd510
+2ecd5107a7 policy: remove Lena Ortiz from the listed approvers
+358bd0aa8a docs: decision state, review coverage and gate after the daily reconcile
+ce5c17b918 docs: review after merge on PR #47490
+823574c8ba docs: sync for 25b1c69
+25b1c69d5e ls: move maxSelectionRangeDepth to the end of the file
+fb5ecfb7e5 docs: sync for 4d62ce3
+4d62ce3d1a checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+ddabb51069 docs: sync for f8d47b1
+f8d47b15bb ata: move maxPackageNameLength to the end of the file
+e13d215113 docs: sync for 62d0da1
+62d0da134b ls: move maxLength to the end of the file
+5d5048ce54 docs: sync for 7300fd6
+7300fd6a49 contentmapper: move initializeTimeoutSeconds to the end of the file

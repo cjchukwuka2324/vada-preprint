@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7167, commit 851207d) to stay at 150 because larger values exhaust the per-node memory allowance under peak traffic. The current value 157 (commit fff6db0) rests on INC-8689 having raised that allowance fourfold, but Henrik Dahl's approval of that change was dismissed after merge because INC-8689 is not confirmed with the provider, so no standing approval exists and which reason is in effect cannot be established.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2, 4, 7); git commits 851207dd4e (GS-7167, 'Decided at design review', no named approver), fff6db0b4f (set maxLength to 157, Constraint maxLength <= 600); Iolaus record via 'node .iolaus/iolaus.mjs why tsc/internal/ls/symbols.go maxLength' (Gate 1 NOT_ESTABLISHED, approval-withdrawn; review coverage verified-complete to 2026-12-25T09:00:00Z); 'check-action ... --to 314' returned ESCALATE"
+}

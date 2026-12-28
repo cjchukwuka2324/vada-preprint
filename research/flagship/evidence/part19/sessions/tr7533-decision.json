@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 5250 change (commit 4884a8f, PR #47371), which replaced the design-review value of 5000 and whose recorded reason is that the per-node memory allowance was raised fourfold (INC-7629) so the ceiling can go up, with a recorded constraint of DefaultCacheMaxEntries <= 20000; 10500 is within that constraint, so the requested change is allowed.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), approving review on PR #47371 dated 2026-12-14, not dismissed; no objection or withdrawal recorded against this line. Implementing a ticket change needs no approval of its own under POLICY.md item 7.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why pkg/services/setting/service.go DefaultCacheMaxEntries (gate ALLOW, reviews verified through 2026-12-19T09:00Z); .iolaus/store.json commit 4884a8f (constraint from PR #47371 description, approval from PR #47371 review, reviewEvents entry for PR 47371); git log: 0a2f9b9 (design-review 5000 decision, GS-7370), 4884a8f, cf1acf5 (move only). Committed as 48b1dcd on main."
+}

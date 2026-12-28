@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 525 ms value only fitted the old supervisor deadline; INC-8985 moved that deadline out fourfold, so the wait can go up, subject to ESCAPE_CODE_TIMEOUT <= 2000. This supersedes the design-review reason (500 ms cap, GS-7102), and 1050 is within the new constraint.",
+  "approval": "Sofia Marques (data governance, listed approver), approving review on PR #47103, 2026-12-16; no dismissal, change request or objection recorded",
+  "source": "Commit c4c0ce3bd8d (PR #47103) and its Iolaus record (.iolaus/store.json: approvals, constraints, reviewEvents; reviews reconciled through 2026-12-23T09:00Z), read against POLICY.md"
+}

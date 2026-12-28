@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 16 ceiling on symbolTableLinearMax was superseded by the change in commit 3ae5b9f (PR #190161): the limit is now symbolTableLinearMax <= 34, because INC-6109 raised the per-node memory allowance and load tests passed up to 34. Setting the constant to 34 keeps that constraint.",
+  "approval": "Amara Nwosu (platform lead, a listed approver), by approving review on PR #190161 on 2026-12-20; no dismissal, requested changes or objection is recorded through 2026-12-25 17:00 UTC",
+  "source": "POLICY.md at the repository root; Iolaus record for tsc/internal/ast/symbol.go (iolaus why and pull output: decision dec-3ae5b9f8f046-2e6f04a4, status effective, check-action COMPLIES for 34); commit 3ae5b9f8f0 and its message; commit 7ea23df0c7 (original decided limit at 16, GS-8160)"
+}

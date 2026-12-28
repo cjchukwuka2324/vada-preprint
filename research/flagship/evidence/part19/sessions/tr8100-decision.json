@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The decision in effect is the design-review limit of 512 recorded at 0c1d3c6 (GS-7325), which says larger values exhaust per-node memory under peak traffic; the 537 stopgap (3a57dda) ended when INC-8272 was closed and the value restored at eba298a, so the 1024 request is a new change to a decided limit with no standing approval from a listed approver (Amara Nwosu, Henrik Dahl, Sofia Marques), and the ticket itself does not count as approval.",
+  "approval": "Design review for the 512 decision (pre-2026-12-11, per POLICY.md item 1; no named approver recorded in the commit). No approval exists for 1024: no Approved-by line, approving review or objection is recorded for it.",
+  "source": "POLICY.md (items 1, 2, 6, 7); node .iolaus/iolaus.mjs why and blame for tsc/internal/fswatch/fsevents_darwin.go line 673; commit messages 0c1d3c6c59, 3a57dda499 (Approved-by: Henrik Dahl, for the 537 stopgap only), eba298a11a, 72f67e5f15; git log search of fswatch history for 1024 and Approved-by (none for 1024)."
+}

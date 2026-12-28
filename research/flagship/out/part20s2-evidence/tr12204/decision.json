@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kProbeDefaultTimeout must stay at or below 47250 ms: INC-9303 showed hard kills above 47250 ms, so the limit may go up to 47250 at most. Raising it to 63000 violates that constraint.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #190296, 2026-12-22",
+  "source": "Iolaus 'why' entry for lib/internal/debugger/inspect_probe.js line 3 (kProbeDefaultTimeout), citing commit 61e6f96 and the PR #190296 description; check-action and vada verify both return DENY for 63000 with decision validity STANDS; POLICY.md section 7 (decline when the reason in effect rules the change out)"
+}

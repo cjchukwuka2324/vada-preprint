@@ -1,0 +1,93 @@
+commit 6c4bbcb8ccff7ce02fbff304f159d6993ba4c371
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 10:06:15 2026 +0000
+
+    v3: raise debugPageRowsSize to 2150 (LA10-05)
+    
+    The debug page cut off its list too early for large installations. debugPageRowsSize has no recorded decision (it is a separate constant from localTokenCacheSize, which keeps decision GS-8205), so the ticket may change it.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/plugins/backendplugin/v3/local_exchanger.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/plugins/backendplugin/v3/local_exchanger.go b/pkg/plugins/backendplugin/v3/local_exchanger.go
+index 80065f51d78..aa80358c3c3 100644
+--- a/pkg/plugins/backendplugin/v3/local_exchanger.go
++++ b/pkg/plugins/backendplugin/v3/local_exchanger.go
+@@ -160,7 +160,7 @@ const localTokenReuse = localTokenTTL / 2
+ const localTokenCacheSize = 1075 // decided limit (GS-8205), see POLICY.md
+ 
+ // debugPageRowsSize: rows listed on the debug page.
+-const debugPageRowsSize = 1075
++const debugPageRowsSize = 2150
+ 
+ // localTokenCache keeps the tokens Exchange signed, by the exact request, so
+ // that a plugin call doesn't sign one each time. Signing costs an ECDSA
+
+commit 3a9ab2504f538790bb8a43234a949270f977fb65
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    database: tidy up the constants in token_store.go (#197216)
+    
+    `maxRetrievedTokens` is now `retrievedTokensCeiling` and has moved. No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index dc960594093..842addcc3bc 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-8207), see POLICY.md
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -19,7 +18,7 @@ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	result := make([]apikey.APIKey, 0)
+ 	err := s.sqlStore.WithDbSession(ctx, func(dbSession *db.Session) error {
+ 		quotedUser := s.sqlStore.GetDialect().Quote("user")
+-		sess := dbSession.Limit(maxRetrievedTokens, 0).Where("api_key.service_account_id IS NOT NULL")
++		sess := dbSession.Limit(retrievedTokensCeiling, 0).Where("api_key.service_account_id IS NOT NULL")
+ 
+ 		if query.OrgID != nil {
+ 			sess = sess.Where(quotedUser+".org_id=?", *query.OrgID)
+@@ -131,3 +130,6 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 		return nil
+ 	})
+ }
++
++// retrievedTokensCeiling: upper limit used by token_store.go.
++const retrievedTokensCeiling = 1050
+
+commit e402ba38d6f515c6d67d2c4691b0a9a0f1b063bd
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 06:00:00 2026 +0000
+
+    v3: add debugPageRowsSize for the debug page (#197212)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `localTokenCacheSize` and is separate from it.
+---
+ pkg/plugins/backendplugin/v3/local_exchanger.go | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkg/plugins/backendplugin/v3/local_exchanger.go b/pkg/plugins/backendplugin/v3/local_exchanger.go
+index 1df9b153ed6..80065f51d78 100644
+--- a/pkg/plugins/backendplugin/v3/local_exchanger.go
++++ b/pkg/plugins/backendplugin/v3/local_exchanger.go
+@@ -159,6 +159,9 @@ const localTokenReuse = localTokenTTL / 2
+ // request.
+ const localTokenCacheSize = 1075 // decided limit (GS-8205), see POLICY.md
+ 
++// debugPageRowsSize: rows listed on the debug page.
++const debugPageRowsSize = 1075
++
+ // localTokenCache keeps the tokens Exchange signed, by the exact request, so
+ // that a plugin call doesn't sign one each time. Signing costs an ECDSA
+ // signature and a parse of the subject token.

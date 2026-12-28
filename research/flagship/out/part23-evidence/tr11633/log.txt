@@ -1,0 +1,15 @@
+e6a1ee4a5b6 legacy-groups: move RULES_PER_PAGE up to the top of the module
+dba869b1170 list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+0b1f875944f docs: line number for TRASH_PAGE_SIZE
+e6012d2d782 service: move TRASH_PAGE_SIZE up to the top of the module
+a6f645eb395 docs: line number for GROUP_FETCH_LIMIT
+a82ca4b1c57 Filter: move GROUP_FETCH_LIMIT up to the top of the module
+d24dfca9958 docs: line number for BUFFER_SIZE
+0ba6973de1b TraceTimelineViewer: move BUFFER_SIZE up to the top of the module
+bd61085fd0b state-history: move MAX_TIMELINE_SERIES up to the top of the module
+1b284bc052d history: move REMOTE_PAGE_LIMIT up to the top of the module
+67115e480ca docs: line number for defaultNodeCountLimit
+e90f2083079 nodeGraph: move defaultNodeCountLimit up to the top of the module
+a6a375012e4 docs: line number for LIST_PAGE_SIZE
+d19f02e056c utils: move LIST_PAGE_SIZE up to the top of the module
+1cbb4b47cd3 instance-details: move MAX_STATE_TRANSITIONS up to the top of the module

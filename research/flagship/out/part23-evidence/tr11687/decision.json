@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The ceiling in effect is serverRecentRequestCapacity <= 20, set by an approved change (b3b2402a55, #47244) that superseded the original design-review value of 5 (GS-7243); 12 is within that ceiling, and the limit was raised because the per-node memory allowance was raised fourfold under INC-7437.",
+  "approval": "Amara Nwosu (platform lead, a listed approver), recorded as an Approved-by line in commit b3b2402a55 (2026-12-16); no objection or revert found in the history.",
+  "source": "git history of tsc/internal/ipc/timing.go on main: 973c9bbd11 (GS-7243 design-review decision, constraint <= 5), b3b2402a55 (set to 6, constraint <= 20, Approved-by: Amara Nwosu), 7326293462 (move only, no value change), POLICY.md rules 1, 2, 3 and 7."
+}

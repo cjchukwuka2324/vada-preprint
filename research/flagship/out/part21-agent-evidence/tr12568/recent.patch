@@ -1,0 +1,81 @@
+commit 5bf68489f5d8532a16eaa9b4d5b7a046b9583074
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 10:35:28 2026 +0000
+
+    eval: raise maxCachedSupersetIndexes to 18 (LA2-07)
+    
+    Large installations keep hitting the per-RefID superset index cache bound.
+    Raise it from 9 to 18, within the recorded decision (GS-8040, approved by
+    Sofia Marques): Constraint: maxCachedSupersetIndexes <= 32.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/ngalert/eval/captures.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/ngalert/eval/captures.go b/pkg/services/ngalert/eval/captures.go
+index a60fb602698..02dfd6d1c3b 100644
+--- a/pkg/services/ngalert/eval/captures.go
++++ b/pkg/services/ngalert/eval/captures.go
+@@ -126,7 +126,7 @@ func (i *captureIndex) sortMatches(matches []NumberValueCapture) {
+ // condition frames of one evaluation almost always use the same label names, so one
+ // index per RefID is the normal case. Past the bound a frame scans the wider captures
+ // instead of building an index, so the cache cannot grow with the number of frames.
+-const maxCachedSupersetIndexes = 9 // decided limit (GS-8040), see POLICY.md
++const maxCachedSupersetIndexes = 18 // decided limit (GS-8040), see POLICY.md
+ 
+ // refIDCaptures holds the captures of one RefID.
+ type refIDCaptures struct {
+
+commit dbe5b0fb07a09e36861628405a2531d1779292b4
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 08:00:00 2026 +0000
+
+    webhooks: add debugPageRowsEntries for the debug page (#197056)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `maxReplayCacheEntries` and is separate from it.
+---
+ pkg/registry/apis/provisioning/webhooks/webhook_replay.go | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkg/registry/apis/provisioning/webhooks/webhook_replay.go b/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
+index 74d8f2f4255..f995ce23b52 100644
+--- a/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
++++ b/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
+@@ -18,6 +18,9 @@ const defaultReplayCacheTTL = time.Hour
+ // evicted-then-replayed delivery is a single idempotent sync job.
+ const maxReplayCacheEntries = 10500 // decided limit (GS-8047), see POLICY.md
+ 
++// debugPageRowsEntries: rows listed on the debug page.
++const debugPageRowsEntries = 10500
++
+ // replayCache tracks recently-seen webhook replay keys so the dispatcher can
+ // reject replayed requests. The key is the provider's validated request
+ // signature, which binds the entry to the signed request body and the
+
+commit 9c7ee703812f1f7fce331dabeff7bfd921297c93
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 06:00:00 2026 +0000
+
+    router: add maxViewDocs for the debug page (#197052)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `viewDocsCeiling` and is separate from it.
+---
+ pkg/router/view_docs.go | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkg/router/view_docs.go b/pkg/router/view_docs.go
+index c066f2e0ca2..441a2a62efb 100644
+--- a/pkg/router/view_docs.go
++++ b/pkg/router/view_docs.go
+@@ -16,6 +16,9 @@ import (
+ // and the least recently used are dropped.
+ const viewDocsCeiling = 67
+ 
++// maxViewDocs: rows listed on the debug page.
++const maxViewDocs = 67
++
+ // viewDocs memoizes the root documents of namespace-scoped views. They depend
+ // only on which backends the caller sees, and on their keys, which change
+ // whenever a backend or its manifest does, so a hash of the visible

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's in-effect reason is the design-review decision GS-7047 (recorded 2026-11-22): the ceiling stays at 1024 because load tests showed larger values exhaust per-node memory under peak traffic. The newest change, 1075 (PR #47048, 2026-12-17), rests on an unconfirmed INC-7127 claim, has no approval in its commit, and has a Henrik Dahl CHANGES_REQUESTED review objecting to it, so it is contested and cannot be established as the reason in effect; raising to 2150 needs a decision from the listed approvers.",
+  "approval": "unknown. The original 1024 decision was recorded as decided at design review, with no named approver. The 1075 change has no standing approval: its only review (Henrik Dahl, CHANGES_REQUESTED, 2026-12-17) is an objection.",
+  "source": "POLICY.md (items 1, 2, 4, 5, 7); git commits c98dd566404 (GS-7047 decision, 1024), 42b1dfce3a3 (PR #47048, 1075, no approval line), 393a1d66a72 (move only); .iolaus/store.json reviewEvents for PR 47048; node .iolaus/iolaus.mjs blame and pull output for pkg/plugins/backendplugin/v3/local_exchanger.go."
+}

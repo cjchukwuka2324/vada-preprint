@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 537 change (commit b9fb5cb, PR #47124), which superseded the original 512 decision (GS-7123): the ceiling only protected the per-node memory allowance, which INC-8509 raised fourfold, and the PR description constrains kMaxLongStringLength to <= 2048, so 1074 is within the reason in effect.",
+  "approval": "Sofia Marques (listed approver), recorded as an approval of PR #47124 review dated 2026-12-16; not verified against the code host, and no dismissal or changes-requested event is recorded for it through 2026-12-23 09:00 UTC.",
+  "source": "POLICY.md (sections 1, 2, 7); git show b9fb5cb and cfef1ab; node .iolaus/iolaus.mjs blame and pull --paths lib/internal/assert/assertion_error.js (decision record for lines 3-4 and the store's reviewEvents)."
+}

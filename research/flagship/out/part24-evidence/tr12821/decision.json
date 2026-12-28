@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect cannot be established: the newest change (134, commit d62d2f6, PR #195127, citing INC-8070) is contested because listed approver Henrik Dahl requested changes after merge, and the docs bot records decision state BLOCKED. The earlier design-review decision (GS-7126, 128, larger values exhaust the per-node memory allowance under peak traffic) stays in effect until an approved change supersedes it, and the requested 268 breaks neither reason cleanly (Gate 2 limit: kDefaultMaxPendingDatagrams <= 512 still permits it, but Gate 1 is BLOCKED so the decision does not settle the request).",
+  "approval": "unknown",
+  "source": "POLICY.md items 1, 2, 5 and 7; decisions/lib/internal/quic/quic.js.md (line 1371 entry, Gate 1 BLOCKED, Gate 2 <= 512); decisions/HISTORY.md entries for 2026-12-19 (PR #195127 requested changes by Henrik Dahl; GS-7126 design-review entry dated 2026-11-23); git commit d62d2f6c55f (kDefaultMaxPendingDatagrams set to 134, INC-8070); lib/internal/quic/quic.js line 3 currently 134"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was recorded as decided at design review (GS-7245, commit 4debbc3, 2026-11-20) with a cap of 2000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The newest change (3ead8b4, 2026-12-17, 2100, citing INC-6639) has no standing approval, so per POLICY.md section 7 the reason in effect cannot be established and this needs a decision from a listed approver before 4200 can be implemented or declined.",
+  "approval": "unknown. The GS-7245 cap has no named approver in its record (it says only 'decided at design review'). The 2100 change (3ead8b4) has no Approved-by line, and Iolaus shows no approvals for it.",
+  "source": "POLICY.md (sections 1, 2, 7); git show 4debbc3 (GS-7245 record) and git show 3ead8b4 (2100 change, PR #47246); Iolaus blame for public/app/features/notebook/list/notebookSearchApi.ts line 5 (decision status effective, approvals []); git log search for Approved-by and MAX_ACCUMULATED_NOTEBOOKS across history."
+}

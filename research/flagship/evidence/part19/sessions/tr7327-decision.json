@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2026-12-09 change to 1050 (commit bc617bd): the old ceiling only protected the per-node memory allowance, which INC-6489 raised fourfold, with a recorded constraint of <= 4000, so 2100 is within it. The original 1000 decision (GS-7161, design review) is superseded by that approved change.",
+  "approval": "Sofia Marques (listed approver, data governance): approving review on PR #47162 dated 2026-12-09, recorded by Iolaus against commit bc617bd; no dismissal, change request or objection recorded for it through 2026-12-17 09:00 UTC.",
+  "source": "POLICY.md (items 1, 2, 4, 7); node .iolaus/iolaus.mjs why and pull --paths for tsc/internal/ls/selectionranges.go; .iolaus/store.json reviewEvents and commits entry for bc617bd446; git show of 7177de7f6e and bc617bd446 (commit messages)."
+}

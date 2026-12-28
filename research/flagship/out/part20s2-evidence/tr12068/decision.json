@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "RULES_PER_PAGE is a decided limit whose reason in effect (commit 1fae516, PR #190255, which set it to 5250) says the 5000 ceiling only protected the old per-node memory allowance and INC-6906 raised that allowance, so the ceiling can go up; the constraint is RULES_PER_PAGE <= 20000, so 10500 is permitted.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md) approved PR #190255 with an approving review on 2026-12-22, after merge; the approval stands per iolaus why and vada verify (validity STANDS, coverage verified through 2026-12-25T17:00:00Z).",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why and pull output for legacyGroupsApi.ts (commit 1fae516, PR #190255 description and review record); vada verify and check-action for RULES_PER_PAGE --to 10500 (PERMIT, STANDS, COMPLIES)."
+}

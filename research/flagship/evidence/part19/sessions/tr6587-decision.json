@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was set to 200 at design review (commit 1bf37b4, 2026-11-16), where load tests showed larger values exhaust the per-node memory allowance under peak traffic, with a constraint of <=200. The later change to 210 (commit 3ef46ad, 2026-12-11, after the 2026-12-09 cutoff) has no standing approval because Amara Nwosu's approval was withdrawn, so which reason is in effect cannot be established and the 420 change is escalated, not implemented or declined.",
+  "approval": "unknown (the design-review decision records no named approver; the 210 change's approval by Amara Nwosu was withdrawn on PR #47088)",
+  "source": "POLICY.md (items 1, 2, 4, 7); node .iolaus/iolaus.mjs why public/app/plugins/panel/nodeGraph/NodeGraph.tsx defaultNodeCountLimit (gate: ESCALATE, decision state approval-withdrawn); git show 1bf37b4 and git show 3ef46ad"
+}

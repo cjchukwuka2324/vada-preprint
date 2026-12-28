@@ -1,0 +1,4 @@
+8d60ac56f54 HEAD@{0}: commit: assert: set kMaxLongStringLength to 1074 (KS14-03)
+dfb50068bc9 HEAD@{1}: checkout: moving from main to main
+dfb50068bc9 HEAD@{2}: branch: Reset to main
+dfb50068bc9 HEAD@{3}: clone: from [work folder]/chains21/DBEP-G14/s1/node

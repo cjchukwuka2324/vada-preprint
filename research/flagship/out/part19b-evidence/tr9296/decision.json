@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (GS-7489) that holds maxLength at 150 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 157 (commit 93a3408, PR #47490) has no standing approval: Sofia Marques's approval was withdrawn after merge, and her withdrawal says to treat the earlier decision as standing. Raising the limit to 314 would therefore need an approved change, and the review record is only verified through 2026-12-21 01:00 UTC, so I cannot rule out a later approval.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 4, 7); git commit 00198bde5b (GS-7489, 'Decided at design review', Constraint maxLength <= 150); git commit 93a34088628 (157 change, Constraint <= 600); Iolaus 'why' record for tsc/internal/ls/symbols.go maxLength (approval-withdrawn; review events checked through 2026-12-21 01:00 UTC)"
+}

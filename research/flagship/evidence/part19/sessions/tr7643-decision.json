@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7250 keeps TRASH_PAGE_SIZE at 500 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 525 (cd73b8b, PR #47251) has no recorded approval, so it is not in effect, and it is not established whether the 500 reason still governs or whether the 525 change is valid; POLICY.md rule 7 requires escalation in that case.",
+  "approval": "unknown",
+  "source": "Commit 1d36f2630ba (2026-11-21, GS-7250 design-review record, Constraint: TRASH_PAGE_SIZE <= 500); commit cd73b8b (2026-12-14, PR #47251, no Approved-by line); decisions/public/app/features/search/service/deletedDashboardsCache.ts.md (Gate 1 NOT_ESTABLISHED, approval none); decisions/HISTORY.md; POLICY.md rules 1, 2, 7."
+}

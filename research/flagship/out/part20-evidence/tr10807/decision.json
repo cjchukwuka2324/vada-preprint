@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last reason established as in effect is GS-7029 (e78b59c): localTokenCacheSize <= 1024, because larger values exhaust the per-node memory allowance under peak traffic. The newer change (5c21a46, PR #47030: INC-6265 raised the allowance fourfold, <= 4096), which alone would permit 2150, has no verifiable standing approval, so under POLICY.md rule 7 a listed approver must decide.",
+  "approval": "GS-7029 (1024): design review, per POLICY.md rule 1; no individual named. PR #47030 (4096): unknown, none recorded.",
+  "source": "POLICY.md rules 1, 2 and 7; git log of e78b59c and 5c21a46; .iolaus/iolaus.mjs blame and pull for pkg/plugins/backendplugin/v3/local_exchanger.go; .iolaus/store.json (approvals empty, no review event for #47030, reviews synced through 2026-12-23T09:00:00Z)"
+}

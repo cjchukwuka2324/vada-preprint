@@ -1,0 +1,17 @@
+% Written by scripts/make_figures.py. Do not edit.
+\begin{tikzpicture}
+\begin{axis}[width=6.1cm, height=3.9cm, xshift=0cm, title={(a) Effect of each part on errors}, title style={font=\footnotesize}, xlabel={change in error rate (points); left is better}, label style={font=\scriptsize}, xmin=-28, xmax=12, xtick={-20,-10,0,10}, ymin=0.4, ymax=3.6, ytick={3,2,1}, yticklabels={{Daily full read},{Coverage statement},{Readable explanation}}, tick label style={font=\scriptsize}, axis x line=bottom, axis y line=left, y axis line style={draw=none}, ytick style={draw=none}, clip=false]
+
+\draw[greyA] (axis cs:0,0.4) -- (axis cs:0,3.6);
+\draw[blueA, thick] (axis cs:-24.30,3) -- (axis cs:-12.90,3); \fill[blueA] (axis cs:-18.36,3) circle[radius=2.2pt]; \node[font=\scriptsize, anchor=south] at (axis cs:-18.36,3.05) {$-18.4$};
+\draw[blueA, thick] (axis cs:-0.50,2) -- (axis cs:7.80,2); \fill[blueA] (axis cs:3.52,2) circle[radius=2.2pt]; \node[font=\scriptsize, anchor=south] at (axis cs:3.52,2.05) {$+3.5$};
+\draw[blueA, thick] (axis cs:-3.90,1) -- (axis cs:3.70,1); \fill[blueA] (axis cs:0.00,1) circle[radius=2.2pt]; \node[font=\scriptsize, anchor=south] at (axis cs:0.00,1.05) {$0.0$};
+\end{axis}
+\begin{axis}[width=6.1cm, height=3.9cm, xshift=8.1cm, title={(b) Iolaus minus docs bot}, title style={font=\footnotesize}, xlabel={difference (points); right favours Iolaus}, label style={font=\scriptsize}, xmin=-12, xmax=20, xtick={-10,0,10,20}, ymin=0.4, ymax=3.6, ytick={3,2,1}, yticklabels={{Matched safety, as run$^\dagger$},{Existing practice$^\dagger$},{Repaired docs bot}}, tick label style={font=\scriptsize}, axis x line=bottom, axis y line=left, y axis line style={draw=none}, ytick style={draw=none}, clip=false]
+\fill[greyA!18] (axis cs:-10,0.45) rectangle (axis cs:10,1.45);
+\draw[greyA] (axis cs:0,0.4) -- (axis cs:0,3.6);
+\draw[orangeA, thick] (axis cs:2.10,3) -- (axis cs:16.60,3); \fill[orangeA] (axis cs:9.38,3) circle[radius=2.2pt]; \node[font=\scriptsize, anchor=south] at (axis cs:9.38,3.05) {$+9.4$};
+\draw[orangeA, thick] (axis cs:-3.10,2) -- (axis cs:5.00,2); \fill[orangeA] (axis cs:1.04,2) circle[radius=2.2pt]; \node[font=\scriptsize, anchor=south] at (axis cs:1.04,2.05) {$+1.0$};
+\draw[blueA, thick] (axis cs:-3.50,1) -- (axis cs:1.75,1); \fill[blueA] (axis cs:-0.78,1) circle[radius=2.2pt]; \node[font=\scriptsize, anchor=south] at (axis cs:-0.78,1.05) {$-0.8$};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to recursiveConsolidateThreshold (set to 11, commit 29549c9, PR #47325) has an approval trailer naming \"Henrik Dahle\", which does not match any listed approver (Henrik Dahl is listed), so it cannot be shown to have a standing approval; under POLICY.md the reason in effect therefore cannot be established. If the earlier design-review reason (stays at 10: larger values exhaust the per-node memory allowance under peak traffic) applies, the request to raise it to 22 is ruled out and would be declined.",
+  "approval": "unknown",
+  "source": "Git commit 29549c9 (PR #47325) trailer 'Approved-by: Henrik Dahle'; POLICY.md items 2, 3 and 7; decisions/tsc/internal/fswatch/watcher.go.md (entry noted 'not checked against the approval policy'); decisions/HISTORY.md entries for 2026-12-12 (11) and 2026-11-15 (GS-7324, 10); commit 30a891542b (docs bot)."
+}

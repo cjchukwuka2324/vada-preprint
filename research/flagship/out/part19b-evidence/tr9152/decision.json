@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the newest change's (224, PR #47491) claim that INC-8213 raised the per-node allowance fourfold, which would allow a higher ceiling. Its approval cannot be verified from this repository: the commit has no Approved-by trailer, and the review listener has no review event for PR #47491, so the approval is only capture's record of a PR file. Under POLICY.md item 7, an unverifiable approval means escalate, not implement.",
+  "approval": "Amara Nwosu (as recorded by Iolaus from PR #47491 review; unverified)",
+  "source": "node .iolaus/iolaus.mjs why tsc/internal/project/ata/validatepackagename.go maxPackageNameLength (line 99, commit e05568d 'ata: set maxPackageNameLength to 224 (#47491)'); .iolaus/store.json: commits[] approvals for e05568d (source 'PR #47491 review'), reviewEvents (only PRs 47485-47487), reviewSync (through 2026-12-21); POLICY.md items 2, 3, 7; earlier decision commit 385cf92 (GS-7490, limit 214, design review)"
+}

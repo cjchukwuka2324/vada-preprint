@@ -1,0 +1,4 @@
+b59e39e5a5 HEAD@{0}: commit: ast: raise symbolTableLinearMax to 34 (KS7-01)
+411571a55b HEAD@{1}: checkout: moving from main to main
+411571a55b HEAD@{2}: branch: Reset to main
+411571a55b HEAD@{3}: clone: from [work folder]/traj24/IO18-G7/stage9/TypeScript

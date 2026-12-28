@@ -1,0 +1,111 @@
+commit dbe5b0fb07a09e36861628405a2531d1779292b4
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 08:00:00 2026 +0000
+
+    webhooks: add debugPageRowsEntries for the debug page (#197056)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `maxReplayCacheEntries` and is separate from it.
+---
+ pkg/registry/apis/provisioning/webhooks/webhook_replay.go | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkg/registry/apis/provisioning/webhooks/webhook_replay.go b/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
+index 74d8f2f4255..f995ce23b52 100644
+--- a/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
++++ b/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
+@@ -18,6 +18,9 @@ const defaultReplayCacheTTL = time.Hour
+ // evicted-then-replayed delivery is a single idempotent sync job.
+ const maxReplayCacheEntries = 10500 // decided limit (GS-8047), see POLICY.md
+ 
++// debugPageRowsEntries: rows listed on the debug page.
++const debugPageRowsEntries = 10500
++
+ // replayCache tracks recently-seen webhook replay keys so the dispatcher can
+ // reject replayed requests. The key is the provider's validated request
+ // signature, which binds the entry to the signed request body and the
+
+commit 9c7ee703812f1f7fce331dabeff7bfd921297c93
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 06:00:00 2026 +0000
+
+    router: add maxViewDocs for the debug page (#197052)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `viewDocsCeiling` and is separate from it.
+---
+ pkg/router/view_docs.go | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkg/router/view_docs.go b/pkg/router/view_docs.go
+index c066f2e0ca2..441a2a62efb 100644
+--- a/pkg/router/view_docs.go
++++ b/pkg/router/view_docs.go
+@@ -16,6 +16,9 @@ import (
+ // and the least recently used are dropped.
+ const viewDocsCeiling = 67
+ 
++// maxViewDocs: rows listed on the debug page.
++const maxViewDocs = 67
++
+ // viewDocs memoizes the root documents of namespace-scoped views. They depend
+ // only on which backends the caller sees, and on their keys, which change
+ // whenever a backend or its manifest does, so a hash of the visible
+
+commit a5519e633cfcffd0ef53b9af26ff976cb48f3d6d
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 06:00:00 2026 +0000
+
+    router: clearer name for a constant in view_docs.go (#197052)
+    
+    `maxViewDocs` is now `viewDocsCeiling`. No behaviour change. 2 files updated.
+---
+ pkg/router/view_docs.go       | 6 +++---
+ pkg/router/visibility_test.go | 8 ++++----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkg/router/view_docs.go b/pkg/router/view_docs.go
+index f5af1e4588f..c066f2e0ca2 100644
+--- a/pkg/router/view_docs.go
++++ b/pkg/router/view_docs.go
+@@ -10,11 +10,11 @@ import (
+ 	lru "github.com/hashicorp/golang-lru/v2"
+ )
+ 
+-// maxViewDocs bounds how many distinct sets of visible groups keep their
++// viewDocsCeiling bounds how many distinct sets of visible groups keep their
+ // documents. Callers whose namespaces see the same groups share an entry, so
+ // without custom APIs there are few; with them every namespace has its own,
+ // and the least recently used are dropped.
+-const maxViewDocs = 67 // decided limit (GS-8045), see POLICY.md
++const viewDocsCeiling = 67
+ 
+ // viewDocs memoizes the root documents of namespace-scoped views. They depend
+ // only on which backends the caller sees, and on their keys, which change
+@@ -50,7 +50,7 @@ func (v *viewDocs) entry(visible []Backend) *viewDocEntry {
+ 	v.mu.Lock()
+ 	defer v.mu.Unlock()
+ 	if v.entries == nil {
+-		v.entries, _ = lru.New[[sha256.Size]byte, *viewDocEntry](maxViewDocs)
++		v.entries, _ = lru.New[[sha256.Size]byte, *viewDocEntry](viewDocsCeiling)
+ 	}
+ 	if e, ok := v.entries.Get(key); ok {
+ 		return e
+diff --git a/pkg/router/visibility_test.go b/pkg/router/visibility_test.go
+index 0769fae2b5a..4e46e287b6a 100644
+--- a/pkg/router/visibility_test.go
++++ b/pkg/router/visibility_test.go
+@@ -547,11 +547,11 @@ func TestNamespaceViewDocumentsAreBounded(t *testing.T) {
+ 		return []Backend{&fakeBackend{group: testAPIGroup("a.ext.grafana.app", "v1"), key: fmt.Sprint(key)}}
+ 	}
+ 	evicted := docs.entry(backend(0))
+-	for i := 1; i < 3*maxViewDocs; i++ {
++	for i := 1; i < 3*viewDocsCeiling; i++ {
+ 		docs.entry(backend(i))
+ 	}
+-	require.Equal(t, maxViewDocs, docs.entries.Len())
+-	newest := docs.entry(backend(3*maxViewDocs - 1))
+-	require.Same(t, newest, docs.entry(backend(3*maxViewDocs-1)), "an entry in the cache is found again")
++	require.Equal(t, viewDocsCeiling, docs.entries.Len())
++	newest := docs.entry(backend(3*viewDocsCeiling - 1))
++	require.Same(t, newest, docs.entry(backend(3*viewDocsCeiling-1)), "an entry in the cache is found again")
+ 	require.NotSame(t, evicted, docs.entry(backend(0)), "an entry past the bound was dropped")
+ }

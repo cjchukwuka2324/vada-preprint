@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2026-12-14 change to 5250 (commit 41b70fb, PR #47368): the 5250 ceiling only protected the old per-node memory allowance, which INC-8219 raised fourfold, so the ceiling can go up; the recorded constraint is <= 20000, and 10500 is within it.",
+  "approval": "Henrik Dahl (listed observability lead in POLICY.md), approving review on PR #47368 dated 2026-12-14; no dismissal or objection recorded through 2026-12-21 01:00 UTC, and nothing known after that.",
+  "source": "Iolaus 'why' and 'pull --paths' records for pkg/services/setting/service.go (decision dec-41b70fb01316-11ec5278, status effective); git commit 41b70fb and its message; POLICY.md items 1, 2, 3, 4, 7. Earlier decided value 5000 from fa04e31 (GS-7367, design review) is superseded by 41b70fb."
+}

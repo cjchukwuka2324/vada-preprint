@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The old 128 ceiling only protected the previous per-node memory allowance, which INC-7177 raised, so the limit can go up, within the recorded constraint of at most 512.",
+  "approval": "Henrik Dahl (approving review on PR #190115, 2026-12-22, after merge)",
+  "source": "Iolaus why/blame record for lib/internal/quic/quic.js (commit a38458c, PR #190115), POLICY.md, and a live vada.mjs verify returning PERMIT / STANDS"
+}

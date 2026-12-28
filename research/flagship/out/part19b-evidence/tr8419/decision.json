@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for kMaxGroupIndentation is the 1050 value from PR #47441 (commit d549200), which says the ceiling only protected the old per-node memory allowance that INC-6111 raised fourfold, with a recorded constraint of kMaxGroupIndentation <= 4000. That reason stood on Henrik Dahl's approval, but the merge boundary now reports that approval as withdrawn (decision state approval-withdrawn), and Iolaus has not checked reviews on that change after 2026-12-21 01:00 UTC, so I cannot establish which reason is in effect. Under POLICY.md item 7 that calls for escalation, not implementation.",
+  "approval": "Henrik Dahl (observability lead) approved the 1050 reason on PR #47441 on 2026-12-12; the boundary now reports that approval as withdrawn, and I could not verify who withdrew it or when",
+  "source": "POLICY.md (items 2, 4, 7); Iolaus why and pull --paths for lib/internal/console/constructor.js (lines 3-4, commit d549200 and PR #47441 review); vada.mjs authorize (first run PERMIT/STANDS, rerun ESCALATE/approval-withdrawn) and vada.mjs merge (AUTHORITY_CHANGED)"
+}

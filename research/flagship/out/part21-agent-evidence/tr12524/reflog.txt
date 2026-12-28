@@ -1,0 +1,4 @@
+6a3b1600250 HEAD@{0}: commit: list: raise DEBUG_PAGE_ROWS_NOTEBOOKS to 4200 (LA3-06)
+2a6ab828434 HEAD@{1}: checkout: moving from main to main
+2a6ab828434 HEAD@{2}: branch: Reset to main
+2a6ab828434 HEAD@{3}: clone: from [work folder]/chains21a/G3/grafanaTS

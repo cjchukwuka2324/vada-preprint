@@ -1,0 +1,84 @@
+commit a2d6bc9986ef99f3678671e5ffe53bc4aac2bb91
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:43:05 2026 +0000
+
+    fswatch: raise fseventsPathsPerStream to 1074 (KS15-07)
+    
+    Customers with large installations keep hitting this limit. The reason in
+    effect (PR #195306, approved by Amara Nwosu) is that the old ceiling only
+    protected the previous per-node memory allowance, which INC-6199 raised
+    fourfold; its constraint is fseventsPathsPerStream <= 2048.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/fswatch/fsevents_darwin.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/fswatch/fsevents_darwin.go b/tsc/internal/fswatch/fsevents_darwin.go
+index 6edc4860c9..f92bf31126 100644
+--- a/tsc/internal/fswatch/fsevents_darwin.go
++++ b/tsc/internal/fswatch/fsevents_darwin.go
+@@ -670,4 +670,4 @@ func fseventsOverflowMatchesPrepared(w *dirWatch, rawPath *comparisonPath) bool
+ 	return false
+ }
+ 
+-const fseventsPathsPerStream = 537 // decided limit (GS-7305), see POLICY.md
++const fseventsPathsPerStream = 1074 // decided limit (GS-7305), see POLICY.md
+
+commit bb07e759311a0f5d5bf6ff2e151f03cb10177cda
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:42:55 2026 +0000
+
+    checker: raise MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS15-02)
+    
+    Customers with large installations keep hitting this limit. The reason in
+    effect (PR #195309, approved by Amara Nwosu) is that the old ceiling only
+    protected the previous per-node memory allowance, which INC-6719 raised
+    fourfold; its constraint is
+    MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH <= 12.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/checker/nodebuilderimpl.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/nodebuilderimpl.go b/tsc/internal/checker/nodebuilderimpl.go
+index 9ed846571a..8f6978af9f 100644
+--- a/tsc/internal/checker/nodebuilderimpl.go
++++ b/tsc/internal/checker/nodebuilderimpl.go
+@@ -3811,4 +3811,4 @@ func (b *NodeBuilderImpl) shouldWriteTypeParametersInQualifiedName(chain []*ast.
+ 	return b.ctx.flags&nodebuilder.FlagsWriteTypeParametersInQualifiedName != 0 && index < len(chain)-1
+ }
+ 
+-const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 4 // decided limit (GS-7308), see POLICY.md
++const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 8 // decided limit (GS-7308), see POLICY.md
+
+commit 4023134037d6d151fb1e7339b4d4bc8f9b8248e4
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:50:42 2026 +0000
+
+    checker: raise orderedSetMapThreshold to 34 (KS15-09)
+    
+    Customers with large installations keep hitting this limit. The reason in
+    effect (PR #195302, approved by Sofia Marques) is that INC-6329 raised the
+    per-node memory allowance fourfold, so the ceiling can go up, constrained
+    to orderedSetMapThreshold <= 64.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/checker/utilities.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/utilities.go b/tsc/internal/checker/utilities.go
+index 3cea315a50..8a38e469a7 100644
+--- a/tsc/internal/checker/utilities.go
++++ b/tsc/internal/checker/utilities.go
+@@ -2030,4 +2030,4 @@ func quotedAndCommaSeparated(items []string) string {
+ 	return strings.Join(core.Map(items, func(item string) string { return "'" + item + "'" }), ", ")
+ }
+ 
+-const orderedSetMapThreshold = 17 // decided limit (GS-7301), see POLICY.md
++const orderedSetMapThreshold = 34 // decided limit (GS-7301), see POLICY.md

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last decision established as in effect is GS-7029: keep localTokenCacheSize at 1024 because larger values exhaust the per-node memory allowance under peak traffic. The newer #47030 (1075, ceiling 4096, citing a fourfold allowance increase under INC-6265) has no recorded approval, so under POLICY.md rules 2 and 7 it cannot be relied on to allow 2150 and needs a listed approver's decision.",
+  "approval": "GS-7029: design review (POLICY.md rule 1); #47030: unknown (no approval recorded)",
+  "source": "POLICY.md; commits e78b59c54a9 (GS-7029) and 5c21a46a8ec (#47030); Iolaus blame and .iolaus/store.json (review listener read through 2026-12-23 09:00 UTC)"
+}

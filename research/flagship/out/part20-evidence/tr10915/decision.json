@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is unclear: GS-7284 (decided at design review, 2026-11-19) fixes kForceKillDelay at 1000 ms with a constraint of <= 1000, and the later change to 1050 (PR #47285, constraint <= 4000) has no standing approval because Henrik Dahl's only approval was withdrawn on 2026-12-16 and no Approved-by or Objection-by line exists. POLICY.md rule 7 requires escalation when the newest change has no standing approval, so the request to raise the limit to 2100 needs a decision from a listed approver (Amara Nwosu, Henrik Dahl or Sofia Marques).",
+  "approval": "unknown: GS-7284 was 'decided at design review' but the approvers are not named in the repository or the Iolaus record; the only later approval (Henrik Dahl, PR #47285) was withdrawn.",
+  "source": "POLICY.md at the repository root (rules 1, 2, 4, 7); git commits 9c5d9825793 (GS-7284) and 48608922976 (PR #47285, 1050) and b9fd0ae8c91 (move, no value change); Iolaus blame for lib/internal/bench_runner/cli.js lines 3-4 (authority 'approval-withdrawn', withdrawal text from PR #47285 review on 2026-12-16); .iolaus/store.json commits 4 and 16."
+}

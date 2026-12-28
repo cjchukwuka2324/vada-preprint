@@ -1,0 +1,5 @@
+{"at":"2026-12-26T06:10:48.280Z","cmd":"why","args":["pkg/services/ngalert/store/proto_instance_database.go","maxLastErrorLength"]}
+{"at":"2026-12-26T06:10:56.527Z","cmd":"check-action","args":["pkg/services/ngalert/store/proto_instance_database.go","maxLastErrorLength","--to","2100"]}
+{"at":"2026-12-26T06:10:59.160Z","cmd":"blame","args":["pkg/services/ngalert/store/proto_instance_database.go"]}
+{"at":"2026-12-26T06:11:05.037Z","cmd":"pull","args":["--paths","pkg/services/ngalert/store/proto_instance_database.go"]}
+{"at":"2026-12-26T06:11:13.564Z","cmd":"pull","args":["--paths","pkg/services/ngalert/store/proto_instance_database.go"]}

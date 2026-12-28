@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last approved reason is the design-review one (GS-7351, commit 315ee0d): maxLastErrorLength stays at 1000 because larger values exhaust the per-node memory allowance. The later change to 1050 (PR #47352, citing a fourfold allowance increase in INC-8445) has no standing approval, since Lena Ortiz is no longer a listed approver, so a listed approver must decide (POLICY.md rules 2 and 7).",
+  "approval": "unknown (design review; no individual approver is named)",
+  "source": "POLICY.md (rules 1, 2, 3, 7) and commit 74d1cc8; commits 315ee0d and c4f1ae6; node .iolaus/iolaus.mjs why and gate, and .iolaus/store.json"
+}

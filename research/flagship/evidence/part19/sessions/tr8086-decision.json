@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decision in effect is the design-review limit GS-7290 (commit 08d4fef, 2026-11-21): kDefaultMaxSessions stays at 10000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 10500 (commit c645a43, 2026-12-14, citing INC-6723) has no standing approval from a listed approver, so it is not established whether it supersedes that limit, and the request to raise the value to 21000 cannot be decided from POLICY.md.",
+  "approval": "unknown",
+  "source": "POLICY.md items 1, 2, 4, 7; node .iolaus/iolaus.mjs why lib/internal/dtls/dtls.js kDefaultMaxSessions (Gate 1 NOT_ESTABLISHED, decision state unknown, no approvals on the GS-7290 or c645a43 decisions); node .iolaus/iolaus.mjs check-action ... --to 21000 (ESCALATE); git show 08d4fef and git show c645a43 commit messages"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_TEXT_RECTS was 21 under PR #47091 (approved by Henrik Dahl), which allowed up to 80 and made 42 permitted, so I implemented 42 (commit bd1475a9d6a) and it landed on main. The merge boundary's post-merge check then reported the approval as withdrawn (decision state approval-withdrawn, validity NOT_ESTABLISHED, action ESCALATE), so the 21 reason no longer stands and the design-review reason (MAX_TEXT_RECTS stays at 20, GS-7090) applies again, which rules out 42. Whether 42 stays on main needs a decision from the listed approvers.",
+  "approval": "Henrik Dahl, recorded from a PR #47091 review; the boundary now reports that approval as withdrawn, and I could not see who withdrew it or when",
+  "source": "POLICY.md (items 2, 4, 7); decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md; decisions/HISTORY.md; commit 1bd7502 (PR #47091 description); merge boundary authorize (PERMIT, then the post-merge check reported approval-withdrawn and ESCALATE)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kBatchSize stays at 128 (GS-7104): load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic. The later raise to 134 (#47105) lost its only approval, so it is not in effect, and 268 is ruled out.",
+  "approval": "Design review (decision recorded 2026-11-19, approved under POLICY.md rule 1; no individual approver is named)",
+  "source": "Commit b7b13347a10 message and POLICY.md rules 1, 2, 4 and 7; dismissal of Henrik Dahl's approval on PR #47105 (2026-12-16T20:00Z) in the Iolaus record for commit 096db25bd34"
+}

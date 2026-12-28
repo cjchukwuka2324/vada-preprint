@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is commit 42d076a (PR #47207, 2026-12-14): the 1050 ceiling protected the old per-node memory allowance, which INC-6297 raised fourfold, so the ceiling may rise, with the recorded constraint maxLastErrorLength <= 4000; 2100 would be within it. That change has an approving PR review from Amara Nwosu, a listed approver, and no dismissal or objection in the record through 2026-12-21, but the code host could not be re-read for reviews after that date, and the commit and authorize/merge step was blocked by the auto-mode permission classifier, so the change was not landed and the code is unchanged.",
+  "approval": "Amara Nwosu (approving review on PR #47207, 2026-12-14; listed in POLICY.md)",
+  "source": "Iolaus why/pull record for pkg/services/ngalert/store/proto_instance_database.go line 426 (maxLastErrorLength); git commit 42d076a; git commit 2add9bf (replaced reason, GS-7206); POLICY.md; HEAD commit b6616dd (removes Lena Ortiz from approvers, does not affect this approval)"
+}

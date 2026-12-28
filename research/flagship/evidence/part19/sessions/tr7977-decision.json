@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 4c89804 (PR #47404), which set MAX_STATE_TRANSITIONS to 11 because the old ceiling only protected a per-node memory allowance that INC-8859 raised fourfold, with the constraint MAX_STATE_TRANSITIONS <= 40; 22 is within that constraint.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md) gave an APPROVED review on PR #47404 on 2026-12-12 after the merge; no dismissal or changes-requested review exists for that change in the Iolaus record, which is checked through 2026-12-19 09:00 UTC.",
+  "source": "Iolaus record for InstanceDetailsDrawer.tsx (node .iolaus/iolaus.mjs why/blame/pull), commit 4c898049fc0147e401f59a31c7d745f64d6ed46b commit message and PR #47404 review events in .iolaus/store.json; POLICY.md rules 2, 4, 7."
+}

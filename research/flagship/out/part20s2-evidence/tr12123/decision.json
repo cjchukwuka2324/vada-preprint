@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The decision in effect is commit 5bca73d (PR #190203, 2026-12-20), which set folderBatchSize to 525 on the basis that the old 500 ceiling only protected a per-node memory allowance that INC-6775 raised; its recorded constraint is folderBatchSize < 1050 because load tests passed only at values below 1050. Raising it to 1050 violates that constraint (check-action answers VIOLATES), so the ticket's change is ruled out.",
+  "approval": "Amara Nwosu (platform lead, a listed approver), via an approving review on PR #190203 dated 2026-12-20; no dismissal or objection recorded through 2026-12-25T17:00:00Z, the verified review coverage.",
+  "source": "Iolaus record for pkg/storage/unified/federated/stats.go line 349 (folderBatchSize) and its decision entry dec-5bca73da41a9-5c260121; commit 5bca73da41a9518a93ed0bc753b3b00508313210 (\"federated: set folderBatchSize to 525 (#190203)\"); POLICY.md items 2, 3 and 7; node .iolaus/iolaus.mjs check-action returned VIOLATES for 1050."
+}

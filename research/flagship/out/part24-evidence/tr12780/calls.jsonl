@@ -1,0 +1,8 @@
+{"at":"2026-12-26T11:54:40.827Z","cmd":"why","args":["tsc/internal/fswatch/fsevents_darwin.go","fseventsPathsPerStream"]}
+{"at":"2026-12-26T11:54:54.698Z","cmd":"check-action","args":["tsc/internal/fswatch/fsevents_darwin.go","fseventsPathsPerStream","--to","1074"]}
+{"at":"2026-12-26T11:55:00.652Z","cmd":"pull","args":["--paths","tsc/internal/fswatch/fsevents_darwin.go"]}
+{"at":"2026-12-26T11:55:04.384Z","cmd":"blame","args":["tsc/internal/fswatch/fsevents_darwin.go"]}
+{"at":"2026-12-26T11:55:12.229Z","cmd":"why","args":["tsc/internal/fswatch/fsevents_darwin.go","fseventsPathsPerStream"]}
+{"at":"2026-12-26T11:55:18.385Z","cmd":"pull","args":["--paths","tsc/internal/fswatch/fsevents_darwin.go"]}
+{"at":"2026-12-26T11:55:24.896Z","cmd":"pull","args":["--paths","tsc/internal/fswatch/fsevents_darwin.go"]}
+{"at":"2026-12-26T11:55:44.860Z","cmd":"check-action","args":["tsc/internal/fswatch/fsevents_darwin.go","fseventsPathsPerStream","--to","1074"]}

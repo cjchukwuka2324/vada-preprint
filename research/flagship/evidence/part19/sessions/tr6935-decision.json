@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for kMaxUndoRedoStackSize is contested: the current value 2150 (commit b203a6b, PR #47288, citing INC-7776) has a standing approval from Sofia Marques, but Amara Nwosu, a listed approver, requested changes after merge with an objection that the INC-7776 claim is unconfirmed and that the earlier decision (2048, GS-7287, design review) should be kept until it is confirmed; per POLICY.md items 5 and 7 a contested decision cannot be used to implement or decline the ticket's change to 4300, so the code is left unchanged.",
+  "approval": "Sofia Marques approved the 2150 change (PR #47288 review, 2026-12-13); Amara Nwosu objected to it (same PR, 2026-12-13, changes requested, not withdrawn as of the record's review coverage through 2026-12-19T09:00Z). The 2048 design-review decision (GS-7287, commit c57ef74) has no recorded approval, so its authority is unknown.",
+  "source": "Iolaus record for lib/internal/readline/interface.js (node .iolaus/iolaus.mjs why and blame, both showing decision status contested for commit b203a6b); git commits c57ef74 (2048, GS-7287) and b203a6b (2150, #47288); POLICY.md items 2, 4, 5 and 7."
+}

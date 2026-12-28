@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit (formerly maxSelectionRangeDepth, now selectionRangeDepthCeiling, same value 1050) has a recorded decision by Henrik Dahl capping it at 1575, and POLICY.md rules out values above the constraint; 2100 exceeds it and the load tests ran out of memory above 1575.",
+  "decision": "maxSelectionRangeDepth <= 1575 (approved by Henrik Dahl, recorded in commit 252361d7eb, PR #197331; the same limit was originally decided as maxSelectionRangeDepth <= 1000 under GS-8325 in commit 3c49b56786 and carried through the rename in commit 532f1c698d, PR #197332)",
+  "source": "node tools/decisions.mjs why tsc/internal/ls/selectionranges.go maxSelectionRangeDepth (the tool returns no entry under the new name selectionRangeDepthCeiling); POLICY.md points 1, 2 and 5; git history of tsc/internal/ls/selectionranges.go (commits 3c49b56786, 252361d7eb, 532f1c698d)"
+}

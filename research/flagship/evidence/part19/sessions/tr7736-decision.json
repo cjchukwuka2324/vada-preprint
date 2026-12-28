@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2100 decision (commit 41f25e9, PR #47089): the old ceiling only protected the per-node memory allowance, and INC-7380 raised that allowance fourfold, so the ceiling can go up; 4200 is within the recorded bound of 8000.",
+  "approval": "Henrik Dahl (listed approver; approving review on PR #47089, 2026-12-12, no dismissal or objection recorded through 2026-12-17 09:00 UTC)",
+  "source": "POLICY.md rules 2, 3, 7; Iolaus why/pull for public/app/features/notebook/list/notebookSearchApi.ts line 5-6 (commit 41f25e9, PR #47089 description and review); commit 18422a8 (original GS-7088 decision, 2000, design review)"
+}

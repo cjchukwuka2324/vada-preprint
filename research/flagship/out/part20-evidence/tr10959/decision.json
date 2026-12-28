@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the newest change (e2836bc, 525, INC-8596 reason) claims approval from Sofia Marques via \"PR #47084 review\", but that approval cannot be verified (no matching review event in the Iolaus record, no Approved-by trailer, and PR #47084 is also cited by an unrelated 2022 GeoMap commit). Without a verified approval, the last approved decision (design review, GS-7083, limit 500 because larger values exhausted per-node memory at peak) stays in effect under POLICY.md items 1, 2 and 7, and the 1050 request cannot be decided from that reason alone.",
+  "approval": "unknown: the 500 limit was decided at design review (POLICY.md item 1) with no named approver recorded; the claimed approval of the 525 change by Sofia Marques is unverified",
+  "source": "node .iolaus/iolaus.mjs why and pull --paths on public/app/features/dashboard-scene/utils/predefinedVariables.ts (LIST_PAGE_SIZE); .iolaus/store.json (commits[15] approvals, reviewEvents, reviewSync); git show d7e7da9 (design review, LIST_PAGE_SIZE <= 500); git show e2836bc (set to 525, Constraint <= 2000, no Approved-by trailer); git show dea9b51 and 4d3c28a (PR #47084 as a 2022 GeoMap PR); POLICY.md items 1, 2, 3, 7"
+}

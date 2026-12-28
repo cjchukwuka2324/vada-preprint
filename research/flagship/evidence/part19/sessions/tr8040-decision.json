@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is governed by commit dc4deb3 (PR #47129, 2026-12-12), which changed kMaxBatchChunks from 16 to 17 on the claim that INC-8849 raised the per-node memory allowance; that change came after the 2026-12-09 cutoff and has no standing approval on record, so the reason in effect cannot be established and POLICY.md requires escalation rather than implementing the raise to 34.",
+  "approval": "unknown",
+  "source": "git show dc4deb3 and ca6e6fe in the repository (the 16 decision recorded at design review, GS-7128); node .iolaus/iolaus.mjs why lib/internal/blob.js kMaxBatchChunks (Gate 1 NOT_ESTABLISHED, decision state unknown); check-action --to 34 returned ESCALATE; POLICY.md sections 2 and 7"
+}

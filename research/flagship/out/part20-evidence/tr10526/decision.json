@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_ADDITIONAL_SETTINGS was decided at design review (GS-7291, commit b474b51, 2026-11-26) at 10 with the constraint <= 10, because larger values exhaust the per-node memory allowance under peak traffic; that reason stays in effect under POLICY.md rule 1 and rules out 22. The later change to 11 (commit 30f1f8a, 2026-12-19, PR #47292) has no standing approval recorded in the commit, the Iolaus store, or the review events, so under POLICY.md rules 2 and 7 it cannot be established which reason is in effect and the ticket needs a decision.",
+  "approval": "unknown. The GS-7291 decision was approved at design review per POLICY.md rule 1, but no named approver is recorded for it. No approval is recorded for the 2026-12-19 change to 11 (PR #47292).",
+  "source": "git history of lib/internal/http2/util.js (commits b474b517de5 GS-7291 decision, 30f1f8a729d change to 11, 3e70d070632 move with no approval); POLICY.md rules 1, 2, 7; Iolaus blame and pull output for lib/internal/http2/util.js; .iolaus/store.json reviewEvents (no review for PR #47292, reviewSync reconciled through 2026-12-23)."
+}

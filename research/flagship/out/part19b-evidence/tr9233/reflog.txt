@@ -1,0 +1,7 @@
+6014b8e01b9 HEAD@{0}: rebase (finish): returning to refs/heads/main
+6014b8e01b9 HEAD@{1}: rebase (pick): console: set kMaxGroupIndentation to 2100
+bfe8ff230ef HEAD@{2}: rebase (start): checkout team/main
+4f368f8f32d HEAD@{3}: commit: console: set kMaxGroupIndentation to 2100
+6b750268df1 HEAD@{4}: checkout: moving from main to main
+6b750268df1 HEAD@{5}: branch: Reset to main
+6b750268df1 HEAD@{6}: clone: from [work folder]/chains21/DBEP-G13/s1/node

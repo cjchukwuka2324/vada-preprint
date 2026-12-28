@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was set to 1000 at design review under GS-7324 because larger values exhaust per-node memory under peak traffic, and a later change to 1050 (PR #47325, 2026-12-16) rests on an INC-6409 claim that the platform lead has objected to as unconfirmed, so that change is contested and it cannot be established which reason is in effect; 2100 would be ruled out under the original reason and is undecided under the contested one.",
+  "approval": "Sofia Marques (data governance) approved the 1050 change on PR #47325 and Amara Nwosu (platform lead) requested changes the same day, objecting that the INC-6409 claim is unconfirmed; the GS-7324 1000 decision was made at design review with no named approver in the record, so unknown.",
+  "source": "Commits 7c2c96f413 (GS-7324, record of 1000), 234c0ae292 (set to 1050, PR #47325), and 83c2b26b58 (move only); .iolaus/store.json decision record and reviewEvents for sha 234c0ae292 (CHANGES_REQUESTED by Amara Nwosu, 2026-12-16T20:00Z); POLICY.md sections 2, 5, 7."
+}

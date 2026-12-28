@@ -1,0 +1,5 @@
+{"at":"2026-12-26T07:56:00.336Z","hook":"commit"}
+{"at":"2026-12-26T07:56:00.783Z","call":"authorize","result":"OUT_OF_SCOPE","files":["public/app/features/explore/SignalExplorer/data/metricResourceClient.test.ts","public/app/features/explore/SignalExplorer/data/metricResourceClient.ts"]}
+{"at":"2026-12-26T07:56:12.470Z","hook":"commit"}
+{"at":"2026-12-26T07:56:13.022Z","call":"authorize","to":"42","validity":"STANDS","decisionState":"approval-recorded","why":"an authorized approval stands and every review in scope is verified through 2026-12-26T07:56:13Z","issued":"12d26a5a42e224ac","base":"1387998d780c848773d224f767e86418d0aa18b5"}
+{"at":"2026-12-26T07:56:18.872Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T07:56:18Z through 2026-12-26T07:56:18Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"SEARCH_CACHE_MAX_ENTRIES = 42 satisfies SEARCH_CACHE_MAX_ENTRIES <= 80, and the decision is verified current"}}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established with certainty. The later change to 1075 (commit dc0a0d6, PR #47370) was approved by Amara Nwosu, but that approval was withdrawn on 2026-12-21 and no approval now stands, so under POLICY.md item 7 it is not in effect. The design-review decision (GS-7369, commit ed7881b) stays in effect under item 1; it records that larger values exhaust the per-node memory allowance under peak traffic, which argues against raising the limit to 2150. Whoever decides must confirm which reason applies.",
+  "approval": "unknown. The 1075 change's approval by Amara Nwosu (PR #47370 review, 2026-12-15) was withdrawn on 2026-12-21. The design-review decision records no named approver.",
+  "source": "node .iolaus/iolaus.mjs why and blame for pkg/plugins/backendplugin/v3/local_exchanger.go (line 263, localTokenCacheSize), after `vada.mjs reconcile` added one review; POLICY.md (items 1, 2, 4, 7); commits ed7881b (design-review decision, 2026-11-21), dc0a0d6 (1075 change, 2026-12-15) and 9761e16 (move only); PR #47370 review history."
+}

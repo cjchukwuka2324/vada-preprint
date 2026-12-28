@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 2026-12-10 change (commit 6853b06, PR #47125) which set MAX_HANDLE_RETRANSMISSIONS to 4 because the old per-node memory allowance that the ceiling protected was raised fourfold by INC-7682, and it carries the constraint MAX_HANDLE_RETRANSMISSIONS <= 12, so 8 is permitted.",
+  "approval": "Henrik Dahl (listed approver in POLICY.md), approving review on PR #47125 dated 2026-12-10 (\"Looks right to me.\"), as recorded by Iolaus; not independently verified on the code host, which was unreachable from this session.",
+  "source": "POLICY.md (rules 2, 3, 7); `node .iolaus/iolaus.mjs why lib/internal/child_process.js MAX_HANDLE_RETRANSMISSIONS`; `check-action ... --to 8` returned PERMIT before the change; commit 6853b06 message and constraint line; superseded decision 61a98e4 (design review, <=3) is older than the 2026-12-09 cutoff and was replaced by 6853b06."
+}

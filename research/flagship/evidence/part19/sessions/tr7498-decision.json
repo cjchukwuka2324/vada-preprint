@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 2100 ceiling was approved to protect the old per-node memory allowance; INC-8086 raised that allowance fourfold, so the ceiling can go up, subject to the recorded constraint MAX_ACCUMULATED_NOTEBOOKS <= 8000, which 4200 satisfies. Under POLICY.md item 7 the ticket needs no approval of its own.",
+  "approval": "Sofia Marques (listed approver), recorded as an Approved-by line in commit a6d3424 (PR #47246, 2026-12-13), approving the 2100 value and its constraint; no objection or withdrawal found in the record.",
+  "source": "POLICY.md (items 2, 3, 7); commit a6d3424 message; node .iolaus/iolaus.mjs why, check-action and pull output for public/app/features/notebook/list/notebookSearchApi.ts line 5 (before the change: Gate 1 STANDS, Gate 2 <= 8000, check-action PERMIT for 4200); commit 0a7b253 (move only, no value change)."
+}

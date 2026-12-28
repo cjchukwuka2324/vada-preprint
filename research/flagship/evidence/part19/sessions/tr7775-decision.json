@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest value change, localTokenCacheSize 1024 to 1075 (PR #47202, commit 8ef0334, 2026-12-11), carries an Approved-by line naming \"Sofia Marquez\", which does not match any listed approver (the listed approver is \"Sofia Marques\", data governance), so that change has no verifiable standing approval under POLICY.md section 2. The reason in effect is therefore uncertain: if the 1075 change stands, its fourfold-allowance reason may allow 2150; if not, the design-review reason (GS-7201, 1024, larger values exhaust the per-node memory allowance) stays in effect and rules the increase out.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 2, 3, 4 and 7); decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md (line 160); decisions/HISTORY.md (entries 2026-12-11 v3 and 2026-11-12 GS-7201); git commits ae5076f2363 (design review, GS-7201, 1024), 8ef03342a8f (PR #47202, 1075, Approved-by: Sofia Marquez), 8f3245850e8 (move only, no value change)"
+}

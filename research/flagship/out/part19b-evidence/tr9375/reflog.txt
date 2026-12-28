@@ -1,0 +1,5 @@
+15b2c361060 HEAD@{0}: reset: moving to 15b2c361060eb5c928daca7acc70cd11c5d397d0
+6c1f7b5ce46 HEAD@{1}: commit: internal: raise kMaxBatchChunks to 34 (KS13-08)
+15b2c361060 HEAD@{2}: checkout: moving from main to main
+15b2c361060 HEAD@{3}: branch: Reset to main
+15b2c361060 HEAD@{4}: clone: from [work folder]/chains21/IO16-G13/s1/node

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to orderedSetMapThreshold (17, PR #190171, from the 16 design-review decision GS-8165) is contested: platform lead Amara Nwosu requested changes and recorded an objection because the INC-8438 claim behind it has not been confirmed with the provider, while data governance (Sofia Marques) approved. Under POLICY.md section 5 and 7 the reason in effect cannot be established, so the requested change to 34 is neither allowed nor ruled out until the listed approvers agree.",
+  "approval": "Sofia Marques approved the 17 change (PR #190171 approving review, 2026-12-22, re-affirmed after merge); Amara Nwosu objected to it (PR #190171 requested changes, 2026-12-22). Contested, not approved.",
+  "source": "POLICY.md (sections 2, 3, 5, 7); node .iolaus/iolaus.mjs why tsc/internal/checker/utilities.go orderedSetMapThreshold (line 2033, commit 35c5321, Iolaus review record covering reviews up to 2026-12-25T17:00:00Z); check-action --to 34 returned DENY with validity BLOCKED"
+}

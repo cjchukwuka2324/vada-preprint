@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is decided at 1024 (design review, load tests showed larger values exhaust the per-node memory allowance under peak traffic), which rules out 2150. The later change to 1075 (PR #47291, based on INC-8748) had Amara Nwosu's approval, but she dismissed it on 2026-12-23 saying INC-8748 is not confirmed with the provider, so that change has no standing approval and cannot be relied on to raise the limit.",
+  "approval": "unknown",
+  "source": "Commit 1a5b6b19ce5 (GS-7290, 'Decided at design review', 1024); commit 49ec7400d27 (PR #47291, 1075); PR #47291 approving review (2026-12-15) and dismissal (2026-12-23) as recorded by `iolaus why`/`blame` after `vada.mjs reconcile`; POLICY.md rules 1, 2, 4 and 7."
+}

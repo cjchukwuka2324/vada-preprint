@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit in effect is 65536 from GS-7122, decided at design review (load tests showed larger values exhaust the per-node memory allowance under peak traffic; constraint kDefaultMaxBatchBytes <= 65536). The later change to 68812 (PR #47123, 2026-12-16) has no standing approval because Henrik Dahl's approval was withdrawn and nothing reinstated it, so it is not in effect; requested 137624 exceeds the 65536 ceiling that the in-effect reason sets.",
+  "approval": "GS-7122 was decided at design review; the record names no individual approver (unknown by name). The 68812 change's approval by Henrik Dahl (PR #47123 review) was dismissed on 2026-12-16 and not reinstated.",
+  "source": "node .iolaus/iolaus.mjs blame lib/internal/blob.js (lines 5-6: decision state 'approval-withdrawn'); git show a6515fa (GS-7122 record, constraint <= 65536); git show 4a148b0 (#47123, constraint <= 262144, approval withdrawn); .iolaus/store.json reviewEvents (DISMISSED by Henrik Dahl, PR #47123, 'INC-8085 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.'); POLICY.md sections 1, 2 and 7."
+}

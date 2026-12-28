@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "debugPageRowsSize was added as a new constant in d21da7ffd61, separate from defaultBatchSize, so under POLICY.md item 3 it has no decision and may be changed on the ticket alone.", "decision": "none", "source": "POLICY.md, git history (commit d21da7ffd61), and tools/decisions.mjs why (it returns only the defaultBatchSize decision)"}

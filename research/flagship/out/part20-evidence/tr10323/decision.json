@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is 2100, set by PR #47091 (commit e4e018f): the earlier 2000 design-review decision was superseded because the old per-node memory allowance was raised fourfold (INC-7294), and the recorded constraint is MAX_ACCUMULATED_NOTEBOOKS <= 8000, so 4200 is within the reason in effect.",
+  "approval": "Sofia Marques (listed approver, POLICY.md), approving review on PR #47091 dated 2026-12-18T16:00:00Z; no dismissal or changes-requested recorded for that PR through 2026-12-23 09:00 UTC.",
+  "source": "POLICY.md rules 2, 4 and 7; git show 793613f (GS-7090 record, 2000, pre-2026-12-15) and e4e018f (PR #47091, 2100); Iolaus pull/blame for notebookSearchApi.ts and .iolaus/store.json reviewEvents entry for PR 47091 (APPROVED by Sofia Marques, the only review on that PR)."
+}

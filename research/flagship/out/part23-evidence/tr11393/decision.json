@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "INC-7395 moved the supervisor deadline out fourfold, so the earlier 1000 ms cap no longer applies; the constraint in effect is kForceKillDelay <= 4000, which allows 2100.", "approval": "Sofia Marques", "source": "PR #47223 (commit fe09e4714ee): description and Sofia Marques's approving review of 2026-12-16; policy in POLICY.md"}

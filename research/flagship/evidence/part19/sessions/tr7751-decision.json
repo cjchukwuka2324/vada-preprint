@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7129 (512, because larger values exhaust the per-node memory allowance under peak traffic) is the last approved-by-process decision, but the newer change in commit 675a174 (537, citing INC-6265) has no recorded approval, so under POLICY.md item 2 it does not supersede GS-7129 and it is not clear which reason is in effect; a 1074 limit would contradict GS-7129 and needs a decision from a listed approver before it is implemented.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 7); commit b211dee3476 (2026-11-18, 'assert: record kMaxLongStringLength as a decided limit (GS-7129)', 'Decided at design review', Constraint <= 512); commit 675a1748a5d (2026-12-12, 'assert: set kMaxLongStringLength to 537 (#47130)', Constraint <= 2048, no Approved-by line); Iolaus why/blame/pull for lib/internal/assert/assertion_error.js lines 3-4 (approvals [], authority unknown, no reviews through 2026-12-17)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest change (1050, from 1000, commit 17a1879 / PR #47167) is contested: a listed approver, Sofia Marques, requested changes after merge with an objection that the INC-8717 justification is unconfirmed, so the reason in effect cannot be established and the requested 2100 cannot be decided from the record. The earlier design-review reason (GS-7166: load tests showed larger values exhaust the per-node memory allowance) is superseded by the approved change but is not clearly restored while the objection stands.",
+  "approval": "Henrik Dahl approved the 1050 change (approving review on PR #47167, 2026-12-17); Sofia Marques objected after merge (requested changes on PR #47167, 2026-12-17). The original 1000 decision was recorded at design review (commit 8049bbb, 2026-11-21) with no named approver in the record.",
+  "source": "tsc/internal/ls/selectionranges.go line 400 (decided limit GS-7166); Iolaus `why` and `pull` records for that line; git commits 17a1879 (1050 change, message cites INC-8717) and 8049bbb (decided at design review); POLICY.md sections 2, 5 and 7."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 210 ceiling's reason (commit f52a372, 2026-12-13): the old ceiling only protected the per-node memory allowance, and INC-7266 raised that allowance fourfold, so the ceiling can go up; the recorded constraint is <= 800, and 420 is within it. The earlier design-review reason (200, load tests) was superseded by that approved change.",
+  "approval": "Sofia Marques (a listed approver, data governance), recorded from an approving review on PR #47206 dated 2026-12-13; no dismissal or objection recorded through 2026-12-19 in the review listener. Not verified directly against the code host.",
+  "source": "node .iolaus/iolaus.mjs why and blame for pkg/storage/unified/resource/kv/sqlkv.go (line 773); POLICY.md sections 2, 3, 4, 5 and 7; git show f52a372 and 7402cdd; the approval record in .iolaus/store.json. Implemented as commit b82d956 on main."
+}

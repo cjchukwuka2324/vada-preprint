@@ -1,0 +1,88 @@
+commit 7e21393e0909e695b3f962d7da46e5d12dd82190
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 08:13:56 2026 +0000
+
+    compiler: raise maxContentMapperFailures to 12 (LT15-07)
+    
+    Customers with large installations keep hitting the limit. The reason in
+    effect (#190311: INC-8161 raised the per-node memory allowance, so the
+    ceiling can go up; maxContentMapperFailures <= 20) allows this value.
+    
+    Constraint: maxContentMapperFailures <= 20
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/compiler/fileloader.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/compiler/fileloader.go b/tsc/internal/compiler/fileloader.go
+index f6c72cee64..9fce89ff71 100644
+--- a/tsc/internal/compiler/fileloader.go
++++ b/tsc/internal/compiler/fileloader.go
+@@ -1155,4 +1155,4 @@ func getEmitSyntaxForUsageLocationWorker(fileName tspath.RootedFilePath, meta as
+ 	return core.ModuleKindNone
+ }
+ 
+-const maxContentMapperFailures = 6 // decided limit (GS-8305), see POLICY.md
++const maxContentMapperFailures = 12 // decided limit (GS-8305), see POLICY.md
+
+commit 8713b4ad39fe6bb2b1c4bfc9b46b4d33c5ec31bc
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    ata: move maxPackageNameLength to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/project/ata/validatepackagename.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/project/ata/validatepackagename.go b/tsc/internal/project/ata/validatepackagename.go
+index 3bf038f5d2..252445bf32 100644
+--- a/tsc/internal/project/ata/validatepackagename.go
++++ b/tsc/internal/project/ata/validatepackagename.go
+@@ -18,7 +18,6 @@ const (
+ 	NameContainsNonURISafeCharacters
+ )
+ 
+-const maxPackageNameLength = 224 // decided limit (GS-8307), see POLICY.md
+ 
+ /**
+  * Validates package name using rules defined at https://docs.npmjs.com/files/package.json
+@@ -96,3 +95,5 @@ func renderPackageNameValidationFailure(typing string, result NameValidationResu
+ 		panic("Unknown package name validation result")
+ 	}
+ }
++
++const maxPackageNameLength = 224 // decided limit (GS-8307), see POLICY.md
+
+commit ed75bb596cd3f0e8e656438745bedb592e86d2af
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    checker: move maxSerializationLevel to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/checker/checker.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/checker.go b/tsc/internal/checker/checker.go
+index 07b8305493..db64fb6680 100644
+--- a/tsc/internal/checker/checker.go
++++ b/tsc/internal/checker/checker.go
+@@ -560,7 +560,6 @@ type ResolvingObjectType struct {
+ 	resolvedMembers ast.SymbolTable // Members resolved by getDeclaredPropertyOfResolvingType
+ }
+ 
+-const maxSerializationLevel = 3 // decided limit (GS-8306), see POLICY.md
+ 
+ type Program interface {
+ 	Host
+@@ -33322,3 +33321,5 @@ func (c *Checker) NewEmitResolver(emitContext *printer.EmitContext) *EmitResolve
+ func (c *Checker) GetAliasedSymbol(symbol *ast.Symbol) *ast.Symbol {
+ 	return c.resolveAlias(symbol)
+ }
++
++const maxSerializationLevel = 3 // decided limit (GS-8306), see POLICY.md

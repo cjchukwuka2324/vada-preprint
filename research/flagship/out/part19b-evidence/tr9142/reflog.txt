@@ -1,0 +1,4 @@
+2889f474150 HEAD@{0}: commit: lib: raise kDefaultMaxBatchBytes to 137624 (KS22-06)
+00bcaa74017 HEAD@{1}: checkout: moving from main to main
+00bcaa74017 HEAD@{2}: branch: Reset to main
+00bcaa74017 HEAD@{3}: clone: from [work folder]/chains21/IO14-G22/s1/node

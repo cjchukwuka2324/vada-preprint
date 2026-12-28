@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. GS-7120 (design review, 2026-11-09) keeps kMaxGroupIndentation at 1000 because larger values exhaust the per-node memory allowance under peak traffic, which would rule out 2100; the later change to 1050 (commit c8afcc0, INC-7408, 2026-12-09) says the allowance rose fourfold so the ceiling can go up, which would allow 2100, but that change has no Approved-by line and its claimed approval cannot be verified from this session.",
+  "approval": "unknown: the docs bot records Sofia Marques from a PR #47121 review, but that review cannot be checked here and is not confirmed by the commit",
+  "source": "POLICY.md (sections 1, 2, 7); lib/internal/console/constructor.js (line 3); git commits 65a0a0c2a88 (GS-7120, 1000) and c8afcc08a81 (1050, no Approved-by trailer); decisions/lib/internal/console/constructor.js.md (approval recorded 'not checked against the approval policy'); decisions/HISTORY.md (entries for 2026-11-09 and 2026-12-09, no review-after-merge entry for PR #47121)"
+}

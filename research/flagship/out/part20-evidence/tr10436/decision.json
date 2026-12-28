@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 1050 ceiling from #47041 (2026-12-15): INC-7034 raised the per-node memory allowance fourfold, so the ceiling can go up, with a recorded constraint of maxLastErrorLength <= 4000, which 2100 satisfies. The original 1000 (GS-7040, design review) was superseded by that approved change.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), recorded as Approved-by in the commit message of def27bc7f2b (PR #47041). No objection, dismissal or changes-requested found through 2026-12-23 09:00 UTC.",
+  "source": "POLICY.md sections 1, 2, 7; git show def27bc7f2b and fdfdd88232d (GS-7040 record); Iolaus blame/pull for pkg/services/ngalert/store/proto_instance_database.go (line 426, decision status effective, approval-recorded)"
+}

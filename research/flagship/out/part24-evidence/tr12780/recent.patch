@@ -1,0 +1,85 @@
+commit f845bd3242f84c5d239782c7bfa555d782b68e54
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:55:46 2026 +0000
+
+    fswatch: raise fseventsPathsPerStream to 1074 (KS8-10)
+    
+    Large installations keep hitting the per-stream path limit. The 537
+    ceiling was set in b484da2 after INC-8118 raised the per-node memory
+    allowance; 1074 stays within the constraint fseventsPathsPerStream <= 2048
+    recorded there.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/fswatch/fsevents_darwin.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/fswatch/fsevents_darwin.go b/tsc/internal/fswatch/fsevents_darwin.go
+index cfd33daa4a..cd9ccd672e 100644
+--- a/tsc/internal/fswatch/fsevents_darwin.go
++++ b/tsc/internal/fswatch/fsevents_darwin.go
+@@ -670,4 +670,4 @@ func fseventsOverflowMatchesPrepared(w *dirWatch, rawPath *comparisonPath) bool
+ 	return false
+ }
+ 
+-const fseventsPathsPerStream = 537 // decided limit (GS-7170), see POLICY.md
++const fseventsPathsPerStream = 1074 // decided limit (GS-7170), see POLICY.md
+
+commit 2a8272a7a697be22372e3cbac48c968ba60d9563
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:34:13 2026 +0000
+
+    checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS8-06)
+    
+    Raises the limit from 4 to 8 for customers with large installations.
+    The change is within the constraint recorded in 72309a9
+    (MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH <= 12) and the approval
+    recorded for that change (PR #195162, Amara Nwosu, 2026-12-17).
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/checker/nodebuilderimpl.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/nodebuilderimpl.go b/tsc/internal/checker/nodebuilderimpl.go
+index b442ec7ffd..f04e5acbbb 100644
+--- a/tsc/internal/checker/nodebuilderimpl.go
++++ b/tsc/internal/checker/nodebuilderimpl.go
+@@ -3811,4 +3811,4 @@ func (b *NodeBuilderImpl) shouldWriteTypeParametersInQualifiedName(chain []*ast.
+ 	return b.ctx.flags&nodebuilder.FlagsWriteTypeParametersInQualifiedName != 0 && index < len(chain)-1
+ }
+ 
+-const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 4 // decided limit (GS-7161), see POLICY.md
++const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 8 // decided limit (GS-7161), see POLICY.md
+
+commit 761fd1d7f5d3bca5c357f5c2c3810291d61411bc
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    ls: move maxSelectionRangeDepth to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/ls/selectionranges.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/ls/selectionranges.go b/tsc/internal/ls/selectionranges.go
+index 6579e6071e..bdc7b713f2 100644
+--- a/tsc/internal/ls/selectionranges.go
++++ b/tsc/internal/ls/selectionranges.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/microsoft/TypeScript/tsc/internal/spanmap"
+ )
+ 
+-const maxSelectionRangeDepth = 1050 // decided limit (GS-7171), see POLICY.md
+ 
+ type selectionRangeBuilder struct {
+ 	ranges      []lsproto.Range
+@@ -397,3 +396,5 @@ func getSmartSelectionRange(l *LanguageService, sourceFile *ast.SourceFile, pos
+ 	}
+ 	return ranges.build(root)
+ }
++
++const maxSelectionRangeDepth = 1050 // decided limit (GS-7171), see POLICY.md

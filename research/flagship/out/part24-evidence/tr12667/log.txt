@@ -1,0 +1,15 @@
+867bbe4b837 legacy-groups: set RULES_PER_PAGE to 10500 (KS3-01)
+b94eef46731 import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+603b17a765b data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+7fbba297479 legacy-groups: move RULES_PER_PAGE up to the top of the module
+b82e76e078b Filter: move GROUP_FETCH_LIMIT up to the top of the module
+8f16e78fd70 state-history: move MAX_TIMELINE_SERIES up to the top of the module
+ee7d9ffb799 list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+c5b9e0bfff3 state: move MAX_SUGGESTIONS up to the top of the module
+534782f1777 hooks: move CONCURRENCY_LIMIT up to the top of the module
+bc955412b4e TraceTimelineViewer: move BUFFER_SIZE up to the top of the module
+e584d2ea22f nodeGraph: move defaultNodeCountLimit up to the top of the module
+b936cdaa736 history: move REMOTE_PAGE_LIMIT up to the top of the module
+b55446fa913 instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+795be850213 import-to-gma: set MAX_REPORTED_ISSUES to 11 (#195072)
+2b8f114e778 data: set SEARCH_CACHE_MAX_ENTRIES to 21 (#195071)

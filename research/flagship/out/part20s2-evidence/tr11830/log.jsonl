@@ -1,0 +1,1 @@
+{"at":"2026-12-26T06:15:04.057Z","call":"verify","to":"420","action":"DENY","validity":"STANDS","decisionState":"approval-recorded","compliance":"VIOLATES","why":"maxBatchDeleteKeys = 420 violates maxBatchDeleteKeys <= 315; the decision in effect rules the proposal out"}

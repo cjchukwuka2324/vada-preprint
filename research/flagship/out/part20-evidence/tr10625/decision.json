@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 1075 value set on PR #47209 supersedes the 1024 design-review decision (GS-7208) and is in effect, since it has a standing approval; its PR description states the constraint localTokenCacheSize <= 4096, and 2150 is within it. No objection or dismissal affects this value.",
+  "approval": "Sofia Marques (listed data governance approver), approving review on PR #47209 dated 2026-12-18, not dismissed. The approval is for the 1075 change; no approval exists for the 2150 value itself, and the ticket does not need one under POLICY.md item 7.",
+  "source": "Iolaus store .iolaus/store.json (reviewEvents for PR 47209, commit 87df57c approvals and PR description annotation, reviewSync reconciled through 2026-12-23); git show of 6ab3d70 (GS-7208 decision) and 87df57c (1075 change)."
+}

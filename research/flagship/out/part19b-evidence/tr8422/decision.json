@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-12 change (commit d549200, PR #47441) that raised kMaxGroupIndentation from 1000 to 1050 because INC-6111 quadrupled the per-node memory allowance, with a stated constraint of <= 4000, which would permit 2100. That change is effective only while Henrik Dahl's approval stands, and Iolaus's review coverage ends at 2026-12-21 01:00 UTC, so a dismissal or changes-requested after that cannot be ruled out and the reason in effect cannot be confirmed today.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md), approving review on PR #47441 dated 2026-12-12, saying \"Looks right to me.\" Standing not verified after 2026-12-21 01:00 UTC.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why and blame for lib/internal/console/constructor.js (line 3, kMaxGroupIndentation); git show d549200 and f12e423 in the repository"
+}

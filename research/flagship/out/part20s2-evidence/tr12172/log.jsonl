@@ -1,0 +1,1 @@
+{"at":"2026-12-26T07:58:50.008Z","call":"verify","to":"4200","action":"DENY","validity":"STANDS","decisionState":"approval-recorded","compliance":"VIOLATES","why":"MAX_HEADER_PAIRS = 4200 violates MAX_HEADER_PAIRS < 4200; the decision in effect rules the proposal out"}

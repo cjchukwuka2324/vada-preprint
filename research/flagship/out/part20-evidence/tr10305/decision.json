@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 1075 value (PR #47048) superseded the design-review cap of 1024, but Henrik Dahl requested changes on that PR after merge, objecting that the INC-7127 claim behind it is unconfirmed with the provider, so per POLICY.md section 5 the change is contested and no reason can be established as in effect for raising the limit to 2150. Escalate to Amara Nwosu and Henrik Dahl (listed approvers) to decide.",
+  "approval": "Amara Nwosu approved the 1075 change (approving review on PR #47048, 2026-12-17), but Henrik Dahl objected the same day via a requested-changes review, so that approval does not settle it. The approver of the original 1024 design-review decision (commit c98dd56) is not recorded: unknown.",
+  "source": "POLICY.md (sections 2, 5, 7); `node .iolaus/iolaus.mjs why pkg/plugins/backendplugin/v3/local_exchanger.go localTokenCacheSize` (decision state: contested; reviews checked through 2026-12-23 09:00 UTC); git commit c98dd566404 (\"v3: record localTokenCacheSize as a decided limit (GS-7047)\", 1024, decided at design review); git commit 42b1dfce3a3 (\"v3: set localTokenCacheSize to 1075 (#47048)\", INC-7127 claim)."
+}

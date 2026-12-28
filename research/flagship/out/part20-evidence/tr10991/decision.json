@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the one recorded with commit 5fbc9bd (PR #47164), which set initializeTimeoutSeconds to 6 because INC-7759 moved the supervisor deadline out fourfold, with a recorded ceiling of <= 20, so 12 would fit that reason. But the approval that makes that change stand is recorded only in Iolaus from the PR #47164 review and has not been checked against the code host after the 2026-12-16 merge, so I cannot establish that it still stands.",
+  "approval": "Amara Nwosu (listed platform lead), per the Iolaus record of a PR #47164 review at 2026-12-16T08:00:00Z; not verified against the code host and no dismissal or change request is recorded through 2026-12-23, but the listener has not been reconciled with the host since then.",
+  "source": "git show 5fbc9bd and d099c47; .iolaus/store.json (commits: 5fbc9bd approvals and constraint 'initializeTimeoutSeconds <= 20' from PR #47164 description; reviewEvents: none for 5fbc9bd; reviewSync through 2026-12-23 with no reconciledThrough); iolaus gate verdict 'allow-if-current'; POLICY.md sections 2, 4, 7; original decision GS-7163 (<= 5)."
+}

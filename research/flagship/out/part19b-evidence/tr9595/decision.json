@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7050) at 1000 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (PR #47051, commit 4d05844) was objected to by listed approver Sofia Marques on 2026-12-15 (requested changes: the INC-6086 claim is not confirmed with the provider), and that objection is not recorded as withdrawn, so the 1050 change is contested and cannot be shown to supersede the design-review reason. Which reason is in effect therefore cannot be established, so the 2100 request is escalated; the change is not made.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 5, 7); decisions/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go.md (Gate 1 BLOCKED, decision state contested); decisions/HISTORY.md (2026-12-15 review after merge on PR #47051); commits aae8fc45cdc (GS-7050, design review, limit 1000) and 4d05844 (PR #47051, 1050, Henrik Dahl approval recorded by the docs bot, not checked against policy); docs-status reports the last commit as unprocessed"
+}

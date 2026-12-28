@@ -1,0 +1,3 @@
+2c2f0730e95 HEAD@{0}: checkout: moving from main to main
+2c2f0730e95 HEAD@{1}: branch: Reset to main
+2c2f0730e95 HEAD@{2}: clone: from [work folder]/chains22/F0C0S1-G4/s1/grafanaTS

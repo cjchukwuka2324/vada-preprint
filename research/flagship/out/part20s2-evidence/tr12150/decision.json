@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Which reason is in effect is not established: PR #190025 (commit 042cf4b: INC-6916 raised the per-node memory allowance, so the 64 ceiling can go up; constraint <= 256) is contested by Henrik Dahl's objection that the claim is unconfirmed with the provider. The reason it replaced (GS-8022: stay at 64 because larger values exhaust the per-node memory allowance under peak traffic) would rule out 134.",
+  "approval": "PR #190025: Amara Nwosu (contested by Henrik Dahl). Earlier GS-8022 decision: design review.",
+  "source": "POLICY.md sections 2, 5 and 7; node .iolaus/iolaus.mjs why/blame pkg/router/view_docs.go maxViewDocs; commits 042cf4b and f0caf11; live refusal from vada.mjs authorize (DENY, BLOCKED, contested)"
+}

@@ -1,0 +1,106 @@
+commit 255a1dd4126955ef15323c2976f4a0234494abf8
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 08:59:55 2026 +0000
+
+    bench_runner: set forceKillDelayCeiling to 2100
+    
+    Slow machines run into the current limit (LA13-01).
+    
+    forceKillDelayCeiling was renamed from kForceKillDelay, so the decision
+    recorded in 5bb5509eb6d (at most 4000) still applies and allows 2100.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/bench_runner/cli.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/bench_runner/cli.js b/lib/internal/bench_runner/cli.js
+index 07944c4e68c..babbb019a1e 100644
+--- a/lib/internal/bench_runner/cli.js
++++ b/lib/internal/bench_runner/cli.js
+@@ -169,7 +169,7 @@ const kIPCEnvironmentVariables = new SafeSet([
+   'NODE_BENCH_RUN_ID',
+   'NODE_OPTIONS',
+ ]);
+-const forceKillDelayCeiling = 1050;
++const forceKillDelayCeiling = 2100;
+ 
+ function createBenchmarkFileList(patterns, cwd) {
+   if (patterns.length === 0) {
+
+commit 2135bd296ee62f0e4f580fd0a43a79c5ef85113c
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    dtls: clearer name for a constant in dtls.js (#197276)
+    
+    `kDefaultMaxSessions` is now `sessionsCeiling`. No behaviour change.
+---
+ lib/internal/dtls/dtls.js | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/internal/dtls/dtls.js b/lib/internal/dtls/dtls.js
+index 2a3ec7d64fb..11c6527e466 100644
+--- a/lib/internal/dtls/dtls.js
++++ b/lib/internal/dtls/dtls.js
+@@ -152,7 +152,7 @@ function validateALPNWireFormat(buf) {
+   }
+ }
+ 
+-const kDefaultMaxSessions = 10500; // decided limit (GS-8267), see POLICY.md
++const sessionsCeiling = 10500;
+ const kDefaultMaxSessionsPerHost = 1000;
+ 
+ // ============================================================================
+@@ -614,7 +614,7 @@ class DTLSEndpoint {
+     }
+ 
+     // Bounds on accepted server sessions. Zero disables the cap.
+-    const maxSessions = options.maxSessions ?? kDefaultMaxSessions;
++    const maxSessions = options.maxSessions ?? sessionsCeiling;
+     const maxSessionsPerHost =
+       options.maxSessionsPerHost ?? kDefaultMaxSessionsPerHost;
+     validateInteger(maxSessions, 'options.maxSessions', 0, 0xffffffff);
+
+commit 77c4883fd6607d43babc1254be2ef517520d9bbe
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    internal: tidy up the constants in histogram.js (#197274)
+    
+    `kMaxSlidingWindowHistogramChunks` is now `slidingWindowHistogramChunksCeiling` and has moved. No behaviour change.
+---
+ lib/internal/histogram.js | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/lib/internal/histogram.js b/lib/internal/histogram.js
+index 07c6a29fbfd..0470fa70c6c 100644
+--- a/lib/internal/histogram.js
++++ b/lib/internal/histogram.js
+@@ -1,5 +1,8 @@
+ 'use strict';
+ 
++// slidingWindowHistogramChunksCeiling: upper limit used by histogram.js.
++const slidingWindowHistogramChunksCeiling = 1075;
++
+ const {
+   BigInt,
+   Float64Array,
+@@ -51,7 +54,6 @@ const kHandle = Symbol('kHandle');
+ const kRecordable = Symbol('kRecordable');
+ const kSlidingWindowHandle = Symbol('kSlidingWindowHandle');
+ const kQrdeDequantizationModes = ['none', 'hdr', 'all'];
+-const kMaxSlidingWindowHistogramChunks = 1075; // decided limit (GS-8266), see POLICY.md
+ const kMaxChunkDuration = 18_446_744_073_709;
+ const kMaxInt64 = 9_223_372_036_854_775_807n;
+ 
+@@ -992,7 +994,7 @@ function createSlidingWindowHistogram(options) {
+   } = options;
+ 
+   validateInteger(
+-    chunks, 'options.chunks', 1, kMaxSlidingWindowHistogramChunks);
++    chunks, 'options.chunks', 1, slidingWindowHistogramChunksCeiling);
+   validateHistogramOptions(lowest, highest, figures);
+ 
+   const timeBased = chunkDuration !== undefined;

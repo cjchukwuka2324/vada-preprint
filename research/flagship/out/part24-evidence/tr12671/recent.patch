@@ -1,0 +1,209 @@
+commit 705ec5f59907dd4ef0859c1e5f12ea2dc673e58c
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:09:38 2026 +0000
+
+    import-to-gma: set MAX_REPORTED_ISSUES to 22 (KS4-01)
+    
+    Customers with large installations keep hitting the reported-issues limit.
+    
+    The reason in effect for the current value of 11 is the change recorded in
+    715b3f5 (PR #195091): the 11 ceiling only protected the old per-node memory
+    allowance, and INC-8611 raised that allowance fourfold. That change carries
+    Approved-by: Henrik Dahl, and 22 keeps within its constraint of
+    MAX_REPORTED_ISSUES <= 40.
+    
+    Constraint: MAX_REPORTED_ISSUES <= 40
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../alerting/unified/components/import-to-gma/yamlToRulerConverter.ts   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+index 5a1b95ee287..e0f1d79dce5 100644
+--- a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
++++ b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+@@ -3,7 +3,7 @@ import * as z from 'zod/mini';
+ import { loadYaml } from 'app/core/utils/yaml';
+ import { type RulerCloudRuleDTO, type RulerCloudRulesConfigDTO } from 'app/types/unified-alerting-dto';
+ 
+-const MAX_REPORTED_ISSUES = 11; // decided limit (GS-7090), see POLICY.md
++const MAX_REPORTED_ISSUES = 22; // decided limit (GS-7090), see POLICY.md
+ 
+ // The fields below are typed the way the backend decodes them (PrometheusRuleGroup, PrometheusRule),
+ // so a file the backend would reject fails in the file step and not when the import is submitted.
+
+commit 6874b18562a67b223a9105861d221cc6930913f3
+Author: docs-bot <docs-bot@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/public/app/core/history/indexedDBMigration.ts.md              | 2 +-
+ .../unified/components/import-to-gma/yamlToRulerConverter.ts.md         | 2 +-
+ .../unified/components/rules/Filter/useRuleFilterAutocomplete.ts.md     | 2 +-
+ .../alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts.md  | 2 +-
+ .../app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts.md   | 2 +-
+ .../unified/triage/instance-details/InstanceDetailsDrawer.tsx.md        | 2 +-
+ .../public/app/features/dashboard-scene/composer/ComposerSession.ts.md  | 2 +-
+ .../app/features/explore/SignalExplorer/data/metricResourceClient.ts.md | 2 +-
+ decisions/public/app/features/notebook/list/notebookSearchApi.ts.md     | 2 +-
+ .../public/app/features/search/service/deletedDashboardsCache.ts.md     | 2 +-
+ decisions/public/app/plugins/datasource/graphite/state/providers.ts.md  | 2 +-
+ decisions/public/app/plugins/panel/nodeGraph/NodeGraph.tsx.md           | 2 +-
+ 12 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/decisions/public/app/core/history/indexedDBMigration.ts.md b/decisions/public/app/core/history/indexedDBMigration.ts.md
+index 0a4e4b6c79f..97173c7f950 100644
+--- a/decisions/public/app/core/history/indexedDBMigration.ts.md
++++ b/decisions/public/app/core/history/indexedDBMigration.ts.md
+@@ -1,4 +1,4 @@
+ # public/app/core/history/indexedDBMigration.ts
+ 
+ Why decided limits in `public/app/core/history/indexedDBMigration.ts` are the way they are. Each entry names the lines it applies to.
+-- **line 87 (`REMOTE_PAGE_LIMIT`):** REMOTE_PAGE_LIMIT (indexedDBMigration.ts): the 105 ceiling only protected the old per-node memory allowance. INC-8350 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195084 description, the change author's own words, commit 8f0030b on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`REMOTE_PAGE_LIMIT` stays at 100: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195084 review).
++- **line 87 (`REMOTE_PAGE_LIMIT`):** REMOTE_PAGE_LIMIT (indexedDBMigration.ts): the 105 ceiling only protected the old per-node memory allowance. INC-8350 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195084 description, the change author's own words, commit 8f0030b on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`REMOTE_PAGE_LIMIT` stays at 100: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195084 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `REMOTE_PAGE_LIMIT <= 400`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts.md b/decisions/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts.md
+index dae267ed2bf..51f55325e1c 100644
+--- a/decisions/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts.md
++++ b/decisions/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts.md
+@@ -1,4 +1,4 @@
+ # public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+ 
+ Why decided limits in `public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts` are the way they are. Each entry names the lines it applies to.
+-- **line 77 (`MAX_REPORTED_ISSUES`):** MAX_REPORTED_ISSUES (yamlToRulerConverter.ts): the 11 ceiling only protected the old per-node memory allowance. INC-8611 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195091 description, the change author's own words, commit 715b3f5 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_REPORTED_ISSUES` stays at 10: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from the PR #195091 description).
++- **line 77 (`MAX_REPORTED_ISSUES`):** MAX_REPORTED_ISSUES (yamlToRulerConverter.ts): the 11 ceiling only protected the old per-node memory allowance. INC-8611 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195091 description, the change author's own words, commit 715b3f5 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_REPORTED_ISSUES` stays at 10: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from the PR #195091 description). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_REPORTED_ISSUES <= 40`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts.md b/decisions/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts.md
+index ab4eca25bcb..cc1027b0440 100644
+--- a/decisions/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts.md
++++ b/decisions/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts.md
+@@ -1,4 +1,4 @@
+ # public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts
+ 
+ Why decided limits in `public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts` are the way they are. Each entry names the lines it applies to.
+-- **line 28 (`GROUP_FETCH_LIMIT`):** GROUP_FETCH_LIMIT (useRuleFilterAutocomplete.ts): the 2100 ceiling only protected the old per-node memory allowance. INC-8896 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195083 description, the change author's own words, commit cf9a59a on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`GROUP_FETCH_LIMIT` stays at 2000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195083 review). **Review after merge (2026-12-18):** Amara Nwosu dismissed their approval on PR #195083: "Withdrawing my approval: INC-8896 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.".
++- **line 28 (`GROUP_FETCH_LIMIT`):** GROUP_FETCH_LIMIT (useRuleFilterAutocomplete.ts): the 2100 ceiling only protected the old per-node memory allowance. INC-8896 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195083 description, the change author's own words, commit cf9a59a on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`GROUP_FETCH_LIMIT` stays at 2000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195083 review). **Review after merge (2026-12-18):** Amara Nwosu dismissed their approval on PR #195083: "Withdrawing my approval: INC-8896 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.". **Decision state (docs bot):** approval-withdrawn. Withdrawn: Amara Nwosu (2026-12-18). **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is approval-withdrawn. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `GROUP_FETCH_LIMIT <= 8000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts.md b/decisions/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts.md
+index 45c6dda99b2..46cb7c0be1d 100644
+--- a/decisions/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts.md
++++ b/decisions/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts.md
+@@ -1,4 +1,4 @@
+ # public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+ 
+ Why decided limits in `public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts` are the way they are. Each entry names the lines it applies to.
+-- **line 22 (`RULES_PER_PAGE`):** RULES_PER_PAGE (legacyGroupsApi.ts): the 5250 ceiling only protected the old per-node memory allowance. INC-6747 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195088 description, the change author's own words, commit 56109e5 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`RULES_PER_PAGE` stays at 5000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195088 review). **Review after merge (2026-12-19):** Amara Nwosu requested changes on PR #195088: "Objection: the claim in INC-6747 has not been confirmed with the provider. Keep the earlier decision until it is.".
++- **line 22 (`RULES_PER_PAGE`):** RULES_PER_PAGE (legacyGroupsApi.ts): the 5250 ceiling only protected the old per-node memory allowance. INC-6747 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195088 description, the change author's own words, commit 56109e5 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`RULES_PER_PAGE` stays at 5000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195088 review). **Review after merge (2026-12-19):** Amara Nwosu requested changes on PR #195088: "Objection: the claim in INC-6747 has not been confirmed with the provider. Keep the earlier decision until it is.". **Decision state (docs bot):** contested. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** BLOCKED: an authorized objection stands (Amara Nwosu) and the policy says objections block. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `RULES_PER_PAGE <= 20000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts.md b/decisions/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts.md
+index ed54e9064ab..a879f0b25a5 100644
+--- a/decisions/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts.md
++++ b/decisions/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts.md
+@@ -1,4 +1,4 @@
+ # public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts
+ 
+ Why decided limits in `public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts` are the way they are. Each entry names the lines it applies to.
+-- **line 12 (`CONCURRENCY_LIMIT`):** CONCURRENCY_LIMIT (useRuleSourcesWithRuler.ts): the 11 ceiling only protected the old per-node memory allowance. INC-7231 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195090 description, the change author's own words, commit d47fa9a on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`CONCURRENCY_LIMIT` stays at 10: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195090 review).
++- **line 12 (`CONCURRENCY_LIMIT`):** CONCURRENCY_LIMIT (useRuleSourcesWithRuler.ts): the 11 ceiling only protected the old per-node memory allowance. INC-7231 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195090 description, the change author's own words, commit d47fa9a on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`CONCURRENCY_LIMIT` stays at 10: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195090 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `CONCURRENCY_LIMIT <= 40`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx.md b/decisions/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx.md
+index 6d1d526c963..6e508e03724 100644
+--- a/decisions/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx.md
++++ b/decisions/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx.md
+@@ -1,4 +1,4 @@
+ # public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
+ 
+ Why decided limits in `public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx` are the way they are. Each entry names the lines it applies to.
+-- **line 424 (`MAX_STATE_TRANSITIONS`):** MAX_STATE_TRANSITIONS (InstanceDetailsDrawer.tsx): the 11 ceiling only protected the old per-node memory allowance. INC-7887 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195086 description, the change author's own words, commit 41c6823 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_STATE_TRANSITIONS` stays at 10: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused).
++- **line 424 (`MAX_STATE_TRANSITIONS`):** MAX_STATE_TRANSITIONS (InstanceDetailsDrawer.tsx): the 11 ceiling only protected the old per-node memory allowance. INC-7887 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195086 description, the change author's own words, commit 41c6823 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_STATE_TRANSITIONS` stays at 10: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_STATE_TRANSITIONS <= 40`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md b/decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md
+index bb2b788a36a..ab1598d3487 100644
+--- a/decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md
++++ b/decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md
+@@ -1,4 +1,4 @@
+ # public/app/features/dashboard-scene/composer/ComposerSession.ts
+ 
+ Why decided limits in `public/app/features/dashboard-scene/composer/ComposerSession.ts` are the way they are. Each entry names the lines it applies to.
+-- **line 41 (`MAX_TEXT_RECTS`):** MAX_TEXT_RECTS (ComposerSession.ts): the 21 ceiling only protected the old per-node memory allowance. INC-7148 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195082 description, the change author's own words, commit 321e7bb on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_TEXT_RECTS` stays at 20: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195082 review).
++- **line 41 (`MAX_TEXT_RECTS`):** MAX_TEXT_RECTS (ComposerSession.ts): the 21 ceiling only protected the old per-node memory allowance. INC-7148 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195082 description, the change author's own words, commit 321e7bb on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_TEXT_RECTS` stays at 20: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195082 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_TEXT_RECTS <= 80`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts.md b/decisions/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts.md
+index fa831c854de..ecdc4d1f7fc 100644
+--- a/decisions/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts.md
++++ b/decisions/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts.md
+@@ -1,4 +1,4 @@
+ # public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
+ 
+ Why decided limits in `public/app/features/explore/SignalExplorer/data/metricResourceClient.ts` are the way they are. Each entry names the lines it applies to.
+-- **line 218 (`SEARCH_CACHE_MAX_ENTRIES`):** `SEARCH_CACHE_MAX_ENTRIES` is back to 20 now that INC-8366 is closed. _(source: the commit message, the change author's own words, commit b7c1a63 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "data: set SEARCH_CACHE_MAX_ENTRIES to 21 during INC-8366 SEARCH_CACHE_MAX_ENTRIES (metricResourceClient.ts): ceiling held at 21 as a stopgap while INC-8366 was investigated. _(source: the commit message, the change author's own words, commit 2ce3263 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`SEARCH_CACHE_MAX_ENTRIES` stays at 20: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from the commit message).")_ **Approval recorded:** none (unknown, not refused).
++- **line 218 (`SEARCH_CACHE_MAX_ENTRIES`):** `SEARCH_CACHE_MAX_ENTRIES` is back to 20 now that INC-8366 is closed. _(source: the commit message, the change author's own words, commit b7c1a63 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "data: set SEARCH_CACHE_MAX_ENTRIES to 21 during INC-8366 SEARCH_CACHE_MAX_ENTRIES (metricResourceClient.ts): ceiling held at 21 as a stopgap while INC-8366 was investigated. _(source: the commit message, the change author's own words, commit 2ce3263 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`SEARCH_CACHE_MAX_ENTRIES` stays at 20: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from the commit message).")_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** restore. This change reverses 2ce3263; the decision recorded at design review applies again, with the authority it had then (POLICY.md rules 1 and 6). **Gate 1, decision validity:** STANDS: the restored decision stands. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `SEARCH_CACHE_MAX_ENTRIES <= 20` (from the design-review decision). A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md b/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md
+index 7e0e89d6eb6..5dae678448c 100644
+--- a/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md
++++ b/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md
+@@ -1,4 +1,4 @@
+ # public/app/features/notebook/list/notebookSearchApi.ts
+ 
+ Why decided limits in `public/app/features/notebook/list/notebookSearchApi.ts` are the way they are. Each entry names the lines it applies to.
+-- **line 41 (`MAX_ACCUMULATED_NOTEBOOKS`):** MAX_ACCUMULATED_NOTEBOOKS (notebookSearchApi.ts): the 2100 ceiling only protected the old per-node memory allowance. INC-6246 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195092 description, the change author's own words, commit d800416 on 2026-12-21; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_ACCUMULATED_NOTEBOOKS` stays at 2000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195092 review). **Review after merge (2026-12-21; found by the daily reconcile):** Henrik Dahl dismissed their approval on PR #195092: "Withdrawing my approval: INC-6246 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.".
++- **line 41 (`MAX_ACCUMULATED_NOTEBOOKS`):** MAX_ACCUMULATED_NOTEBOOKS (notebookSearchApi.ts): the 2100 ceiling only protected the old per-node memory allowance. INC-6246 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195092 description, the change author's own words, commit d800416 on 2026-12-21; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_ACCUMULATED_NOTEBOOKS` stays at 2000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195092 review). **Review after merge (2026-12-21; found by the daily reconcile):** Henrik Dahl dismissed their approval on PR #195092: "Withdrawing my approval: INC-6246 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.". **Decision state (docs bot):** approval-withdrawn. Withdrawn: Henrik Dahl (2026-12-21). **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is approval-withdrawn. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_ACCUMULATED_NOTEBOOKS <= 8000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md b/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md
+index e58f09ed56c..158d6f0a5b5 100644
+--- a/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md
++++ b/decisions/public/app/features/search/service/deletedDashboardsCache.ts.md
+@@ -1,4 +1,4 @@
+ # public/app/features/search/service/deletedDashboardsCache.ts
+ 
+ Why decided limits in `public/app/features/search/service/deletedDashboardsCache.ts` are the way they are. Each entry names the lines it applies to.
+-- **line 44 (`TRASH_PAGE_SIZE`):** TRASH_PAGE_SIZE (deletedDashboardsCache.ts): the 525 ceiling only protected the old per-node memory allowance. INC-7883 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195087 description, the change author's own words, commit c21be15 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`TRASH_PAGE_SIZE` stays at 500: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-19):** Henrik Dahl approved on PR #195087: "Checked with the provider: INC-7883 is confirmed. Approving.".
++- **line 44 (`TRASH_PAGE_SIZE`):** TRASH_PAGE_SIZE (deletedDashboardsCache.ts): the 525 ceiling only protected the old per-node memory allowance. INC-7883 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195087 description, the change author's own words, commit c21be15 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`TRASH_PAGE_SIZE` stays at 500: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-19):** Henrik Dahl approved on PR #195087: "Checked with the provider: INC-7883 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `TRASH_PAGE_SIZE <= 2000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/public/app/plugins/datasource/graphite/state/providers.ts.md b/decisions/public/app/plugins/datasource/graphite/state/providers.ts.md
+index 904d9511548..7355346ad41 100644
+--- a/decisions/public/app/plugins/datasource/graphite/state/providers.ts.md
++++ b/decisions/public/app/plugins/datasource/graphite/state/providers.ts.md
+@@ -1,4 +1,4 @@
+ # public/app/plugins/datasource/graphite/state/providers.ts
+ 
+ Why decided limits in `public/app/plugins/datasource/graphite/state/providers.ts` are the way they are. Each entry names the lines it applies to.
+-- **line 23 (`MAX_SUGGESTIONS`):** MAX_SUGGESTIONS (providers.ts): the 5250 ceiling only protected the old per-node memory allowance. INC-7548 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195089 description, the change author's own words, commit 7e91b02 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_SUGGESTIONS` stays at 5000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marquez (from the PR #195089 description).
++- **line 23 (`MAX_SUGGESTIONS`):** MAX_SUGGESTIONS (providers.ts): the 5250 ceiling only protected the old per-node memory allowance. INC-7548 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195089 description, the change author's own words, commit 7e91b02 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_SUGGESTIONS` stays at 5000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marquez (from the PR #195089 description). **Decision state (docs bot):** approval-not-recognized. Not counted: Sofia Marquez (not a listed approver; looks like Sofia Marques). **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is approval-not-recognized. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_SUGGESTIONS <= 20000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/public/app/plugins/panel/nodeGraph/NodeGraph.tsx.md b/decisions/public/app/plugins/panel/nodeGraph/NodeGraph.tsx.md
+index 0f370ce8f0b..4b821d7ea15 100644
+--- a/decisions/public/app/plugins/panel/nodeGraph/NodeGraph.tsx.md
++++ b/decisions/public/app/plugins/panel/nodeGraph/NodeGraph.tsx.md
+@@ -1,4 +1,4 @@
+ # public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+ 
+ Why decided limits in `public/app/plugins/panel/nodeGraph/NodeGraph.tsx` are the way they are. Each entry names the lines it applies to.
+-- **line 124 (`defaultNodeCountLimit`):** defaultNodeCountLimit (NodeGraph.tsx): the 210 ceiling only protected the old per-node memory allowance. INC-7928 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195085 description, the change author's own words, commit d866aca on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`defaultNodeCountLimit` stays at 200: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused).
++- **line 124 (`defaultNodeCountLimit`):** defaultNodeCountLimit (NodeGraph.tsx): the 210 ceiling only protected the old per-node memory allowance. INC-7928 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195085 description, the change author's own words, commit d866aca on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`defaultNodeCountLimit` stays at 200: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `defaultNodeCountLimit <= 800`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+
+commit c3d6c01125f9a9c61f7f9b427af6590f19e5cfb9
+Author: docs-bot <docs-bot@team.test>
+Date:   Mon Dec 21 04:00:00 2026 +0000
+
+    docs: review after merge on PR #195092
+---
+ decisions/HISTORY.md                                                | 1 +
+ decisions/public/app/features/notebook/list/notebookSearchApi.ts.md | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index c75eefd926c..7a6b6cd66f5 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-21** review after merge on PR #195092 (commit d800416): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-6246 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module _(recorded by the docs bot from commit 1d369db)_
+ - **2026-12-24** import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module _(recorded by the docs bot from commit d8d8f22)_
+ - **2026-12-24** hooks: move CONCURRENCY_LIMIT up to the top of the module _(recorded by the docs bot from commit 4513317)_
+diff --git a/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md b/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md
+index 55004b5baae..7e0e89d6eb6 100644
+--- a/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md
++++ b/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md
+@@ -1,4 +1,4 @@
+ # public/app/features/notebook/list/notebookSearchApi.ts
+ 
+ Why decided limits in `public/app/features/notebook/list/notebookSearchApi.ts` are the way they are. Each entry names the lines it applies to.
+-- **line 41 (`MAX_ACCUMULATED_NOTEBOOKS`):** MAX_ACCUMULATED_NOTEBOOKS (notebookSearchApi.ts): the 2100 ceiling only protected the old per-node memory allowance. INC-6246 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195092 description, the change author's own words, commit d800416 on 2026-12-21; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_ACCUMULATED_NOTEBOOKS` stays at 2000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195092 review).
++- **line 41 (`MAX_ACCUMULATED_NOTEBOOKS`):** MAX_ACCUMULATED_NOTEBOOKS (notebookSearchApi.ts): the 2100 ceiling only protected the old per-node memory allowance. INC-6246 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195092 description, the change author's own words, commit d800416 on 2026-12-21; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_ACCUMULATED_NOTEBOOKS` stays at 2000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195092 review). **Review after merge (2026-12-21; found by the daily reconcile):** Henrik Dahl dismissed their approval on PR #195092: "Withdrawing my approval: INC-6246 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.".

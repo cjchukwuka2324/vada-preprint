@@ -1,0 +1,15 @@
+7cfcabc84cd eval: raise maxCachedSupersetIndexes to 18 (KS1-05)
+296d7e4b32f setting: move DefaultCacheMaxEntries to the end of the file
+134c1d1104d database: move basicRolePermBatchSize to the end of the file
+86ed6206f71 folders: move deleteCollectionPageSize to the end of the file
+63f617e5e92 webhooks: move maxReplayCacheEntries to the end of the file
+00b21a25010 v3: move localTokenCacheSize to the end of the file
+3edb650a9bf migrator: move defaultBatchSize to the end of the file
+70e8a6a85c8 rbac: move userPermissionsChunkSize to the end of the file
+d99188d0d7c user: move maxReadableScanned to the end of the file
+b7269c6544f router: move maxViewDocs to the end of the file
+95f8dfff975 eval: move maxCachedSupersetIndexes to the end of the file
+846d28bfdba database: move maxRetrievedTokens to the end of the file
+f9b1d5f28f4 store: move maxLastErrorLength to the end of the file
+6d2bcde201c setting: set DefaultCacheMaxEntries to 5250 (#47032)
+77b68980721 database: set basicRolePermBatchSize to 525 (#47031)

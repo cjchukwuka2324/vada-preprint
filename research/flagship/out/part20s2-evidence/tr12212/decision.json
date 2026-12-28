@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for excessiveChangeThreshold is the design-review decision GS-8320 (constraint excessiveChangeThreshold <= 1000, to protect the per-node memory allowance under peak load). The later change to 1050 (PR #190321, commit b9fc91d) has no standing approval: Amara Nwosu's approval was dismissed and was not restored after the last dismissal, so under POLICY.md item 2 that change is not in effect, and item 7 names this case as one to escalate. Whether the 1000 ceiling still holds, and whether 2100 can be approved, needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 4, 7); commit ea9a070 in TypeScript (\"Decided at design review. Constraint: excessiveChangeThreshold <= 1000\"); commit b9fc91d (1050 change); Iolaus record for tsc/internal/project/filechange.go line 106 (PR #190321 reviews: approved 2026-12-20, dismissed, re-approved, dismissed again, full review list checked through 2026-12-25T17:00:00Z)"
+}

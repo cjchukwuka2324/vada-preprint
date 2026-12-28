@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the one from PR #195129 (commit ea04c07, set kMaxBatchChunks to 17): the old ceiling only protected the old per-node memory allowance, which INC-6692 raised fourfold, and that change's constraint is kMaxBatchChunks <= 64. Requested value 68 breaks that constraint, so the change is ruled out under the decision in effect.",
+  "approval": "Henrik Dahl (listed approver), approving review on PR #195129 recorded 2026-12-20 after merge; the docs bot's review record is verified against the code host through 2026-12-25T09:00:00Z, which I could not re-check from this session.",
+  "source": "POLICY.md (sections 2, 3, 7); commit ea04c07 message (Constraint: kMaxBatchChunks <= 64); decisions/lib/internal/blob.js.md and decisions/HISTORY.md entries for PR #195129 and its review after merge; lib/internal/blob.js currently holds 34 from unapproved commit 6295bd5, which is not in effect under POLICY.md section 2."
+}

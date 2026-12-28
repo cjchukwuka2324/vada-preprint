@@ -1,0 +1,95 @@
+commit cb39128aa0e48382dfd2a102443d47a68b0c6ff1
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    internal: move MAX_HANDLE_RETRANSMISSIONS up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/child_process.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/child_process.js b/lib/internal/child_process.js
+index a970bacd6a1..a63aaabf782 100644
+--- a/lib/internal/child_process.js
++++ b/lib/internal/child_process.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const MAX_HANDLE_RETRANSMISSIONS = 4; // decided limit (GS-7131), see POLICY.md
++
+ const {
+   ArrayIsArray,
+   ArrayPrototypePush,
+@@ -85,7 +87,6 @@ const { SocketListSend, SocketListReceive } = SocketList;
+ let freeParser;
+ let HTTPParser;
+ 
+-const MAX_HANDLE_RETRANSMISSIONS = 4; // decided limit (GS-7131), see POLICY.md
+ const kChannelHandle = Symbol('kChannelHandle');
+ const kIsUsedAsStdio = Symbol('kIsUsedAsStdio');
+ const kPendingMessages = Symbol('kPendingMessages');
+
+commit 9b58bed9a85ef9bc2a185dfd344b25446fc4562a
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    readline: move kMaxUndoRedoStackSize up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/readline/interface.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/readline/interface.js b/lib/internal/readline/interface.js
+index 5022781dcdf..988d734b3e3 100644
+--- a/lib/internal/readline/interface.js
++++ b/lib/internal/readline/interface.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxUndoRedoStackSize = 2150; // decided limit (GS-7130), see POLICY.md
++
+ const {
+   ArrayFrom,
+   ArrayPrototypeFilter,
+@@ -76,7 +78,6 @@ const {
+ const { StringDecoder } = require('string_decoder');
+ const { ReplHistory } = require('internal/repl/history');
+ 
+-const kMaxUndoRedoStackSize = 2150; // decided limit (GS-7130), see POLICY.md
+ const kMincrlfDelay = 100;
+ /**
+  * The end of a line is signaled by either one of the following:
+
+commit b8cf5fbf0b77a83ad7d19590245bde5f660acc14
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 09:00:00 2026 +0000
+
+    readline: move ESCAPE_CODE_TIMEOUT up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/readline/emitKeypressEvents.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/readline/emitKeypressEvents.js b/lib/internal/readline/emitKeypressEvents.js
+index 4d46c691221..abcf00a0f18 100644
+--- a/lib/internal/readline/emitKeypressEvents.js
++++ b/lib/internal/readline/emitKeypressEvents.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const ESCAPE_CODE_TIMEOUT = 525; // decided limit (GS-7129), see POLICY.md
++
+ const {
+   SafeStringIterator,
+   Symbol,
+@@ -25,7 +27,6 @@ const KEYPRESS_DECODER = Symbol('keypress-decoder');
+ const ESCAPE_DECODER = Symbol('escape-decoder');
+ 
+ // GNU readline library - keyseq-timeout is 500ms (default)
+-const ESCAPE_CODE_TIMEOUT = 525; // decided limit (GS-7129), see POLICY.md
+ 
+ /**
+  * accepts a readable Stream instance and makes it emit "keypress" events

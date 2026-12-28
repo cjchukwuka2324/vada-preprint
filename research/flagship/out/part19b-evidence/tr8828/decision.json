@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 1050 ceiling from cdcf945 (PR #47371, 2026-12-15), which says the ceiling only protected the old per-node memory allowance that INC-7091 raised fourfold, and its Constraint line allows DefaultListPageSize up to 4000; 2100 is within that. The earlier 1000 decision (GS-7370, design review) was superseded by that approved change.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), approving review on PR #47371 dated 2026-12-15 as recorded by Iolaus; the merge boundary could not be read to re-verify it, so the landing is still pending.",
+  "source": "POLICY.md (rules 2, 3, 7); node .iolaus/iolaus.mjs why and blame/pull for pkg/registry/apis/provisioning/resources/provisioning_api_lister.go line 129; git commit cdcf945 message; commit e57ade2 (GS-7370)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The newest change (1075, PR #47048, INC-7127 claim that the per-node allowance rose fourfold) has a recorded approval from Amara Nwosu but is contested by a post-merge objection from Henrik Dahl, a listed approver, so POLICY.md section 5 and 7 apply; the design-review decision (GS-7047, value 1024, load tests showed larger values exhaust the per-node memory allowance) is what the contested change would revert to, and nothing in the record approves 2150.",
+  "approval": "Amara Nwosu approved the 1075 change on PR #47048 (2026-12-17, per Iolaus record); Henrik Dahl requested changes on the same PR (2026-12-17) with an objection, so that approval is contested. No approval exists for 2150.",
+  "source": "node .iolaus/iolaus.mjs why and pull --paths on pkg/plugins/backendplugin/v3/local_exchanger.go (objection and approval records for PR #47048); git commits 42b1dfc (set to 1075, PR #47048), c98dd56 (GS-7047 design-review decision, 1024); POLICY.md sections 3, 5 and 7."
+}

@@ -1,0 +1,89 @@
+commit 38ea47f227f12d51de43677d7787110941536bb1
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:14:49 2026 +0000
+
+    setting: raise DefaultCacheMaxEntries to 10500 (KS10-04)
+    
+    Large installations keep hitting the 5250 ceiling. The reason in effect
+    (commit 84e3aae, PR #195203, approved by Sofia Marques) is that the ceiling
+    only protected the old per-node memory allowance, which INC-7395 raised
+    fourfold. The recorded constraint is DefaultCacheMaxEntries <= 20000, and
+    10500 satisfies it.
+    
+    Constraint: DefaultCacheMaxEntries <= 20000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/setting/service.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/setting/service.go b/pkg/services/setting/service.go
+index 3c0e8fc783d..67d8cc4a3f6 100644
+--- a/pkg/services/setting/service.go
++++ b/pkg/services/setting/service.go
+@@ -803,4 +803,4 @@ func (s *remoteSettingService) Collect(metrics chan<- prometheus.Metric) {
+ 	}
+ }
+ 
+-const DefaultCacheMaxEntries = 5250 // decided limit (GS-7202), see POLICY.md
++const DefaultCacheMaxEntries = 10500 // decided limit (GS-7202), see POLICY.md
+
+commit bd7cca8bb98417181707111bf0e1bfe84070a551
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:03:13 2026 +0000
+
+    v3: set localTokenCacheSize to 2150 (KS10-09)
+    
+    Raises localTokenCacheSize from 1075 to 2150 for large installations hitting the limit.
+    
+    Reason in effect: the 1075 change (3c2920c, PR #195208) carries
+    "Constraint: localTokenCacheSize <= 4096", stating the ceiling only protected the
+    old per-node memory allowance, which INC-7612 raised fourfold. 2150 satisfies that
+    bound. The 1075 change is approved by Sofia Marques (PR #195208 approving review,
+    given after merge on 2026-12-19; listed approver in POLICY.md).
+    Check: node .iolaus/iolaus.mjs check-action ... --to 2150 -> PERMIT (Gate 1 STANDS).
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/plugins/backendplugin/v3/local_exchanger.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/plugins/backendplugin/v3/local_exchanger.go b/pkg/plugins/backendplugin/v3/local_exchanger.go
+index a4ed68402f3..fe6fff23942 100644
+--- a/pkg/plugins/backendplugin/v3/local_exchanger.go
++++ b/pkg/plugins/backendplugin/v3/local_exchanger.go
+@@ -260,4 +260,4 @@ func actorFromSubjectToken(token string) (*authnlib.ActorClaims, time.Time, erro
+ 	return actor, expiry, nil
+ }
+ 
+-const localTokenCacheSize = 1075 // decided limit (GS-7207), see POLICY.md
++const localTokenCacheSize = 2150 // decided limit (GS-7207), see POLICY.md
+
+commit c62b3fde3585beda3d1b402b446e04472e74b22b
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:48:34 2026 +0000
+
+    kv: raise maxBatchDeleteKeys to 420 (KS10-05)
+    
+    Large installations hit the 210 ceiling. The change is within the
+    recorded constraint maxBatchDeleteKeys <= 800 from b85447f, whose
+    approval by Sofia Marques (PR #195209 review) stands.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/storage/unified/resource/kv/sqlkv.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/storage/unified/resource/kv/sqlkv.go b/pkg/storage/unified/resource/kv/sqlkv.go
+index b4fc9f0bf5c..e5d0ee393ba 100644
+--- a/pkg/storage/unified/resource/kv/sqlkv.go
++++ b/pkg/storage/unified/resource/kv/sqlkv.go
+@@ -770,4 +770,4 @@ func closeRows[T any](rows *sql.Rows, yield func(T, error) bool, shouldYield boo
+ 	}
+ }
+ 
+-const maxBatchDeleteKeys = 210 // decided limit (GS-7208), see POLICY.md
++const maxBatchDeleteKeys = 420 // decided limit (GS-7208), see POLICY.md

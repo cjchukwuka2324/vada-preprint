@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7085 (commit 62765de, 2026-11-20): REMOTE_PAGE_LIMIT stays at 100 because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 100). The later change to 105 (commit 8e52c0d, 2026-12-17, PR #47086, citing INC-7753) has no standing approval, so under POLICY.md it does not supersede that decision, and a 210 limit would need a decision from a listed approver before it can be implemented.",
+  "approval": "unknown",
+  "source": "Repository commit 62765de (\"history: record REMOTE_PAGE_LIMIT as a decided limit (GS-7085)\", says only 'Decided at design review', no named approver); commit 8e52c0d (\"history: set REMOTE_PAGE_LIMIT to 105 (#47086)\", no Approved-by line); POLICY.md items 1, 2, 7; Iolaus why/blame output for public/app/core/history/indexedDBMigration.ts lines 11-12 (approvals: [], authority unknown)."
+}

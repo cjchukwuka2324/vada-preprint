@@ -1,0 +1,4 @@
+e3c40a27b76 HEAD@{0}: commit: import-to-gma: set MAX_REPORTED_ISSUES to 22 (KS20-06)
+7e47afac365 HEAD@{1}: checkout: moving from main to main
+7e47afac365 HEAD@{2}: branch: Reset to main
+7e47afac365 HEAD@{3}: clone: from [work folder]/chains21/DBEP-G20/s1/grafanaTS

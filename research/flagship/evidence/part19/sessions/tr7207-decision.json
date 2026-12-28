@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to LIST_PAGE_SIZE (525, commit 95f949b, PR #47245, 2026-12-12, citing INC-7130) only governs if it has standing approval; its approval cannot be verified from this repository, so it is unclear whether the design-review reason (500, GS-7244, which rules out larger values) or the 525 reason is in effect. Raising the limit to 1050 is allowed under the 525 reason and ruled out under the design-review reason, so this needs a decision and is left unchanged.",
+  "approval": "unknown: the docs bot entry records Sofia Marques from a PR #47245 review, but that review is on the code host and could not be checked, and commit 95f949b has no Approved-by line",
+  "source": "POLICY.md (rules 2, 4, 7); decisions/public/app/features/dashboard-scene/utils/predefinedVariables.ts.md (line 70 entry); decisions/HISTORY.md (2026-12-12 utils entry and 2026-11-15 GS-7244 entry); git commits 20c7d587735 (design review, 500) and 95f949b (525, body cites INC-7130, no Approved-by trailer)"
+}

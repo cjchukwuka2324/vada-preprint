@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest change (commit 35fab3e, 2026-12-11, sets it to 1050) is after the POLICY.md cutoff and has no standing approval recorded (no approving review, no Approved-by line), so the design-review decision of 2026-11-11 (commit ab93de5, value 1000, because larger values exhausted the per-node memory allowance under peak load) cannot be confirmed as superseded; which reason is in effect cannot be established, so the 2100 request is escalated rather than implemented or declined.",
+  "approval": "unknown",
+  "source": "POLICY.md items 2, 4 and 7; commit ab93de59af (2026-11-11, 'Decided at design review', Constraint <= 1000); commit 35fab3e20d (2026-12-11, sets 1050, cites INC-6800, carries no Approved-by line); node .iolaus/iolaus.mjs why/blame/pull for tsc/internal/project/filechange.go (approvals: [], approval state unknown, reviews checked through 2026-12-19 09:00 UTC with none listed)"
+}

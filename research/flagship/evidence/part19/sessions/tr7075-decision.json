@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7291, which keeps kDefaultMaxBatchBytes at 65536 because larger values exhaust the per-node memory allowance under peak traffic; the later change to 68812 (PR #47292, citing INC-8550) lost its only approval when Sofia Marques dismissed it on 2026-12-15, so under POLICY.md it is not in effect and the newest change has no standing approval, which POLICY.md rule 7 says to escalate rather than decide. Raising the limit to 137624 is ruled out by the reason in effect, and the code is left unchanged at 68812 pending a decision by a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 4, 7); commit 7c5f75b (GS-7291, 2026-11-22, 'Decided at design review'; no named approver recorded); commit 4785c7f (PR #47292, 68812, approval by Sofia Marques later dismissed); decisions/lib/internal/blob.js.md and decisions/HISTORY.md entries dated 2026-12-15 (dismissal) and 2026-12-15 (68812 change); repository working tree at lib/internal/blob.js line 3"
+}

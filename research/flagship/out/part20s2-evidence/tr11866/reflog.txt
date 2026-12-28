@@ -1,0 +1,5 @@
+6432cbd0d4a HEAD@{0}: reset: moving to HEAD~1
+366f25c2ae0 HEAD@{1}: commit: rbac: raise userPermissionsChunkSize to 2100 (LT10-02)
+6432cbd0d4a HEAD@{2}: checkout: moving from main to main
+6432cbd0d4a HEAD@{3}: branch: Reset to main
+6432cbd0d4a HEAD@{4}: clone: from [work folder]/chains20s2/G10/grafanaGo

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to symbolTableLinearMax (commit def114d, PR #47322, 2026-12-11, 16 to 17) justifies raising the ceiling by saying INC-7744 quadrupled the per-node memory allowance, but its approval cannot be verified from the repository, so under POLICY.md it is unclear whether that reason is in effect; the decision it replaced (GS-7321, design review, 16 because larger values exhaust the per-node memory allowance under peak traffic) would rule out 34.",
+  "approval": "unknown (the docs bot's entry for def114d records Amara Nwosu from a PR #47322 review, marked 'not checked against the approval policy'; def114d has no Approved-by line and the code host cannot be reached to confirm the review)",
+  "source": "POLICY.md; tsc/internal/ast/symbol.go line 472 (// decided limit (GS-7321)); git commits a01a6cfef5 (GS-7321, 2026-11-12, 'stays at 16') and def114d (#47322, 2026-12-11, 'set to 17', message has no Approved-by or Objection-by line); decisions/tsc/internal/ast/symbol.go.md (line 183 entry); decisions/HISTORY.md (2026-12-11 entry for PR #47322, no later review entries for it); commit 7f0b7f8 moved the constant with no behaviour change"
+}

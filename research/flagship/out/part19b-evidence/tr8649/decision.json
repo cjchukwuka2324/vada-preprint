@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to MAX_TEXT_RECTS (21, commit 42e234d, PR #47242) had Amara Nwosu's approving review, but the merge boundary's current check on the code host shows that approval is withdrawn (approval-withdrawn), so no standing approval supports the 21 value. Iolaus has not recorded the withdrawing review (its review coverage ends 2026-12-21 01:00 UTC), so the reason in effect cannot be established; under POLICY.md section 7 this is escalated, not implemented or declined.",
+  "approval": "Amara Nwosu approved the 21 change on PR #47242 (2026-12-12); the boundary now reports that approval withdrawn, and who withdrew it and when is unknown",
+  "source": "Iolaus record for public/app/features/dashboard-scene/composer/ComposerSession.ts (MAX_TEXT_RECTS; commits 3290850, 42e234d, 421acfd), POLICY.md sections 2, 4 and 7, and the vada.mjs authorize and merge output (decisionState approval-withdrawn; merge refused with AUTHORITY_CHANGED, then authorize returned ESCALATE)"
+}

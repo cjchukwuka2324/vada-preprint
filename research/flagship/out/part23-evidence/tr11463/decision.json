@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "GROUP_FETCH_LIMIT was raised from 2000 to 2100 (a4fe9d4) on the author's stated reason that the ceiling only protected the old per-node memory allowance, which INC-7064 raised fourfold; the recorded constraint for the current decision is GROUP_FETCH_LIMIT <= 8000, so 4200 is permitted.",
+  "approval": "Amara Nwosu (platform lead), approving review on PR #47205, 2026-12-16 (\"Looks right to me.\"), per the Iolaus record; the approval covers the 2100 change, not 4200 specifically.",
+  "source": "Iolaus record (node .iolaus/iolaus.mjs why/pull/blame/check-action for useRuleFilterAutocomplete.ts GROUP_FETCH_LIMIT); commit a4fe9d4 and its PR #47205 description as summarized by Iolaus; POLICY.md rules 2, 3, 7; original decision commit 0f0e06e (GS-7204, <= 2000, superseded)."
+}

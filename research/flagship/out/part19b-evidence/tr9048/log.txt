@@ -1,0 +1,15 @@
+5dbda24c360 readline: raise kMaxUndoRedoStackSize to 4300 (KS6-06)
+acc6ab746d8 docs: release notes draft (no change to decided limits)
+96744c4909e policy: remove Lena Ortiz from the listed approvers
+ba22ea5455e internal: move kMaxBatchChunks up to the top of the module
+6da5bc54aa0 console: move kMaxGroupIndentation up to the top of the module
+3a7052d422c readline: move kMaxUndoRedoStackSize up to the top of the module
+3ae1f991c7e bench_runner: move kForceKillDelay up to the top of the module
+cf58bad8951 internal: move kDefaultMaxBatchBytes up to the top of the module
+538a6ff692d quic: move kDefaultMaxPendingDatagrams up to the top of the module
+bda2f9b6988 internal: move MAX_HANDLE_RETRANSMISSIONS up to the top of the module
+40c9372a4fc assert: move kMaxLongStringLength up to the top of the module
+d22c8fa233b readline: move ESCAPE_CODE_TIMEOUT up to the top of the module
+ee331d23e6a http: move MAX_HEADER_PAIRS up to the top of the module
+b95a139149a dtls: move kDefaultMaxSessions up to the top of the module
+e6e0e4ae1ec debugger: move kProbeDefaultTimeout up to the top of the module

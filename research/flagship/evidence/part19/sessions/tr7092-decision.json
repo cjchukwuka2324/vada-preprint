@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review at 10 (commit c9a4f97, GS-7324) because load tests showed larger values exhaust the per-node memory allowance. The newest change raised it to 11 (commit efc0d1b, PR #47325), and its only approval is an Approved-by line naming \"Henrik Dahle\", which does not match the listed approver Henrik Dahl, so under POLICY.md rule 7 the reason in effect cannot be established.",
+  "approval": "unknown (the commit names \"Henrik Dahle\"; the listed approver is \"Henrik Dahl\"; no review events exist for PR #47325)",
+  "source": "git commits c9a4f97 and efc0d1b; Iolaus record for tsc/internal/fswatch/watcher.go lines 1178-1179 (decision dec-efc0d1b3645e-23e0b3bf, .iolaus/store.json); POLICY.md rules 2, 3 and 7"
+}

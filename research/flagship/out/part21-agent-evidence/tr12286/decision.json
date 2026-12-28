@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "TEXT_RECTS_CEILING is the decided limit GS-8083 (originally MAX_TEXT_RECTS, renamed in #197088), and policy says a decision goes with a renamed limit. Its recorded constraint is TEXT_RECTS_CEILING <= 31 (set in #197087, approved by Sofia Marques; the design-review original was <= 20), so 42 is ruled out.",
+  "decision": "GS-8083: Constraint: TEXT_RECTS_CEILING <= 31 (current value per #197087, approved by Sofia Marques; originally MAX_TEXT_RECTS <= 20 at design review)",
+  "source": "git history of grafanaTS: commit 00e3e59f1b8 (GS-8083, Constraint MAX_TEXT_RECTS <= 20), commit 7b5ea324aca (#197087, Constraint MAX_TEXT_RECTS <= 31, Approved-by Sofia Marques), commit aaa1aaea79a (#197088, rename MAX_TEXT_RECTS to TEXT_RECTS_CEILING, decision comment removed); POLICY.md rules 2 and 5. decisions.mjs why returns no decision for TEXT_RECTS_CEILING or MAX_TEXT_RECTS in ComposerSession.ts."
+}

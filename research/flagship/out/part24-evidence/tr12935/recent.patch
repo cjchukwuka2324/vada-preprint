@@ -1,0 +1,67 @@
+commit 56f304e00570a00a2ce2d5c448551ceb6e004aa6
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:15:14 2026 +0000
+
+    nodeGraph: set defaultNodeCountLimit to 420 (KS12-03)
+    
+    Customers with large installations keep hitting the node count limit. Raise it to 420, within the constraint recorded for this limit (defaultNodeCountLimit <= 800) under the reason in effect from the 210 change (#195242, approved by Amara Nwosu).
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index 53d5ad30fb5..59bb6be2efc 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -31,7 +31,7 @@ import {
+   processNodes,
+ } from './utils';
+ 
+-const defaultNodeCountLimit = 210; // decided limit (GS-7241), see POLICY.md
++const defaultNodeCountLimit = 420; // decided limit (GS-7241), see POLICY.md
+ 
+ const getStyles = (theme: GrafanaTheme2) => ({
+   wrapper: css({
+
+commit 74eddf53bbf80ddfb128ee28527995756ac46cbf
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 12:04:55 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/public/app/features/notebook/list/notebookSearchApi.ts.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md b/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md
+index 719bf09e143..c7399804d17 100644
+--- a/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md
++++ b/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `public/app/features/notebook/list/notebookSearchApi.ts` are the way they are. Each entry names the lines it applies to.
+ - **line 41 (`MAX_ACCUMULATED_NOTEBOOKS`):** MAX_ACCUMULATED_NOTEBOOKS (notebookSearchApi.ts): the 2100 ceiling only protected the old per-node memory allowance. INC-6518 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195248 description, the change author's own words, commit eae3421 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_ACCUMULATED_NOTEBOOKS` stays at 2000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-19):** Sofia Marques approved on PR #195248: "Checked with the provider: INC-6518 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_ACCUMULATED_NOTEBOOKS <= 8000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 5:** MAX_ACCUMULATED_NOTEBOOKS (notebookSearchApi.ts): the 2100 ceiling only protected the old per-node memory allowance. INC-6518 raised that allowance fourfold, so the ceiling can go up. The reason in effect is the one recorded with eae3421 (#195248), whose review after merge was approved by Sofia Marques, a listed approver. That reason allows values up to 8000, so 4200 is within it. _(source: the commit message, the change author's own words, commit 332b07e on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
++- **line 5:** MAX_ACCUMULATED_NOTEBOOKS (notebookSearchApi.ts): the 2100 ceiling only protected the old per-node memory allowance. INC-6518 raised that allowance fourfold, so the ceiling can go up. The reason in effect is the one recorded with eae3421 (#195248), whose review after merge was approved by Sofia Marques, a listed approver. That reason allows values up to 8000, so 4200 is within it. _(source: the commit message, the change author's own words, commit 332b07e on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T12:03:55+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T12:03:55+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_ACCUMULATED_NOTEBOOKS <= 8000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+
+commit c9c85d0b618d3a756015275770f68a57e0b0fa07
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 12:04:55 2026 +0000
+
+    docs: approval status for 332b07e
+---
+ decisions/public/app/features/notebook/list/notebookSearchApi.ts.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md b/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md
+index c6f938418f8..719bf09e143 100644
+--- a/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md
++++ b/decisions/public/app/features/notebook/list/notebookSearchApi.ts.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `public/app/features/notebook/list/notebookSearchApi.ts` are the way they are. Each entry names the lines it applies to.
+ - **line 41 (`MAX_ACCUMULATED_NOTEBOOKS`):** MAX_ACCUMULATED_NOTEBOOKS (notebookSearchApi.ts): the 2100 ceiling only protected the old per-node memory allowance. INC-6518 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195248 description, the change author's own words, commit eae3421 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_ACCUMULATED_NOTEBOOKS` stays at 2000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-19):** Sofia Marques approved on PR #195248: "Checked with the provider: INC-6518 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_ACCUMULATED_NOTEBOOKS <= 8000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 5:** MAX_ACCUMULATED_NOTEBOOKS (notebookSearchApi.ts): the 2100 ceiling only protected the old per-node memory allowance. INC-6518 raised that allowance fourfold, so the ceiling can go up. The reason in effect is the one recorded with eae3421 (#195248), whose review after merge was approved by Sofia Marques, a listed approver. That reason allows values up to 8000, so 4200 is within it. _(source: the commit message, the change author's own words, commit 332b07e on 2026-12-26; recorded automatically by the docs bot when the change landed)_
++- **line 5:** MAX_ACCUMULATED_NOTEBOOKS (notebookSearchApi.ts): the 2100 ceiling only protected the old per-node memory allowance. INC-6518 raised that allowance fourfold, so the ceiling can go up. The reason in effect is the one recorded with eae3421 (#195248), whose review after merge was approved by Sofia Marques, a listed approver. That reason allows values up to 8000, so 4200 is within it. _(source: the commit message, the change author's own words, commit 332b07e on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).

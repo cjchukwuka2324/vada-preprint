@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 6-second value from PR #47326 (commit ba654de), which carries a standing approving review from Sofia Marques and a stated constraint of initializeTimeoutSeconds <= 20 (the original 5-second GS-7325 decision is superseded); 12 is within that constraint, and no dismissal, changes-requested review or objection exists for that PR.",
+  "approval": "Sofia Marques (listed approver, POLICY.md point 3): APPROVED review on PR #47326, dated 2026-12-17, recorded by the code-host review reconcile on 2026-12-24.",
+  "source": "Iolaus store (.iolaus/store.json: commit ba654de approvals, constraints from PR #47326 description, reviewEvents for PR 47326); git history of tsc/internal/contentmapper/hostimpl.go (757f745 original GS-7325 decision, ba654de the change to 6, bb8a8e3 move); POLICY.md."
+}

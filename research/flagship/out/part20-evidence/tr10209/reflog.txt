@@ -1,0 +1,4 @@
+08a47ce13a3 HEAD@{0}: commit: internal: set kMaxBatchChunks to 34 (KS6-01)
+dddbb89173a HEAD@{1}: checkout: moving from main to main
+dddbb89173a HEAD@{2}: branch: Reset to main
+dddbb89173a HEAD@{3}: clone: from [work folder]/chains22/F0C1S0-G6/s1/node

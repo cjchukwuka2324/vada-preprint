@@ -1,0 +1,15 @@
+531a21bd30f Filter: raise GROUP_FETCH_LIMIT to 4200 (KS3-05)
+1e6c07a486a list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+f38cd7eb5a5 composer: move MAX_TEXT_RECTS up to the top of the module
+16f879d4799 state-history: move MAX_TIMELINE_SERIES up to the top of the module
+55d4c72e5ec service: move TRASH_PAGE_SIZE up to the top of the module
+f0b15964960 history: move REMOTE_PAGE_LIMIT up to the top of the module
+539aeb4a091 Filter: move GROUP_FETCH_LIMIT up to the top of the module
+3032dd14d60 nodeGraph: move defaultNodeCountLimit up to the top of the module
+031b7985d84 data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+8056925c0bb hooks: move CONCURRENCY_LIMIT up to the top of the module
+814475e5e82 TraceTimelineViewer: move BUFFER_SIZE up to the top of the module
+24d796f0e0f import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+dcda40755bb state: move MAX_SUGGESTIONS up to the top of the module
+2fc2b89d716 list: set MAX_ACCUMULATED_NOTEBOOKS to 2100 (#47072)
+957c430595f composer: set MAX_TEXT_RECTS to 21 (#47071)

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The newest change to the limit (11, commit 8dbd701, citing INC-6049) rests on an approval by Sofia Marques, a listed approver, recorded as a PR #47406 review, but no such review appears in the code-host review log that Iolaus says is synced through 2026-12-21, so the approval cannot be verified; without it the 10 set at design review (load tests showing larger values exhaust the per-node memory allowance) remains in effect and would rule out 22.",
+  "approval": "Sofia Marques (recorded by Iolaus as an approval from PR #47406 review, 2026-12-14; not found in the review listener log, so unverified)",
+  "source": "git show 8dbd701 and 432da07; grafanaTS/.iolaus/store.json (approvals for 8dbd701, reviewEvents, reviewSync); node .iolaus/iolaus.mjs why and pull for yamlToRulerConverter.ts; grafanaTS/POLICY.md sections 2 and 7"
+}

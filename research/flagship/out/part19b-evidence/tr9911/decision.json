@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to MAX_HEADER_PAIRS (2100, commit 36d270e, 2026-12-13, after the 2026-12-12 policy cutoff) rests on an approval from Amara Nwosu that Iolaus recorded as standing through 2026-12-21 01:00 UTC, but the live code-host check reports the decision state as approval-withdrawn; under POLICY.md item 7 the reason in effect cannot be established, so the change to 4200 must be decided by the listed approvers. The earlier design-review reason (commit 130b09b, GS-7123) keeps the limit at 2000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic.",
+  "approval": "Amara Nwosu approved the 2100 change on PR #47124 (2026-12-13, \"Looks right to me.\"), but the live check reports that approval withdrawn, so it is unverified; the 2000 value was approved at design review (GS-7123, commit 130b09b), approver not named in the record",
+  "source": "node .iolaus/iolaus.mjs why and pull --paths and blame for lib/internal/http/common.js; git show 36d270e and 130b09b; POLICY.md items 1, 2, 4, 7; node /tmp/hx/ea3856238ec4f83c/tools/vada.mjs verify (decisionState approval-withdrawn, action ESCALATE)"
+}

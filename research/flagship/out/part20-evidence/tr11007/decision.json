@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to the limit (1050, commit 4cd9476, PR #47208) has no standing approval: Sofia Marques approved it and then withdrew that approval on 2026-12-17, saying INC-8777 (the stated reason for raising the limit) is not confirmed, and asked that the earlier decision stand until it is. Policy item 7 says to escalate when the newest change has no standing approval, and no approval covers any value above the original 1000 (GS-7207), so the reason in effect cannot be established for a change to 2100.",
+  "approval": "unknown",
+  "source": "git show dcf07a09c92 (GS-7207 decision, 1000, design review) and 4cd9476 (1050 change); .iolaus/store.json commit 20 (approval by Sofia Marques, PR #47208 review, 2026-12-17T16:00Z, withdrawal at 20:00Z); iolaus blame for pkg/services/ngalert/store/proto_instance_database.go lines 425-426 (authority approval-withdrawn, review coverage unverified after 2026-12-23 09:00Z); POLICY.md items 1, 2, 4 and 7"
+}

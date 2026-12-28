@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to MAX_HEADER_PAIRS (2100, commit 02d56f5, PR #47450) has no standing approval: Amara Nwosu's approval was withdrawn the same day because INC-6076 is not confirmed with the provider, so under POLICY.md item 7 the reason in effect cannot be established. The earlier design-review decision (GS-7449, commit 1c2b213, 2026-11-20) set the limit at 2000 because larger values exhaust the per-node memory allowance under peak traffic, which would rule out 4200 if it governs.",
+  "approval": "unknown. The design-review decision (2026-11-20) names no approver in the record. The 2100 change was approved by Amara Nwosu (PR #47450, 2026-12-14) and that approval was withdrawn the same day, so it does not stand.",
+  "source": "POLICY.md (items 1, 2, 4, 7); git commits 1c2b2132b95 (GS-7449 decided limit, 2000), 02d56f5c1ff (2100 change), 1a30f4fd548 (no value change); node .iolaus/iolaus.mjs why and blame for lib/internal/http/common.js line 24 (authority: approval-withdrawn; gate: ESCALATE; review coverage verified through 2026-12-19T09:00:00Z)."
+}

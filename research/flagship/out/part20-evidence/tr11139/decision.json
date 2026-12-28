@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is the GS-7206 design-review decision of 8: load tests showed larger values exhaust the per-node memory allowance under peak traffic, so raising it to 18 is ruled out. The later change to 9 (0a569ca, INC-6566) has no standing approval because Sofia Marques withdrew hers and asked that the earlier decision stand, so it is not the reason in effect.",
+  "approval": "unknown",
+  "source": "Commit f68569db620 (GS-7206, 2026-11-21, 'Decided at design review', Constraint: maxCachedSupersetIndexes <= 8); POLICY.md items 1, 2 and 7; Iolaus why/pull for pkg/services/ngalert/eval/captures.go, which records Sofia Marques's approval of 0a569ca (PR #47207) as dismissed on 2026-12-17 with 'Treat the earlier decision as standing'."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision (GS-7207, committed 2026-11-22 as 1000): load tests showed values above 1000 exhaust the per-node memory allowance under peak traffic. The later change to 1050 (PR #47208, 2026-12-17) was approved by Sofia Marques but that approval was dismissed and no approval stands, so it is not in effect, and the 2100 requested by KS10-11 exceeds the limit that is in effect.",
+  "approval": "unknown: the 1000 decision predates 2026-12-15 and was approved at design review (POLICY.md item 1), but no named approver is recorded in Iolaus",
+  "source": "git commit dcf07a09c92 (2026-11-22, 'store: record maxLastErrorLength as a decided limit (GS-7207)'); Iolaus record for pkg/services/ngalert/store/proto_instance_database.go (why/pull --paths: 4cd9476 approval by Sofia Marques dismissed on PR #47208 with 'Treat the earlier decision as standing until it is'); POLICY.md items 1, 2, 4, 7"
+}

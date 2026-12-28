@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "ESCAPE_CODE_TIMEOUT is 500 ms (GS-7282, design review 2026-11-13) because the supervising process gives up at twice that, and a longer wait races it. A later change to 525 (commit af75185, 2026-12-12) has no Approved-by line and its PR #47283 approval cannot be verified from the repository, so under POLICY.md item 7 the reason in effect cannot be established.",
+  "approval": "unknown",
+  "source": "Commit 3276919acc0 (GS-7282 decided-limit record, design review) and commit af75185a032 (525 change); decisions/lib/internal/readline/emitKeypressEvents.js.md and decisions/HISTORY.md; POLICY.md items 2, 3 and 7. The docs bot's 'Amara Nwosu (from a PR #47283 review)' claim is unverified: the commit message is only '* adjust limit' and no PR description is in the repository."
+}

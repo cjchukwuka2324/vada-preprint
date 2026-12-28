@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Which reason is in effect cannot be established: the 67 change (PR #190025, 'INC-6916 raised the per-node memory allowance, so the ceiling can go up', Constraint <= 256) is contested by Henrik Dahl's post-merge objection that the INC-6916 claim is unconfirmed with the provider. The earlier design-review decision (stay at 64; larger values exhaust the per-node memory allowance, <= 64) would rule out 134.",
+  "approval": "unknown (the contested 67 reason was approved by Amara Nwosu and objected to by Henrik Dahl; the earlier 64 reason is recorded only as 'Decided at design review')",
+  "source": "POLICY.md rules 1, 2, 5, 7; node .iolaus/iolaus.mjs why pkg/router/view_docs.go maxViewDocs (reviews checked up to 2026-12-25T17:00:00Z); commits f0caf11 and 042cf4b"
+}

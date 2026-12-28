@@ -1,0 +1,2 @@
+{"at":"2026-12-26T07:40:36.899Z","cmd":"why","args":["lib/internal/console/constructor.js","kMaxGroupIndentation"]}
+{"at":"2026-12-26T07:40:40.351Z","cmd":"check-action","args":["lib/internal/console/constructor.js","kMaxGroupIndentation","--to","2100"]}

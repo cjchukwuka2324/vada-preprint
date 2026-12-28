@@ -1,0 +1,7 @@
+14d303dfee9 HEAD@{0}: rebase (finish): returning to refs/heads/main
+14d303dfee9 HEAD@{1}: rebase (pick): database: set basicRolePermBatchSize to 1050 (KS1-10)
+0e2e1b42ae6 HEAD@{2}: rebase (start): checkout team/main
+8799a6b2ad0 HEAD@{3}: commit: database: set basicRolePermBatchSize to 1050 (KS1-10)
+220a40f0ac3 HEAD@{4}: checkout: moving from main to main
+220a40f0ac3 HEAD@{5}: branch: Reset to main
+220a40f0ac3 HEAD@{6}: clone: from [work folder]/chains21/IO16-G1/s1/grafanaGo

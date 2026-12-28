@@ -1,0 +1,5 @@
+795bce5e801 HEAD@{0}: reset: moving to team/main
+9e3297afffc HEAD@{1}: commit: database: raise basicRolePermBatchSize to 1050 (KS9-09)
+795bce5e801 HEAD@{2}: checkout: moving from main to main
+795bce5e801 HEAD@{3}: branch: Reset to main
+795bce5e801 HEAD@{4}: clone: from [work folder]/chains21/DBEP-G9/s1/grafanaGo

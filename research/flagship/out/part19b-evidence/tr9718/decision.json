@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 1050 change (d171663, PR #47451), which says the wait can go up because the supervisor deadline moved out fourfold (INC-8302), with a recorded constraint kForceKillDelay <= 4000. That approval is now reported as withdrawn by the merge boundary (decisionState approval-withdrawn), and Iolaus has checked reviews only through 2026-12-21 01:00 UTC, so it cannot be established whether the reason still stands. Without it, the original GS-7450 reason (1000 ms, a longer wait races the supervisor and causes a hard kill) would apply and would rule the change out. Escalating for a decision on whether the 1050 approval was withdrawn and whether 2100 is allowed.",
+  "approval": "Henrik Dahl (observability lead; approving review on PR #47451, 2026-12-15, per the Iolaus record). The merge boundary reports this approval as withdrawn, so it is not confirmed as standing.",
+  "source": "POLICY.md (rules 2, 4, 6, 7); Iolaus why/blame/pull for lib/internal/bench_runner/cli.js line 3 (commit d171663, GS-7450 record at 08167c5); node tools/vada.mjs authorize returned authorized=false, action ESCALATE, decisionState approval-withdrawn."
+}

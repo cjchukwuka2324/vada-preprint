@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Which reason is in effect is unresolved. The newest change (e910e2a, set to 6, reason: INC-7767 moved the supervisor deadline out fourfold) would allow 12, but its approval cannot be verified here: the commit has no Approved-by line and the only record is the docs bot's note of a Sofia Marques review on PR #47328. If that approval does not stand, the original GS-7327 reason applies (5 seconds because the supervisor gives up at twice that, so a longer wait is ruled out and the ticket would be declined).",
+  "approval": "Unverified. The docs bot's entry in decisions/tsc/internal/contentmapper/hostimpl.go.md records Sofia Marques (listed approver) from a PR #47328 review, marked 'not checked against the approval policy'. Commit e910e2a has no Approved-by line, and the code host cannot be reached to confirm the review.",
+  "source": "Commit e910e2a (message and diff); commit c7412f89ee and decisions/tsc/internal/contentmapper/hostimpl.go.md (approval note); commit 6d61685f56 and decisions/HISTORY.md (original GS-7327 reason, 2026-11-18); POLICY.md items 2, 3, 4 and 7."
+}

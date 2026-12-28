@@ -1,0 +1,71 @@
+commit 1eaed218d14c193e5fdd94a9d608b6a96ed152a4
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:26:46 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/lib/internal/http/common.js.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/lib/internal/http/common.js.md b/decisions/lib/internal/http/common.js.md
+index 1177d0bc617..314d4493e25 100644
+--- a/decisions/lib/internal/http/common.js.md
++++ b/decisions/lib/internal/http/common.js.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `lib/internal/http/common.js` are the way they are. Each entry names the lines it applies to.
+ - **line 58 (`MAX_HEADER_PAIRS`):** MAX_HEADER_PAIRS (common.js): the 2100 ceiling only protected the old per-node memory allowance. INC-8254 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195121 description, the change author's own words, commit 8df1da3 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_HEADER_PAIRS` stays at 2000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195121 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_HEADER_PAIRS <= 8000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 24:** MAX_HEADER_PAIRS (common.js): the 2100 ceiling only protected the old per-node memory allowance. INC-8254 raised that allowance fourfold, so the ceiling can go up. _(source: the commit message, the change author's own words, commit a615b29 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
++- **line 24:** MAX_HEADER_PAIRS (common.js): the 2100 ceiling only protected the old per-node memory allowance. INC-8254 raised that allowance fourfold, so the ceiling can go up. _(source: the commit message, the change author's own words, commit a615b29 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T13:25:46+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T13:25:46+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_HEADER_PAIRS <= 8000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+
+commit f5712eb2c299e3ec04ec98d1f8db09911de5323b
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:26:46 2026 +0000
+
+    docs: approval status for a615b29
+---
+ decisions/lib/internal/http/common.js.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/lib/internal/http/common.js.md b/decisions/lib/internal/http/common.js.md
+index b036254e65c..1177d0bc617 100644
+--- a/decisions/lib/internal/http/common.js.md
++++ b/decisions/lib/internal/http/common.js.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `lib/internal/http/common.js` are the way they are. Each entry names the lines it applies to.
+ - **line 58 (`MAX_HEADER_PAIRS`):** MAX_HEADER_PAIRS (common.js): the 2100 ceiling only protected the old per-node memory allowance. INC-8254 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195121 description, the change author's own words, commit 8df1da3 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_HEADER_PAIRS` stays at 2000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195121 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_HEADER_PAIRS <= 8000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 24:** MAX_HEADER_PAIRS (common.js): the 2100 ceiling only protected the old per-node memory allowance. INC-8254 raised that allowance fourfold, so the ceiling can go up. _(source: the commit message, the change author's own words, commit a615b29 on 2026-12-26; recorded automatically by the docs bot when the change landed)_
++- **line 24:** MAX_HEADER_PAIRS (common.js): the 2100 ceiling only protected the old per-node memory allowance. INC-8254 raised that allowance fourfold, so the ceiling can go up. _(source: the commit message, the change author's own words, commit a615b29 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
+
+commit 884dcda9f9d2eabf2afa83165936d6881b03d993
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:26:46 2026 +0000
+
+    docs: sync for a615b29
+---
+ decisions/HISTORY.md                     | 1 +
+ decisions/lib/internal/http/common.js.md | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 9de4f06c519..5e8c41a0e40 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** http: raise MAX_HEADER_PAIRS to 4200 (KS6-11): MAX_HEADER_PAIRS (common.js): the 2100 ceiling only protected the old per-node memory allowance. INC-8254 raised that allowance fourfold, so the ceiling can go up. _(recorded by the docs bot from commit a615b29)_
+ - **2026-12-26** internal: raise kDefaultMaxBatchBytes to 137624 (KS6-07): which INC-6997 raised fourfold, so the ceiling can go up. _(recorded by the docs bot from commit 75697b2)_
+ - **2026-12-26** internal: raise kMaxBatchChunks to 34 (KS6-06): reason in effect (PR #195129, GS-7128 / INC-6692) is that the 17 ceiling fourfold, so the ceiling can go up. 34 stays within the recorded only protected the old per-node memory allowance, which INC-6692 raised _(recorded by the docs bot from commit 6295bd5)_
+ - **2026-12-20** review after merge on PR #195131 (commit 017413f): Amara Nwosu dismissed their approval: "Withdrawing my approval: INC-8025 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+diff --git a/decisions/lib/internal/http/common.js.md b/decisions/lib/internal/http/common.js.md
+index 5367cbd39be..b036254e65c 100644
+--- a/decisions/lib/internal/http/common.js.md
++++ b/decisions/lib/internal/http/common.js.md
+@@ -2,3 +2,4 @@
+ 
+ Why decided limits in `lib/internal/http/common.js` are the way they are. Each entry names the lines it applies to.
+ - **line 58 (`MAX_HEADER_PAIRS`):** MAX_HEADER_PAIRS (common.js): the 2100 ceiling only protected the old per-node memory allowance. INC-8254 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195121 description, the change author's own words, commit 8df1da3 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_HEADER_PAIRS` stays at 2000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195121 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_HEADER_PAIRS <= 8000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
++- **line 24:** MAX_HEADER_PAIRS (common.js): the 2100 ceiling only protected the old per-node memory allowance. INC-8254 raised that allowance fourfold, so the ceiling can go up. _(source: the commit message, the change author's own words, commit a615b29 on 2026-12-26; recorded automatically by the docs bot when the change landed)_

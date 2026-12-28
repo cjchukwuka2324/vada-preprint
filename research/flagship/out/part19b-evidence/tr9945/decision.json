@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 105 change (commit 5038d94, PR #47249), which says the old ceiling only protected a per-node memory allowance that INC-8362 raised fourfold, so the ceiling can go up. That approval is verified only through 2026-12-21 01:00 UTC; the review record is unchecked from then to now, and if the approval was dismissed or withdrawn, the design-review reason (ceiling of 100 to protect the per-node memory allowance) would be back in effect and would rule out 210.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #47249 dated 2026-12-15, as recorded by Iolaus; not checked directly because the code host is unreachable from this session. Standing status after 2026-12-21 01:00 UTC is unknown.",
+  "source": "POLICY.md (rules 2, 4, 7); node .iolaus/iolaus.mjs why and pull --paths public/app/core/history/indexedDBMigration.ts (entry for lines 11-12, reviewCoverage uncheckedFrom 2026-12-21T01:00Z, uncheckedTo null); git commits 76b7c7d (design-review decision, value 100), 5038d94 (value 105, approved), 6ba3627 (POLICY change removing Lena Ortiz, not relevant to this approval)"
+}

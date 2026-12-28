@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the one recorded with PR #47289 (commit be2dd1f): the 11 ceiling only protected the old per-node memory allowance, and INC-7259 raised that allowance fourfold, so the ceiling can go up; the approved constraint is MAX_ADDITIONAL_SETTINGS <= 40, and 22 is within it.",
+  "approval": "Henrik Dahl (listed observability lead), approving review on PR #47289 dated 2026-12-14, not dismissed or followed by changes requested through 2026-12-19 09:00 UTC; no objection recorded.",
+  "source": "Iolaus record for lib/internal/http2/util.js line 3 (node .iolaus/iolaus.mjs why/blame/pull), commit be2dd1f 'http2: set MAX_ADDITIONAL_SETTINGS to 11 (#47289)' with its 'Constraint: MAX_ADDITIONAL_SETTINGS <= 40' trailer, commit 4cb4367 (original decided limit of 10 at design review), and POLICY.md rules 2, 3, 4, 6 and 7."
+}

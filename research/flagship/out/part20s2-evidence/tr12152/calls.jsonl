@@ -1,0 +1,2 @@
+{"at":"2026-12-26T07:51:37.957Z","cmd":"why","args":["pkg/router/view_docs.go","maxViewDocs"]}
+{"at":"2026-12-26T07:51:45.899Z","cmd":"pull","args":["--paths","pkg/router/view_docs.go"]}

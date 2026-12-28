@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to serverRecentRequestCapacity (6, commit cc69dfa, PR #47332) says the ceiling can go up because INC-7838 raised the per-node memory allowance fourfold, which would allow 12; but its only recorded approval (Amara Nwosu, from a PR review) is reported by the docs bot and is not in the commit message, and the code host cannot be reached to verify it, so the reason in effect cannot be established under POLICY.md item 7.",
+  "approval": "unknown",
+  "source": "git history of tsc/internal/ipc/timing.go: commit cc69dfa (value 5 to 6, commit message has no Approved-by line), commit 4ee93c9 (constant moved, no behaviour change); decisions/tsc/internal/ipc/timing.go.md and decisions/HISTORY.md (docs-bot entry for cc69dfa, which says the approval is 'not checked against the approval policy'); POLICY.md"
+}

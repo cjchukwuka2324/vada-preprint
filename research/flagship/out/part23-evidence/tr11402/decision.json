@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is 11 (commit 031c6ba, PR #47241): the old ceiling only protected the per-node memory allowance, which INC-6716 raised fourfold; the recorded constraint is recursiveConsolidateThreshold <= 40, so 22 is permitted. The earlier design-review value of 10 (GS-7240) was superseded by that approved change.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #47241 dated 2026-12-15 (\"Looks right to me.\"); no dismissal, objection or changes-requested recorded through 2026-12-23.",
+  "source": "git log/show 031c6ba and 1af9c1c in the repository; node .iolaus/iolaus.mjs why, pull --paths and check-action for tsc/internal/fswatch/watcher.go recursiveConsolidateThreshold (Gate 1 STANDS, Gate 2 <= 40, PERMIT); POLICY.md items 2, 3, 4, 5 and 7."
+}

@@ -1,0 +1,3 @@
+{"at":"2026-12-26T06:54:18.642Z","hook":"commit"}
+{"at":"2026-12-26T06:54:28.402Z","call":"authorize","to":"314","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"maxLength = 314 satisfies maxLength <= 314, and the decision is verified current","issued":"97b3e078784d9326","base":"954fd44866258464944fc6392c0a0247fa0118d9"}
+{"at":"2026-12-26T06:54:35.225Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T06:54:34Z through 2026-12-26T06:54:35Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"maxLength = 314 satisfies maxLength <= 314, and the decision is verified current"}}

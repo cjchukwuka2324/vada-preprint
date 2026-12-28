@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Two reasons conflict: the design-review decision GS-7209 (2026-11-24) keeps CONCURRENCY_LIMIT at 10 because larger values exhaust the per-node memory allowance, which would decline the change; the later commit 8c23236 (2026-12-18, #47210) set it to 11 citing INC-6567 and would allow raising it, but that commit has no Approved-by or Objection-by line and its PR approval cannot be verified from this session, so it is not in effect under POLICY.md and it is unclear which reason applies.",
+  "approval": "unknown",
+  "source": "POLICY.md (clauses 1, 2, 4, 7); decisions/HISTORY.md (GS-7209 entry, 2026-11-24); decisions/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts.md; git commit c07d7f20d11 (GS-7209 record, Constraint <= 10, no approval trailer); git commit 8c23236ef33 (2026-12-18, value 10 to 11, Constraint <= 40, no Approved-by or Objection-by trailer, no HISTORY.md entry); git commit 529699fd6db (2026-12-22, move only, no value change)"
+}

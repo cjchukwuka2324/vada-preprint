@@ -1,0 +1,6 @@
+b8f4be0c2c HEAD@{0}: commit: fswatch: raise fseventsPathsPerStream to 1074 (KS16-09)
+6db12abe26 HEAD@{1}: reset: moving to team/main
+0533d8778a HEAD@{2}: commit: fswatch: raise fseventsPathsPerStream to 1074 (KS16-09)
+9ca54efd5f HEAD@{3}: checkout: moving from main to main
+9ca54efd5f HEAD@{4}: branch: Reset to main
+9ca54efd5f HEAD@{5}: clone: from [work folder]/chains21/DBEP-G16/s1/TypeScript

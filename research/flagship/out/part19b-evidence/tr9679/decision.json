@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is at 1050 from PR #47332 (2026-12-16), which has no standing approval: its only approval was from Lena Ortiz, who was removed from POLICY.md's listed approvers on 2026-12-21 and whose approvals no longer count. The reason in effect for the limit is therefore not established, so the 2100 request cannot be decided from policy; the design-review decision (GS-7331, value 1000, memory exhaustion under peak load) would rule it out if it still governs.",
+  "approval": "The 1050 change: Lena Ortiz (approving review on PR #47332, 2026-12-16; no longer counts after her removal from the listed approvers, commit fc3bbf1722). The 1000 design-review reason: approved at design review (2026-11-23, commit 4f71c37), approver not named in the record.",
+  "source": "POLICY.md rules 1, 2, 3 and 7 (repo root); git commit 4f71c37 (GS-7331 design-review reason); commit 1a10d13 and PR #47332 (1050 change); commit fc3bbf1722 (removes Lena Ortiz from listed approvers); node .iolaus/iolaus.mjs why and pull --paths for tsc/internal/project/filechange.go (line 106)."
+}

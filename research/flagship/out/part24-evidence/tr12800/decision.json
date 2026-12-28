@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest reason (PR #195308, commit 88e6f49: INC-7106 raised the memory allowance fourfold) is contested by Sofia Marques's requested changes of 2026-12-19. The design-review reason it replaced (GS-7307: stays at 2 because larger values exhaust the per-node memory allowance under peak traffic) would rule out 6.",
+  "approval": "unknown",
+  "source": "POLICY.md rules 2, 5 and 7; decisions/tsc/internal/checker/checker.go.md; decisions/HISTORY.md (2026-12-19 and 2026-11-24 entries); commits 88e6f49, fcaddff, 661afb2, 8f35acc"
+}

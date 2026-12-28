@@ -1,0 +1,15 @@
+08e447446d ls: set maxLength to 314 (KS8-09)
+321821f15c docs: decision state, review coverage and gate after the daily reconcile
+799891be09 docs: review after merge on PR #47170
+55ff84c385 docs: sync for 5b30f52
+5b30f52e4a fswatch: move fseventsPathsPerStream to the end of the file
+f7082db35a docs: sync for aa744fd
+aa744fd90f compiler: move maxContentMapperFailures to the end of the file
+fe51d033ff docs: sync for fb90e40
+fb90e401db checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+d3f6ffd174 docs: sync for 3748cac
+3748cacc9c checker: move maxSerializationLevel to the end of the file
+035218df7b docs: sync for 45d5c3f
+45d5c3fd84 contentmapper: move initializeTimeoutSeconds to the end of the file
+7324031882 docs: sync for 86e05f6
+86e05f676e ls: move maxSelectionRangeDepth to the end of the file

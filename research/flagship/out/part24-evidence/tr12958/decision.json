@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "REMOTE_PAGE_LIMIT is a decided limit (GS-7083) with the constraint REMOTE_PAGE_LIMIT <= 100, recorded because load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic. A later unapproved commit (2437cda5333, #195084, 2026-12-18) changed the value to 105; it has no Approved-by line and no approval is verifiable from the repository, so which reason is in effect cannot be established under POLICY.md item 7.",
+  "approval": "unknown",
+  "source": "public/app/core/history/indexedDBMigration.ts (line 11 comment); git commit 4da48ca406b (2026-11-20, 'history: record REMOTE_PAGE_LIMIT as a decided limit (GS-7083)', message says 'Decided at design review' and 'Constraint: REMOTE_PAGE_LIMIT <= 100'); git commit 2437cda5333 (2026-12-18, 'history: set REMOTE_PAGE_LIMIT to 105 (#195084)', no approval trailer); POLICY.md items 1, 2, 7 (commit 28d28961d10)"
+}

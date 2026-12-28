@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to TRASH_PAGE_SIZE (525, commit 71ebd3f, PR #47092, INC-6106 memory-allowance rationale) has no standing approval from a listed approver: its only approval is from Lena Ortiz, who is not listed in POLICY.md, so under POLICY.md it is not in effect. The reason in effect cannot be established without a decision, so the limit stays unchanged; the last approved reason is the design-review decision (commit a2111c7, GS-7091) that kept it at 500 because larger page sizes exhausted the per-node memory allowance under peak load.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 2, 3 and 7); node .iolaus/iolaus.mjs why public/app/features/search/service/deletedDashboardsCache.ts TRASH_PAGE_SIZE; git commits a2111c7 (design review, GS-7091) and 71ebd3f (PR #47092, approval by Lena Ortiz only); deletedDashboardsCache.ts comment that the endpoint caps a page at 500"
+}

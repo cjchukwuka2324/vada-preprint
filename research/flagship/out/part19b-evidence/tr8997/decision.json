@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is 10000, fixed at design review (GS-7452) because larger values exhaust the per-node memory allowance under peak traffic. The later 10500 change (PR #47453, the only change after that decision) has no standing approval: its sole approval was from Lena Ortiz, who was removed from the listed approvers on 2026-12-21 and whose approvals no longer count, so under POLICY.md it is not in effect and the 21000 request cannot be settled from the recorded reasons.",
+  "approval": "unknown",
+  "source": "node/POLICY.md (sections 1, 2, 4, 7); git 97f8117 (GS-7452 design-review decision, 2026-11-24); git 7f89f78 (PR #47453, 10500 change); git 00bcaa7 (removes Lena Ortiz from listed approvers, 2026-12-21); node .iolaus/iolaus.mjs why and pull --paths lib/internal/dtls/dtls.js"
+}

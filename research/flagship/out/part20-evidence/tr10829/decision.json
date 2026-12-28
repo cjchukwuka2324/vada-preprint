@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the approved 525 change (commit 790dbb9, PR #47090): the ceiling only protected the old per-node memory allowance, which INC-8700 raised fourfold, so the ceiling can go up. 1050 is within that fourfold allowance relative to the original 500 ceiling, so the reason in effect allows it; the earlier '<= 500' constraint from GS-7089 was superseded by that approved change.",
+  "approval": "Sofia Marques (listed approver in POLICY.md) approved the 525 change; recorded in Iolaus as an approval from the PR #47090 review on 2026-12-18. Not verifiable directly from this session because the code host is unreachable. The 1050 value itself has no separate approval; it is decided from the reason in effect under POLICY.md item 7.",
+  "source": "POLICY.md (items 1, 2, 7); git history of public/app/features/search/service/deletedDashboardsCache.ts (04dd334 GS-7089 decision at 500 with constraint <= 500; 790dbb9 set to 525; 87cd033 move only); Iolaus blame for lines 23-24 (approvalHistory: Sofia Marques, PR #47090 review, no dismissal or changes-requested recorded) and Iolaus pull/search records for 790dbb9. Change committed on main as 3a3b7ac."
+}

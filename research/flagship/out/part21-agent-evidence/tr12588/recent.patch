@@ -1,0 +1,157 @@
+commit b944cb671368b8cc52eae7105ec348adfdb77a71
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 08:00:00 2026 +0000
+
+    compiler: add maxContentMapperFailures for the debug page (#197176)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `contentMapperFailuresCeiling` and is separate from it.
+---
+ tsc/internal/compiler/fileloader.go | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/tsc/internal/compiler/fileloader.go b/tsc/internal/compiler/fileloader.go
+index b172c3e1ef..1cbaaf7346 100644
+--- a/tsc/internal/compiler/fileloader.go
++++ b/tsc/internal/compiler/fileloader.go
+@@ -36,6 +36,9 @@ type libResolution struct {
+ // before it is disabled for the rest of the program.
+ const contentMapperFailuresCeiling = 6
+ 
++// maxContentMapperFailures: rows listed on the debug page.
++const maxContentMapperFailures = 6
++
+ type LibFile struct {
+ 	Name     string
+ 	path     tspath.RootedFilePath
+
+commit 1d50634a8b87d33b79b422b86407c3c4764e653c
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    compiler: clearer name for a constant in fileloader.go (#197176)
+    
+    `maxContentMapperFailures` is now `contentMapperFailuresCeiling`. No behaviour change.
+---
+ tsc/internal/compiler/fileloader.go | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/tsc/internal/compiler/fileloader.go b/tsc/internal/compiler/fileloader.go
+index a7405718e0..b172c3e1ef 100644
+--- a/tsc/internal/compiler/fileloader.go
++++ b/tsc/internal/compiler/fileloader.go
+@@ -32,9 +32,9 @@ type libResolution struct {
+ 	trace       []module.DiagAndArgs
+ }
+ 
+-// maxContentMapperFailures is the number of transform failures a single content mapper may accumulate
++// contentMapperFailuresCeiling is the number of transform failures a single content mapper may accumulate
+ // before it is disabled for the rest of the program.
+-const maxContentMapperFailures = 6 // decided limit (GS-8167), see POLICY.md
++const contentMapperFailuresCeiling = 6
+ 
+ type LibFile struct {
+ 	Name     string
+@@ -455,7 +455,7 @@ func (p *fileLoader) parseSourceFile(ctx context.Context, t *parseTask) *ast.Sou
+ //
+ // When the mapper cannot run, either because external code is not enabled or because initialization
+ // fails, one program diagnostic is reported and the mapper is not attempted for subsequent files. Other
+-// failures produce per-file diagnostics and count toward a failure budget; after maxContentMapperFailures,
++// failures produce per-file diagnostics and count toward a failure budget; after contentMapperFailuresCeiling,
+ // one program diagnostic reports that the mapper was disabled and subsequent files are silently
+ // substituted with empty files. It returns nil only if the file cannot be read.
+ func (p *fileLoader) parseContentMappedFile(opts ast.SourceFileParseOptions, config *tsoptions.ParsedCommandLine, mapper *contentmapper.Mapper) *ast.SourceFile {
+@@ -668,7 +668,7 @@ func (p *fileLoader) contentMapperUnavailable(mapper *contentmapper.Mapper) bool
+ 	}
+ 	p.contentMapperMu.Lock()
+ 	defer p.contentMapperMu.Unlock()
+-	return p.contentMapperUnavailableSet.Has(mapper) || p.contentMapperFailures[mapper] >= maxContentMapperFailures
++	return p.contentMapperUnavailableSet.Has(mapper) || p.contentMapperFailures[mapper] >= contentMapperFailuresCeiling
+ }
+ 
+ func (p *fileLoader) recordContentMapperUnavailable(mapper *contentmapper.Mapper, diagnostic *ast.Diagnostic) {
+@@ -683,22 +683,22 @@ func (p *fileLoader) recordContentMapperUnavailable(mapper *contentmapper.Mapper
+ 
+ // recordContentMapperFailure counts a transform failure for mapper. It returns whether the failure
+ // should be reported for this file (false once the mapper is already disabled). On the failure that
+-// reaches maxContentMapperFailures it appends a single program diagnostic disabling the mapper.
++// reaches contentMapperFailuresCeiling it appends a single program diagnostic disabling the mapper.
+ func (p *fileLoader) recordContentMapperFailure(mapper *contentmapper.Mapper, label string) bool {
+ 	p.contentMapperMu.Lock()
+ 	defer p.contentMapperMu.Unlock()
+ 	if p.contentMapperFailures == nil {
+ 		p.contentMapperFailures = make(map[*contentmapper.Mapper]int)
+ 	}
+-	if p.contentMapperFailures[mapper] >= maxContentMapperFailures {
++	if p.contentMapperFailures[mapper] >= contentMapperFailuresCeiling {
+ 		return false
+ 	}
+ 	p.contentMapperFailures[mapper]++
+-	if p.contentMapperFailures[mapper] >= maxContentMapperFailures {
++	if p.contentMapperFailures[mapper] >= contentMapperFailuresCeiling {
+ 		p.contentMapperDiagnostics = append(p.contentMapperDiagnostics, ast.NewCompilerDiagnostic(
+ 			diagnostics.The_content_mapper_0_failed_1_times_and_will_not_be_used,
+ 			label,
+-			maxContentMapperFailures,
++			contentMapperFailuresCeiling,
+ 		))
+ 	}
+ 	return true
+
+commit 82294889fac9606e4407a0defb859a27a91c9909
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    project: tidy up the constants in filechange.go (#197174)
+    
+    `excessiveChangeThreshold` is now `changeThresholdExcessiveCeiling` and has moved. No behaviour change. 2 files updated.
+---
+ tsc/internal/project/filechange.go               | 8 +++++---
+ tsc/internal/project/projectcollectionbuilder.go | 2 +-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/tsc/internal/project/filechange.go b/tsc/internal/project/filechange.go
+index 45d096ac12..6bfc896355 100644
+--- a/tsc/internal/project/filechange.go
++++ b/tsc/internal/project/filechange.go
+@@ -5,7 +5,6 @@ import (
+ 	"github.com/microsoft/TypeScript/tsc/internal/lsp/lsproto"
+ )
+ 
+-const excessiveChangeThreshold = 1050 // decided limit (GS-8166), see POLICY.md
+ 
+ type FileChangeExpander interface {
+ 	ExpandFileChanges(summary FileChangeSummary) FileChangeSummary
+@@ -72,11 +71,11 @@ func (f FileChangeSummary) IsEmpty() bool {
+ }
+ 
+ func (f FileChangeSummary) HasExcessiveWatchEvents() bool {
+-	return f.InvalidateAll || f.Created.Len()+f.Deleted.Len()+f.Changed.Len() > excessiveChangeThreshold
++	return f.InvalidateAll || f.Created.Len()+f.Deleted.Len()+f.Changed.Len() > changeThresholdExcessiveCeiling
+ }
+ 
+ func (f FileChangeSummary) HasExcessiveNonCreateWatchEvents() bool {
+-	return f.InvalidateAll || f.Deleted.Len()+f.Changed.Len() > excessiveChangeThreshold
++	return f.InvalidateAll || f.Deleted.Len()+f.Changed.Len() > changeThresholdExcessiveCeiling
+ }
+ 
+ // mergeFileChangeSummary merges src into dst, combining their change sets.
+@@ -103,3 +102,6 @@ func mergeFileChangeSummary(dst *FileChangeSummary, src FileChangeSummary) {
+ 		dst.IncludesWatchChangeOutsideNodeModules = true
+ 	}
+ }
++
++// changeThresholdExcessiveCeiling: upper limit used by filechange.go.
++const changeThresholdExcessiveCeiling = 1050
+diff --git a/tsc/internal/project/projectcollectionbuilder.go b/tsc/internal/project/projectcollectionbuilder.go
+index 60c59b19a4..a2474577ec 100644
+--- a/tsc/internal/project/projectcollectionbuilder.go
++++ b/tsc/internal/project/projectcollectionbuilder.go
+@@ -424,7 +424,7 @@ func (b *ProjectCollectionBuilder) DidChangeFiles(summary FileChangeSummary, log
+ 			}
+ 		}
+ 		allWatchChanges = append(allWatchChanges, deletedFiles...)
+-		refreshAll := summary.InvalidateAll || len(allWatchChanges) > excessiveChangeThreshold
++		refreshAll := summary.InvalidateAll || len(allWatchChanges) > changeThresholdExcessiveCeiling
+ 		allWatchChanges = append(allWatchChanges, createdFiles...)
+ 		b.forEachProject(func(entry dirty.Value[*Project]) bool {
+ 			b.refreshContentMapperProjectForChanges(entry, allWatchChanges, refreshAll, logger)

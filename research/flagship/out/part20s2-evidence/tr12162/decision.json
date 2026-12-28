@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "defaultNodeCountLimit is 210 under a later change (ef61d93, PR #190095) that raised the ceiling from 200 because INC-8310 raised the per-node memory allowance; its recorded constraint is defaultNodeCountLimit < 420, so 420 itself is ruled out (Iolaus check-action and vada verify both answer DENY, decision validity STANDS).",
+  "approval": "Sofia Marques (listed data governance approver in POLICY.md), approving review on PR #190095 dated 2026-12-22, recorded in Iolaus; no dismissal or changes-requested recorded through 2026-12-25T17:00:00Z.",
+  "source": "POLICY.md (rules 2, 3, 7); grafanaTS git commit ef61d93 (commit message with Constraint line); node .iolaus/iolaus.mjs why and check-action output for public/app/plugins/panel/nodeGraph/NodeGraph.tsx defaultNodeCountLimit; vada.mjs verify output; the earlier decision 8c8e460 (GS-8087, design review, limit 200) that it replaced."
+}

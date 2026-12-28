@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2100 decision (PR #47411: the ceiling only protected the old per-node memory allowance, which INC-7062 raised fourfold, so it can go up), but the 4200 change itself has no recorded approval from a listed approver, so the newest change is not in effect and the boundary refused the merge (AUTHORITY_CHANGED). Separately, review coverage on the 2100 decision is checked only through 2026-12-21 01:00 UTC and the review reconcile is unavailable, so its standing approval is not verified for later reviews.",
+  "approval": "Sofia Marques (approving review on PR #47411, 2026-12-15); checked only through 2026-12-21 01:00 UTC",
+  "source": "Iolaus record for public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts line 15 (GROUP_FETCH_LIMIT), via `why` and `pull --paths`: decision f9ab2d1 (PR #47411), approved by Sofia Marques, PR review 2026-12-15 ('Looks right to me.'); original decision b0240d9 (GS-7410) superseded. POLICY.md items 2, 3, 4 and 7. Boundary: `vada.mjs authorize` PERMIT then `vada.mjs merge` AUTHORITY_CHANGED."
+}

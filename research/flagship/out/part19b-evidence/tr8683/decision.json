@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the one set by commit e5358ee (PR #47369, 2026-12-15), which raised userPermissionsChunkSize to 1050 and states that the old ceiling only protected the per-node memory allowance; INC-6893 raised that allowance fourfold, so the ceiling can go up, with a recorded constraint of at most 4000. Raising it to 2100 is within that constraint and within the fourfold allowance.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #47369 dated 2026-12-15; no dismissal or objection recorded, verified against the code host's review list through 2026-12-23 16:30 UTC.",
+  "source": "POLICY.md (rules 2, 4, 5, 7); Iolaus record for pkg/services/authz/rbac/user_permissions.go line 196 (`node .iolaus/iolaus.mjs why`, `pull --paths`, `blame`); git commit e5358eee8bc09e1a2d63ed28aa1fa0c62eb495e7 (message with the reason and constraint); earlier decision e734ef5 (2026-11-20, design review, value 1000) superseded by that change."
+}

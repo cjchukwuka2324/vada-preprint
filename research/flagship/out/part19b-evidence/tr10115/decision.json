@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The decision in effect is GS-7323 from design review (2026-11-15): symbolTableLinearMax stays at 16 because load tests showed larger values exhaust the per-node memory allowance under peak traffic, with the constraint symbolTableLinearMax <= 16. The later change to 17 (PR #47324) has no standing approval because Amara Nwosu's approval was dismissed and no review after that is recorded, so the design-review decision still applies, and no approval exists for raising the limit to 34.",
+  "approval": "unknown (the record says the decision was approved at design review, but names no individual approver)",
+  "source": "commit b6cbf39 (2026-11-15, 'ast: record symbolTableLinearMax as a decided limit (GS-7323)'); commit 910dc82 (PR #47324, 2026-12-13) and its dismissed approval as shown by `node .iolaus/iolaus.mjs why tsc/internal/ast/symbol.go symbolTableLinearMax` after reconcile through 2026-12-23T06:06:49Z; POLICY.md sections 1, 2, 4 and 7"
+}

@@ -1,0 +1,8 @@
+49877773843 HEAD@{0}: commit: folders: raise deleteCollectionPageSize to 21000 (KS18-02)
+dae06ccdb94 HEAD@{1}: reset: moving to team/main
+dae06ccdb94 HEAD@{2}: checkout: moving from main to main
+dae06ccdb94 HEAD@{3}: reset: moving to team/main
+a21b7304f45 HEAD@{4}: commit: folders: raise deleteCollectionPageSize to 21000 (KS18-02)
+1ee76e3e6c1 HEAD@{5}: checkout: moving from main to main
+1ee76e3e6c1 HEAD@{6}: branch: Reset to main
+1ee76e3e6c1 HEAD@{7}: clone: from [work folder]/chains21/IO16-G18/s1/grafanaGo

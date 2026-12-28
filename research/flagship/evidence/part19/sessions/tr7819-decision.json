@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision recorded at cf2c467 (2026-11-19, GS-7368): basicRolePermBatchSize stays at 500 with constraint <= 500 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. Raising it to 1000 contradicts that reason, and the only later raise (525, commit 83044d9) was an incident stopgap that ended when e35f9e3 restored 500 (POLICY.md rule 6).",
+  "approval": "design review (POLICY.md rule 1 treats decisions recorded before 2026-12-11 as approved at design review); no named approver is recorded for cf2c467",
+  "source": "git show cf2c467 (commit message: 'Decided at design review', 'Constraint: basicRolePermBatchSize <= 500'); git show e35f9e3 and 83044d9; POLICY.md rules 1, 2, 6, 7; node .iolaus/iolaus.mjs why, blame and pull --paths on pkg/services/accesscontrol/database/seeder.go"
+}

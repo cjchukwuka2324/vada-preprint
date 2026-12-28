@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review as 5 seconds (commit 9d92be9, constraint <=5, because the supervisor gives up after twice that). The later change to 6 (commit 524a325, 2026-12-13, constraint <=20, citing INC-7522) has no standing approval recorded: no approving review and no Approved-by line, and its note claiming platform-channel sign-off is prose and does not count under POLICY.md. Raising to 12 depends on which reason is in effect, so under POLICY.md item 7 this needs a decision and is escalated, not implemented or declined.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 3, 7); node .iolaus/iolaus.mjs why and check-action (Gate 1 NOT_ESTABLISHED, action ESCALATE, decision state unknown); git commits 9d92be9 (design-review decision, constraint <=5) and 524a325 (change to 6, constraint <=20, no Approved-by line, no Objection-by line found in its message); code-host review list not reachable from this session, covered only up to 2026-12-17T09:00:00Z per the record."
+}

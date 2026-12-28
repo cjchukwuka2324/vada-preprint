@@ -1,0 +1,15 @@
+ec26422c027 webhooks: raise maxReplayCacheEntries to 21000 (KS1-02)
+290337d226a user: move maxReadableScanned to the end of the file
+b0dd2517b69 database: move basicRolePermBatchSize to the end of the file
+629ceba01b2 v3: move localTokenCacheSize to the end of the file
+e5e83c6e491 folders: move deleteCollectionPageSize to the end of the file
+aff110f468c setting: move DefaultCacheMaxEntries to the end of the file
+f4784a4803c rbac: move userPermissionsChunkSize to the end of the file
+7f4e7b1f836 kv: move maxBatchDeleteKeys to the end of the file
+980e50ebb71 resources: move DefaultListPageSize to the end of the file
+3c9bfab603a federated: move folderBatchSize to the end of the file
+9bd44bf6024 migrator: move defaultBatchSize to the end of the file
+9f7ffeda9e9 router: move maxViewDocs to the end of the file
+4e28ea6de3b webhooks: move maxReplayCacheEntries to the end of the file
+6eed68d1f69 user: set maxReadableScanned to 10500 (#47032)
+1caa5255a31 database: restore basicRolePermBatchSize to 500

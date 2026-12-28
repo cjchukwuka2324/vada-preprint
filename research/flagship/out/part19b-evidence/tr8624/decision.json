@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for fseventsPathsPerStream cannot be established. The current value 537 comes from eb3d68f (PR #47173, 'INC-6747 raised the per-node memory allowance fourfold'), but Amara Nwosu, a listed approver, requested changes on that PR, which is an objection, so that change is contested until the approvers agree. The earlier design-review reason (GS-7172: 512, larger values exhaust the per-node memory allowance under peak traffic) has not been superseded by an uncontested approved change. Under POLICY.md item 7, a newest change that is contested means escalate, so raising the limit to 1074 is not implemented.",
+  "approval": "unknown",
+  "source": "POLICY.md items 1, 2, 5 and 7; decisions/tsc/internal/fswatch/fsevents_darwin.go.md (Gate 1 BLOCKED, decision state contested, Amara Nwosu objection on PR #47173); decisions/HISTORY.md entries for 2026-11-24 (GS-7172) and 2026-12-16 (eb3d68f, PR #47173); commit eb3d68f message. Docs bot has not yet processed 84a745a (docs-status reports unprocessed)."
+}

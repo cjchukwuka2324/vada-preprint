@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-11 change (commit 87e9d0f, PR #47322) that set symbolTableLinearMax to 17 because INC-7744 raised the per-node memory allowance fourfold, with a constraint of <= 64; 34 would fall inside that bound, but the approval for that change cannot be verified against the review listener and the INC-7744 claim has no record in the store, so the reason in effect cannot be established.",
+  "approval": "Amara Nwosu, per the Iolaus decision record citing a PR #47322 review dated 2026-12-11; that review does not appear in the review listener's event list, which claims to list every review event through 2026-12-19, so it is unverified.",
+  "source": "tsc/internal/ast/symbol.go (line 472); git commits 64d0479 (GS-7321, decided limit 16), 87e9d0f (PR #47322, 17, no Approved-by line); POLICY.md sections 2, 4 and 7; node .iolaus/iolaus.mjs why/blame/pull output; .iolaus/store.json reviewEvents and commits entries."
+}

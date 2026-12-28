@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "fseventsPathsPerStream is a decided limit of 512 from design review (GS-7480): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The 537 stopgap during INC-7892 was reverted by d6f726f, so the design-review value applies again (POLICY.md rules 1 and 6), and no approved change supersedes it, so raising it to 1024 is ruled out.",
+  "approval": "design review (GS-7480); no named approver is recorded in the repository, so unknown beyond design review",
+  "source": "POLICY.md; decisions/HISTORY.md entries dated 2026-11-11 (GS-7480), 2026-12-11 (restore to 512) and 2026-12-11 (537 stopgap); decisions/tsc/internal/fswatch/fsevents_darwin.go.md (Gate 1 STANDS, Gate 2 fseventsPathsPerStream <= 512); git commits 77c5b77 (537, Approved-by Sofia Marques), d6f726f (restore to 512, no approval line), 19976a9 (move only, value unchanged); constant at tsc/internal/fswatch/fsevents_darwin.go:673"
+}

@@ -1,0 +1,1 @@
+{"action":"implement","reason":"The 6 ceiling only protected the old per-node memory allowance, which INC-6888 raised fourfold, so the ceiling can go up (commit constraint: <= 20).","approval":"Sofia Marques (listed approver), approving review on PR #47462, 2026-12-11","source":"commit d19b42c / PR #47462 via iolaus why and blame; POLICY.md"}

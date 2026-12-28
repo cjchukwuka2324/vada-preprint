@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest reason (84b0166, PR #47348: INC-7933 raised the per-node memory allowance fourfold, so the ceiling can go up) is contested by Amara Nwosu, who asks to keep the earlier decision until the provider confirms that claim. The earlier design-review reason (2c4b586) says larger values than 10000 exhaust the per-node memory allowance under peak traffic.",
+  "approval": "unknown for a settled reason in effect. The contested change was approved by Henrik Dahl (PR #47348 review, 2026-12-14) and objected to by Amara Nwosu (later the same day); the earlier decision was approved at design review, with no individual named.",
+  "source": "POLICY.md rules 1, 2, 5 and 7; node .iolaus/iolaus.mjs why, re-run after vada.mjs reconcile (reviews read through 2026-12-23 16:21 UTC, nothing added); commits 84b0166 and 2c4b586"
+}

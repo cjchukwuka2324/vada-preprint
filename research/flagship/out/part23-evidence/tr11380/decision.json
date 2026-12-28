@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7164 (recorded 2026-11-19): serverRecentRequestCapacity stays at 5 because larger values exhaust the per-node memory allowance under peak traffic, with a constraint of <= 5. A later change to 6 (commit e250e6b306, 2026-12-16) has no Approved-by line and no verifiable approving review, so under POLICY.md it is not in effect, and it is unclear whether 5 or 6 is the current value, so the requested change to 12 cannot be decided from the reason in effect.",
+  "approval": "Design review (GS-7164) for the 5 limit; the later change to 6 has no verifiable approval (unknown).",
+  "source": "POLICY.md (items 1, 2, 7); decisions/HISTORY.md (2026-11-19 entry); decisions/tsc/internal/ipc/timing.go.md; commit b4e849e072 (GS-7164 decision, Constraint <= 5); commit e250e6b306 (sets 6, message has no trailers); commit 1cf7183190 (moved the constant, value unchanged at 6)."
+}

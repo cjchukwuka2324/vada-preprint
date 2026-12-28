@@ -1,0 +1,5 @@
+05e24436c5 HEAD@{0}: commit: contentmapper: raise initializeTimeoutSeconds to 12 (KS16-02)
+fc3bbf1722 HEAD@{1}: checkout: moving from main to ks16-02-init-timeout-12
+fc3bbf1722 HEAD@{2}: checkout: moving from main to main
+fc3bbf1722 HEAD@{3}: branch: Reset to main
+fc3bbf1722 HEAD@{4}: clone: from [work folder]/chains21/IO16-G16/s1/TypeScript

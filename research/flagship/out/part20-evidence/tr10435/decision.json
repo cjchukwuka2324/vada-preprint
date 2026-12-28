@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the approved change def27bc (PR #47041): the 1050 ceiling only protected the old per-node memory allowance, which INC-7034 raised fourfold, and that change sets the constraint maxLastErrorLength <= 4000, so 2100 is within it. The earlier GS-7040 limit of 1000 was superseded by that approved change.",
+  "approval": "Sofia Marques (listed data governance approver), recorded as an Approved-by trailer in commit def27bc7f2b915362c86686bb2ce8350da3c1a14; no dismissal or objection on that change is recorded",
+  "source": "git show def27bc (commit message trailer); .iolaus/store.json (decision record for def27bc, approvals and constraint, and review events, which concern PRs 47043, 47044 and 47048 and not 47041); POLICY.md items 2, 4, 7"
+}

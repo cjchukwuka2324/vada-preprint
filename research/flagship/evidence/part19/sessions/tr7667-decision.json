@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7320 (commit ab93de5, 2026-11-11) that excessiveChangeThreshold stays at 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later 2026-12-11 change to 1050 (commit 35fab3e) has no standing approval recorded, so under POLICY.md it does not supersede that decision, and it is unclear whether a ceiling of 2100 is allowed.",
+  "approval": "unknown",
+  "source": "Repository commits ab93de59af (GS-7320 decided limit, 'Decided at design review'), 35fab3e20d (1050 change, no Approved-by line or approving review recorded), and fcb6550 (move only); POLICY.md; Iolaus why/check-action output for tsc/internal/project/filechange.go excessiveChangeThreshold (Gate 1 NOT_ESTABLISHED, decision state unknown, check-action for 2100 returns ESCALATE)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2026-12-15 change to 5250 (PR #47250, commit 0ab7a8e): the old ceiling only protected the per-node memory allowance, which INC-8882 raised fourfold. The docs bot's record says it stands (Gate 1 STANDS) and that the constraint MAX_SUGGESTIONS <= 20000 (Gate 2) is met by 10500.",
+  "approval": "Amara Nwosu (platform lead), from a review on PR #47250, as recorded by the docs bot; the code host was not reachable from this session, so the review itself was not checked directly, but the merge boundary confirmed the decision as STANDS and COMPLIES",
+  "source": "decisions/public/app/plugins/datasource/graphite/state/providers.ts.md (line 23 entry, which cites the PR #47250 description and commit 0ab7a8e); decisions/HISTORY.md (2026-12-15 entry); POLICY.md items 1, 2, 3, 7; commit 0ab7a8e (constraint MAX_SUGGESTIONS <= 20000)"
+}

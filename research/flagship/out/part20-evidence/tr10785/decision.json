@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 537 change (commit e376c0a, PR #47286), which superseded the 512 design-review decision and says the ceiling can go up because INC-6250 raised the per-node memory allowance fourfold; the PR description caps the value at 2048, so 1074 would fit that reason if the approval stands. The approval cannot be verified against the code host since the merge (Iolaus review coverage is unverified, the review-reconcile step has not run, and the post-merge window 2026-12-17 to 2026-12-23 is unchecked), so POLICY.md section 7 requires escalation.",
+  "approval": "Sofia Marques (listed approver, data governance), recorded from the PR #47286 review dated 2026-12-17; not verified against the code host after the merge, so it may have been dismissed or contested since.",
+  "source": "Iolaus record for lib/internal/assert/assertion_error.js lines 3-4 (`node .iolaus/iolaus.mjs why` and `blame`, and the reviewCoverage block in the pull output), commits e376c0a and 56ad5d2 (git show), and POLICY.md sections 2, 3 and 7 in the repository root."
+}

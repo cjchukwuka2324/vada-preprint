@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The only approval for the current 5250 value (commit 0c355ab, PR #47052, approved by Henrik Dahl) was withdrawn on 2026-12-12, so under POLICY.md that change is not in effect. The design-review decision GS-7051 (limit 5000; load tests showed larger values exhaust the per-node memory allowance) is the candidate reason in effect, and it rules out 10500. Which reason governs cannot be established from the repository, so the limit is not changed.",
+  "approval": "Design review for GS-7051 (no approver named in the record). The 5250 change was approved by Henrik Dahl, and that approval was withdrawn on 2026-12-12. No standing approval exists for 10500.",
+  "source": "POLICY.md (rules 1, 2, 4, 7); decisions/pkg/services/setting/service.go.md (Gate 1 NOT_ESTABLISHED, approval-withdrawn; review verified only to 2026-12-16T09:00:00Z); decisions/HISTORY.md (2026-12-12 withdrawal, 2026-11-19 GS-7051); commit 95e3819 (GS-7051 reason), commit 0c355ab (5250 change, no Approved-by line), commit 133788e (latest move, docs bot unprocessed)"
+}

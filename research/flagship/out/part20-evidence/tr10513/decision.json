@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The decision in effect is the 525 value set in 96266a6 (PR #47243), which replaced the design-review limit of 500 (9025a1b). Its recorded reason is that the 525 ceiling only protected the old per-node memory allowance, which INC-7386 raised fourfold, so the ceiling can go up; the recorded constraint is TRASH_PAGE_SIZE <= 2000, and 1050 is within it.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), approving review on PR #47243 recorded before the merge; no dismissal or change request is recorded for that PR. The review feed was only checked through 2026-12-23 09:00 UTC, so this approval is not confirmed against the code host after the merge.",
+  "source": "git show 96266a6 and 9025a1b; .iolaus/store.json (approvals for 96266a6, reviewEvents, reviewSync); node .iolaus/iolaus.mjs blame, pull, and gate on public/app/features/search/service/deletedDashboardsCache.ts (gate verdict: allow-if-current); POLICY.md rules 2, 4, 7."
+}

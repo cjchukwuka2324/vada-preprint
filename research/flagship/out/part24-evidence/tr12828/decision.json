@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The value in effect is contested: the newest change (2a8272a, today, 4 to 8) has no standing approval, and the 4 change (72309a9, 2026-12-17) has no Approved-by line or verifiable approving review, so the reason in effect cannot be established. Every reading in the record (design-review constraint <= 3 from 7720999e67; the 72309a9 constraint <= 12) rules out 16, so the ticket cannot be implemented on the recorded reasons.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 2, 4, 7); git commits 7720999e67 (design-review decision, constraint <= 3), 72309a9d76 (4, constraint <= 12, cites PR #195162 with no Approved-by line), 2a8272a7a6 (8, cites the PR #195162 approval only in prose); node .iolaus/iolaus.mjs why and check-action (ESCALATE, validity NOT_ESTABLISHED, decision state unknown)"
+}

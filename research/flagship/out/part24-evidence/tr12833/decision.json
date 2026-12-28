@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to defaultBatchSize (commit 3e6265f, 2100, KS10-01) has no Approved-by line and no recorded review, so under POLICY.md it is not in effect and the reason in effect cannot be established. The last approved reason (commit 63373e2, 1050): the ceiling only protected the old per-node memory allowance, which INC-8007 raised fourfold, so it can go up; its recorded constraint is defaultBatchSize <= 4000, which the requested 4200 would break (DENY even if the decision stands).",
+  "approval": "Sofia Marques for the 1050 reason (Approved-by line on commit 63373e2); unknown for the 2100 change (commit 3e6265f), which has no approval recorded",
+  "source": "POLICY.md rules 2 and 7; git log for pkg/registry/apps/annotation/migrator/migrator.go (commits 3e6265f, 63373e2, 11393cb); decisions/pkg/registry/apps/annotation/migrator/migrator.go.md (Gate 1 STANDS and Gate 2 defaultBatchSize <= 4000 for the 1050 entry); decisions/HISTORY.md (2026-12-26 entry for 3e6265f has no approval recorded); docs-status reports 3e6265f processed"
+}

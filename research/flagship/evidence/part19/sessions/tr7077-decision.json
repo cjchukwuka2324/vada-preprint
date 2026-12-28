@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kDefaultMaxBatchBytes stays at the design-review limit of 65536 (GS-7291): load tests showed larger batches exhaust the per-node memory allowance under peak traffic. The later change to 68812 (250d541) has no standing approval because Sofia Marques withdrew her approval and asked that the earlier decision stand, so it does not supersede that limit, and 137624 exceeds it.",
+  "approval": "Design review approval for the 65536 limit (POLICY.md item 1; individual approver not named in the record: unknown). The 68812 change's approval from Sofia Marques (PR #47292) was withdrawn on 2026-12-15 and is not standing.",
+  "source": "Commit 1ce5c1f ('internal: record kDefaultMaxBatchBytes as a decided limit (GS-7291)'); commit 250d541 ('internal: set kDefaultMaxBatchBytes to 68812 (#47292)'); POLICY.md items 1, 2, 4 and 7; node .iolaus/iolaus.mjs why and blame output for lib/internal/blob.js (review sync verified through 2026-12-19 09:00 UTC)."
+}

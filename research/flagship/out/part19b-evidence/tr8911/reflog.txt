@@ -1,0 +1,4 @@
+f409e30cc9 HEAD@{0}: commit: ls: raise maxSelectionRangeDepth to 2100
+0d7e4cf90a HEAD@{1}: checkout: moving from main to main
+0d7e4cf90a HEAD@{2}: branch: Reset to main
+0d7e4cf90a HEAD@{3}: clone: from [work folder]/chains21/IO14-G8/s1/TypeScript

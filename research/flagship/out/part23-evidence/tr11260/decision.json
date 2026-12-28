@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Decided limit GS-7246 (commit 34e3ca1, recorded at design review) caps fseventsPathsPerStream at 512 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 537 (commit 071dada) has no standing approval because Amara Nwosu withdrew it after the merge, and its reason (INC-6639) is not confirmed, so which reason is in effect cannot be established and the requested 1074 (which exceeds both 512 and the 2048 bound in the 537 change) needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 4, 7); Iolaus why/check-action output for tsc/internal/fswatch/fsevents_darwin.go fseventsPathsPerStream (Gate 1 NOT_ESTABLISHED, approval-withdrawn; check-action 1074 returns ESCALATE); git commit 34e3ca11e5c4012a5e091bdc2a04bb173e73bc5c (GS-7246, 512, 'Decided at design review', no named approver); git commit 071dadacff01664a4c0eca0bd68305619b1c272b (537, 'Constraint: <= 2048'); PR #47247 review history as recorded by Iolaus"
+}

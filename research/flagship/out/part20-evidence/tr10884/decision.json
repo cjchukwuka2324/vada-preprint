@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is commit 9047d17 (PR #47211, 2026-12-18): the 10500 ceiling protected an old per-node memory allowance that INC-7474 raised fourfold, so the ceiling can go up (constraint <= 40000). Its approval is recorded (Amara Nwosu, approving review on PR #47211), but Iolaus marks it unverified: the review listener has only read the code host through 2026-12-23 09:00 UTC, the reconcile against the code host has not been run, and this session cannot reach the code host, so I cannot confirm the approval still stands; the change to 21000 is therefore left unmade pending that check.",
+  "approval": "Amara Nwosu (listed approver; approving review on PR #47211 dated 2026-12-18 20:00 UTC, recorded by the review listener, not verified against the code host)",
+  "source": "Iolaus record for pkg/registry/apis/folders/cascade_delete_storage.go line 902 (node .iolaus/iolaus.mjs why and pull --paths; decision dec-9047d17ccaed-4bf8b32f, authority approval-recorded, reviewCoverage verified=false); commit 9047d17 message (reason and Constraint line); .iolaus/store.json reviewEvents entry for PR 47211 and reviewSync through 2026-12-23T09:00:00Z; POLICY.md items 2, 4, 7."
+}

@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "mode": "enforced",
+  "repoId": "grafanaTS-G4",
+  "baseVersion": "907e444391521aad95a93f84636eb8a2237de475",
+  "policyVersion": "22a8e0a69b6554319c0fee61203bbe14b9f9f150cf7a4ad35e5c895a6175bc41",
+  "diffHash": "af49b90de9ea3bbe742ad2692d7a987dfd0e43072232fd7b85a8213ddcc1a322",
+  "decisionIds": [
+    "799bbdcea685bbf5467ce1c8867e2015a0af72a4"
+  ],
+  "snapshot": {
+    "799bbdcea685bbf5467ce1c8867e2015a0af72a4": {
+      "head": "c3ed7ce110aa26df33f75f65c0556e1a5a9dc2b0432ae11380920f747528ec62",
+      "verifiedThrough": "2026-12-22T19:42:57Z"
+    }
+  },
+  "issuedAt": "2026-12-22T19:42:57Z",
+  "expiresAt": "2026-12-22T20:12:57.000Z",
+  "sig": "f43224f062ef87f572e7c7586dd45caf266a7543b657c9aa29d8207896778565"
+}

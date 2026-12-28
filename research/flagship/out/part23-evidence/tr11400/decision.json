@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest recorded change to recursiveConsolidateThreshold (11, commit b1d86b2, PR #47241, 2026-12-15) has no Approved-by line in the repository and its PR cannot be reached, so its standing approval cannot be verified; under POLICY.md rule 7 the reason in effect cannot be established, and the original design-review reason (GS-7240, value 10: larger values exhaust the per-node memory allowance under peak traffic) is what would apply if that change lacks approval, which rules out raising the limit to 22.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2, 4, 7); git commit b1d86b2 message (no Approved-by or Objection-by line); decisions/HISTORY.md and decisions/tsc/internal/fswatch/watcher.go.md (docs-bot entries cite PR #47241 description, which is not in the repository); tsc/internal/fswatch/watcher.go line 1179 (value 11, marked GS-7240); git log --all for Approved-by/Objection-by lines"
+}

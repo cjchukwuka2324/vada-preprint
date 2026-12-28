@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is in effect at 3, as decided at design review (GS-7327, 2026-11-22): larger values exhaust the per-node memory allowance under peak traffic, with the constraint MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH <= 3. The later change to 4 (commit e8431a0, PR #47328) lost its only approval (Sofia Marques) on 2026-12-17 and has no standing approval, so under POLICY.md it is not in effect; raising the limit to 8 is ruled out by the <= 3 constraint.",
+  "approval": "unknown. The design-review decision (GS-7327) records no named approver; the only approval on the later change to 4 was from Sofia Marques and was withdrawn.",
+  "source": "POLICY.md sections 1, 2, 4 and 7; git show 783663b0e1 (GS-7327 decision, Constraint: <= 3); git show e8431a0 (change to 4, Constraint: <= 12, PR #47328); Iolaus blame for tsc/internal/checker/nodebuilderimpl.go lines 3813-3814 (decision authority 'approval-withdrawn', withdrawal by Sofia Marques dated 2026-12-17T20:00Z, review coverage through 2026-12-23 09:00 UTC)."
+}

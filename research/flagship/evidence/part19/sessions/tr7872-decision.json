@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change, 8f853fb (2026-12-10, localTokenCacheSize 1024 -> 1075), says the ceiling can go up and would allow 2150, but its approval cannot be verified: the commit has no Approved-by trailer and the approving PR review is not reachable from this session, so the reason in effect cannot be established. If that approval does not stand, the design-review reason from 1c0c424def8 (GS-7047, value 1024, load tests show larger values exhaust the per-node memory allowance) applies and would rule the increase out.",
+  "approval": "unknown (the docs bot's entry records Henrik Dahl from a PR #47048 review, but that is not verifiable here)",
+  "source": "git commits 8f853fb (value change, no Approved-by trailer) and 1c0c424def8 (GS-7047 design-review reason); decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md and commit 6efbf2de24a (docs bot's unverified approval note); decisions/HISTORY.md; POLICY.md rules 2, 3 and 7"
+}

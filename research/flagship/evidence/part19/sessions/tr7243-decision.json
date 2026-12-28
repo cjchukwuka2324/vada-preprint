@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to maxCachedSupersetIndexes (commit 58b46c8, set to 9 on 2026-12-14, citing INC-6639) has no standing approval, so under POLICY.md it is not in effect; the value must be restored to the design-review decision (GS-7369, commit 41a3573, 2026-11-20) that it stays at 8 because larger values exhaust the per-node memory allowance under peak traffic. Which reason applies cannot be established without a standing approval, so raising the limit to 18 needs a decision.",
+  "approval": "unknown",
+  "source": "git history of pkg/services/ngalert/eval/captures.go: commit 58b46c8 (no Approved-by line, no approving review recorded; decisions/pkg/services/ngalert/eval/captures.go.md says 'Approval recorded: none (unknown, not refused)'); original decision commit 41a3573 (GS-7369); POLICY.md rules 1, 2 and 7."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 1024 design-review decision (GS-7201, commit ff3abefe65b, constraint localTokenCacheSize <= 1024) is the last decision with a verifiable approval. The later change to 1075 (commit d5761bd, PR #47202) cites \"Approved-by: Sofia Marquez\", which does not match a listed approver (Sofia Marques), so it cannot be shown to have standing approval and cannot be established as the reason in effect. Under POLICY.md item 7 the reason in effect cannot be established, so the change to 2150 is escalated rather than implemented or declined.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 3, 7); git commits ff3abefe65b (GS-7201 design-review decision, Constraint <= 1024) and d5761bd (set to 1075, PR #47202, Approved-by: Sofia Marquez); decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md (Gate 1 NOT_ESTABLISHED, approval-not-recognized); decisions/HISTORY.md"
+}

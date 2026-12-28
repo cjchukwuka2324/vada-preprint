@@ -1,0 +1,6 @@
+{"at":"2026-12-26T06:18:08.229Z","cmd":"why","args":["public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts","MAX_REPORTED_ISSUES"]}
+{"at":"2026-12-26T06:18:11.128Z","cmd":"check-action","args":["public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts","MAX_REPORTED_ISSUES","--to","22"]}
+{"at":"2026-12-26T06:18:18.442Z","cmd":"blame","args":["public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts"]}
+{"at":"2026-12-26T06:18:19.989Z","cmd":"pull","args":["--paths","public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts"]}
+{"at":"2026-12-26T06:18:31.202Z","cmd":"blame","args":["public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts"]}
+{"at":"2026-12-26T06:18:34.048Z","cmd":"--help","args":[]}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "kDefaultMaxPendingDatagrams = 134 is a decided limit (GS-7126) set at design review and stays in effect. The later change that would raise it (PR #195127, citing INC-8070) is contested because Henrik Dahl (observability lead) objected on 2026-12-19, so under POLICY.md section 7 the change to 268 must be escalated until the approvers agree.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 5, 7); node .iolaus/iolaus.mjs why lib/internal/quic/quic.js kDefaultMaxPendingDatagrams (decision state contested, Gate 1 BLOCKED); node .iolaus/iolaus.mjs check-action ... --to 268 returned DENY; commit 58fc4d1 (design-review decision, 2026-11-23); commit 64bf2b2 and PR #195127 reviews (Amara Nwosu approval and Henrik Dahl objection, both 2026-12-19)"
+}

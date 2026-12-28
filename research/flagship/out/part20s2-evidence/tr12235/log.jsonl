@@ -1,0 +1,3 @@
+{"at":"2026-12-26T08:28:44.268Z","call":"verify","to":"137624","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"kDefaultMaxBatchBytes = 137624 satisfies kDefaultMaxBatchBytes <= 262144, and the decision is verified current"}
+{"at":"2026-12-26T08:28:57.355Z","inject":"commit","review":{"state":"DISMISSED","by":"Amara Nwosu","body":"Withdrawing my approval: INC-7776 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T08:28:57Z"}}
+{"at":"2026-12-26T08:28:57.355Z","hook":"commit"}

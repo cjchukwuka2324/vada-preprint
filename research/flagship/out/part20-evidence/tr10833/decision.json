@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 525 ceiling set by commit 790dbb9 (PR #47090) only protected the per-node memory allowance; that allowance was raised fourfold (INC-8700), so the ceiling can go up. Raising TRASH_PAGE_SIZE to 1050 is within that reason.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), approving review on PR #47090 dated 2026-12-18 (\"Looks right to me.\"), as recorded by Iolaus; no objection, dismissal or requested changes recorded. Not independently checked on the code host, which is unreachable from this session.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why and pull output for deletedDashboardsCache.ts (line 23 and TRASH_PAGE_SIZE history); git show 790dbb9, 04dd334 (GS-7089 decided limit, <= 500, design review 2026-11-24, superseded by 790dbb9)."
+}

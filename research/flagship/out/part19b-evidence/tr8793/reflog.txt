@@ -1,0 +1,4 @@
+3837e0097b3 HEAD@{0}: commit: state-history: set MAX_TIMELINE_SERIES to 26 (KS12-04)
+1017fec3bf2 HEAD@{1}: checkout: moving from main to main
+1017fec3bf2 HEAD@{2}: branch: Reset to main
+1017fec3bf2 HEAD@{3}: clone: from [work folder]/chains21/DBEP-G12/s1/grafanaTS

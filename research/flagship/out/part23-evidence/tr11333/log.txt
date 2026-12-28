@@ -1,0 +1,15 @@
+1c1eca340c9 store: raise maxLastErrorLength to 2100 (KS1-04)
+a429d4642bf setting: move DefaultCacheMaxEntries to the end of the file
+f139b08a4e8 docs: line number for basicRolePermBatchSize
+65fc2e357a8 database: move basicRolePermBatchSize to the end of the file
+46fe760767d docs: line number for deleteCollectionPageSize
+ab9c27138d9 folders: move deleteCollectionPageSize to the end of the file
+69c31168c11 webhooks: move maxReplayCacheEntries to the end of the file
+3f421f6a56c v3: move localTokenCacheSize to the end of the file
+8f6128175ef docs: line number for defaultBatchSize
+67fb97236dc migrator: move defaultBatchSize to the end of the file
+19cff2f1829 rbac: move userPermissionsChunkSize to the end of the file
+94d10eba0d4 docs: line number for maxReadableScanned
+bcc6416585b user: move maxReadableScanned to the end of the file
+9ea28f45507 router: move maxViewDocs to the end of the file
+eeaea271224 eval: move maxCachedSupersetIndexes to the end of the file

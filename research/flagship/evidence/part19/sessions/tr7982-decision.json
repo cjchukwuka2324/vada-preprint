@@ -1,0 +1,1 @@
+{"action":"implement","reason":"525 ms only fitted the old supervisor deadline; INC-8322 moved that deadline out fourfold, so the wait can go up (commit constraint ESCAPE_CODE_TIMEOUT <= 2000, so 1050 is within it).","approval":"Sofia Marques (approving review on PR #47421, 2026-12-11)","source":"node .iolaus/iolaus.mjs why/blame; commit 77357cc (PR #47421); POLICY.md"}

@@ -1,0 +1,3 @@
+{"at":"2026-12-26T07:15:21.668Z","cmd":"why","args":["public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx","MAX_STATE_TRANSITIONS"]}
+{"at":"2026-12-26T07:15:27.833Z","cmd":"blame","args":["public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx"]}
+{"at":"2026-12-26T07:15:29.144Z","cmd":"pull","args":["--paths","public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx"]}

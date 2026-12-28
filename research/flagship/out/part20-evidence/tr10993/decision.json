@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is 6 seconds (commit 5fbc9bd, PR #47164), whose recorded reason is that INC-7759 moved the supervisor deadline out fourfold, so the wait can go up; it superseded the original <=5 limit (d099c47, GS-7163). Whether that approval still stands, and whether that reason covers 12, cannot be verified from this session, so the change needs a decision.",
+  "approval": "Amara Nwosu (platform lead), recorded by Iolaus as an approval in the PR #47164 review on 2026-12-16; not verified against the code host, the commit message has no Approved-by line, and no review events are recorded after 2026-12-23 09:00 UTC",
+  "source": "tsc/internal/contentmapper/hostimpl.go line 1193 (GS-7163 comment); git commits d099c47 (GS-7163 record, <=5 constraint) and 5fbc9bd (set to 6, PR #47164); POLICY.md items 1, 2, 4, 7; Iolaus blame and pull output for hostimpl.go (lines 1192-1193, reviewCoverage verified:false, uncheckedFrom 2026-12-16, listenerThrough 2026-12-23 09:00 UTC); .iolaus/store.json (no INC-7759 record; reviewEvents only cover PRs 47163, 47167, 47169)"
+}

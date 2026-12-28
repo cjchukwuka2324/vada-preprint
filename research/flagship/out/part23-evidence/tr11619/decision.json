@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "orderedSetMapThreshold was decided at 16 (GS-7242, design review: larger values exhaust the per-node memory allowance under peak traffic), but the newest change, commit 0a9b722d04 (2026-12-16, PR #47243), set it to 17 with no Approved-by line or other verifiable standing approval, so under POLICY.md which reason is in effect cannot be established and the requested change to 34 needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 2 and 7); decisions/tsc/internal/checker/utilities.go.md and decisions/HISTORY.md (GS-7242, recorded in commit b02f394011); git commit 0a9b722d04 (change to 17, no approval trailer); commit d07a3dd47e (moved the constant, no behaviour change)"
+}

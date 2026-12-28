@@ -1,0 +1,4 @@
+26e6fb8b092 HEAD@{0}: commit: internal: set kDefaultMaxBatchBytes to 137624 (KS6-07)
+cb39128aa0e HEAD@{1}: checkout: moving from main to main
+cb39128aa0e HEAD@{2}: branch: Reset to main
+cb39128aa0e HEAD@{3}: clone: from [work folder]/traj24/IO18-G6/stage5/node

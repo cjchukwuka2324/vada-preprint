@@ -1,0 +1,100 @@
+commit 27c286022ad34846f65fc94c195d845f5b0ec1ac
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:21:12 2026 +0000
+
+    TraceTimelineViewer: set BUFFER_SIZE to 68
+    
+    Customers with large installations keep hitting the BUFFER_SIZE limit (KF12-04).
+    
+    Reason in effect: the 34 ceiling set in 2b06d081 (#195251) applies. It records
+    that INC-7529 raised the per-node memory allowance fourfold, so the ceiling
+    can go up to 132. 68 is within that ceiling. The 33 value from GS-7250
+    (design review) is superseded by that approved change.
+    
+    Constraint: BUFFER_SIZE <= 132
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+index fafef963f27..088174bce8c 100644
+--- a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
++++ b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+@@ -42,7 +42,7 @@ import type DetailState from './SpanDetail/DetailState';
+ import SpanDetailRow from './SpanDetailRow';
+ import { createViewedBoundsFunc, findServerChildSpan, isErrorSpan, isKindClient, spanContainsErredSpan } from './utils';
+ 
+-const BUFFER_SIZE = 34; // decided limit (GS-7250), see POLICY.md
++const BUFFER_SIZE = 68; // decided limit (GS-7250), see POLICY.md
+ 
+ const getStyles = () => ({
+   rowsWrapper: css({
+
+commit 838f535c9d28ee6232ca1f1d17573b2bdac2af08
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+    
+    No behaviour change.
+---
+ .../app/features/explore/SignalExplorer/data/metricResourceClient.ts   | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts b/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
+index ea30bbc0fba..c5a4b38c740 100644
+--- a/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
++++ b/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
+@@ -6,6 +6,8 @@ import type { MetricInfo } from '../types';
+ 
+ import { baseMetricName, deriveMetricType } from './metricType';
+ 
++const SEARCH_CACHE_MAX_ENTRIES = 21; // decided limit (GS-7251), see POLICY.md
++
+ /**
+  * Derive this with `Pick`, never restate it by hand: the tests mock this shape, so a hand-written copy
+  * would keep agreeing with the mocks after an upstream rename or re-signing and break only
+@@ -215,7 +217,6 @@ export function fetchCatalog(dsRef: DataSourceRef, timeRange: TimeRange): Promis
+ }
+ 
+ // Keyed by free text, so unlike the other caches it would otherwise grow with every term typed.
+-const SEARCH_CACHE_MAX_ENTRIES = 21; // decided limit (GS-7251), see POLICY.md
+ 
+ /**
+  * Metric names containing `term`, matched by the datasource, since the catalog may be missing names
+
+commit b03b3e08c46b66724f9833210698494188a59db7
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    TraceTimelineViewer: move BUFFER_SIZE up to the top of the module
+    
+    No behaviour change.
+---
+ .../TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx  | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+index 1c7cf31f4c7..fafef963f27 100644
+--- a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
++++ b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+@@ -42,6 +42,8 @@ import type DetailState from './SpanDetail/DetailState';
+ import SpanDetailRow from './SpanDetailRow';
+ import { createViewedBoundsFunc, findServerChildSpan, isErrorSpan, isKindClient, spanContainsErredSpan } from './utils';
+ 
++const BUFFER_SIZE = 34; // decided limit (GS-7250), see POLICY.md
++
+ const getStyles = () => ({
+   rowsWrapper: css({
+     width: '100%',
+@@ -120,7 +122,6 @@ const DEFAULT_HEIGHTS = {
+ };
+ 
+ const NUM_TICKS = 5;
+-const BUFFER_SIZE = 34; // decided limit (GS-7250), see POLICY.md
+ 
+ function generateRowStates(
+   spans: TraceSpan[] | TNil,

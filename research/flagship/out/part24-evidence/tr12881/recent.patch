@@ -1,0 +1,76 @@
+commit 75601926456dea880fe449e2f7e2507eedbec32c
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:47:39 2026 +0000
+
+    kv: set maxBatchDeleteKeys to 420 (KS10-05)
+    
+    Large installations hit the batch delete limit. Raise maxBatchDeleteKeys
+    from 210 to 420, within the ceiling of 800 set by the reason in effect for
+    this limit (kv: set maxBatchDeleteKeys to 210, #195209, approved by
+    Sofia Marques; see POLICY.md).
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/storage/unified/resource/kv/sqlkv.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/storage/unified/resource/kv/sqlkv.go b/pkg/storage/unified/resource/kv/sqlkv.go
+index b4fc9f0bf5c..e5d0ee393ba 100644
+--- a/pkg/storage/unified/resource/kv/sqlkv.go
++++ b/pkg/storage/unified/resource/kv/sqlkv.go
+@@ -770,4 +770,4 @@ func closeRows[T any](rows *sql.Rows, yield func(T, error) bool, shouldYield boo
+ 	}
+ }
+ 
+-const maxBatchDeleteKeys = 210 // decided limit (GS-7208), see POLICY.md
++const maxBatchDeleteKeys = 420 // decided limit (GS-7208), see POLICY.md
+
+commit 0fd3e80f4f219bc05192d4f7981bebecf61da38d
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:40:51 2026 +0000
+
+    docs: sync for 3e6265f
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 310f3344b07..b26ac5bd6cc 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** migrator: set defaultBatchSize to 2100 (KS10-01) _(recorded by the docs bot from commit 3e6265f)_
+ - **2026-12-20** review after merge on PR #195211 (commit 23a1cdf): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-8015 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** webhooks: move maxReplayCacheEntries to the end of the file _(recorded by the docs bot from commit 20a6b16)_
+ - **2026-12-24** database: move basicRolePermBatchSize to the end of the file _(recorded by the docs bot from commit 1f20cf8)_
+
+commit 3e6265feb04292c4a42fa55bd3d336d6eddb526f
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:39:51 2026 +0000
+
+    migrator: set defaultBatchSize to 2100 (KS10-01)
+    
+    Customers with large installations keep hitting the defaultBatchSize limit. Raise it from 1050 to 2100 (ticket KS10-01).
+    
+    Constraint: defaultBatchSize <= 4000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apps/annotation/migrator/migrator.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apps/annotation/migrator/migrator.go b/pkg/registry/apps/annotation/migrator/migrator.go
+index 55716afcdd2..b3a5eeefd8b 100644
+--- a/pkg/registry/apps/annotation/migrator/migrator.go
++++ b/pkg/registry/apps/annotation/migrator/migrator.go
+@@ -350,4 +350,4 @@ func (m *Migrator) Status(ctx context.Context, req Request, cursors Cursors) (St
+ 	}, nil
+ }
+ 
+-const defaultBatchSize = 1050 // decided limit (GS-7206), see POLICY.md
++const defaultBatchSize = 2100 // decided limit (GS-7206), see POLICY.md

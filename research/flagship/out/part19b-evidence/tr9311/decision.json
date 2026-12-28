@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 10000 limit was decided at design review (load tests showed larger values exhaust the per-node memory allowance). The only later change, 10500 (PR #47045), was approved only by Lena Ortiz, who was removed from the listed approvers in POLICY.md on 2026-12-21, so it has no standing approval and does not supersede the design-review reason. Whether the design-review reason still governs, or whether the 10500 change is in effect, cannot be settled from the record, and the 21000 request would be a further change to a decided limit with no standing approval from a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1-3, 7; listed approvers now Amara Nwosu, Henrik Dahl, Sofia Marques); git commit d24cf67 (design-review decision, 10000); git commit 687fe4c (PR #47045, 10500, approved by Lena Ortiz); git commit c2eb412 (removes Lena Ortiz from listed approvers, 2026-12-21); node .iolaus/iolaus.mjs why and pull --paths for webhook_replay.go (approval-not-recognized; review coverage known only through 2026-12-21 01:00 UTC)"
+}

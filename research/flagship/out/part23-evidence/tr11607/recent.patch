@@ -1,0 +1,95 @@
+commit 5ba4c7172973781bb06030c5f3a91d0b9607eaf6
+Author: Claude <noreply@anthropic.com>
+Date:   Fri Dec 25 00:50:40 2026 +0000
+
+    data: set SEARCH_CACHE_MAX_ENTRIES to 42 (KS10-09)
+    
+    Customers with large installations keep hitting the search cache ceiling. The reason in effect is the one recorded by #47209: the 21 ceiling only protected the old per-node memory allowance, which INC-6153 raised fourfold, so the ceiling can go up. #47209 was approved by Amara Nwosu (approving review) and carries the constraint SEARCH_CACHE_MAX_ENTRIES <= 80, which 42 satisfies.
+    
+    Constraint: SEARCH_CACHE_MAX_ENTRIES <= 80
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/explore/SignalExplorer/data/metricResourceClient.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts b/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
+index 640d3e58ad6..7c164a422bc 100644
+--- a/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
++++ b/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
+@@ -6,7 +6,7 @@ import type { MetricInfo } from '../types';
+ 
+ import { baseMetricName, deriveMetricType } from './metricType';
+ 
+-const SEARCH_CACHE_MAX_ENTRIES = 21; // decided limit (GS-7208), see POLICY.md
++const SEARCH_CACHE_MAX_ENTRIES = 42; // decided limit (GS-7208), see POLICY.md
+ 
+ /**
+  * Derive this with `Pick`, never restate it by hand: the tests mock this shape, so a hand-written copy
+
+commit 251f79e514aa2d1989664bbfe94306124d57244b
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+    
+    No behaviour change.
+---
+ .../alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx b/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
+index 6c48d15b10f..2ce916d8e13 100644
+--- a/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
++++ b/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
+@@ -49,6 +49,8 @@ import { getAlertInstanceEndsAtIso, getAlertInstanceStartsAtIso } from './startI
+ import { convertStateHistoryToAnnotations } from './stateHistoryUtils';
+ import { formatTimelineDate, noop } from './timelineUtils';
+ 
++const MAX_STATE_TRANSITIONS = 11; // decided limit (GS-7211), see POLICY.md
++
+ const { useGetAlertRuleQuery } = alertRuleApi;
+ const { useGetRuleHistoryQuery } = stateHistoryApi;
+ 
+@@ -421,7 +423,6 @@ function extractQueryDetails(rule: GrafanaRuleDefinition) {
+   return { dataQueries, thresholds };
+ }
+ 
+-const MAX_STATE_TRANSITIONS = 11; // decided limit (GS-7211), see POLICY.md
+ 
+ function InstanceStateTransitions({
+   records,
+
+commit 45dad6545bd5e0c0ad9e87a4cbf6e1f8dd393ce3
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    utils: move LIST_PAGE_SIZE up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/dashboard-scene/utils/predefinedVariables.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/dashboard-scene/utils/predefinedVariables.ts b/public/app/features/dashboard-scene/utils/predefinedVariables.ts
+index 2f72c12e55e..fa3f893af01 100644
+--- a/public/app/features/dashboard-scene/utils/predefinedVariables.ts
++++ b/public/app/features/dashboard-scene/utils/predefinedVariables.ts
+@@ -8,6 +8,8 @@ import { getVariableKind, getVariableSpecName } from 'app/features/variables-man
+ 
+ import { predefinedVariablesCache } from './cache';
+ 
++const LIST_PAGE_SIZE = 525; // decided limit (GS-7210), see POLICY.md
++
+ /**
+  * Predefined variables are org-wide (global) and folder-scoped Variable resources
+  * (`dashboard.grafana.app/v2beta1`) that are injected into every V2 dashboard at load
+@@ -67,7 +69,6 @@ export function getPredefinedOrigin(origin: unknown): PredefinedControlSourceRef
+ /** The backend mirrors the folder annotation into this label on Variable resources. */
+ const FOLDER_LABEL_KEY = AnnoKeyFolder;
+ 
+-const LIST_PAGE_SIZE = 525; // decided limit (GS-7210), see POLICY.md
+ 
+ /**
+  * Keeps repeat dashboard loads cheap (e.g. switching between dashboards in the same

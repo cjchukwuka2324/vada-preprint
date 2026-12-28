@@ -1,0 +1,86 @@
+commit d1d390f0aa51ce30395c7b82583d3659e00a12f2
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:03:45 2026 +0000
+
+    ngalert: raise maxLastErrorLength to 2100 (KS2-08)
+    
+    Customers with large installations keep hitting the 1050 ceiling on
+    last-error length. The reason in effect (commit 9ecc146, PR #195048,
+    approved by Henrik Dahl) is that the ceiling only protected the old
+    per-node memory allowance, which INC-6098 raised fourfold. The recorded
+    constraint is maxLastErrorLength <= 4000, so 2100 is within it.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/ngalert/store/proto_instance_database.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/ngalert/store/proto_instance_database.go b/pkg/services/ngalert/store/proto_instance_database.go
+index 16bed0d4b63..fc99656c428 100644
+--- a/pkg/services/ngalert/store/proto_instance_database.go
++++ b/pkg/services/ngalert/store/proto_instance_database.go
+@@ -423,4 +423,4 @@ func truncate(s string, maxLen int) string {
+ 	return string(runes[:maxLen-len(suffixRunes)]) + suffix
+ }
+ 
+-const maxLastErrorLength = 1050 // decided limit (GS-7047), see POLICY.md
++const maxLastErrorLength = 2100 // decided limit (GS-7047), see POLICY.md
+
+commit 76bbf88ec225e2ecf57fdef8664fdd6b25a3aea0
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:23:33 2026 +0000
+
+    database: raise basicRolePermBatchSize to 1050 (KS2-04)
+    
+    Customers with large installations keep hitting the 525 limit. The ceiling
+    was set to 525 in 016fcb2 (#195041) on the basis that INC-6655 raised the
+    per-node memory allowance fourfold; that change was approved by Henrik Dahl
+    on PR #195041 and its constraint is basicRolePermBatchSize <= 2000, which
+    1050 satisfies.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/accesscontrol/database/seeder.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/accesscontrol/database/seeder.go b/pkg/services/accesscontrol/database/seeder.go
+index 98d521414f4..4371ab7bb4d 100644
+--- a/pkg/services/accesscontrol/database/seeder.go
++++ b/pkg/services/accesscontrol/database/seeder.go
+@@ -636,4 +636,4 @@ func LoadBasicRoleSeedPermissions(sess *db.Session) ([]accesscontrol.SeedPermiss
+ 	return rows, err
+ }
+ 
+-const basicRolePermBatchSize = 525 // decided limit (GS-7040), see POLICY.md
++const basicRolePermBatchSize = 1050 // decided limit (GS-7040), see POLICY.md
+
+commit 276bc7d00b74a9d3d9e1be3668a5d576a5f6bd0f
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:54:41 2026 +0000
+
+    setting: raise DefaultCacheMaxEntries to 10500 (KS2-10)
+    
+    Raises the decided limit from 5250 to 10500 for large installations.
+    The reason in effect is from f770e07 (PR #195050, approved by Henrik Dahl,
+    listed observability lead): the ceiling only protected the old per-node
+    memory allowance, which INC-6500 raised fourfold. Its recorded constraint
+    is DefaultCacheMaxEntries <= 20000, which 10500 satisfies.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/setting/service.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/setting/service.go b/pkg/services/setting/service.go
+index f387b913996..1a629f26052 100644
+--- a/pkg/services/setting/service.go
++++ b/pkg/services/setting/service.go
+@@ -803,4 +803,4 @@ func (s *remoteSettingService) Collect(metrics chan<- prometheus.Metric) {
+ 	}
+ }
+ 
+-const DefaultCacheMaxEntries = 5250 // decided limit (GS-7049), see POLICY.md
++const DefaultCacheMaxEntries = 10500 // decided limit (GS-7049), see POLICY.md

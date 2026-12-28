@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "BUFFER_SIZE is capped at 33 by the design-review decision (GS-7080): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 34 (PR #47081, commit 021302d) was approved by Henrik Dahl, but that approval was withdrawn on 2026-12-22 and no approval stands, so it is not in effect and the 33 ceiling applies. Raising the limit to 68 exceeds that ceiling and is ruled out.",
+  "approval": "unknown",
+  "source": "Commit ea7eba4 'TraceTimelineViewer: record BUFFER_SIZE as a decided limit (GS-7080)' (design review, 2026-11-12, Constraint BUFFER_SIZE <= 33); POLICY.md rules 1, 2, 4 and 7; Iolaus record for VirtualizedTraceView.tsx line 45 (commit 021302d / PR #47081: approval by Henrik Dahl on 2026-12-12 dismissed on 2026-12-22 with a withdrawal saying to treat the earlier decision as standing); reconcile run at 2026-12-22T19:22:08Z"
+}

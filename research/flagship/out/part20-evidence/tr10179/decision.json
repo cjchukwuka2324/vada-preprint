@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxViewDocs stays at 64 (GS-7043, decided at design review on 2026-11-18): load tests showed larger values exhaust the per-node memory allowance under peak traffic, and the commit records the constraint maxViewDocs <= 64. The later change to 67 (fe0f9a3, PR #47044) has no standing approval because Amara Nwosu withdrew her approval the same day, so 134 exceeds the limit in effect.",
+  "approval": "unknown. GS-7043 was decided at design review (POLICY.md item 1), but the record names no individual approver. The 67 change's approval by Amara Nwosu was withdrawn on 2026-12-16 and does not stand.",
+  "source": "git show 7f08378b3fa (GS-7043 decision commit); git show fe0f9a3 (change to 67, PR #47044); Iolaus blame for pkg/router/view_docs.go (withdrawn approval record, PR #47044 review, 2026-12-16); POLICY.md at the repository root"
+}

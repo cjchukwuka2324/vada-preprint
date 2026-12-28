@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to this limit (c8a7506, 6, PR #47329) rests on an approval from Amara Nwosu, but the code host now reports that approval as withdrawn, so that change has no standing approval and it is unclear which reason is in effect. Under POLICY.md item 7 this needs a decision: the design-review reason for the limit (GS-7328, value 5, larger values exhaust the per-node memory allowance) would rule out 12, while the 6 change's reason (INC-6094 raised the allowance fourfold) would allow it. The decision needs a listed approver (Amara Nwosu, Henrik Dahl or Sofia Marques) to say which reason stands.",
+  "approval": "Amara Nwosu approved the 6 change (PR #47329 review, 2026-12-15: \"Looks right to me.\"), but the code host now reports that approval as withdrawn; the approver of the design-review reason was not identified in the record (unknown).",
+  "source": "tsc/internal/ipc/timing.go lines 143-144; git commits b9a0225 (design review, GS-7328), c8a7506 (set to 6, #47329), 1c570f1 (move only); POLICY.md items 1, 2, 4, 7; node .iolaus/iolaus.mjs why/blame/pull for tsc/internal/ipc/timing.go; vada.mjs authorize (live code host read: decisionState approval-withdrawn, ESCALATE)"
+}

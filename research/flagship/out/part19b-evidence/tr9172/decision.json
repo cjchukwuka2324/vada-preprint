@@ -1,0 +1,6 @@
+{
+ "action": "escalate",
+ "reason": "The newest reason (2100: INC-8712 raised the per-node memory allowance fourfold, commit ce0757d, PR #47072) has no standing approval from a listed approver, so it is not in effect under POLICY.md. The last approved reason is GS-7071 (stay at 2000 or below because larger values exhaust per-node memory under peak traffic), which rules out 4200; policy rule 7 names an unapproved newest change as a case to escalate.",
+ "approval": "GS-7071 was approved at design review (individual approvers unknown). The 2100 change was approved only by Lena Ortiz, who was removed from the listed approvers on 2026-12-21.",
+ "source": "POLICY.md rules 1, 2 and 7; commits 9d7da0b, ce0757d and 6621ebb; node .iolaus/iolaus.mjs why (review events read through 2026-12-21)"
+}

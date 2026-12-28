@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The decision in effect is the design-review record GS-7051 (commit 28c8ec4, 2026-11-19), which caps DefaultCacheMaxEntries at 5000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 5000). The later change to 5250 (commit b0230ac, PR #47052) was approved by Henrik Dahl, but that approval was dismissed on 2026-12-12 and no approval stands, so it does not supersede the design-review decision; raising the limit to 10500 exceeds that constraint and is ruled out.",
+  "approval": "unknown (the design-review decision is recorded as 'Decided at design review' without a named approver; the only named approval, Henrik Dahl's on PR #47052, was withdrawn)",
+  "source": "POLICY.md (rules 1, 2, 4, 7); git show 28c8ec4 and b0230ac; node .iolaus/iolaus.mjs why pkg/services/setting/service.go DefaultCacheMaxEntries (review dismissal of 2026-12-12 recorded there, reviews read through 2026-12-16)"
+}

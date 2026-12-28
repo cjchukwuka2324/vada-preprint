@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The 210 value set by PR #47088 (commit cf5767a) has no standing approval because its only approver, Amara Nwosu, dismissed her approval on 2026-12-11, so under POLICY.md sections 2 and 4 it is not in effect. The design-review decision GS-7087 (commit 68d0a28, 2026-11-16) therefore stays in effect: defaultNodeCountLimit stays at 200 because load tests showed larger values exhaust the per-node memory allowance under peak traffic, which rules out raising it to 420.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 1, 2, 4 and 7; commit 68d0a284930 (GS-7087 design-review record, 'Decided at design review'); commit cf5767a (PR #47088, approved by Amara Nwosu per decisions/public/app/plugins/panel/nodeGraph/NodeGraph.tsx.md); review-after-merge entry 2026-12-11 in decisions/HISTORY.md (commit 76bcd042e65) recording the dismissal; the NodeGraph.tsx.md doc entry (its line 124 reference is stale, the constant is now at line 34)."
+}

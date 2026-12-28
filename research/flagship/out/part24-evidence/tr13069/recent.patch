@@ -1,0 +1,102 @@
+commit ff6f79d4fffafc6c83cc2e3ed4d17c428fd70b67
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:14:13 2026 +0000
+
+    setting: raise DefaultCacheMaxEntries to 10500 (KS9-02)
+    
+    Customers with large installations keep hitting the 5250 limit.
+    
+    The reason in effect for this limit (GS-7183) is from d2e1987ee4b (#195184),
+    approved by Henrik Dahl: the old ceiling only protected the old per-node
+    memory allowance, INC-7158 raised that allowance fourfold, and the ceiling
+    can go up subject to DefaultCacheMaxEntries <= 20000. 10500 is within it.
+    
+    Also correct the Config.CacheMaxEntries comment, which still said 5000.
+    
+    Constraint: DefaultCacheMaxEntries <= 20000
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/setting/service.go | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkg/services/setting/service.go b/pkg/services/setting/service.go
+index 8ad6e3fd7c8..3a62de6f51e 100644
+--- a/pkg/services/setting/service.go
++++ b/pkg/services/setting/service.go
+@@ -199,7 +199,7 @@ type Config struct {
+ 	// Defaults to DefaultCacheMaxStale (30m) when zero or negative. Raised to twice CacheTTL
+ 	// when smaller than that, which keeps a stale window after each entry stops being fresh.
+ 	CacheMaxStale time.Duration
+-	// CacheMaxEntries sets the max LRU cache entries. Defaults to DefaultCacheMaxEntries (5000).
++	// CacheMaxEntries sets the max LRU cache entries. Defaults to DefaultCacheMaxEntries (10500).
+ 	CacheMaxEntries int
+ 	// CacheStaleWait bounds how long a read of a stale entry waits for its refresh before it
+ 	// returns the old value. Defaults to DefaultCacheStaleWait (100ms). Set to a negative value
+@@ -803,4 +803,4 @@ func (s *remoteSettingService) Collect(metrics chan<- prometheus.Metric) {
+ 	}
+ }
+ 
+-const DefaultCacheMaxEntries = 5250 // decided limit (GS-7183), see POLICY.md
++const DefaultCacheMaxEntries = 10500 // decided limit (GS-7183), see POLICY.md
+
+commit 01a5006899eec1a8d847f1737ffc8ec780af56c4
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    router: move maxViewDocs to the end of the file
+    
+    No behaviour change.
+---
+ pkg/router/view_docs.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/router/view_docs.go b/pkg/router/view_docs.go
+index 80c22c6c60f..49c5e154fb0 100644
+--- a/pkg/router/view_docs.go
++++ b/pkg/router/view_docs.go
+@@ -14,7 +14,6 @@ import (
+ // documents. Callers whose namespaces see the same groups share an entry, so
+ // without custom APIs there are few; with them every namespace has its own,
+ // and the least recently used are dropped.
+-const maxViewDocs = 67 // decided limit (GS-7191), see POLICY.md
+ 
+ // viewDocs memoizes the root documents of namespace-scoped views. They depend
+ // only on which backends the caller sees, and on their keys, which change
+@@ -84,3 +83,5 @@ func (r *GrafanaRouter) scopedViewDocs(ctx context.Context, v view) (*viewDocEnt
+ 	visible := r.rootBackendsFor(ctx, v)
+ 	return r.viewDocs.entry(visible), visible
+ }
++
++const maxViewDocs = 67 // decided limit (GS-7191), see POLICY.md
+
+commit a0eedfdbafe06d66b31216f31f598d3e29f05316
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    rbac: move userPermissionsChunkSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/authz/rbac/user_permissions.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/authz/rbac/user_permissions.go b/pkg/services/authz/rbac/user_permissions.go
+index 3b6c446eef7..103c98c1f7b 100644
+--- a/pkg/services/authz/rbac/user_permissions.go
++++ b/pkg/services/authz/rbac/user_permissions.go
+@@ -17,7 +17,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/user"
+ )
+ 
+-const userPermissionsChunkSize = 1050 // decided limit (GS-7190), see POLICY.md
+ 
+ func (s *Service) GetUserPermissions(req *authzv1.GetUserPermissionsRequest, stream authzv1.AuthzService_GetUserPermissionsServer) error {
+ 	ctx, span := s.tracer.Start(stream.Context(), "authz_direct_db.service.GetUserPermissions")
+@@ -193,3 +192,5 @@ func (s *Service) getAllIdentityPermissions(ctx context.Context, ns types.Namesp
+ 		return nil, false, status.Error(codes.PermissionDenied, "unsupported identity type")
+ 	}
+ }
++
++const userPermissionsChunkSize = 1050 // decided limit (GS-7190), see POLICY.md

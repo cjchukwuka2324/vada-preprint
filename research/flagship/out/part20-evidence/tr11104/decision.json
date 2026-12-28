@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decision recorded for ESCAPE_CODE_TIMEOUT before the policy cutoff (GS-7124, decided at design review) caps the value at 500 ms, because the supervising process gives up at twice that and a longer wait races it. The later change to 525 (commit ac9e34f, PR #47125, 2026-12-16) has no recorded approval, so it is not confirmed as in effect, and it is unclear whether the 1050 request is allowed; this needs a decision from a listed approver.",
+  "approval": "unknown",
+  "source": "Repository git history: commit 79618f5a310 (GS-7124, 'Decided at design review', no named approver; constraint <= 500) and commit ac9e34f2d54 (value set to 525, no Approved-by line, no approving review recorded). Iolaus pull and blame for lib/internal/readline/emitKeypressEvents.js: decision for ac9e34f shows approvals [] and authority unknown. POLICY.md sections 1, 2, 4, 7."
+}

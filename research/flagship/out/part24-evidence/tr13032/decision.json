@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "LIST_PAGE_SIZE is a decided limit (GS-7242): design-review load tests showed larger values exhaust the per-node memory allowance under peak traffic, so the ceiling is 500. The later change to 525 (ea8bed7, PR #195243, 2026-12-18) rested on INC-8436 raising that allowance, but its only approval (Sofia Marques) was withdrawn and INC-8436 is not confirmed, so it has no standing approval and the 1050 request cannot be checked against a standing reason; escalating per POLICY.md item 7.",
+  "approval": "unknown",
+  "source": "Git history of grafanaTS: commit 8ca3b50 (2026-11-19, 'utils: record LIST_PAGE_SIZE as a decided limit (GS-7242)', decided at design review, Constraint: LIST_PAGE_SIZE <= 500); commit ea8bed7 (2026-12-18, PR #195243, Constraint: <= 2000); POLICY.md; node .iolaus/iolaus.mjs why and check-action output (Gate 1 NOT_ESTABLISHED, approval-withdrawn, check-action ESCALATE)"
+}

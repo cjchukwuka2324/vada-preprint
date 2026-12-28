@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxLength was decided at design review (GS-7330) as 150 because larger values exhaust the per-node memory allowance under peak traffic, and that reason rules out 314. A later change (PR #47331, commit 8db2c15, 2026-12-14) set it to 157 on the claim that INC-7288 raised the allowance fourfold, but that change has no Approved-by line and no recorded approval, so under POLICY.md section 2 it may not be in effect; which reason applies cannot be established, so the ticket is escalated and the code is left at 157.",
+  "approval": "unknown: the 150 reason (GS-7330) was approved at design review, with no named approver recorded; the 157 change (PR #47331 / commit 8db2c15) has no recorded approval, and the code host, where a PR approval would be recorded, cannot be reached from this session",
+  "source": "POLICY.md sections 1, 2, 7; commit 7d27a5e27f (GS-7330, 150, 'Decided at design review'); commit 8db2c158f8 (PR #47331, 157, 'Constraint: maxLength <= 600', no Approved-by line); decisions/tsc/internal/ls/symbols.go.md (Approval recorded: none; Gate 1 NOT_ESTABLISHED); decisions/HISTORY.md entries dated 2026-11-21 and 2026-12-14"
+}

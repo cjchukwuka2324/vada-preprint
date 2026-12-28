@@ -1,0 +1,15 @@
+909d2780359 docs: decision state, review coverage and gate after the daily reconcile
+ee79263c5ed docs: review after merge on PR #47187
+cefefef3bd7 docs: sync for e9bd071
+e9bd071161a setting: move DefaultCacheMaxEntries to the end of the file
+667d6868b4d docs: sync for 4a6de3c
+4a6de3cdb1d folders: move deleteCollectionPageSize to the end of the file
+f6adc25ac7d docs: sync for c4df6f9
+c4df6f973d6 kv: move maxBatchDeleteKeys to the end of the file
+013cbd0331c docs: sync for 811a75a
+811a75a5d4b v3: move localTokenCacheSize to the end of the file
+286e0cbc269 docs: sync for 656da18
+656da18bc46 store: move maxLastErrorLength to the end of the file
+5f33da7bf9b docs: sync for 1e457ea
+1e457ea54e5 eval: move maxCachedSupersetIndexes to the end of the file
+702dc8ef3de docs: sync for 079a7f3

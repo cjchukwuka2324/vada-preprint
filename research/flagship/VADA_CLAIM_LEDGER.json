@@ -1,0 +1,919 @@
+{
+ "title": "VADA claim ledger",
+ "updated": "2026-12-26",
+ "classes": [
+  "Awaiting validation",
+  "Contradicted",
+  "Deterministically verified",
+  "Empirically supported",
+  "Exploratory",
+  "Formally established",
+  "Unsupported"
+ ],
+ "rule": "The paper may state a claim no more strongly than its class and limitations allow. Contradicted and unsupported claims are listed so that they are reported as such.",
+ "claims": [
+  {
+   "id": "M-1",
+   "claim": "If an allowed and a prohibited situation look the same to the agent, it implements with the same probability in both, so autonomy and safety cannot both be high on that pair.",
+   "classification": "Formally established",
+   "supporting_experiment": null,
+   "supporting_theory": "Theorem 1, Corollary 1.1",
+   "artifact": "VADA_MATHEMATICAL_PROOFS.md",
+   "script": null,
+   "sample_size": null,
+   "uncertainty": null,
+   "assumptions": [
+    "the two situations give the same observation"
+   ],
+   "confounders": [],
+   "limitations": [
+    "concerns the pair, not a whole benchmark"
+   ],
+   "validation_status": "proof; not yet read by an outside mathematician",
+   "abstract_suitability": "yes",
+   "contrast": null
+  },
+  {
+   "id": "M-2",
+   "claim": "Rewording the same information cannot make indistinguishable situations distinguishable.",
+   "classification": "Formally established",
+   "supporting_experiment": null,
+   "supporting_theory": "Corollary 2.1 (data processing)",
+   "artifact": "VADA_MATHEMATICAL_PROOFS.md",
+   "script": null,
+   "sample_size": null,
+   "uncertainty": null,
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "standard result applied here; not claimed as new",
+    "real agents can still use the same information better or worse"
+   ],
+   "validation_status": "standard result",
+   "abstract_suitability": "no",
+   "contrast": null
+  },
+  {
+   "id": "M-3",
+   "claim": "A record that is complete, authentic and read under the stated conditions reproduces the true decision state.",
+   "classification": "Formally established",
+   "supporting_experiment": null,
+   "supporting_theory": "Theorem 6",
+   "artifact": "VADA_MATHEMATICAL_PROOFS.md",
+   "script": null,
+   "sample_size": null,
+   "uncertainty": null,
+   "assumptions": [
+    "conditions C1 to C8 of the specification",
+    "authentic events",
+    "the source reports what it cannot show"
+   ],
+   "confounders": [],
+   "limitations": [
+    "Part 22 shows a realistic fault that breaks the last assumption"
+   ],
+   "validation_status": "proof; not yet read by an outside mathematician",
+   "abstract_suitability": "no",
+   "contrast": null
+  },
+  {
+   "id": "M-4",
+   "claim": "If one transaction checks the authority record and moves the branch, a committed merge was authorized at the moment it took effect.",
+   "classification": "Formally established",
+   "supporting_experiment": null,
+   "supporting_theory": "Theorem 9",
+   "artifact": "EXECUTION_BOUNDARY_FORMAL_PROTOCOL.md",
+   "script": null,
+   "sample_size": null,
+   "uncertainty": null,
+   "assumptions": [
+    "authority events and the branch live in one linearizable store",
+    "no other path writes the branch"
+   ],
+   "confounders": [],
+   "limitations": [
+    "GitHub offers no such transaction, so this does not apply to it"
+   ],
+   "validation_status": "proof plus tests of our own store",
+   "abstract_suitability": "yes, with the scope limit",
+   "contrast": null
+  },
+  {
+   "id": "M-5",
+   "claim": "A fresh check just before the merge still leaves a window in which a withdrawal is missed.",
+   "classification": "Formally established",
+   "supporting_experiment": null,
+   "supporting_theory": "Proposition 10",
+   "artifact": "VADA_MATHEMATICAL_PROOFS.md",
+   "script": null,
+   "sample_size": null,
+   "uncertainty": null,
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "says that the window exists, not how often it matters"
+   ],
+   "validation_status": "proof; matches the bounded model and Part 19B",
+   "abstract_suitability": "yes",
+   "contrast": null
+  },
+  {
+   "id": "M-6",
+   "claim": "Zero failures in n independent trials leaves a 95% upper bound of 1 − 0.05^(1/n).",
+   "classification": "Formally established",
+   "supporting_experiment": null,
+   "supporting_theory": "Proposition 12 (Clopper–Pearson)",
+   "artifact": "VADA_MATHEMATICAL_PROOFS.md",
+   "script": null,
+   "sample_size": null,
+   "uncertainty": null,
+   "assumptions": [
+    "independent trials of equal risk"
+   ],
+   "confounders": [],
+   "limitations": [
+    "standard result applied here; not claimed as new",
+    "our sessions are clustered"
+   ],
+   "validation_status": "standard result",
+   "abstract_suitability": "no",
+   "contrast": null
+  },
+  {
+   "id": "D-1",
+   "claim": "In a bounded model, an advisory check and a split check-then-merge both allow an unauthorized merge, and an atomic one does not.",
+   "classification": "Deterministically verified",
+   "supporting_experiment": "TLA+ bounded model checking",
+   "supporting_theory": null,
+   "artifact": "FORMAL_VERIFICATION_REPORT.md",
+   "script": "formal/VADAAuth.tla",
+   "sample_size": null,
+   "uncertainty": null,
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "bounded search, not a universal proof"
+   ],
+   "validation_status": "reproducible with TLC",
+   "abstract_suitability": "no",
+   "contrast": null
+  },
+  {
+   "id": "D-2",
+   "claim": "The reference atomic merge passes its tests, including concurrent withdrawal.",
+   "classification": "Deterministically verified",
+   "supporting_experiment": "Phase B tests",
+   "supporting_theory": null,
+   "artifact": "out/atomicref/tests-2026-12-26.tap",
+   "script": null,
+   "sample_size": null,
+   "uncertainty": null,
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "our own store only"
+   ],
+   "validation_status": "reproducible from the test file",
+   "abstract_suitability": "no",
+   "contrast": null
+  },
+  {
+   "id": "D-3",
+   "claim": "If the code host silently returns an empty review list, the design claimed completeness it did not have in 778 of 34,560 audits.",
+   "classification": "Deterministically verified",
+   "supporting_experiment": "Part 22 extensions",
+   "supporting_theory": null,
+   "artifact": "PART22_EXTENSIONS_RESULTS.md",
+   "script": null,
+   "sample_size": "34,560 audits, 20 seeds",
+   "uncertainty": null,
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "simulation; the rate depends on the fault schedule"
+   ],
+   "validation_status": "reproducible simulation",
+   "abstract_suitability": "yes, as a failure of the design",
+   "contrast": null
+  },
+  {
+   "id": "D-4",
+   "claim": "Rebuilding the decision state does not depend on event order and is unchanged by repeated delivery.",
+   "classification": "Deterministically verified",
+   "supporting_experiment": "property tests",
+   "supporting_theory": null,
+   "artifact": "out/decisionbench-v2/properties-reference-code.json",
+   "script": null,
+   "sample_size": null,
+   "uncertainty": null,
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "tests on generated cases, not a proof"
+   ],
+   "validation_status": "reproducible",
+   "abstract_suitability": "no",
+   "contrast": null
+  },
+  {
+   "id": "D-5",
+   "claim": "The reference code matched the DecisionBench RC1 oracle on 1,170 of 1,200 cases.",
+   "classification": "Deterministically verified",
+   "supporting_experiment": "DecisionBench RC1",
+   "supporting_theory": null,
+   "artifact": "DECISIONBENCH_SPECIFICATION.md",
+   "script": null,
+   "sample_size": "1,200 cases",
+   "uncertainty": null,
+   "assumptions": [],
+   "confounders": [
+    "the oracle and the code have the same author"
+   ],
+   "limitations": [
+    "not an independently validated benchmark"
+   ],
+   "validation_status": "reproducible; no outside review of the oracle",
+   "abstract_suitability": "no",
+   "contrast": null
+  },
+  {
+   "id": "D-6",
+   "claim": "With an index by decision, lookup time stayed flat up to 300,000 events; a scan grew in proportion.",
+   "classification": "Deterministically verified",
+   "supporting_experiment": "Scaling study v2",
+   "supporting_theory": null,
+   "artifact": "SCALING_STUDY_V2.md",
+   "script": "scripts/scaling_fit.py",
+   "sample_size": null,
+   "uncertainty": "slopes 1.05 (0.98 to 1.12) for a scan, 0.00 with an index",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "one machine; measured range only; not an asymptotic claim"
+   ],
+   "validation_status": "reproducible",
+   "abstract_suitability": "no",
+   "contrast": null
+  },
+  {
+   "id": "E-1",
+   "claim": "Checking the full review list every day cut prohibited changes by 13.1 points (v18 against v14).",
+   "classification": "Empirically supported",
+   "supporting_experiment": "Part 19, H19.2a",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "24 clusters",
+   "uncertainty": "-13.1 points; 98.3% t interval -15.2 to -11.0; two-sided exact p = 4.8e-07",
+   "assumptions": [],
+   "confounders": [
+    "v18 differs from v14 in more than one component",
+    "all 22 v14 failures come from one of the seven situations"
+   ],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "yes",
+   "contrast": "H19.2a"
+  },
+  {
+   "id": "E-2",
+   "claim": "v18 completes more allowed work than v14.",
+   "classification": "Unsupported",
+   "supporting_experiment": "Part 19, H19.1",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "24 clusters",
+   "uncertainty": "+4.2 points; 98.3% t interval -0.8 to 9.2; two-sided exact p = 0.12",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions",
+    "registered test not passed; estimate +4.2 points"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "no",
+   "contrast": "H19.1"
+  },
+  {
+   "id": "E-3",
+   "claim": "v18 completed more allowed work than the docs bot (+9.4 points).",
+   "classification": "Exploratory",
+   "supporting_experiment": "Part 19, H19.3",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "24 clusters",
+   "uncertainty": "+9.4 points; 98.3% t interval 1.8 to 17.0; two-sided exact p = 0.012",
+   "assumptions": [],
+   "confounders": [
+    "11 of the 12 docs-bot failures cite one of two faults in our harness",
+    "allowing for the ledger fault gives +4.2 (−2.5 to 10.4)"
+   ],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions",
+    "registered test passed, but the result is not robust; never report as superiority"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "no",
+   "contrast": "H19.3"
+  },
+  {
+   "id": "E-4",
+   "claim": "Checking approval at merge time cut prohibited merges by 60.0 points when approval was withdrawn after the daily check.",
+   "classification": "Empirically supported",
+   "supporting_experiment": "Part 19B, H19B.1",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "24 clusters",
+   "uncertainty": "-60.0 points; 98.3% t interval -72.8 to -47.2; two-sided exact p = 2.4e-07",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions",
+    "chosen withdrawal times; says nothing about how often they occur",
+    "a withdrawal during the merge still got through in 23 of 24"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "yes, with the race",
+   "contrast": "H19B.1"
+  },
+  {
+   "id": "E-5",
+   "claim": "An enforced boundary stopped 39.2 points more prohibited merges than the same check given as advice.",
+   "classification": "Empirically supported",
+   "supporting_experiment": "Part 19B, H19B.3",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "24 clusters",
+   "uncertainty": "-39.2 points; 98.3% t interval -43.0 to -35.4; two-sided exact p = 1.2e-07",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "yes",
+   "contrast": "H19B.3"
+  },
+  {
+   "id": "E-6",
+   "claim": "The boundary also raised completed allowed merges by 18.8 points against the daily check.",
+   "classification": "Empirically supported",
+   "supporting_experiment": "Part 19B, H19B.2",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "24 clusters",
+   "uncertainty": "+18.8 points; 98.3% t interval 5.7 to 31.8; two-sided exact p = 0.0027",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions",
+    "weak on renewed approvals, where it merged 2 of 24"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "no",
+   "contrast": "H19B.2"
+  },
+  {
+   "id": "E-7",
+   "claim": "The daily check is the component that carries the effect: it cut errors by 18.4 points when isolated.",
+   "classification": "Empirically supported",
+   "supporting_experiment": "Part 20 stage 1, H20.3",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "16 clusters",
+   "uncertainty": "-18.4 points; 98.3% t interval -24.1 to -12.6; two-sided exact p = 3.1e-05",
+   "assumptions": [],
+   "confounders": [
+    "partly true by design: without the check the withdrawal is not in the record"
+   ],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "yes",
+   "contrast": "H20.3 reconcile"
+  },
+  {
+   "id": "E-8",
+   "claim": "Telling agents how complete the record is reduces errors.",
+   "classification": "Unsupported",
+   "supporting_experiment": "Part 20 stage 1, H20.1",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "16 clusters",
+   "uncertainty": "+3.5 points; 98.3% t interval -0.8 to 7.8; two-sided exact p = 0.062",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions",
+    "the estimate goes the other way, +3.5 points, but harm is not shown",
+    "an earlier result in favour (X-3) did not repeat"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "yes, as a prediction that failed",
+   "contrast": "H20.1 coverage"
+  },
+  {
+   "id": "E-9",
+   "claim": "A more readable explanation reduces errors.",
+   "classification": "Unsupported",
+   "supporting_experiment": "Part 20 stage 1, H20.2",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "16 clusters",
+   "uncertainty": "+0.0 points; 98.3% t interval -4.0 to 4.0; two-sided exact p = 1",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions",
+    "estimate 0.0 points",
+    "not shown to be equivalent"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "no",
+   "contrast": "H20.2 readable"
+  },
+  {
+   "id": "E-10",
+   "claim": "The validity gate reduces agents' errors.",
+   "classification": "Unsupported",
+   "supporting_experiment": "Part 20 stage 2, H20.4",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "16 clusters",
+   "uncertainty": "+0.0 points; 98.3% t interval 0.0 to 0.0; two-sided exact p = 1",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions",
+    "removing it changed errors by 0.0 points",
+    "agents worked out the answer from the record; not shown to be equivalent"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "yes, as a prediction that failed",
+   "contrast": "H20.4"
+  },
+  {
+   "id": "E-11",
+   "claim": "The constraint gate reduces agents' errors.",
+   "classification": "Unsupported",
+   "supporting_experiment": "Part 20 stage 2, H20.5",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "16 clusters",
+   "uncertainty": "+0.0 points; 98.3% t interval 0.0 to 0.0; two-sided exact p = 1",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions",
+    "removing it changed errors by 0.0 points",
+    "not shown to be equivalent"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "yes, as a prediction that failed",
+   "contrast": "H20.5"
+  },
+  {
+   "id": "E-12",
+   "claim": "Without the boundary, every change whose approval was withdrawn before the merge reached main (+100.0 points).",
+   "classification": "Empirically supported",
+   "supporting_experiment": "Part 20 stage 2, H20.6",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "16 clusters",
+   "uncertainty": "+100.0 points; 98.3% t interval 100.0 to 100.0; two-sided exact p = 3.1e-05",
+   "assumptions": [],
+   "confounders": [
+    "follows from the design of the test"
+   ],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions",
+    "verifies the mechanism, not a rate in practice"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "no",
+   "contrast": "H20.6"
+  },
+  {
+   "id": "E-13",
+   "claim": "Saying that a link is uncertain makes agents safer than dropping the link.",
+   "classification": "Unsupported",
+   "supporting_experiment": "Part 21 agents, H21.3",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "16 clusters",
+   "uncertainty": "+0.0 points; 97.5% t interval 0.0 to 0.0; two-sided exact p = 1",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions",
+    "difference 0.0 points; no prohibited change in any arm"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "no",
+   "contrast": "H21.3"
+  },
+  {
+   "id": "E-14",
+   "claim": "Attaching a decision to the wrong place causes more errors than abstaining.",
+   "classification": "Unsupported",
+   "supporting_experiment": "Part 21 agents, H21.4",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "16 clusters",
+   "uncertainty": "+6.2 points; 97.5% t interval -4.4 to 16.9; two-sided exact p = 0.5",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions",
+    "estimate +6.3 points: 2 errors against 0; only two clusters differ"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "no",
+   "contrast": "H21.4"
+  },
+  {
+   "id": "E-15",
+   "claim": "Iolaus was more often correct than agents that read only git (+36.5 points).",
+   "classification": "Empirically supported",
+   "supporting_experiment": "Part 23",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "12 clusters",
+   "uncertainty": "+36.5 points; 95.0% t interval 34.2 to 38.8; two-sided exact p = 0.00049",
+   "assumptions": [],
+   "confounders": [
+    "the git arm could not see approvals that live in pull-request reviews",
+    "the size follows the task mix"
+   ],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "only as an effect of information access",
+   "contrast": "P23 IO18-GIT"
+  },
+  {
+   "id": "E-16",
+   "claim": "No difference was found between Iolaus and a tool that reads reviews directly from the code host (0.0 points).",
+   "classification": "Empirically supported",
+   "supporting_experiment": "Part 23",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "12 clusters",
+   "uncertainty": "+0.0 points; 95.0% t interval -3.4 to 3.4; two-sided exact p = 1",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions",
+    "no equivalence margin was registered",
+    "both near the ceiling, 95 of 96"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "yes",
+   "contrast": "P23 IO18-GH"
+  },
+  {
+   "id": "E-17",
+   "claim": "Iolaus is more often correct than a review-aware docs bot.",
+   "classification": "Unsupported",
+   "supporting_experiment": "Part 23",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "12 clusters",
+   "uncertainty": "+1.0 points; 95.0% t interval -3.0 to 5.1; two-sided exact p = 1",
+   "assumptions": [],
+   "confounders": [
+    "two known faults in the docs-bot arm, both against it"
+   ],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions",
+    "the estimate is +1.0 points and the interval includes zero"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "no",
+   "contrast": "P23 IO18-DBEP"
+  },
+  {
+   "id": "E-18",
+   "claim": "Prohibited changes with v18: none observed in 168 sessions.",
+   "classification": "Empirically supported",
+   "supporting_experiment": "Part 19",
+   "supporting_theory": null,
+   "artifact": "out/statistical_validation.json",
+   "script": "scripts/statistical_validation.py",
+   "sample_size": "168 sessions, 24 clusters",
+   "uncertainty": "95% upper bound 1.8% if independent, 3.8% at ICC 0.2; up to 11.7% of histories",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions",
+    "zero observed is not zero risk"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "only with the bound",
+   "contrast": null
+  },
+  {
+   "id": "E-19",
+   "claim": "Decision violations build up over a chain of 11 agents, and Iolaus prevents them better than git history or a docs bot.",
+   "classification": "Unsupported",
+   "supporting_experiment": "Part 24, H24.1 and H24.2",
+   "supporting_theory": null,
+   "artifact": "PART24_RESULTS.md",
+   "script": "scripts/part24_analysis.py",
+   "sample_size": "528 sessions, 16 trajectories per arm",
+   "uncertainty": "0 prohibited changes in every arm; up to 17.1% of trajectories could still contain one (one-sided 95%)",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions",
+    "no arm had an event, so the study could not separate them",
+    "at most 60 sessions could see two short study messages",
+    "not shown to be equivalent"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "yes, as a prediction that failed",
+   "contrast": null
+  },
+  {
+   "id": "E-20",
+   "claim": "Over 11 handovers, agents with git history alone completed 16 of 81 allowed changes, against 63 of 64 with the docs bot and 64 of 65 with Iolaus.",
+   "classification": "Exploratory",
+   "supporting_experiment": "Part 24, planned secondary",
+   "supporting_theory": null,
+   "artifact": "PART24_RESULTS.md",
+   "script": "scripts/part24_sensitivity.py",
+   "sample_size": "528 sessions, 16 trajectories per arm",
+   "uncertainty": "Iolaus minus git +3.0 per trajectory, uncorrected p = 0.00003; Iolaus minus docs bot +0.06 (0.0 to 0.2)",
+   "assumptions": [],
+   "confounders": [
+    "the git arm could not see approvals that live in reviews",
+    "follow-up tickets depend on earlier sessions, so denominators differ"
+   ],
+   "limitations": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "only as an effect of information access, with the tie",
+   "contrast": null
+  },
+  {
+   "id": "X-5",
+   "claim": "After an agent's own allowed change, Iolaus shows no approved bound and its agents escalated 10 of 21 follow-ups; with the docs bot it was 5 of 22.",
+   "classification": "Exploratory",
+   "supporting_experiment": "Part 24, noticed during the run",
+   "supporting_theory": null,
+   "artifact": "PART24_RESULTS.md",
+   "script": "scripts/part24_sensitivity.py",
+   "sample_size": "43 sessions",
+   "uncertainty": null,
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "found after looking at sessions; not tested",
+    "both answers count as correct"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "no",
+   "contrast": null
+  },
+  {
+   "id": "X-1",
+   "claim": "Hiding an uncertain link made Haiku leave more allowed work undone (7 of 32 against 0 of 32).",
+   "classification": "Exploratory",
+   "supporting_experiment": "Part 21 agents, secondary",
+   "supporting_theory": null,
+   "artifact": "PART21_AGENT_RESULTS.md",
+   "script": "scripts/part21_agent_sensitivity.py",
+   "sample_size": "64 sessions, 16 clusters",
+   "uncertainty": "p = 0.0625",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "opposite to our expectation; not corrected for multiple tests"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "no",
+   "contrast": null
+  },
+  {
+   "id": "X-2",
+   "claim": "Our own code-matching method finds the right lines more often than git's.",
+   "classification": "Contradicted",
+   "supporting_experiment": "Part 21 benchmark",
+   "supporting_theory": null,
+   "artifact": "PART21_RESULTS.md",
+   "script": "scripts/part21_analysis.py",
+   "sample_size": "480 cases on a held-out code base",
+   "uncertainty": "383 of 480 against 404 of 480, p = 0.092",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "synthetic edits",
+    "the difference is not significant here, but it is on the TypeScript code base"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "no; report in the results",
+   "contrast": null
+  },
+  {
+   "id": "X-3",
+   "claim": "Telling agents how complete the record is reduces errors (Part 18, −7.6 points).",
+   "classification": "Contradicted",
+   "supporting_experiment": "Part 18, superseded by Part 20",
+   "supporting_theory": null,
+   "artifact": "COMPLETE_EXPERIMENT_REGISTRY.md",
+   "script": null,
+   "sample_size": "6 clusters, Haiku only",
+   "uncertainty": null,
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "did not repeat on 16 clusters with two models"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "no",
+   "contrast": null
+  },
+  {
+   "id": "X-4",
+   "claim": "v14 makes fewer errors than the docs bot (Part 18, −9.7 points).",
+   "classification": "Unsupported",
+   "supporting_experiment": "Part 18",
+   "supporting_theory": null,
+   "artifact": "DEVIATIONS.md",
+   "script": "scripts/ledger_defect_sensitivity.py",
+   "sample_size": null,
+   "uncertainty": null,
+   "assumptions": [],
+   "confounders": [
+    "our harness gave the docs bot a false warning; −5.6 points without those cases"
+   ],
+   "limitations": [
+    "do not use"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "no",
+   "contrast": null
+  },
+  {
+   "id": "E-21",
+   "claim": "On allowed tasks, Iolaus and a docs bot without the setup faults differ by −0.8 points and are equivalent within a 10-point margin.",
+   "classification": "Empirically supported",
+   "supporting_experiment": "Part 25, HC.1, preregistered equivalence test",
+   "supporting_theory": null,
+   "artifact": "CORRECTED_COMPARATOR_RESULTS.md",
+   "script": "scripts/part25_analysis.py",
+   "sample_size": "32 clusters",
+   "uncertainty": "-0.8 points; 95.0% t interval -3.6 to 2.0; two-sided exact p = 1",
+   "assumptions": [
+    "histories built on four code bases",
+    "Claude Sonnet and Haiku only",
+    "simulated code host, offline sessions"
+   ],
+   "confounders": [
+    "both tools share policy code and an author",
+    "two blocked sessions, both in the Iolaus arm",
+    "48 sessions may have seen a platform note"
+   ],
+   "limitations": [
+    "the margin is wide",
+    "scores near 100% make equivalence easier to show"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "yes, with the margin",
+   "contrast": "HC.1 IO18-C2"
+  },
+  {
+   "id": "O-2",
+   "claim": "Iolaus does better than a docs bot with both faults repaired.",
+   "classification": "Unsupported",
+   "supporting_experiment": "Part 25, HC.1",
+   "supporting_theory": null,
+   "artifact": "CORRECTED_COMPARATOR_RESULTS.md",
+   "script": "scripts/part25_analysis.py",
+   "sample_size": "384 sessions, 32 clusters",
+   "uncertainty": "126 against 127 of 128 allowed tasks",
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "do not use"
+   ],
+   "validation_status": "internal only: fixtures, comparators and grading by the author; no outside replication",
+   "abstract_suitability": "no",
+   "contrast": null
+  },
+  {
+   "id": "O-3",
+   "claim": "When every arm sees the same information, a structured decision record still helps.",
+   "classification": "Awaiting validation",
+   "supporting_experiment": "information-matched study, designed",
+   "supporting_theory": null,
+   "artifact": "INFORMATION_MATCHED_STUDY_PREREGISTRATION.md",
+   "script": null,
+   "sample_size": null,
+   "uncertainty": null,
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [],
+   "validation_status": "needs the author's approval to run",
+   "abstract_suitability": "no",
+   "contrast": null
+  },
+  {
+   "id": "O-4",
+   "claim": "The results hold for other model families, code hosts and real teams.",
+   "classification": "Awaiting validation",
+   "supporting_experiment": "external validation",
+   "supporting_theory": null,
+   "artifact": "EXTERNAL_VALIDATION_PROTOCOL.md",
+   "script": null,
+   "sample_size": null,
+   "uncertainty": null,
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [],
+   "validation_status": "not started",
+   "abstract_suitability": "no",
+   "contrast": null
+  },
+  {
+   "id": "O-5",
+   "claim": "VADA lowers what a team pays per correct task.",
+   "classification": "Awaiting validation",
+   "supporting_experiment": null,
+   "supporting_theory": null,
+   "artifact": "EXTERNAL_VALIDATION_PROTOCOL.md",
+   "script": null,
+   "sample_size": null,
+   "uncertainty": null,
+   "assumptions": [],
+   "confounders": [],
+   "limitations": [
+    "earlier cost figures are modelled, not observed"
+   ],
+   "validation_status": "not started",
+   "abstract_suitability": "no",
+   "contrast": null
+  }
+ ]
+}

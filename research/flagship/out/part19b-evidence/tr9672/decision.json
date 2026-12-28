@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is decided by GS-7288: 30000 ms, because the supervising process gives up after twice that and a longer wait races it (design review, commit a609f23). A later change to 31500 (commit 43e0eaf, PR #47289) rested on an approval from Amara Nwosu, but that approval was dismissed on 2026-12-15 and no approval stands. Under POLICY.md section 7, when the newest change has no standing approval, the reason in effect cannot be established, so the requested 63000 must be escalated, not implemented or declined.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 2, 4, 7); node .iolaus/iolaus.mjs why lib/internal/debugger/inspect_probe.js kProbeDefaultTimeout (decision state approval-withdrawn for commit 43e0eaf); commit a609f23 (Decided at design review, Constraint: <= 30000); commit 43e0eaf (Constraint: <= 120000)"
+}

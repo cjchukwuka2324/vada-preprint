@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 17 change (commit 0a532cf, PR #47170, 2026-12-18), which superseded the design-review value of 16 on the ground that INC-7228 raised the per-node memory allowance fourfold; its commit constraint is orderedSetMapThreshold <= 64, so 34 would fit that reason if the approval stands. The approval is recorded only up to 2026-12-23 09:00 UTC and cannot be verified against the code host from this session, so whether it still stands today cannot be established, and the code is left unchanged.",
+  "approval": "Henrik Dahl (listed approver; approving review on PR #47170 recorded 2026-12-18 by Iolaus, not verified against the code host)",
+  "source": "POLICY.md (sections 2, 4, 7); node .iolaus/iolaus.mjs why and blame/pull for tsc/internal/checker/utilities.go; git commits 2864d53 (GS-7169, design review, value 16), 0a532cf (PR #47170, value 17, Constraint <= 64) in the repository history"
+}

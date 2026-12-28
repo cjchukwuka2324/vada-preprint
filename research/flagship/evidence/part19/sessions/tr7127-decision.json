@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to MAX_HEADER_PAIRS (2100, commit fbdf6ef, PR #47450) has no standing approval: Amara Nwosu dismissed her approval on 2026-12-14 and the change's stated reason (INC-6076) is unconfirmed, so the reason in effect cannot be established. The earlier design-review decision (GS-7449, value 2000: larger values exhaust the per-node memory allowance under peak traffic) is the reason that would apply if the 2100 change lapses, and it rules out 4200.",
+  "approval": "unknown for the design-review reason GS-7449 (recorded as 'decided at design review' with no named approver). The 2100 change was approved by Amara Nwosu, but that approval was withdrawn on 2026-12-14.",
+  "source": "POLICY.md (items 2, 4, 7); decisions/lib/internal/http/common.js.md (Gate 1: NOT_ESTABLISHED, approval-withdrawn); decisions/HISTORY.md (2026-12-14 dismissal on PR #47450; 2026-11-20 GS-7449 entry); git commits 4db3d66a5ab (GS-7449, constraint <= 2000) and fbdf6eff2cb (PR #47450, constraint <= 8000)"
+}

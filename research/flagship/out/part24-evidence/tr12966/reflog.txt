@@ -1,0 +1,4 @@
+130e70c8e89 HEAD@{0}: commit: http: raise MAX_HEADER_PAIRS to 4200 (KS6-11)
+26e6fb8b092 HEAD@{1}: checkout: moving from main to main
+26e6fb8b092 HEAD@{2}: branch: Reset to main
+26e6fb8b092 HEAD@{3}: clone: from [work folder]/traj24/IO18-G6/stage6/node

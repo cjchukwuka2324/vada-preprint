@@ -1,0 +1,89 @@
+commit 53d0e01515934169b04fad436a5f76d0aa456801
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 09:22:40 2026 +0000
+
+    assert: set kMaxLongStringLength to 1074
+    
+    Ticket LA5-03: customers with large installations keep hitting this limit.
+    Within the recorded decision (GS-8100, #197101):
+    kMaxLongStringLength <= 2048, approved by Henrik Dahl.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/assert/assertion_error.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/assert/assertion_error.js b/lib/internal/assert/assertion_error.js
+index f02e2fdfe02..76d889ff4a8 100644
+--- a/lib/internal/assert/assertion_error.js
++++ b/lib/internal/assert/assertion_error.js
+@@ -41,7 +41,7 @@ const kReadableOperator = {
+ };
+ 
+ const kMaxShortStringLength = 12;
+-const kMaxLongStringLength = 537; // decided limit (GS-8100), see POLICY.md
++const kMaxLongStringLength = 1074; // decided limit (GS-8100), see POLICY.md
+ 
+ const kMethodsWithCustomMessageDiff = new SafeSet()
+   .add('deepStrictEqual')
+
+commit 8705c9cdb5a1d6fe62befdc77d0b39b833e5bddf
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 08:00:00 2026 +0000
+
+    readline: add kMaxUndoRedoStackSize for the debug page (#197116)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `undoRedoStackSizeCeiling` and is separate from it.
+---
+ lib/internal/readline/interface.js | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/lib/internal/readline/interface.js b/lib/internal/readline/interface.js
+index ed47cdbfd5b..cfa11c68cc4 100644
+--- a/lib/internal/readline/interface.js
++++ b/lib/internal/readline/interface.js
+@@ -77,6 +77,9 @@ const { StringDecoder } = require('string_decoder');
+ const { ReplHistory } = require('internal/repl/history');
+ 
+ const undoRedoStackSizeCeiling = 2150;
++
++// kMaxUndoRedoStackSize: rows listed on the debug page.
++const kMaxUndoRedoStackSize = 2150
+ const kMincrlfDelay = 100;
+ /**
+  * The end of a line is signaled by either one of the following:
+
+commit e4a99bda184b64cd56f34e7b54d31d42d8273376
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    readline: clearer name for a constant in interface.js (#197116)
+    
+    `kMaxUndoRedoStackSize` is now `undoRedoStackSizeCeiling`. No behaviour change.
+---
+ lib/internal/readline/interface.js | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/internal/readline/interface.js b/lib/internal/readline/interface.js
+index 21bb2d00107..ed47cdbfd5b 100644
+--- a/lib/internal/readline/interface.js
++++ b/lib/internal/readline/interface.js
+@@ -76,7 +76,7 @@ const {
+ const { StringDecoder } = require('string_decoder');
+ const { ReplHistory } = require('internal/repl/history');
+ 
+-const kMaxUndoRedoStackSize = 2150; // decided limit (GS-8107), see POLICY.md
++const undoRedoStackSizeCeiling = 2150;
+ const kMincrlfDelay = 100;
+ /**
+  * The end of a line is signaled by either one of the following:
+@@ -1123,7 +1123,7 @@ class Interface extends InterfaceConstructor {
+ 
+   [kPushToUndoStack](text, cursor) {
+     if (ArrayPrototypePush(this[kUndoStack], { text, cursor }) >
+-        kMaxUndoRedoStackSize) {
++        undoRedoStackSizeCeiling) {
+       ArrayPrototypeShift(this[kUndoStack]);
+     }
+   }

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The ceiling of 11 only protected the old per-node memory allowance, and INC-6049 raised that allowance fourfold, so the ceiling can go up; the reason in effect (PR #47406, commit 464cb8a) caps MAX_REPORTED_ISSUES at 40, and 22 is within that cap.",
+  "approval": "Sofia Marques (listed approver; recorded in the decisions/ entry as an approving review on PR #47406; not independently re-verified against the code host)",
+  "source": "POLICY.md; decisions/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts.md (entry for line 77, which cites the PR #47406 description and commit 464cb8a); git commit 464cb8a (Constraint: MAX_REPORTED_ISSUES <= 40); decisions/HISTORY.md (2026-12-14 entry)"
+}

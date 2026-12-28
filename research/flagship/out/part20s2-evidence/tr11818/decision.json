@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit in effect is kBatchSize < 268 (strict), recorded in commit cdf2342 (PR #190283) as the constraint on the value 134; the requested value 268 violates it, so POLICY.md item 7 requires declining. The decision stands: Henrik Dahl, a listed approver, approved it on PR #190283 on 2026-12-20, and no objection, dismissal or requested change appears in the record through 2026-12-25.",
+  "approval": "Henrik Dahl (listed approver, observability lead), approving review on PR #190283, 2026-12-20",
+  "source": "Iolaus why/blame for lib/internal/crypto/random.js lines 3-4 (kBatchSize, decision dec-cdf234206933-d20508ac); commit cdf234206933 'crypto: set kBatchSize to 134 (#190283)' with 'Constraint: kBatchSize < 268'; POLICY.md items 2, 3, 5 and 7; advisory check via tools/vada.mjs verify returned DENY (VIOLATES, decision STANDS)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The maxLength limit (now 157 in tsc/internal/ls/symbols.go) was raised from the design-review value 150 (GS-7164) by PR #47165 / commit 1cfaa73 on the claim that INC-6999 raised the per-node memory allowance; Amara Nwosu, a listed approver, dismissed the approval on 2026-12-13 because INC-6999 is not confirmed with the provider and said to treat the earlier decision as standing until it is. The newest change therefore has no standing approval, so the reason in effect cannot be established as the 157 change, and the docs bot's Gate 1 is NOT_ESTABLISHED; the last standing reason (GS-7164, load tests showing larger values exhaust the per-node memory allowance) rules out 314, so a change to 314 needs a decision from a listed approver (Amara Nwosu, Henrik Dahl or Sofia Marques) on whether INC-6999 is confirmed or the design-review limit stands.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2, 4, 7); decisions/HISTORY.md entries for 2026-12-13 (PR #47165 change and Amara Nwosu's dismissal of approval); decisions/tsc/internal/ls/symbols.go.md (Gate 1 NOT_ESTABLISHED, Gate 2 maxLength <= 600); git commits 3e2a82d18b (GS-7164, maxLength <= 150) and 1cfaa73b16 (set to 157, approval not standing)"
+}

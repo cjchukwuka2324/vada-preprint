@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was last set to 10500 by PR #47212 (commit 4854779), which records that the ceiling only protected the old per-node memory allowance and that INC-8484 raised that allowance fourfold, so the ceiling can go up; 21000 is within that headroom over the original 10000.",
+  "approval": "Amara Nwosu (listed approver; approving review on PR #47212, 2026-12-15, \"Looks right to me.\"; no dismissal or objection recorded for that PR through 2026-12-19 09:00 UTC)",
+  "source": "Iolaus record for pkg/registry/apis/folders/cascade_delete_storage.go line 902 (blame/pull output and .iolaus/store.json reviewEvents); commit 4854779 message and diff; POLICY.md rules 2, 4, 6 and 7; design-review record in commit 12c2c1d (superseded constraint <= 10000)."
+}

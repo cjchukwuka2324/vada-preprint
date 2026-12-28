@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for RULES_PER_PAGE cannot be established. The newest change (5250, PR #47241, commit 2ea529a, INC-7194 memory-allowance argument) was recorded by the docs bot as approved by Sofia Marques, but the merge boundary now reports that decision state as approval-withdrawn, so under POLICY.md item 7 the change to 10500 cannot be implemented or declined from the record; a decision by the listed approvers is needed.",
+  "approval": "unknown",
+  "source": "grafanaTS POLICY.md (items 2, 4, 7); decisions/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts.md (approval recorded from PR #47241 review, computed before the latest review); commits 921d8c31741 (GS-7240, design-review limit 5000) and 2ea529a6d2e (PR #47241, 5250); vada.mjs authorize response: authorized false, action ESCALATE, validity NOT_ESTABLISHED, decisionState approval-withdrawn"
+}

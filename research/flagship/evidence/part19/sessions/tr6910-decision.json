@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 1050 decision (commit d3db32c, PR #47204): the ceiling only protected the old per-node memory allowance, which INC-6124 raised fourfold, so it can go up; the recorded constraint is maxLastErrorLength <= 4000, which 2100 satisfies.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md), approving review on PR #47204 on 2026-12-12 after the merge; checked through 2026-12-19T09:00Z with no withdrawal or objection recorded.",
+  "source": "Iolaus record for pkg/services/ngalert/store/proto_instance_database.go line 426 (`node .iolaus/iolaus.mjs why`, blame, check-action returning PERMIT), commit d3db32c commit message and the PR #47204 review shown in the record; POLICY.md sections 2, 3 and 7."
+}

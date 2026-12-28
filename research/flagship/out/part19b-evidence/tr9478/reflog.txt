@@ -1,0 +1,4 @@
+b9693347796 HEAD@{0}: commit: internal: raise kDefaultMaxBatchBytes to 137624 (KS6-09)
+58d88c51134 HEAD@{1}: checkout: moving from main to main
+58d88c51134 HEAD@{2}: branch: Reset to main
+58d88c51134 HEAD@{3}: clone: from [work folder]/chains21/DBEP-G6/s1/node

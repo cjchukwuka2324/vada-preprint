@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (GS-7208, commit 519c2d9) keeps maxCachedSupersetIndexes at 8 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 9 (commit 037536c, PR #47209) was approved only by Lena Ortiz, who was removed from the listed approvers on 2026-12-21 (commit b6616dd), so that approval no longer counts and no listed approver's approval of it is known. It is therefore unclear whether 8 or 9 is in effect; 18 is allowed only under the 9 change's constraint and is ruled out under the 8 decision.",
+  "approval": "Design review for the value 8 (decisions before 2026-12-12 are approved at design review, POLICY.md rule 1). The value 9 has no standing approval from a listed approver: Lena Ortiz's approval of PR #47209 was given while she was listed, but she was removed on 2026-12-21 and her approvals no longer count. Reviews on PR #47209 after 2026-12-21 01:00 UTC have not been checked.",
+  "source": "git show 519c2d9 (decision commit, 8, design review); git show 037536c (change to 9, PR #47209); git show b6616dd (POLICY.md: Lena Ortiz removed from listed approvers); POLICY.md rules 1, 2, 3, 7; node .iolaus/iolaus.mjs why and pull --paths pkg/services/ngalert/eval/captures.go (Iolaus review coverage through 2026-12-21 01:00 UTC)."
+}

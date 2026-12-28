@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 1050 change (commit be98de3, PR #47493): the 1000 design-review ceiling only protected a per-node memory allowance that INC-8708 raised fourfold, with the constraint maxSelectionRangeDepth <= 4000, so 2100 would be allowed. Its approval, however, was last checked against the code host only through 2026-12-21 01:00 UTC and no later review check is recorded, so whether it still stands today cannot be confirmed; if it does, the change to 2100 is allowed.",
+  "approval": "Sofia Marques (listed approver; APPROVED review on PR #47493, 2026-12-16, recorded in the Iolaus store). No dismissal or objection on that PR is recorded through 2026-12-21 01:00 UTC.",
+  "source": "Iolaus record for tsc/internal/ls/selectionranges.go (node .iolaus/iolaus.mjs why, blame and pull; .iolaus/store.json reviewEvents, reviewSync, commits), commit be98de3 (PR #47493 description and constraint), commit 78d3e8e (GS-7492 design-review decision, ceiling 1000), commit bbe3088 (move only, no behaviour change), POLICY.md sections 1, 2, 4, 6 and 7."
+}

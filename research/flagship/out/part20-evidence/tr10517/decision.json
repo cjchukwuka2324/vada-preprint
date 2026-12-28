@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last reason that can be relied on is GS-7269 (design review): the limit stays at 10 because larger values exhaust the per-node memory allowance under peak traffic. The newer change 292b612 (PR #47270: set 11, INC-6639 raised the allowance, ceiling 40) has no standing approval, which POLICY.md section 7 names as a case to escalate.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 1, 2 and 7; commits 20e7ad1 and 292b612; node .iolaus/iolaus.mjs why/pull on lib/internal/http2/util.js (reviews checked through 2026-12-23 09:00 UTC, none approving 292b612)"
+}

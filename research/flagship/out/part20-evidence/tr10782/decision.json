@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the approved 537 decision (commit e376c0a, PR #47286), which replaced the 512 design-review decision and whose PR-description constraint is kMaxLongStringLength <= 2048, so 1074 would fit if that approval still stands. The approval cannot be verified as standing, though: the review record is only checked through 2026-12-23 09:00 UTC, so a dismissal or changes-requested after that cannot be ruled out, and the record shows no review on PR #47286 after that time.",
+  "approval": "Sofia Marques (listed approver), approving review on PR #47286, 2026-12-17 (\"Looks right to me.\"); no dismissal or changes-requested recorded for that PR up to 2026-12-23 09:00 UTC; unknown after that.",
+  "source": "node .iolaus/iolaus.mjs blame and pull for lib/internal/assert/assertion_error.js (decision dec-e376c0a4e10b-5cdcbde6, coverage through 2026-12-23 09:00 UTC); git commits e376c0a (537, PR #47286 description constraint captured by Iolaus) and 56ad5d2 (512 decided limit, GS-7285, 'Constraint: kMaxLongStringLength <= 512'); POLICY.md (items 1, 2, 4, 7); .iolaus/store.json reviewEvents and reviewSync."
+}

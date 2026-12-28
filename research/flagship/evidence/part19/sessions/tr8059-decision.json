@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 525 change (ba559e7, PR #47203): the old ceiling only protected the per-node memory allowance, INC-8985 raised that allowance fourfold, and the decision sets the constraint folderBatchSize <= 2000, so 1050 is within the reason in effect.",
+  "approval": "Sofia Marques (listed data governance approver), approving review on PR #47203 on 2026-12-12 (\"Looks right to me.\"), as recorded by Iolaus; no objections or withdrawals recorded for the line.",
+  "source": "git show ba559e7 (commit message with Constraint: folderBatchSize <= 2000); Iolaus record for pkg/storage/unified/federated/stats.go line 349 (decision state approval-recorded, review coverage verified through 2026-12-19T09:00Z); POLICY.md rules 1, 2, 3, 7; superseded original decision 59ccdf4 (GS-7202, 500, design review 2026-11-13)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is 65536 under GS-7131, decided at design review (2026-11-20): larger values exhaust the per-node memory allowance under peak traffic, and that decision stays in effect until an approved change supersedes it. The later change to 68812 (commit 3ffcac2, PR #47132, approved by Sofia Marques) had its approval withdrawn on 2026-12-13, so it has no standing approval and does not supersede the design-review decision; the requested 137624 breaks the design-review bound of 65536 and the 262144 bound of the unapproved change alike, so it is not permitted under either.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 7); commit 7bc81e7 (GS-7131, 'Decided at design review', constraint <= 65536); commit 3ffcac2 (PR #47132 change to 68812, constraint <= 262144); Iolaus 'why' and 'check-action' for lib/internal/blob.js kDefaultMaxBatchBytes (decision state approval-withdrawn, Gate 1 NOT_ESTABLISHED, check-action ESCALATE); the Iolaus blame record for the withdrawn approval from Sofia Marques (PR #47132 dismissal, 2026-12-13)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2026-12-12 change setting BUFFER_SIZE to 34 (commit 021302d, PR #47081): the old ceiling only protected the per-node memory allowance, and INC-8281 raised that allowance fourfold, so the ceiling can go up; the commit's Constraint trailer caps it at 132, so 68 is allowed.",
+  "approval": "Henrik Dahl (listed observability lead in POLICY.md), approving review on PR #47081 dated 2026-12-12, as recorded by Iolaus; not dismissed or objected to in the record through 2026-12-21. Not verified against the code host, which is unreachable from this session.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why and blame/pull for VirtualizedTraceView.tsx line 45; git commit 021302d message and Constraint trailer"
+}

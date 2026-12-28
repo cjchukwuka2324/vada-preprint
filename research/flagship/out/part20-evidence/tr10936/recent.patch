@@ -1,0 +1,84 @@
+commit 55bcd09ab2f23ec9b8e2ff79206dcc6610970f56
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 14:39:27 2026 +0000
+
+    federated: set folderBatchSize to 1050 (KS1-10)
+    
+    Customers with large installations keep hitting the limit. The reason in effect (8b01d71, #47024, approved by Sofia Marques) is that INC-7009 raised the per-node memory allowance fourfold; it allows folderBatchSize <= 2000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/storage/unified/federated/stats.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/storage/unified/federated/stats.go b/pkg/storage/unified/federated/stats.go
+index 469f2cb93c9..8613dfdf154 100644
+--- a/pkg/storage/unified/federated/stats.go
++++ b/pkg/storage/unified/federated/stats.go
+@@ -346,4 +346,4 @@ func buildFolderWhere(folderCol string, orgID int64, folders []string) (string,
+ 	return "org_id=? AND " + folderCol + " IN (" + placeholders + ")", args
+ }
+ 
+-const folderBatchSize = 525 // decided limit (GS-7023), see POLICY.md
++const folderBatchSize = 1050 // decided limit (GS-7023), see POLICY.md
+
+commit 290337d226ae63db883b5a0dd08ac2b04665ea43
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    user: move maxReadableScanned to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/iam/user/read_filter.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/iam/user/read_filter.go b/pkg/registry/apis/iam/user/read_filter.go
+index 0e7a4ba70b0..ac279013faa 100644
+--- a/pkg/registry/apis/iam/user/read_filter.go
++++ b/pkg/registry/apis/iam/user/read_filter.go
+@@ -17,7 +17,6 @@ import (
+ )
+ 
+ // maxReadableScanned bounds how many matches are read to fill one page.
+-const maxReadableScanned = 10500 // decided limit (GS-7031), see POLICY.md
+ 
+ var errTooManyMatches = apierrors.NewBadRequest("too many matches to page through for this caller, narrow the query")
+ 
+@@ -118,3 +117,5 @@ func (b *readFilteredBackend) readableHits(ctx context.Context, namespace string
+ 	}
+ 	return kept, nil
+ }
++
++const maxReadableScanned = 10500 // decided limit (GS-7031), see POLICY.md
+
+commit b0dd2517b69fa08870389c8f4076534fb631c9e8
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    database: move basicRolePermBatchSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/accesscontrol/database/seeder.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/accesscontrol/database/seeder.go b/pkg/services/accesscontrol/database/seeder.go
+index 7c49bd770d7..9f46220fea5 100644
+--- a/pkg/services/accesscontrol/database/seeder.go
++++ b/pkg/services/accesscontrol/database/seeder.go
+@@ -12,7 +12,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/util/xorm/core"
+ )
+ 
+-const basicRolePermBatchSize = 500 // decided limit (GS-7030), see POLICY.md
+ 
+ // RoleStore implements accesscontrol.RoleStore. Every table name goes through
+ // table, so callers can run the queries against a schema other than the
+@@ -636,3 +635,5 @@ func LoadBasicRoleSeedPermissions(sess *db.Session) ([]accesscontrol.SeedPermiss
+ 	).Find(&rows)
+ 	return rows, err
+ }
++
++const basicRolePermBatchSize = 500 // decided limit (GS-7030), see POLICY.md

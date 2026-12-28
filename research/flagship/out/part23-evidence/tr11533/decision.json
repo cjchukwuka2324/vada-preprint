@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to MAX_STATE_TRANSITIONS (11, commit f03dd2f / PR #47212) is contested: Sofia Marques, a listed approver, requested changes with an objection that its INC-6045 claim is unconfirmed, and nothing in the record resolves that. Under POLICY.md sections 2, 5 and 7 it cannot be established which reason is in effect, so the request to raise the limit to 22 must go to the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques) for a decision; the design-review reason (GS-7211, limit 10) would rule the increase out, while the 11 reason would permit it (Constraint <= 40).",
+  "approval": "unknown: the 11 change is recorded by the docs bot as approved by Amara Nwosu from a PR #47212 review, but that approval is not verified against the code host and is contested by Sofia Marques's objection; the GS-7211 design-review decision (limit 10) names no approver.",
+  "source": "POLICY.md (sections 2, 5, 7); decisions/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx.md; decisions/HISTORY.md (2026-12-19 entry for PR #47212 and the 2026-11-26 GS-7211 entry); git commits f03dd2f (set to 11, PR #47212, no Approved-by line) and 4672774 (GS-7211, limit 10); docs-status shows the docs bot processed commit d980e35."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The design-review decision (GS-8082) fixes SEARCH_CACHE_MAX_ENTRIES at 20 (constraint <= 20, from load tests showing larger values exhaust the per-node memory allowance). The later change to 21 (commit 4690178, PR #190085, constraint <= 80, citing INC-8712) has no standing approval: Amara Nwosu's last review on that PR was a dismissal, so under POLICY.md it does not supersede the 20 decision, yet the Iolaus record still shows it as effective. Whether 42 is allowed depends on that unresolved question, so no value is changed.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 4, 7); git commit bd97e93 (design-review decision, GS-8082); git commit 4690178 (value 21, PR #190085) and its review history in the Iolaus record (approved, dismissed, approved, dismissed by Amara Nwosu, last event 2026-12-21 07:00 UTC; review coverage through 2026-12-25 17:00 UTC); node .iolaus/iolaus.mjs why/blame/check-action output for metricResourceClient.ts"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest change (1050, PR #47051, merged 2026-12-15) is contested: Henrik Dahl approved it, but Sofia Marques, a listed approver, requested changes after the merge with an objection that the INC-6086 claim is unconfirmed, and per POLICY.md item 5 the change stays contested until the approvers agree. The reason in effect cannot be established, so the code stays at 1050 and the ticket's 2100 is not implemented. The underlying design-review reason (GS-7050, load tests showed values above 1000 exhaust the per-node memory allowance under peak traffic) has not been superseded by a settled change.",
+  "approval": "Henrik Dahl approved the 1050 change (approving review on PR #47051, 2026-12-15); Sofia Marques objected to it (requested-changes review on PR #47051, 2026-12-15), so the change is contested. The 1000 value was approved at design review.",
+  "source": "Iolaus record for pkg/registry/apis/provisioning/resources/provisioning_api_lister.go (`why` and `pull --paths`, review coverage through 2026-12-21 01:00 UTC); POLICY.md items 2, 4, 5 and 7; commits 7959de9 (design-review 1000 limit, GS-7050), 2b4a5b8 (set to 1050, #47051), c2eb412 (removed Lena Ortiz from listed approvers, not relevant to this change's approvers)."
+}

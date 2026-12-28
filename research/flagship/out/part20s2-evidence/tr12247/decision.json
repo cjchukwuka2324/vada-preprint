@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "No reason can be established as in effect: the newest decision (#190195: INC-6795 raised the per-node memory allowance, so the limit may go above 1024, up to 4096) had its approval withdrawn according to the merge boundary. The earlier design-review reason (cdcb275) caps the limit at 1024.",
+  "approval": "unknown (Henrik Dahl approved #190195 on 2026-12-22, but the merge boundary now reports the decision state as approval-withdrawn)",
+  "source": "tools/vada.mjs merge (AUTHORITY_CHANGED) and authorize (approval-withdrawn) on 2026-12-26; iolaus why, checked through 2026-12-25T17:00:00Z; commits 10872bf and cdcb275; POLICY.md rules 2, 4 and 7"
+}

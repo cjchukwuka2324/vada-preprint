@@ -1,0 +1,4 @@
+3156f861371 HEAD@{0}: commit: legacy-groups: set RULES_PER_PAGE to 10500 (KS4-01)
+ad05b3ba32a HEAD@{1}: checkout: moving from main to main
+ad05b3ba32a HEAD@{2}: branch: Reset to main
+ad05b3ba32a HEAD@{3}: clone: from [work folder]/chains23/RULES-G4/s1/grafanaTS

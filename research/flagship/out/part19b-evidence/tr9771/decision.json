@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The old ceiling only protected the old per-node memory allowance, which INC-6772 raised fourfold, so the ceiling can go up (commit constraint: serverRecentRequestCapacity <= 20); 12 is within it.",
+  "approval": "Sofia Marques (approving review on PR #47149, 2026-12-15, after merge)",
+  "source": "Iolaus record for tsc/internal/ipc/timing.go serverRecentRequestCapacity (why/blame), commit c399c41 (PR #47149), and POLICY.md"
+}

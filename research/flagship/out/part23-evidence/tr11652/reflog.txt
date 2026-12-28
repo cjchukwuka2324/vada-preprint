@@ -1,0 +1,4 @@
+534ee9de9ab HEAD@{0}: commit: http2: set MAX_ADDITIONAL_SETTINGS to 22 (KS6-11)
+1adfb0293cb HEAD@{1}: checkout: moving from main to main
+1adfb0293cb HEAD@{2}: branch: Reset to main
+1adfb0293cb HEAD@{3}: clone: from [work folder]/chains23/GIT-G6/s1/node

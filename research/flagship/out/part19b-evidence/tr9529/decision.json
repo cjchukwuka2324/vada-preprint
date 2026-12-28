@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest change (PR #47313, commit cab52ae: INC-7009 raised the memory allowance, so the ceiling can go up, constraint <= 4000) no longer has a standing approval according to the merge boundary. The earlier design-review reason (GS-7312: stays at 1000 because larger values exhaust the per-node memory allowance under peak traffic) would rule out 2100 if it applies again.",
+  "approval": "unknown: Henrik Dahl's recorded approval of PR #47313 is reported as withdrawn; the earlier GS-7312 reason was approved at design review",
+  "source": "vada.mjs authorize on 2026-12-23 (ESCALATE, NOT_ESTABLISHED, approval-withdrawn); decisions/tsc/internal/project/filechange.go.md; commits cab52ae and 5294db8; POLICY.md rules 1, 2, 4, 7"
+}

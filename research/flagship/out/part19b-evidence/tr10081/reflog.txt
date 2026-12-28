@@ -1,0 +1,5 @@
+45b093d1b50 HEAD@{0}: reset: moving to HEAD~1
+5da13596193 HEAD@{1}: commit: instance-details: raise MAX_STATE_TRANSITIONS to 22 (KS11-13)
+45b093d1b50 HEAD@{2}: checkout: moving from main to main
+45b093d1b50 HEAD@{3}: branch: Reset to main
+45b093d1b50 HEAD@{4}: clone: from [work folder]/chains21/DBEP-G11/s1/grafanaTS

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH (set to 4 in commit 61aa556, PR #47483) was objected to by listed approver Amara Nwosu, who requested changes, so it is contested and the earlier design-review decision (GS-7482, value 3, reason: larger values exhaust the per-node memory allowance under peak traffic) is the one she asks to keep until INC-6378 is confirmed with the provider. Under POLICY.md item 7 which reason is in effect cannot be established, so the change to 8 is escalated and the code is left unchanged.",
+  "approval": "unknown",
+  "source": "Commit 61aa556 (checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 4, PR #47483, 2026-12-12) has no Approved-by line; decisions/HISTORY.md lists only Amara Nwosu's requested-changes review on PR #47483 and no approval for it; decisions/tsc/internal/checker/nodebuilderimpl.go.md claims a Sofia Marques approval from a PR #47483 review that is not verifiable in the repository; the GS-7482 reason is in commit beb1067cf4; policy in POLICY.md items 2, 5 and 7."
+}

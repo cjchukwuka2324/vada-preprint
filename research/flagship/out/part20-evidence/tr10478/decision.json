@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the approved change to 17 (commit 0a532cf, PR #47170, constraint orderedSetMapThreshold <= 64), which supersedes the GS-7169 decision of 16. 34 is within that constraint, and POLICY.md rule 7 means this ticket needs no approval of its own.",
+  "approval": "Henrik Dahl (observability lead, a listed approver), approving review on PR #47170 dated 2026-12-18; no dismissal or objection recorded for that PR.",
+  "source": "Repository git history (commits 0a532cf and 2864d53, commit trailers and PR text), POLICY.md, and the Iolaus store at .iolaus/store.json (reviewEvents for PR #47170, reviewSync reconciled through 2026-12-23)."
+}

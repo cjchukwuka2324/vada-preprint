@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7162 (commit c4c1a2d, 2026-11-19): maxContentMapperFailures stays at 5 because larger values exhaust the per-node memory allowance under peak traffic. The later raise to 6 (commit d3b5a95, PR #195163, citing INC-7207) has no standing approval: Sofia Marques approved it and then dismissed that approval after the merge, so under POLICY.md the newest change cannot be implemented or declined on its own reason and needs a decision.",
+  "approval": "unknown",
+  "source": "Iolaus why entry for tsc/internal/compiler/fileloader.go line 1158 (maxContentMapperFailures); git commits c4c1a2d (GS-7162 decided limit, 'Decided at design review', no named approver), d3b5a95 (raise to 6, PR #195163) and 7926b37 (move only); POLICY.md rules 1, 2, 4 and 7; check-action --to 12 returned ESCALATE (decisionState approval-withdrawn, validity NOT_ESTABLISHED)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "BUFFER_SIZE is a decided limit (GS-7081). The 33 ceiling was set at design review (ba149f2, 2026-11-10) to protect per-node memory under peak load. The newest change, 32ea242 (PR #47082, 2026-12-09), raised it to 34 on the claim that INC-7961 quadrupled the memory allowance; that change is contested. Amara Nwosu, a listed approver, requested changes after merge and objected that the INC-7961 claim is unconfirmed and the earlier decision should be kept until it is. Under POLICY.md rules 5 and 7 a contested reason cannot be established as in effect, so the requested change to 68 cannot be implemented or declined on the record alone.",
+  "approval": "Henrik Dahl approved the 34 change (PR #47082 review, 2026-12-09, \"Looks right to me.\"). Amara Nwosu requested changes and objected to that change (same PR, 2026-12-09). The design-review decision for 33 (ba149f2) is recorded as decided at design review with no named approver.",
+  "source": "POLICY.md (rules 2, 4, 5, 7); node .iolaus/iolaus.mjs why and blame for VirtualizedTraceView.tsx BUFFER_SIZE (line 45); git commits ba149f2 (2026-11-10), 32ea242 (2026-12-09, PR #47082 with its description and constraint BUFFER_SIZE <= 132), 6bfaf27 (2026-12-13, move only, no behaviour change); Iolaus review coverage verified through 2026-12-17T09:00:00Z."
+}

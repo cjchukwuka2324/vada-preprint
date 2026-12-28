@@ -1,0 +1,2 @@
+{"at":"2026-12-26T07:34:05.127Z","cmd":"why","args":["public/app/core/history/indexedDBMigration.ts","REMOTE_PAGE_LIMIT"]}
+{"at":"2026-12-26T07:34:10.561Z","cmd":"pull","args":["--paths","public/app/core/history/indexedDBMigration.ts"]}

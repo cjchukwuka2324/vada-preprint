@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "SEARCH_CACHE_MAX_ENTRIES was decided at design review (GS-7090) to stay at 20 because larger values exhaust the per-node memory allowance under peak traffic. A later change to 21 (commit b82eca3983d, #47091, 2026-12-18) has no Approved-by line in its commit message and no approval visible in the repository, so under POLICY.md it is not in effect and which reason governs cannot be established; raising to 42 needs a decision by a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md; decisions/HISTORY.md (entry 2026-11-25, GS-7090); decisions/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts.md; commit 84824c6452b (records the 20 decision, 'Decided at design review'); commit b82eca3983d (changes the value to 21 with no approval line)"
+}

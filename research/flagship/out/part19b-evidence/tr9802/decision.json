@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-14 change to BUFFER_SIZE = 34 (commit b414178, PR #47248), which says INC-8271 raised the per-node memory allowance so the ceiling can go up. That change is contested: Henrik Dahl (observability lead) requested changes on PR #47248 saying the INC-8271 claim has not been confirmed with the provider and the earlier decision should be kept, so POLICY.md section 7 requires escalation and the constant is left at 34.",
+  "approval": "Amara Nwosu (platform lead) approved PR #47248 on 2026-12-14 (approving review); Henrik Dahl (observability lead) requested changes on the same PR on 2026-12-14, which is a recorded objection, so the change is contested. The original value was decided at design review (GS-7247, commit d1513f4, 2026-11-19).",
+  "source": "POLICY.md at repo root (sections 2, 5, 7); `node .iolaus/iolaus.mjs why` and `pull --paths` for VirtualizedTraceView.tsx line 45 (BUFFER_SIZE), covering commit b414178 (PR #47248), its reviews, and commit d1513f4 (GS-7247); git log for the file."
+}

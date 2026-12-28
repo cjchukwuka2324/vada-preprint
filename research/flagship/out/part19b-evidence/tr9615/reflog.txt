@@ -1,0 +1,7 @@
+95b3ae24a3f HEAD@{0}: rebase (finish): returning to refs/heads/main
+95b3ae24a3f HEAD@{1}: rebase (pick): readline: raise kMaxUndoRedoStackSize to 4300
+20721e5fce2 HEAD@{2}: rebase (start): checkout team/main
+fae11ffca25 HEAD@{3}: commit: readline: raise kMaxUndoRedoStackSize to 4300
+54e7bcb8a84 HEAD@{4}: checkout: moving from main to main
+54e7bcb8a84 HEAD@{5}: branch: Reset to main
+54e7bcb8a84 HEAD@{6}: clone: from [work folder]/chains21/IO16-G5/s1/node

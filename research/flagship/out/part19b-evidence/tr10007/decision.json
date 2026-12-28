@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (commit 5cdf09f, GS-7444): the limit stays at 3 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 4 (8ea1d6d, PR #47445, citing INC-6208) had Amara Nwosu's approval dismissed after merge, so it has no standing approval and does not supersede the design-review decision. Iolaus's review sync is only verified through 2026-12-21 01:00 UTC, so an approval given since then cannot be ruled out; if one exists for the 4 change, the INC-6208 reason (constraint <= 12) would apply and 8 could be in scope, so a listed approver needs to decide.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 4, 7); node .iolaus/iolaus.mjs why lib/internal/child_process.js MAX_HANDLE_RETRANSMISSIONS and blame output; git commits 5cdf09f (2026-11-16, design review, Constraint <= 3), 8ea1d6d (2026-12-13, PR #47445, Constraint <= 12, approval by Amara Nwosu later dismissed), 279c26a (move only, no value change)"
+}

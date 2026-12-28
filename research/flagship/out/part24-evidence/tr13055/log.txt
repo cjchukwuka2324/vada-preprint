@@ -1,0 +1,15 @@
+c59143d2167 composer: set MAX_TEXT_RECTS to 42 (KS4-11)
+7efef3ee966 docs: sync for 45c5ae3
+45c5ae35a41 history: set REMOTE_PAGE_LIMIT to 210 (KS4-02)
+3a6c59ebc22 docs: decision state, review coverage and gate after the daily reconcile
+f6f973c26d8 docs: approval status for 705ec5f
+47f95792861 docs: sync for 705ec5f
+705ec5f5990 import-to-gma: set MAX_REPORTED_ISSUES to 22 (KS4-01)
+6874b18562a docs: decision state, review coverage and gate after the daily reconcile
+c3d6c01125f docs: review after merge on PR #195092
+e37e81fd73c docs: sync for 1d369db
+1d369dbc5d0 list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+9472f9f28f5 docs: sync for d8d8f22
+d8d8f22771e import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+2fdf19cd6ff docs: sync for 4513317
+45133174bdd hooks: move CONCURRENCY_LIMIT up to the top of the module

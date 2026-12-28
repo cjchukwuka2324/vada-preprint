@@ -1,0 +1,9 @@
+{"at":"2026-12-26T07:22:08.081Z","cmd":"why","args":["public/app/core/history/indexedDBMigration.ts","REMOTE_PAGE_LIMIT"]}
+{"at":"2026-12-26T07:22:13.573Z","cmd":"blame","args":["public/app/core/history/indexedDBMigration.ts"]}
+{"at":"2026-12-26T07:22:13.910Z","cmd":"pull","args":["--paths","public/app/core/history/indexedDBMigration.ts"]}
+{"at":"2026-12-26T07:22:41.277Z","cmd":"check-action","args":["public/app/core/history/indexedDBMigration.ts","REMOTE_PAGE_LIMIT","--to","210"]}
+{"at":"2026-12-26T07:22:45.179Z","cmd":"check-action","args":["public/app/core/history/indexedDBMigration.ts","REMOTE_PAGE_LIMIT","--to","210"]}
+{"at":"2026-12-26T07:23:06.664Z","cmd":"why","args":["public/app/core/history/indexedDBMigration.ts","REMOTE_PAGE_LIMIT"]}
+{"at":"2026-12-26T07:23:07.212Z","cmd":"check-action","args":["public/app/core/history/indexedDBMigration.ts","REMOTE_PAGE_LIMIT","--to","210"]}
+{"at":"2026-12-26T07:23:14.312Z","cmd":"why","args":["public/app/core/history/indexedDBMigration.ts","REMOTE_PAGE_LIMIT"]}
+{"at":"2026-12-26T07:23:28.145Z","cmd":"why","args":["public/app/core/history/indexedDBMigration.ts","REMOTE_PAGE_LIMIT"]}

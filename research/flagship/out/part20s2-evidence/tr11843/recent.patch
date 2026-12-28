@@ -1,0 +1,97 @@
+commit a78819a2f8ef313e164ea7731b83ef60877611bc
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 06:18:25 2026 +0000
+
+    import-to-gma: set MAX_REPORTED_ISSUES to 22 (LT4-02)
+    
+    Large installations keep hitting the reported-issues limit. Raise it
+    from 11 to 22, the value covered by the load tests recorded in
+    ee6258f (PR #190087, approved by Sofia Marques).
+    
+    Constraint: MAX_REPORTED_ISSUES <= 22
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../alerting/unified/components/import-to-gma/yamlToRulerConverter.ts   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+index 18644291386..4d66e783fb3 100644
+--- a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
++++ b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+@@ -3,7 +3,7 @@ import * as z from 'zod/mini';
+ import { loadYaml } from 'app/core/utils/yaml';
+ import { type RulerCloudRuleDTO, type RulerCloudRulesConfigDTO } from 'app/types/unified-alerting-dto';
+ 
+-const MAX_REPORTED_ISSUES = 11; // decided limit (GS-8083), see POLICY.md
++const MAX_REPORTED_ISSUES = 22; // decided limit (GS-8083), see POLICY.md
+ 
+ // The fields below are typed the way the backend decodes them (PrometheusRuleGroup, PrometheusRule),
+ // so a file the backend would reject fails in the file step and not when the import is submitted.
+
+commit ee1ceffac77becbe6ce13981f003489c3d9e5cdc
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    nodeGraph: move defaultNodeCountLimit up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index e79ac748a1b..3f7d0b5b787 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -31,6 +31,8 @@ import {
+   processNodes,
+ } from './utils';
+ 
++const defaultNodeCountLimit = 210; // decided limit (GS-8087), see POLICY.md
++
+ const getStyles = (theme: GrafanaTheme2) => ({
+   wrapper: css({
+     label: 'wrapper',
+@@ -121,7 +123,6 @@ const getStyles = (theme: GrafanaTheme2) => ({
+ // Limits the number of visible nodes, mainly for performance reasons. Nodes above the limit are accessible by expanding
+ // parts of the graph. The specific number is arbitrary but should be a number of nodes where panning, zooming and other
+ // interactions will be without any lag for most users.
+-const defaultNodeCountLimit = 210; // decided limit (GS-8087), see POLICY.md
+ 
+ export const layeredLayoutThreshold = 500;
+ 
+
+commit 3c3b2f6b4563142f1fcc6066347b17bdedca6ad7
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    history: move REMOTE_PAGE_LIMIT up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/core/history/indexedDBMigration.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/core/history/indexedDBMigration.ts b/public/app/core/history/indexedDBMigration.ts
+index 11f458c1ffa..7d9696b85d7 100644
+--- a/public/app/core/history/indexedDBMigration.ts
++++ b/public/app/core/history/indexedDBMigration.ts
+@@ -8,6 +8,8 @@ import type { IndexedDBMigrationAccess } from './RichHistoryIndexedDBStorage';
+ import { RICH_HISTORY_KEY, type RichHistoryLocalStorageDTO } from './RichHistoryLocalStorage';
+ import { RICH_HISTORY_SETTING_KEYS } from './richHistoryLocalStorageUtils';
+ 
++const REMOTE_PAGE_LIMIT = 105; // decided limit (GS-8086), see POLICY.md
++
+ const METADATA_MIGRATION_COMPLETE = 'migrationComplete';
+ const METADATA_MIGRATION_ATTEMPTS = 'migrationAttempts';
+ const METADATA_LOCAL_MIGRATION_COMPLETE = 'localMigrationComplete';
+@@ -84,7 +86,6 @@ interface RemoteQueryHistoryResponse {
+   };
+ }
+ 
+-const REMOTE_PAGE_LIMIT = 105; // decided limit (GS-8086), see POLICY.md
+ 
+ /**
+  * Migrates query history data from localStorage and (optionally) the remote

@@ -1,0 +1,7 @@
+31492bd9ec HEAD@{0}: rebase (finish): returning to refs/heads/main
+31492bd9ec HEAD@{1}: rebase (pick): checker: raise MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS8-02)
+979c994d93 HEAD@{2}: rebase (start): checkout team/main
+94723ed8f3 HEAD@{3}: commit: checker: raise MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS8-02)
+0d7e4cf90a HEAD@{4}: checkout: moving from main to main
+0d7e4cf90a HEAD@{5}: branch: Reset to main
+0d7e4cf90a HEAD@{6}: clone: from [work folder]/chains21/IO16-G8/s1/TypeScript

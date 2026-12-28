@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is 1075 (commit 87df57c, PR #47209): the ceiling only protected the old per-node memory allowance, and INC-7447 raised that allowance fourfold, so the ceiling can go up; 2150 is within that headroom and the reason does not rule it out.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), approving review on PR #47209 dated 2026-12-18 (recorded by Iolaus as verified; checked through 2026-12-23 09:00 UTC, no dismissal or objection recorded)",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why and pull --paths for pkg/plugins/backendplugin/v3/local_exchanger.go line 263 (decision dec-87df57c87c02-df2e61be); git show 87df57c and 6ab3d70 (GS-7208 original reason, superseded)"
+}

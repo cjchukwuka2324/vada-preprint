@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is the design-review decision (GS-7400, 2026-11-11), which keeps GROUP_FETCH_LIMIT at 2000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The newer change to 2100 (commit 0bc4b06, PR #47401, 2026-12-11) has no standing approval under POLICY.md, so it is not in effect, and the ticket's 4200 would exceed the limit that reason sets; because the newest change lacks standing approval, the reason in effect cannot be settled without a decision, so the code is left unchanged.",
+  "approval": "unknown",
+  "source": "git commits 89fd3760e66 (GS-7400, 'Decided at design review', sets 2000) and 0bc4b06e941 (PR #47401, sets 2100, no Approved-by line, no Objection-by line); POLICY.md rules 1, 2, 7; Iolaus 'why' and 'pull' records for public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts lines 15-16 and 31 (approvals: none recorded; review coverage checked through 2026-12-19 09:00 UTC with no reviews listed)"
+}

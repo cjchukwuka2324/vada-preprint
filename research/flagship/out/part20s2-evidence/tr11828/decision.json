@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect caps maxSelectionRangeDepth at 1575 (set by the 2026-12-21 change in commit 0cb9ad9, PR #190326: memory pressure returned above 1575 in INC-9113), so the requested value of 2100 is ruled out and the code is left at 1050.",
+  "approval": "Henrik Dahl (listed approver in POLICY.md), approving review on PR #190326 on 2026-12-21 (\"Agreed.\"); no withdrawal, dismissal or objection is recorded, and review coverage is verified through 2026-12-25T17:00:00Z",
+  "source": "Iolaus record for tsc/internal/ls/selectionranges.go line 400 (`node .iolaus/iolaus.mjs why` and `blame`), commit 0cb9ad9 (\"ls: tighten the limit on maxSelectionRangeDepth (#190326)\"), POLICY.md items 2, 3 and 7; `check-action` and vada.mjs verify both answered DENY (validity STANDS, compliance VIOLATES against maxSelectionRangeDepth <= 1575)"
+}

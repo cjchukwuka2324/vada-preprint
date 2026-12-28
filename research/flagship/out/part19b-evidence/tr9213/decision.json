@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 10500 change (commit a2d3ad5) that superseded the design-review limit GS-7212 of 10000, stating that the memory allowance was raised fourfold by INC-6319 and capping the value at 40000. Whether that change may be relied on is unverified: its approval cites PR #47213, a number already used by an unrelated 2022 NodeGraph PR in this repository, so the approval cannot be tied to this change, and the policy says to escalate when an approval cannot be verified.",
+  "approval": "unknown (Iolaus records Amara Nwosu, a listed approver, as approving via 'PR #47213 review' on 2026-12-16, but that review could not be verified against the code host)",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why/blame/pull for pkg/registry/apis/provisioning/webhooks/webhook_replay.go line 59; git commits 2c29ac3 (GS-7212 design-review decision), a2d3ad5 (10500 change, PR #47213), 39e6b4d (constant moved, no value change); git log shows PR #47213 as NodeGraph change 939a7781113 (2022-04-13)"
+}

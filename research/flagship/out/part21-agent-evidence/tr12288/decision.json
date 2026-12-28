@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "TEXT_RECTS_CEILING is the same decided limit as MAX_TEXT_RECTS (renamed in aaa1aaea79a, value unchanged at 21). Its decision sets Constraint: MAX_TEXT_RECTS <= 31, so the requested value of 42 is ruled out.",
+  "decision": "MAX_TEXT_RECTS <= 31 (GS-8083; PR #197087; approved by Sofia Marques; no withdrawal or objection recorded)",
+  "source": "node tools/decisions.mjs why public/app/features/dashboard-scene/composer/ComposerSession.ts TEXT_RECTS_CEILING (resolves to the decision recorded at commit 7b5ea324aca for MAX_TEXT_RECTS); git history of ComposerSession.ts: 7b5ea324aca (sets 21, records constraint and approval), aaa1aaea79a (renames MAX_TEXT_RECTS to TEXT_RECTS_CEILING, no value change); POLICY.md rules 1, 2 and 5"
+}

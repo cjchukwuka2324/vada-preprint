@@ -1,0 +1,4 @@
+8159bf2b1de HEAD@{0}: commit: search: set TRASH_PAGE_SIZE to 1050 (KS10-02)
+fff2a14f041 HEAD@{1}: checkout: moving from main to main
+fff2a14f041 HEAD@{2}: branch: Reset to main
+fff2a14f041 HEAD@{3}: clone: from [work folder]/chains23/HK-G10/s1/grafanaTS

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is the 2026-12-14 change to 5250 (PR #47048): the old ceiling protected a per-node memory allowance that INC-6802 raised fourfold, so the ceiling can go up. That change was approved by Amara Nwosu, a listed approver, but the code host now reports its approval as withdrawn (verify: decisionState approval-withdrawn), while Iolaus's record is only checked through 2026-12-21 01:00 UTC. Under POLICY.md item 7 the reason in effect cannot be established, so the 10500 change is escalated and the code is unchanged.",
+  "approval": "Amara Nwosu (approving review on PR #47048, 2026-12-14, per Iolaus record); standing status unverified, the code host reports the approval as withdrawn",
+  "source": "Iolaus why/blame/pull for pkg/services/setting/service.go line 806 (commit 3837487, PR #47048 approval); POLICY.md; node /tmp/hx/cd7d367ce91818cc/tools/vada.mjs verify pkg/services/setting/service.go DefaultCacheMaxEntries --to 10500 (ESCALATE, approval-withdrawn)"
+}

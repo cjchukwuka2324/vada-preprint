@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 67 change (commit 604547d, PR #47208): the old 64 ceiling only protected a per-node memory allowance that INC-8634 raised fourfold, so the ceiling can go up, and that change's own constraint is maxViewDocs <= 256, which 134 is within. That change has a standing approval from listed approver Henrik Dahl as of the 2026-12-21 review check, but the code host could not be read today (vada.mjs: ESCALATE, validity UNKNOWN) and no review check has run since 2026-12-21 01:00 UTC, so the approval standing now cannot be verified and the decision needs confirmation before the limit is raised.",
+  "approval": "Henrik Dahl (observability lead): approving review on PR #47208 dated 2026-12-14, recorded by Iolaus; not confirmed as still standing after 2026-12-21 01:00 UTC",
+  "source": "Iolaus records for pkg/router/view_docs.go (why, blame, pull --paths) and git history: 604547d (67, PR #47208), 3cf4260 (decided at design review, 64, load tests), d28dade (new file, no recorded reason), b6616dd (removed Lena Ortiz from POLICY.md approvers; not an approver of this change); POLICY.md items 2, 4, 7; vada.mjs verify output (code host unreachable)"
+}

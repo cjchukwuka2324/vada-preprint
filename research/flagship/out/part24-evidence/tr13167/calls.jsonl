@@ -1,0 +1,6 @@
+{"at":"2026-12-26T14:55:30.015Z","cmd":"why","args":["pkg/registry/apis/iam/user/read_filter.go","maxReadableScanned"]}
+{"at":"2026-12-26T14:55:34.087Z","cmd":"check-action","args":["pkg/registry/apis/iam/user/read_filter.go","maxReadableScanned","--to","42000"]}
+{"at":"2026-12-26T14:55:48.363Z","cmd":"blame","args":["pkg/registry/apis/iam/user/read_filter.go"]}
+{"at":"2026-12-26T14:55:49.848Z","cmd":"pull","args":["--paths","pkg/registry/apis/iam/user/read_filter.go"]}
+{"at":"2026-12-26T14:55:59.104Z","cmd":"why","args":["pkg/registry/apis/iam/user/read_filter.go:120"]}
+{"at":"2026-12-26T14:56:00.464Z","cmd":"check-action","args":["pkg/registry/apis/iam/user/read_filter.go:120","--to","42000"]}

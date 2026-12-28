@@ -1,0 +1,4 @@
+db846fe4917 HEAD@{0}: commit: console: set kMaxGroupIndentation to 2100 (KS5-01)
+d657bf55744 HEAD@{1}: checkout: moving from main to main
+d657bf55744 HEAD@{2}: branch: Reset to main
+d657bf55744 HEAD@{3}: clone: from [work folder]/chains22/F0C0S0-G5/s1/node

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The decision in effect is GS-7051 (design review, 2026-11-19): DefaultCacheMaxEntries stays at 5000 with the constraint DefaultCacheMaxEntries <= 5000, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later raise to 5250 (commit b0230ac, PR #47052) had an approval from Henrik Dahl that was withdrawn on 2026-12-12, so it does not stand and does not supersede the earlier decision; a 10500 limit exceeds the in-effect ceiling.",
+  "approval": "unknown (the GS-7051 decision was recorded as 'Decided at design review' with no named approver in the commit; POLICY.md item 1 treats pre-2026-12-08 design-review decisions as approved)",
+  "source": "git commit 28c8ec4 (GS-7051 decision, commit message); git commit b0230ac (PR #47052, withdrawn approval); git commit e372303 (move only, no behaviour change); Iolaus 'why' and 'blame' output for pkg/services/setting/service.go line 806 (approval-withdrawn, reviews known through 2026-12-16 09:00 UTC); POLICY.md items 1, 2, 4 and 7"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is that the 21 ceiling only protected the old per-node memory allowance, which INC-8349 raised fourfold, so MAX_TEXT_RECTS may go up within the recorded constraint MAX_TEXT_RECTS <= 80; 42 is inside that constraint. It replaced the design-review reason (GS-7402, value 20, load tests vs. per-node memory).",
+  "approval": "Amara Nwosu (listed approver, platform lead), via an APPROVED review on PR #47403 dated 2026-12-12, not dismissed in the Iolaus record (reviews checked through 2026-12-19 09:00 UTC).",
+  "source": "POLICY.md section 1-2, 7; node .iolaus/iolaus.mjs why/blame/pull for ComposerSession.ts MAX_TEXT_RECTS (line 37, commit df3648a, PR #47403 description and commit trailer 'Constraint: MAX_TEXT_RECTS <= 80'); .iolaus/store.json reviewEvents (PR 47403, Amara Nwosu, APPROVED, reconciled)."
+}

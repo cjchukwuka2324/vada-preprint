@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the INC-8602 change that set the limit to 6 (ba654de): the supervisor's deadline moved out fourfold, so the initialize wait can go up. Raising to 12 stays well under half of that deadline, and the approved change does not rule it out.",
+  "approval": "Sofia Marques (listed approver, POLICY.md item 3), approving review on PR #47326 dated 2026-12-17; not dismissed or contested as of the review sync through 2026-12-23. The approval covers the 6-second change and its reason, not the value 12 specifically.",
+  "source": "tsc/internal/contentmapper/hostimpl.go history (757f745 record, ba654de change with its note); .iolaus/store.json reviewEvents and recoveryEvents (no review on PR #47326 after approval); POLICY.md items 1-4 and 7"
+}

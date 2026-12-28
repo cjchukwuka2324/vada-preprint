@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 1000 ceiling recorded under GS-7128 (larger values exhaust the per-node memory allowance under peak traffic, per design-review load tests) is the last approved reason, but the newer change to 1050 (PR #47129, citing INC-7845) has no standing approval and no approving review, so it cannot be established which limit and reason are in effect, and POLICY.md requires escalation rather than implementing or declining.",
+  "approval": "unknown",
+  "source": "POLICY.md rules 1, 2 and 7; commit c77cf2f93fa5 (GS-7128, design review, 1000); commit a6f447be9e5a (\"console: set kMaxGroupIndentation to 1050 (#47129)\", merged 2026-12-18, no Approved-by line); code-host PR 47129 (reviews: none)"
+}

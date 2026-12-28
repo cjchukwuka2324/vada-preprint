@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to defaultBatchSize (commit 2801024b9e8, #47044, set to 1050 on 2026-12-16) has no Approved-by line or other standing approval, so under POLICY.md the limit in effect is GS-7043 (value at most 1000, set on load tests showing memory exhaustion), which would rule out 2100. Because the newest change lacks standing approval, which reason applies cannot be established, so this needs a decision.",
+  "approval": "unknown",
+  "source": "git commit 9c595eb984f (GS-7043, 'Decided at design review', constraint <= 1000); git commit 2801024b9e8 (#47044, constraint <= 4000, no approval trailer, single-parent commit with no merge or PR description found); POLICY.md items 1, 2, 7 at the repository root"
+}

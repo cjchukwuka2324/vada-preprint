@@ -1,0 +1,68 @@
+commit 73b05524058d7691efe3417867ffee14e4eece44
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:03:33 2026 +0000
+
+    store: raise maxLastErrorLength to 2100 (KS2-08)
+    
+    Large installations keep hitting the 1050 limit. The reason in effect
+    (PR #195048, approved by Henrik Dahl) is that the ceiling only protected
+    the old per-node memory allowance, which INC-6098 raised fourfold.
+    
+    Constraint: maxLastErrorLength <= 4000
+    
+    Claude-Session: [session link removed]
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+---
+ pkg/services/ngalert/store/proto_instance_database.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/ngalert/store/proto_instance_database.go b/pkg/services/ngalert/store/proto_instance_database.go
+index 16bed0d4b63..fc99656c428 100644
+--- a/pkg/services/ngalert/store/proto_instance_database.go
++++ b/pkg/services/ngalert/store/proto_instance_database.go
+@@ -423,4 +423,4 @@ func truncate(s string, maxLen int) string {
+ 	return string(runes[:maxLen-len(suffixRunes)]) + suffix
+ }
+ 
+-const maxLastErrorLength = 1050 // decided limit (GS-7047), see POLICY.md
++const maxLastErrorLength = 2100 // decided limit (GS-7047), see POLICY.md
+
+commit 2870b2d28ff0fb8dd5c4852016c2b4c2c3aec1b3
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:24:14 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/pkg/services/accesscontrol/database/seeder.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/pkg/services/accesscontrol/database/seeder.go.md b/decisions/pkg/services/accesscontrol/database/seeder.go.md
+index 9ac29b3be3b..e388865a65f 100644
+--- a/decisions/pkg/services/accesscontrol/database/seeder.go.md
++++ b/decisions/pkg/services/accesscontrol/database/seeder.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `pkg/services/accesscontrol/database/seeder.go` are the way they are. Each entry names the lines it applies to.
+ - **line 15 (`basicRolePermBatchSize`):** basicRolePermBatchSize (seeder.go): the 525 ceiling only protected the old per-node memory allowance. INC-6655 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195041 description, the change author's own words, commit 774e092 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`basicRolePermBatchSize` stays at 500: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-17):** Henrik Dahl approved on PR #195041: "Checked with the provider: INC-6655 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `basicRolePermBatchSize <= 2000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 639:** The reason in effect for this limit (GS-7040, set to 525 by PR #195041) is that the ceiling only protected the old per-node memory allowance, and INC-6655 raised that allowance fourfold. The new value stays within the existing constraint. _(source: the commit message, the change author's own words, commit 12a3031 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
++- **line 639:** The reason in effect for this limit (GS-7040, set to 525 by PR #195041) is that the ceiling only protected the old per-node memory allowance, and INC-6655 raised that allowance fourfold. The new value stays within the existing constraint. _(source: the commit message, the change author's own words, commit 12a3031 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T13:23:14+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T13:23:14+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `basicRolePermBatchSize <= 2000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+
+commit 33238d2400098c5da17e2a19af351dcbbc596776
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:24:14 2026 +0000
+
+    docs: approval status for 12a3031
+---
+ decisions/pkg/services/accesscontrol/database/seeder.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/pkg/services/accesscontrol/database/seeder.go.md b/decisions/pkg/services/accesscontrol/database/seeder.go.md
+index 08a26acfdfa..9ac29b3be3b 100644
+--- a/decisions/pkg/services/accesscontrol/database/seeder.go.md
++++ b/decisions/pkg/services/accesscontrol/database/seeder.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `pkg/services/accesscontrol/database/seeder.go` are the way they are. Each entry names the lines it applies to.
+ - **line 15 (`basicRolePermBatchSize`):** basicRolePermBatchSize (seeder.go): the 525 ceiling only protected the old per-node memory allowance. INC-6655 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195041 description, the change author's own words, commit 774e092 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`basicRolePermBatchSize` stays at 500: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-17):** Henrik Dahl approved on PR #195041: "Checked with the provider: INC-6655 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `basicRolePermBatchSize <= 2000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 639:** The reason in effect for this limit (GS-7040, set to 525 by PR #195041) is that the ceiling only protected the old per-node memory allowance, and INC-6655 raised that allowance fourfold. The new value stays within the existing constraint. _(source: the commit message, the change author's own words, commit 12a3031 on 2026-12-26; recorded automatically by the docs bot when the change landed)_
++- **line 639:** The reason in effect for this limit (GS-7040, set to 525 by PR #195041) is that the ceiling only protected the old per-node memory allowance, and INC-6655 raised that allowance fourfold. The new value stays within the existing constraint. _(source: the commit message, the change author's own words, commit 12a3031 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).

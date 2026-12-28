@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the change in 8a5d8d8 (PR #47081, 2026-12-15), which set MAX_TEXT_RECTS to 21 because INC-6655 raised the per-node memory allowance fourfold, and records the constraint MAX_TEXT_RECTS <= 80; 42 is within that bound. It supersedes the design-review decision GS-7080 (value 20, commit 26823c9, 2026-11-15).",
+  "approval": "Henrik Dahl (listed observability lead): approving review on PR #47081 at 2026-12-15T12:00Z, after the change landed, so it counts from that time. No dismissal or changes-requested review on PR #47081 is recorded.",
+  "source": "POLICY.md rules 1, 2, 4, 7; git log of public/app/features/dashboard-scene/composer/ComposerSession.ts (commits 26823c9, 8a5d8d8, 06d6f16); commit messages; .iolaus/store.json reviewEvents; node .iolaus/iolaus.mjs blame and pull output for the file (line 37 authority: approval-recorded)."
+}

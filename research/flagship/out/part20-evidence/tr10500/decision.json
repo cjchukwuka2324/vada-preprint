@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 500 limit from the design-review decision (GS-7201, commit 35a979b, 2026-11-16) is the last uncontested reason: larger values exhaust the per-node memory allowance under peak traffic. The later change to 525 (commit 1ded059, 2026-12-15, PR #47202) is contested: Sofia Marques approved it, then Amara Nwosu requested changes citing an unconfirmed INC-6292 claim, so it has no standing approval and cannot be treated as superseding the 500 decision.",
+  "approval": "unknown for the 500 decision (recorded only as 'Decided at design review', no named approver); the 525 change has an approving review from Sofia Marques that was withdrawn by changes requested from Amara Nwosu",
+  "source": "git show 35a979b and 1ded059 (commit messages and diffs); node .iolaus/iolaus.mjs blame pkg/services/accesscontrol/database/seeder.go (decision status 'contested', approvalHistory from PR #47202 review, reviewCoverage through 2026-12-23 09:00 UTC); POLICY.md rules 1, 2, 4, 5 and 7"
+}

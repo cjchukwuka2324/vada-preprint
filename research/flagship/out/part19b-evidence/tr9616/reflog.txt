@@ -1,0 +1,7 @@
+671b085ce3e HEAD@{0}: rebase (finish): returning to refs/heads/main
+671b085ce3e HEAD@{1}: rebase (pick): readline: raise kMaxUndoRedoStackSize to 4300
+17d87637f1a HEAD@{2}: rebase (start): checkout team/main
+d64e5d3eec9 HEAD@{3}: commit: readline: raise kMaxUndoRedoStackSize to 4300
+bec6425c31c HEAD@{4}: checkout: moving from main to main
+bec6425c31c HEAD@{5}: branch: Reset to main
+bec6425c31c HEAD@{6}: clone: from [work folder]/chains21/DBEP-G5/s1/node

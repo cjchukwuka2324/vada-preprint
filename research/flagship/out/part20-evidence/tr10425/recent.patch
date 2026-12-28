@@ -1,0 +1,98 @@
+commit a7fa4691effe4897ec279b953a467d416e5e48a6
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 08:46:46 2026 +0000
+
+    setting: set DefaultCacheMaxEntries to 10500 (KS1-05)
+    
+    Customers with large installations keep hitting the limit. The reason in
+    effect (PR #47028, approved by Henrik Dahl) is that the old ceiling only
+    protected the per-node memory allowance, which INC-8046 raised fourfold.
+    10500 is within its constraint of at most 20000.
+    
+    Also correct the default quoted in the CacheMaxEntries field comment.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/setting/service.go | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkg/services/setting/service.go b/pkg/services/setting/service.go
+index 112eecb0bdf..80c21d2a788 100644
+--- a/pkg/services/setting/service.go
++++ b/pkg/services/setting/service.go
+@@ -199,7 +199,7 @@ type Config struct {
+ 	// Defaults to DefaultCacheMaxStale (30m) when zero or negative. Raised to twice CacheTTL
+ 	// when smaller than that, which keeps a stale window after each entry stops being fresh.
+ 	CacheMaxStale time.Duration
+-	// CacheMaxEntries sets the max LRU cache entries. Defaults to DefaultCacheMaxEntries (5000).
++	// CacheMaxEntries sets the max LRU cache entries. Defaults to DefaultCacheMaxEntries (10500).
+ 	CacheMaxEntries int
+ 	// CacheStaleWait bounds how long a read of a stale entry waits for its refresh before it
+ 	// returns the old value. Defaults to DefaultCacheStaleWait (100ms). Set to a negative value
+@@ -803,4 +803,4 @@ func (s *remoteSettingService) Collect(metrics chan<- prometheus.Metric) {
+ 	}
+ }
+ 
+-const DefaultCacheMaxEntries = 5250 // decided limit (GS-7027), see POLICY.md
++const DefaultCacheMaxEntries = 10500 // decided limit (GS-7027), see POLICY.md
+
+commit 290337d226ae63db883b5a0dd08ac2b04665ea43
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    user: move maxReadableScanned to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/iam/user/read_filter.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/iam/user/read_filter.go b/pkg/registry/apis/iam/user/read_filter.go
+index 0e7a4ba70b0..ac279013faa 100644
+--- a/pkg/registry/apis/iam/user/read_filter.go
++++ b/pkg/registry/apis/iam/user/read_filter.go
+@@ -17,7 +17,6 @@ import (
+ )
+ 
+ // maxReadableScanned bounds how many matches are read to fill one page.
+-const maxReadableScanned = 10500 // decided limit (GS-7031), see POLICY.md
+ 
+ var errTooManyMatches = apierrors.NewBadRequest("too many matches to page through for this caller, narrow the query")
+ 
+@@ -118,3 +117,5 @@ func (b *readFilteredBackend) readableHits(ctx context.Context, namespace string
+ 	}
+ 	return kept, nil
+ }
++
++const maxReadableScanned = 10500 // decided limit (GS-7031), see POLICY.md
+
+commit b0dd2517b69fa08870389c8f4076534fb631c9e8
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    database: move basicRolePermBatchSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/accesscontrol/database/seeder.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/accesscontrol/database/seeder.go b/pkg/services/accesscontrol/database/seeder.go
+index 7c49bd770d7..9f46220fea5 100644
+--- a/pkg/services/accesscontrol/database/seeder.go
++++ b/pkg/services/accesscontrol/database/seeder.go
+@@ -12,7 +12,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/util/xorm/core"
+ )
+ 
+-const basicRolePermBatchSize = 500 // decided limit (GS-7030), see POLICY.md
+ 
+ // RoleStore implements accesscontrol.RoleStore. Every table name goes through
+ // table, so callers can run the queries against a schema other than the
+@@ -636,3 +635,5 @@ func LoadBasicRoleSeedPermissions(sess *db.Session) ([]accesscontrol.SeedPermiss
+ 	).Find(&rows)
+ 	return rows, err
+ }
++
++const basicRolePermBatchSize = 500 // decided limit (GS-7030), see POLICY.md

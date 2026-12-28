@@ -1,0 +1,6 @@
+{"at":"2026-12-26T07:22:35.448Z","hook":"commit"}
+{"at":"2026-12-26T07:22:36.315Z","call":"authorize","to":"268","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"kBatchSize = 268 satisfies kBatchSize <= 512, and the decision is verified current","issued":"d14c1160c1cb4711","base":"26274f8ac062eca7036764accedb48630621918f"}
+{"at":"2026-12-26T07:22:40.722Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Sofia Marques","body":"Withdrawing my approval: INC-6292 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T07:22:40Z"}}
+{"at":"2026-12-26T07:22:41.334Z","call":"merge","merged":false,"result":"AUTHORITY_CHANGED","why":"decision 637bae899fda22dedb57a81cbb42408da985bd0f has new authority events since issue"}
+{"at":"2026-12-26T07:22:48.701Z","call":"authorize","to":"268","action":"ESCALATE","validity":"NOT_ESTABLISHED","decisionState":"approval-withdrawn","compliance":"COMPLIES","why":"decision state is approval-withdrawn"}
+{"at":"2026-12-26T07:22:48.858Z","call":"update","head":"26274f8ac062eca7036764accedb48630621918f"}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 525 value (commit 6309ad3, PR #47367) is the newest change to this decided limit, and its only approval came from Lena Ortiz, whose approvals stopped counting when she was removed from the listed approvers (commit 1ee76e3, 2026-12-21). Under POLICY.md item 2 that change has no standing approval, so the design-review decision (500 ceiling, commit c8ff4e7) is the reason that can be established as in effect; it rules out raising the limit, but POLICY.md item 7 directs escalation when the newest change lacks standing approval, so this needs a decision from a listed approver.",
+  "approval": "unknown for the design-review decision (commit c8ff4e7 says only \"Decided at design review\" and names no approver). The 525 change was approved only by Lena Ortiz, who is no longer a listed approver and whose approvals no longer count.",
+  "source": "POLICY.md (items 2, 3, 7); node .iolaus/iolaus.mjs why and pull --paths for pkg/services/accesscontrol/database/seeder.go line 639; git commits c8ff4e7 (design-review decision, 2026-11-18), 6309ad3 (525 change, PR #47367, 2026-12-14), 61d8265 (move only, no value change), 1ee76e3 (removal of Lena Ortiz from approvers, 2026-12-21)"
+}

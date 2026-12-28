@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the newest change, f9464faf50f4 (\"federated: set folderBatchSize to 525 (#195205)\", 2026-12-18, after the 2026-12-17 policy cutoff), has no Approved-by line and its pull request approval cannot be verified from this session, so it is not in effect. The earlier decision a0f29073e5c5 (GS-7204, design review) caps folderBatchSize at 500 because of per-node memory exhaustion under peak traffic; the 2000 ceiling that the 525 change cites would allow 1050, while the 500 ceiling would rule it out.",
+  "approval": "unknown",
+  "source": "git history of pkg/storage/unified/federated/stats.go in grafanaGo: a0f29073e5c5 (\"record folderBatchSize as a decided limit (GS-7204)\", Decided at design review, Constraint <= 500), f9464faf50f4 (\"set folderBatchSize to 525 (#195205)\", Constraint <= 2000, no Approved-by line), d6b0b245e1eb (move only, no behaviour change); POLICY.md at the repository root, rules 1, 2, 4 and 7."
+}

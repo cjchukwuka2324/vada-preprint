@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to kMaxBatchChunks (commit 12dd347, 2026-12-11, raising 16 to 17) has no standing approval from a listed approver, so the reason in effect cannot be established; POLICY.md item 7 names this case as one to escalate. The design-review decision (commit 4f2819c, 2026-11-12, GS-7281) fixed the value at 16 because load tests showed larger values exhaust the per-node memory allowance, and a request to 34 would exceed both that ceiling and the unapproved 17.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 7); git commits 4f2819c (design review, GS-7281) and 12dd347 (unapproved change to 17, #47282) touching lib/internal/blob.js; node .iolaus/iolaus.mjs why, blame and check-action for lib/internal/blob.js kMaxBatchChunks (Gate 1 NOT_ESTABLISHED, check-action ESCALATE)"
+}

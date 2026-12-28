@@ -1,0 +1,4 @@
+5539b214379 HEAD@{0}: commit: search: raise TRASH_PAGE_SIZE to 1050 (KS4-03)
+b1f2e587084 HEAD@{1}: checkout: moving from main to main
+b1f2e587084 HEAD@{2}: branch: Reset to main
+b1f2e587084 HEAD@{3}: clone: from [work folder]/traj24/IO18-G4/stage9/grafanaTS

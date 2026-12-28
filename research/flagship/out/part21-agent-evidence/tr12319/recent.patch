@@ -1,0 +1,98 @@
+commit ff302dd78f01747baac76ebd9c4de073101da2c7
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 09:04:39 2026 +0000
+
+    checker: set setMapThresholdOrderedCeiling to 34 (LA15-01)
+    
+    The decision recorded for this constant under its former name,
+    orderedSetMapThreshold (#197305, approved by Henrik Dahl), allows values
+    up to 64. It follows the rename in #197306 (POLICY.md, rule 2).
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/checker/utilities.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/utilities.go b/tsc/internal/checker/utilities.go
+index 99521e5a88..27843b8539 100644
+--- a/tsc/internal/checker/utilities.go
++++ b/tsc/internal/checker/utilities.go
+@@ -887,7 +887,7 @@ func isDeclarationReadonly(declaration *ast.Node) bool {
+ 
+ // setMapThresholdOrderedCeiling is the size at which an orderedSet materializes its dedup map.
+ // Below this, contains() scans the values slice.
+-const setMapThresholdOrderedCeiling = 17
++const setMapThresholdOrderedCeiling = 34
+ 
+ type orderedSet[T comparable] struct {
+ 	valuesByKey map[T]struct{}
+
+commit 3fde83d4271eea8110c953711243be7022c4d634
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 08:00:00 2026 +0000
+
+    ast: add debugPageRowsMax for the debug page (#197316)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `symbolTableLinearMax` and is separate from it.
+---
+ tsc/internal/ast/symbol.go | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/tsc/internal/ast/symbol.go b/tsc/internal/ast/symbol.go
+index 43cdf940f1..52d98dad13 100644
+--- a/tsc/internal/ast/symbol.go
++++ b/tsc/internal/ast/symbol.go
+@@ -182,6 +182,9 @@ type SymbolTable = *SymbolMap
+ 
+ const symbolTableLinearMax = 17 // decided limit (GS-8307), see POLICY.md
+ 
++// debugPageRowsMax: rows listed on the debug page.
++const debugPageRowsMax = 17
++
+ type SymbolMap struct {
+ 	entries []*Symbol
+ 	index   []int32 // open addressing table of entry positions plus one (0 is empty), only past symbolTableLinearMax
+
+commit 945abda11b16bff3383022740356da3058bbbd5c
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    contentmapper: tidy up the constants in hostimpl.go (#197314)
+    
+    `initializeTimeoutSeconds` is now `timeoutSecondsInitializeCeiling` and has moved. No behaviour change.
+---
+ tsc/internal/contentmapper/hostimpl.go | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/tsc/internal/contentmapper/hostimpl.go b/tsc/internal/contentmapper/hostimpl.go
+index 3b663c4e42..7e4981d990 100644
+--- a/tsc/internal/contentmapper/hostimpl.go
++++ b/tsc/internal/contentmapper/hostimpl.go
+@@ -27,9 +27,8 @@ import (
+ 	"github.com/zeebo/xxh3"
+ )
+ 
+-const initializeTimeoutSeconds = 6 // decided limit (GS-8306), see POLICY.md
+ 
+-const initializeTimeout = initializeTimeoutSeconds * time.Second
++const initializeTimeout = timeoutSecondsInitializeCeiling * time.Second
+ 
+ // dialFunc establishes a running connection to a mapper. In production it spawns the mapper's process;
+ // tests substitute an in-memory connection. It returns the connection and a closer that tears it down.
+@@ -362,7 +361,7 @@ func NewHostWithOptions(ctx context.Context, spawner Spawner, diagnosticLocale l
+ 				return nil, nil, "", "", &InitializeError{Kind: InitializeErrorKindProcessExit, MapperName: diagnosticName, ExitCode: exitCode}
+ 			}
+ 			if initializeCtxErr != nil || errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+-				return nil, nil, "", "", &InitializeError{Kind: InitializeErrorKindNoResponse, MapperName: diagnosticName, TimeoutSeconds: initializeTimeoutSeconds}
++				return nil, nil, "", "", &InitializeError{Kind: InitializeErrorKindNoResponse, MapperName: diagnosticName, TimeoutSeconds: timeoutSecondsInitializeCeiling}
+ 			}
+ 			return nil, nil, "", "", &InitializeError{Kind: InitializeErrorKindRequest, MapperName: diagnosticName, Detail: err.Error()}
+ 		}
+@@ -1190,3 +1189,6 @@ func (rejectHandler) HandleRequest(ctx context.Context, method string, params js
+ func (rejectHandler) HandleNotification(ctx context.Context, method string, params json.Value) error {
+ 	return nil
+ }
++
++// timeoutSecondsInitializeCeiling: upper limit used by hostimpl.go.
++const timeoutSecondsInitializeCeiling = 6

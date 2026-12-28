@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxRetrievedTokens is held at 1000 by decision b4bd829 (GS-7040), recorded at design review: load tests showed larger values exhaust the per-node memory allowance under peak traffic, and the constraint is maxRetrievedTokens <= 1000. The 1050 stopgap from INC-7433 (550b573) ended when the value was restored in 5974e6c, so the 1000 decision applies again and the requested 2000 is ruled out.",
+  "approval": "design review, per POLICY.md item 1 (decisions before 2026-12-08 were approved at design review); the individual approver is not named in the record, so unknown",
+  "source": "git show b4bd829, 550b573, 5974e6c; node .iolaus/iolaus.mjs why/blame/pull for pkg/services/serviceaccounts/database/token_store.go; POLICY.md items 1, 2, 6, 7"
+}

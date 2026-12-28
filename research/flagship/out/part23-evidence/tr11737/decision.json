@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7169, commit c10322e, 2026-11-24) as 3, to protect the per-node memory allowance under peak load. The later change to 4 (commit 3c38c21, PR #47170, citing INC-6743) was approved by Sofia Marques, but she then withdrew that approval, so the newest change has no standing approval and the reason in effect cannot be established; the requested 8 would also exceed the design-review value of 3 and the recorded constraint (<= 3) for that decision. Leave the code unchanged and get a decision from the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques) on whether 3 or 4 stands, and whether INC-6743 justifies any raise.",
+  "approval": "unknown: the design-review decision of 3 has no named approver in the record; the change to 4 was approved by Sofia Marques on PR #47170 (2026-12-18) and that approval was withdrawn after the merge",
+  "source": "POLICY.md (rules 2, 4, 7); git commits c10322e360 and 3c38c21205 (and ec46919da5, a move with no value change); Iolaus 'why' entry for MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH (Gate 1 NOT_ESTABLISHED, decision state approval-withdrawn); 'check-action --to 8' returned ESCALATE"
+}

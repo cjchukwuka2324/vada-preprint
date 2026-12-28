@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review at 1000 (load tests showed larger values exhaust the per-node memory allowance under peak traffic), but commit 35fab3e (2026-12-11, PR #47321) changed it to 1050 with no standing approval (no Approved-by line and no approving review on record), so under POLICY.md item 2 that newest change is not in effect and it cannot be established which reason applies to raising the limit to 2100; the 1050 change's own stated reason (INC-6800 raised the memory allowance fourfold) is unverified and its commit message's 'treat as approved' note is prose, not an approval.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 3, 7); node .iolaus/iolaus.mjs why tsc/internal/project/filechange.go excessiveChangeThreshold (decision state unknown, gate ESCALATE, no approval recorded for commit 35fab3e); commit ab93de5 (design-review decision, limit 1000); commit 35fab3e (change to 1050, no Approved-by line)"
+}

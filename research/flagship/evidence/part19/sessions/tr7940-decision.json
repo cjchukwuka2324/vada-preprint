@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2100 decision (commit e262d4c, 2026-12-13): the ceiling only protected the old per-node memory allowance, and INC-7567 raised that allowance fourfold, so the ceiling can go up, subject to the recorded constraint MAX_HEADER_PAIRS <= 8000. 4200 is within that constraint.",
+  "approval": "Approved-by: Amara Nwosu and Approved-by: Sofia Marques on commit e262d4c; Sofia Marques also approved PR #47286 after merge (2026-12-13, 'INC-7567 is confirmed'). Both are listed approvers in POLICY.md. No dismissal or objection recorded against this decision (the dismissals and objections in the record are for PRs #47287 and #47288, which concern other constants).",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why/blame/pull for lib/internal/http/common.js line 24; git show e262d4c (commit message and trailers); .iolaus/store.json reviewEvents for PR #47286"
+}

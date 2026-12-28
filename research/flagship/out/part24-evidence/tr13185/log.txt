@@ -1,0 +1,15 @@
+a2d6bc9986 fswatch: raise fseventsPathsPerStream to 1074 (KS15-07)
+bb07e75931 checker: raise MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS15-02)
+4023134037 checker: raise orderedSetMapThreshold to 34 (KS15-09)
+fa1bbfdb97 ls: raise maxLength to 314 (KS15-06)
+fa01d098ed project: move excessiveChangeThreshold to the end of the file
+adbcb36848 contentmapper: move initializeTimeoutSeconds to the end of the file
+f099f65568 ls: move maxSelectionRangeDepth to the end of the file
+b59f0b41b3 checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+68c7622107 checker: move maxSerializationLevel to the end of the file
+5995256101 fswatch: move recursiveConsolidateThreshold to the end of the file
+7eddae07cc fswatch: move fseventsPathsPerStream to the end of the file
+4b825f0e3b ast: move symbolTableLinearMax to the end of the file
+f6f30d14ee compiler: move maxContentMapperFailures to the end of the file
+20ddd9bc31 ipc: move serverRecentRequestCapacity to the end of the file
+e0d10e3e9b checker: move orderedSetMapThreshold to the end of the file

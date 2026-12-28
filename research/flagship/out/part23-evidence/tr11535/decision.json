@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "MAX_STATE_TRANSITIONS stays at 10, the design-review decision (commit 82ef2a05672): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 11 (commit 639e58fb64d, 2026-12-19, after the 2026-12-15 cutoff) has no Approved-by line and no approving review, so it is not in effect, and the requested 22 exceeds the ceiling of 10.",
+  "approval": "unknown (the 10 limit was decided at design review per POLICY.md rule 1, but no named approver is recorded in the commit; the 11 change has no standing approval)",
+  "source": "Repository commits 82ef2a05672 (records the decided limit, GS-7211) and 639e58fb64d (sets it to 11, no approval trailer), 251f79e514a (move only, no value change), and POLICY.md at the repository root (commit 98ecba73756)."
+}

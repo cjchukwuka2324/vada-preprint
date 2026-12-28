@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to maxLastErrorLength is PR #47050 (commit eb81a7e, 2026-12-11), which set it to 1050 on the basis that INC-7818 quadrupled the per-node memory allowance. Under POLICY.md that change only stands if a listed approver's approval can be verified, and it cannot be from this session; if it does not stand, the design-review reason (GS-7049, stays at 1000) is in effect and the 2100 request would be declined.",
+  "approval": "unknown. The decision doc records Henrik Dahl as approver 'from a PR #47050 review', but that review is on the code host, which is unreachable here, and commit eb81a7e has no Approved-by line. No objection or post-merge review for #47050 is recorded in decisions/HISTORY.md.",
+  "source": "POLICY.md (sections 2, 4 and 7); git commit eb81a7e (PR #47050, commit message has no Approved-by line); decisions/pkg/services/ngalert/store/proto_instance_database.go.md; decisions/HISTORY.md; GS-7049 design-review commit 97abad9."
+}

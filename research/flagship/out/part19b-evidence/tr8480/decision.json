@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was set to 4 by #47163 (commit 9b5debe, 2026-12-13): the old ceiling only protected the per-node memory allowance, which INC-7148 raised fourfold, so the ceiling can go up; that commit's constraint is MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH <= 12, and 8 is within it.",
+  "approval": "Sofia Marques (listed approver, data governance), approving review on PR #47163 dated 2026-12-13, as recorded by Iolaus and verified by the merge boundary; no objection, dismissal or withdrawal recorded.",
+  "source": "node .iolaus/iolaus.mjs why tsc/internal/checker/nodebuilderimpl.go MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH; git commits 9b5debe (value 4, reason and constraint in message), dbaa07a (original decided value 3, design review, GS-7162); POLICY.md rules 1-3 and 7"
+}

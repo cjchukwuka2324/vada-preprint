@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxLength is a decided limit whose reason is contested: the design-review decision (GS-7162, commit 1fcebc2) caps it at 150 because load tests showed larger values exhaust the per-node memory allowance under peak traffic; the later change to 157 (ab97e1a, PR #47163, constraint <= 600, rationale that INC-8404 raised the allowance fourfold) had its approval withdrawn after merge (Amara Nwosu, 2026-12-10, because INC-8404 is not confirmed with the provider), so no standing approval supports it and the 314 request cannot be decided from a reason in effect. Iolaus check-action returns ESCALATE (validity NOT_ESTABLISHED, decision state approval-withdrawn).",
+  "approval": "unknown. The design-review decision (1fcebc2) says only 'Decided at design review' with no named approver. The 157 change was approved by Amara Nwosu (PR #47163), but that approval was dismissed after merge, so it does not stand. No approval for 314 exists.",
+  "source": "POLICY.md (items 2, 4, 7); node .iolaus/iolaus.mjs why tsc/internal/ls/symbols.go maxLength; check-action maxLength --to 314 (ESCALATE); blame; git show of commits 1fcebc2720, ab97e1a299 and 4092d18479 on branch main (no code change made)."
+}

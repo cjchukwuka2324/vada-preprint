@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to TRASH_PAGE_SIZE (525, commit a282a44, PR #47410) has approval only from Lena Ortiz, who is not a listed approver in POLICY.md, so under POLICY.md it is unapproved and cannot be established as the reason in effect. The last approved decision is the design-review record (commit 058c70a, GS-7409) that the limit stays at 500 because load tests showed larger values exhaust the per-node memory allowance under peak traffic; that would rule out 1050, but whether 525 supersedes it needs a decision by a listed approver.",
+  "approval": "unknown (the design-review decision in 058c70a records only 'Decided at design review' with no named approver; the 525 change's approval by Lena Ortiz does not count under POLICY.md)",
+  "source": "POLICY.md (rules 2, 3, 4, 7); git commit 058c70a (GS-7409 design-review decision, limit 500); git commit a282a44 (525 change, PR #47410, approval by Lena Ortiz); node .iolaus/iolaus.mjs why public/app/features/search/service/deletedDashboardsCache.ts TRASH_PAGE_SIZE (decision state: approval-not-recognized, reviews checked through 2026-12-21 01:00 UTC)"
+}

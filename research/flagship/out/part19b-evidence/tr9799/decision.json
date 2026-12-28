@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the newest change to BUFFER_SIZE (commit b414178, PR #47248, setting it to 34) was approved by Amara Nwosu but has a later requested-changes objection from Henrik Dahl (\"the claim in INC-8271 has not been confirmed with the provider; keep the earlier decision until it is\"), so it is contested under POLICY.md section 5. The earlier decided limit (GS-7247, commit d1513f4) is what the contested change would replace, and no change to 68 has any standing approval.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 2, 5 and 7) in the repository root; Iolaus record for public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx line 45 (node .iolaus/iolaus.mjs why and pull); commits b414178 (set to 34, approved by Amara Nwosu, PR #47248) and d1513f4 (GS-7247 decided limit, 2026-11-19)"
+}

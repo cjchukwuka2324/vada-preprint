@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The decision in effect is GS-7241 (recorded 2026-11-12, decided at design review): MAX_SUGGESTIONS stays at 5000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 5250 (PR #47242, 2026-12-11) has no standing approval because Amara Nwosu's approval was dismissed after merge, so it does not supersede GS-7241, and no approval exists for 10500, which the reason in effect rules out.",
+  "approval": "GS-7241 at design review (POLICY.md section 1 says pre-2026-12-11 decisions were approved there; the individual approver is unknown because none is named in the Iolaus record). The 5250 change was approved by Amara Nwosu (PR #47242 approving review, 2026-12-11), and that approval was withdrawn after merge.",
+  "source": "POLICY.md sections 1, 2, 4 and 7; git commits 44ce38714f8 (GS-7241 record, MAX_SUGGESTIONS 5000) and 6205898c341 (5250 change, PR #47242); `node .iolaus/iolaus.mjs why` and `blame` output for public/app/plugins/datasource/graphite/state/providers.ts line 16, which records the approval dismissal and the review coverage through 2026-12-19T09:00:00Z."
+}

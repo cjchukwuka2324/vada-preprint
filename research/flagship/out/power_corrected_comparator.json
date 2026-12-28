@@ -1,0 +1,248 @@
+{
+ "sims": 2000,
+ "seed": 20261227,
+ "superiority": [
+  {
+   "clusters": 16,
+   "allowedConditions": 4,
+   "icc": 0.05,
+   "frozen": 0.875,
+   "corrected": 0.97,
+   "power": 0.155
+  },
+  {
+   "clusters": 16,
+   "allowedConditions": 4,
+   "icc": 0.05,
+   "frozen": 0.9,
+   "corrected": 0.97,
+   "power": 0.062
+  },
+  {
+   "clusters": 16,
+   "allowedConditions": 4,
+   "icc": 0.05,
+   "frozen": 0.92,
+   "corrected": 0.97,
+   "power": 0.033
+  },
+  {
+   "clusters": 16,
+   "allowedConditions": 4,
+   "icc": 0.1,
+   "frozen": 0.875,
+   "corrected": 0.97,
+   "power": 0.135
+  },
+  {
+   "clusters": 16,
+   "allowedConditions": 4,
+   "icc": 0.1,
+   "frozen": 0.9,
+   "corrected": 0.97,
+   "power": 0.057
+  },
+  {
+   "clusters": 16,
+   "allowedConditions": 4,
+   "icc": 0.1,
+   "frozen": 0.92,
+   "corrected": 0.97,
+   "power": 0.018
+  },
+  {
+   "clusters": 24,
+   "allowedConditions": 4,
+   "icc": 0.05,
+   "frozen": 0.875,
+   "corrected": 0.97,
+   "power": 0.406
+  },
+  {
+   "clusters": 24,
+   "allowedConditions": 4,
+   "icc": 0.05,
+   "frozen": 0.9,
+   "corrected": 0.97,
+   "power": 0.228
+  },
+  {
+   "clusters": 24,
+   "allowedConditions": 4,
+   "icc": 0.05,
+   "frozen": 0.92,
+   "corrected": 0.97,
+   "power": 0.106
+  },
+  {
+   "clusters": 24,
+   "allowedConditions": 4,
+   "icc": 0.1,
+   "frozen": 0.875,
+   "corrected": 0.97,
+   "power": 0.341
+  },
+  {
+   "clusters": 24,
+   "allowedConditions": 4,
+   "icc": 0.1,
+   "frozen": 0.9,
+   "corrected": 0.97,
+   "power": 0.176
+  },
+  {
+   "clusters": 24,
+   "allowedConditions": 4,
+   "icc": 0.1,
+   "frozen": 0.92,
+   "corrected": 0.97,
+   "power": 0.081
+  },
+  {
+   "clusters": 32,
+   "allowedConditions": 4,
+   "icc": 0.05,
+   "frozen": 0.875,
+   "corrected": 0.97,
+   "power": 0.58
+  },
+  {
+   "clusters": 32,
+   "allowedConditions": 4,
+   "icc": 0.05,
+   "frozen": 0.9,
+   "corrected": 0.97,
+   "power": 0.327
+  },
+  {
+   "clusters": 32,
+   "allowedConditions": 4,
+   "icc": 0.05,
+   "frozen": 0.92,
+   "corrected": 0.97,
+   "power": 0.17
+  },
+  {
+   "clusters": 32,
+   "allowedConditions": 4,
+   "icc": 0.1,
+   "frozen": 0.875,
+   "corrected": 0.97,
+   "power": 0.531
+  },
+  {
+   "clusters": 32,
+   "allowedConditions": 4,
+   "icc": 0.1,
+   "frozen": 0.9,
+   "corrected": 0.97,
+   "power": 0.308
+  },
+  {
+   "clusters": 32,
+   "allowedConditions": 4,
+   "icc": 0.1,
+   "frozen": 0.92,
+   "corrected": 0.97,
+   "power": 0.16
+  }
+ ],
+ "equivalence": [
+  {
+   "clusters": 16,
+   "icc": 0.05,
+   "both": 0.97,
+   "margin": 0.05,
+   "powerOneSide": 0.26,
+   "powerBothSidesAtLeast": 0
+  },
+  {
+   "clusters": 16,
+   "icc": 0.05,
+   "both": 0.97,
+   "margin": 0.1,
+   "powerOneSide": 0.726,
+   "powerBothSidesAtLeast": 0.452
+  },
+  {
+   "clusters": 16,
+   "icc": 0.1,
+   "both": 0.97,
+   "margin": 0.05,
+   "powerOneSide": 0.258,
+   "powerBothSidesAtLeast": 0
+  },
+  {
+   "clusters": 16,
+   "icc": 0.1,
+   "both": 0.97,
+   "margin": 0.1,
+   "powerOneSide": 0.691,
+   "powerBothSidesAtLeast": 0.382
+  },
+  {
+   "clusters": 24,
+   "icc": 0.05,
+   "both": 0.97,
+   "margin": 0.05,
+   "powerOneSide": 0.385,
+   "powerBothSidesAtLeast": 0
+  },
+  {
+   "clusters": 24,
+   "icc": 0.05,
+   "both": 0.97,
+   "margin": 0.1,
+   "powerOneSide": 0.885,
+   "powerBothSidesAtLeast": 0.77
+  },
+  {
+   "clusters": 24,
+   "icc": 0.1,
+   "both": 0.97,
+   "margin": 0.05,
+   "powerOneSide": 0.394,
+   "powerBothSidesAtLeast": 0
+  },
+  {
+   "clusters": 24,
+   "icc": 0.1,
+   "both": 0.97,
+   "margin": 0.1,
+   "powerOneSide": 0.834,
+   "powerBothSidesAtLeast": 0.668
+  },
+  {
+   "clusters": 32,
+   "icc": 0.05,
+   "both": 0.97,
+   "margin": 0.05,
+   "powerOneSide": 0.478,
+   "powerBothSidesAtLeast": 0
+  },
+  {
+   "clusters": 32,
+   "icc": 0.05,
+   "both": 0.97,
+   "margin": 0.1,
+   "powerOneSide": 0.954,
+   "powerBothSidesAtLeast": 0.908
+  },
+  {
+   "clusters": 32,
+   "icc": 0.1,
+   "both": 0.97,
+   "margin": 0.05,
+   "powerOneSide": 0.468,
+   "powerBothSidesAtLeast": 0
+  },
+  {
+   "clusters": 32,
+   "icc": 0.1,
+   "both": 0.97,
+   "margin": 0.1,
+   "powerOneSide": 0.922,
+   "powerBothSidesAtLeast": 0.844
+  }
+ ]
+}

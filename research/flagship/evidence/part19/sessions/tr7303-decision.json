@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (commit 34e5305, 2026-11-12, GS-7083) sets RULES_PER_PAGE at 5000 with a constraint of <=5000, because larger values exhaust the per-node memory allowance under peak traffic. The later change to 5250 (commit 11a06fe, 2026-12-10, PR #47084) claims INC-8599 raised that allowance and sets a <=20000 constraint, but it has no recorded approval, so under POLICY.md sections 2 and 7 it is not established as in effect and a change to 10500 cannot be judged from the reason in effect.",
+  "approval": "unknown",
+  "source": "Iolaus why and blame output for public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts (line 6, RULES_PER_PAGE): commit 34e5305 (design review) and commit 11a06fe (PR #47084, no Approved-by line and no approving review recorded); commit messages checked with git log; POLICY.md sections 1, 2, 3 and 7; check-action --to 10500 returned ESCALATE (validity NOT_ESTABLISHED, decision state unknown)."
+}

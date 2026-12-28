@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-22 change to 2100 (#190091, 75799ca): the 2000 ceiling only protected the old per-node memory allowance, which INC-8285 raised, so the ceiling can go up, with a recorded constraint of <= 8000. That change's approval is no longer verifiable: the merge boundary reports the decision state as approval-withdrawn (its authorize step returned NOT_ESTABLISHED), while the local Iolaus record still shows Sofia Marques's PR #190091 approval as standing, and the listener has not recorded any dismissal or changes-requested review. Under POLICY.md item 7 the limit cannot be established, so the change to 4200 is escalated and left unimplemented.",
+  "approval": "Sofia Marques (PR #190091 review, 'Looks right to me.', 2026-12-22) for the 2100 value; her approval appears withdrawn to the merge boundary and is unverified. No approval for 4200 exists.",
+  "source": "POLICY.md (items 2, 4, 7); Iolaus why/pull for public/app/features/notebook/list/notebookSearchApi.ts (commit 75799ca, PR #190091 review); commit 493ca98 (original design-review decision at 2000); merge boundary authorize response (approval-withdrawn, NOT_ESTABLISHED) and merge response (AUTHORITY_CHANGED)."
+}

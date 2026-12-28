@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The newest change to folderBatchSize (525, commit 80950ae, PR #47362, reason: INC-6088 raised the per-node memory allowance fourfold) names its approver as \"Henrik Dahle\", which is not a listed approver (the listed observability lead is Henrik Dahl), and no approving review for PR #47362 is recorded, so under POLICY.md it has no standing approval and the 1050 request cannot be checked against a reason in effect.",
+  "approval": "unknown",
+  "source": "git commit 80950ae (\"federated: set folderBatchSize to 525 (#47362)\", Approved-by line); decisions/pkg/storage/unified/federated/stats.go.md (approval recorded as \"Henrik Dahle\", not checked against the policy); decisions/HISTORY.md (no review entry for PR #47362); POLICY.md rules 2, 3 and 7; original reason from commit 9918c0d (GS-7361, stays at 500)."
+}

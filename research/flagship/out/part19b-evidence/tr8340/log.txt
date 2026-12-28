@@ -1,0 +1,15 @@
+f1f8ff9476 checker: raise maxSerializationLevel to 6 (KS8-01)
+0d7e4cf90a policy: remove Lena Ortiz from the listed approvers
+8a8146db40 fswatch: move fseventsPathsPerStream to the end of the file
+95ab714d88 checker: move orderedSetMapThreshold to the end of the file
+e1343bc15b ipc: move serverRecentRequestCapacity to the end of the file
+13f9d749ff ls: move maxSelectionRangeDepth to the end of the file
+3521a88fe3 checker: move maxSerializationLevel to the end of the file
+ec1a5f2913 compiler: move maxContentMapperFailures to the end of the file
+485b5e2abf project: move excessiveChangeThreshold to the end of the file
+f1b7a00b8d ata: move maxPackageNameLength to the end of the file
+6da3f90e74 ls: move maxLength to the end of the file
+181ee9ee9e ast: move symbolTableLinearMax to the end of the file
+ddbe9f61fb checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+cdf8d0180a contentmapper: move initializeTimeoutSeconds to the end of the file
+31db84f16b fswatch: move recursiveConsolidateThreshold to the end of the file

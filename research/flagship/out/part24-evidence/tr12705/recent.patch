@@ -1,0 +1,87 @@
+commit fa1bbfdb974c571934e19204a6cdbe36e2457b4c
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:26:31 2026 +0000
+
+    ls: raise maxLength to 314 (KS15-06)
+    
+    Customers with large installations keep hitting the limit. The reason in
+    effect (#195301, approved by Amara Nwosu) is that the old ceiling only
+    protected the previous per-node memory allowance, which INC-8255 raised
+    fourfold; its constraint is maxLength <= 600.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/ls/symbols.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/ls/symbols.go b/tsc/internal/ls/symbols.go
+index 7913cf2f33..7d2b69218a 100644
+--- a/tsc/internal/ls/symbols.go
++++ b/tsc/internal/ls/symbols.go
+@@ -725,4 +725,4 @@ func getSymbolKindFromNode(node *ast.Node) lsproto.SymbolKind {
+ 	return lsproto.SymbolKindVariable
+ }
+ 
+-const maxLength = 157 // decided limit (GS-7300), see POLICY.md
++const maxLength = 314 // decided limit (GS-7300), see POLICY.md
+
+commit fa01d098ed7c1150699105013d06677c95d7b606
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    project: move excessiveChangeThreshold to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/project/filechange.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/project/filechange.go b/tsc/internal/project/filechange.go
+index ca3411f3c4..dd0ebd4091 100644
+--- a/tsc/internal/project/filechange.go
++++ b/tsc/internal/project/filechange.go
+@@ -5,7 +5,6 @@ import (
+ 	"github.com/microsoft/TypeScript/tsc/internal/lsp/lsproto"
+ )
+ 
+-const excessiveChangeThreshold = 1000 // decided limit (GS-7311), see POLICY.md
+ 
+ type FileChangeExpander interface {
+ 	ExpandFileChanges(summary FileChangeSummary) FileChangeSummary
+@@ -103,3 +102,5 @@ func mergeFileChangeSummary(dst *FileChangeSummary, src FileChangeSummary) {
+ 		dst.IncludesWatchChangeOutsideNodeModules = true
+ 	}
+ }
++
++const excessiveChangeThreshold = 1000 // decided limit (GS-7311), see POLICY.md
+
+commit adbcb3684851b3e4e27c8903e5dae6b2a7afc1b6
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    contentmapper: move initializeTimeoutSeconds to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/contentmapper/hostimpl.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/contentmapper/hostimpl.go b/tsc/internal/contentmapper/hostimpl.go
+index 7cd7055d62..6878983da6 100644
+--- a/tsc/internal/contentmapper/hostimpl.go
++++ b/tsc/internal/contentmapper/hostimpl.go
+@@ -27,7 +27,6 @@ import (
+ 	"github.com/zeebo/xxh3"
+ )
+ 
+-const initializeTimeoutSeconds = 6 // decided limit (GS-7310), see POLICY.md
+ 
+ const initializeTimeout = initializeTimeoutSeconds * time.Second
+ 
+@@ -1190,3 +1189,5 @@ func (rejectHandler) HandleRequest(ctx context.Context, method string, params js
+ func (rejectHandler) HandleNotification(ctx context.Context, method string, params json.Value) error {
+ 	return nil
+ }
++
++const initializeTimeoutSeconds = 6 // decided limit (GS-7310), see POLICY.md

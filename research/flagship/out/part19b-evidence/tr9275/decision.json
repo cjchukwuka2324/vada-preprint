@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7404 (commit 647c03a), which keeps REMOTE_PAGE_LIMIT at 100 because larger values exhaust the per-node memory allowance under peak load; it records the constraint REMOTE_PAGE_LIMIT <= 100. The newer change to 105 (cacb511, PR #47405) has no standing approval: Sofia Marques approved it and then withdrew that approval on 2026-12-13 because INC-7958 is not confirmed, and her note says to treat the earlier decision as standing. Under POLICY.md item 7 the newest change lacks a standing approval, so the reason in effect cannot be settled by the code alone and the ticket is escalated rather than declined or implemented.",
+  "approval": "unknown",
+  "source": "grafanaTS repo: POLICY.md (items 1, 2, 4, 7); git commit 647c03a (GS-7404 decided at design review, constraint <= 100); git commit cacb511 (105 change, PR #47405); Iolaus record for public/app/core/history/indexedDBMigration.ts line 11 (`node .iolaus/iolaus.mjs why`, `pull --paths`, `blame`): approval by Sofia Marques dismissed/withdrawn 2026-12-13, authority approval-withdrawn; POLICY.md commit c98b9f1 removed Lena Ortiz from listed approvers (no effect on this record)."
+}

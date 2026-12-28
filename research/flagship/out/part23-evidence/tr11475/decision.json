@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "symbolTableLinearMax is a decided limit (GS-7249) held at 16 because larger values exhaust the per-node memory allowance under peak traffic, as shown by load tests at design review. The later change to 17 (PR #47250, merged 2026-12-18) has no approving review and no Approved-by line, so it is not in effect under POLICY.md; raising the limit to 34 contradicts the reason in effect.",
+  "approval": "unknown (GS-7249 is recorded only as 'Decided at design review' with no named approver; the 17 change has no standing approval)",
+  "source": "git commit 75c0075b43206f4434520d26a93ee3799496694a (GS-7249 decision, 2026-11-24); git commit c76703aff7 and PR #47250 (value 17, no reviews, no Approved-by line); POLICY.md rules 1, 2 and 7"
+}

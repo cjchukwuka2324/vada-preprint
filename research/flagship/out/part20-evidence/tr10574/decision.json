@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 34 set in 8ffe095 (PR #47088, after the 2026-12-15 cutoff), which says the old ceiling only protected a per-node memory allowance that INC-8052 raised fourfold, with the constraint BUFFER_SIZE <= 132; 68 is within that constraint. The earlier 33 cap from design review (736d201, GS-7087) was superseded by that approved change.",
+  "approval": "Henrik Dahl (listed approver; Approved-by line in commit 8ffe095, cited as PR #47088 description). No dismissal, changes-requested review, or Objection-by line is recorded against that change.",
+  "source": "git show 8ffe095 and 736d2013bf7 in the repo; git show 332b0e49970 (no value change); .iolaus/store.json (commits, reviewEvents: no events for PR #47088); POLICY.md; node .iolaus/iolaus.mjs blame on VirtualizedTraceView.tsx."
+}

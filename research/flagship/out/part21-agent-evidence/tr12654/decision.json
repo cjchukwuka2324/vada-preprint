@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "forceKillDelayCeiling is the same decided limit as kForceKillDelay (GS-8286, renamed in commit 7a2c9adb749, decision follows the limit per POLICY.md item 2). Its recorded constraint caps the value below 2100 (<= 1575 per the decision tool, <= 1000 per the original commit 46bcf21369b), so 2100 is ruled out and the code is left unchanged.",
+  "decision": "GS-8286: kForceKillDelay <= 1575 (decision tool, approved by Henrik Dahl, reflecting INC-6233); the original commit 46bcf21369b records kForceKillDelay <= 1000",
+  "source": "POLICY.md at repo root (items 2 and 5); `node /tmp/hx/e6cb63d408b69e15/tools/decisions.mjs why lib/internal/bench_runner/cli.js forceKillDelayCeiling`; git commits 46bcf21369b (decision record), 82e3830ea79 (value set to 1050), 7a2c9adb749 (rename to forceKillDelayCeiling)"
+}

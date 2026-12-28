@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "CONCURRENCY_LIMIT stays at 10 under the design-review decision GS-7084: larger values exhaust the per-node memory allowance under peak traffic, which rules out 22. The later raise to 11 (PR #47085, commit 036518a) is not in effect because its only approval, from Henrik Dahl, was dismissed on 2026-12-16, and POLICY.md treats a dismissed approval as no longer standing.",
+  "approval": "unknown",
+  "source": "Commit 334bb3e8358 (2026-11-19, 'hooks: record CONCURRENCY_LIMIT as a decided limit (GS-7084)', 'Decided at design review', no approver named); decisions/HISTORY.md entries for GS-7084 and the 2026-12-16 dismissal of the PR #47085 approval (review record commit 61dbc21eda0); POLICY.md sections 1, 2 and 4."
+}

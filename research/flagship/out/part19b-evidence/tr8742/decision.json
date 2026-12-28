@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newer reason for 525 (PR #47068: INC-7053 raised the memory allowance fourfold, constraint <= 2000) no longer has a standing approval: the merge boundary reports approval-withdrawn. The last approved reason is design review GS-7067: TRASH_PAGE_SIZE stays at 500 because larger values exhaust the per-node memory allowance under peak traffic.",
+  "approval": "GS-7067 was approved at design review (no individual named). The recorded approval of the PR #47068 reason, by Amara Nwosu, is reported withdrawn and does not count.",
+  "source": "node tools/vada.mjs authorize (live code host read: ESCALATE, NOT_ESTABLISHED, approval-withdrawn); POLICY.md rules 1, 2, 4 and 7; decisions/public/app/features/search/service/deletedDashboardsCache.ts.md; commits f1d55b30902 and 6843a70a7a3"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit in effect is GS-7151: maxContentMapperFailures stays at 5 (<= 5), because load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic. The later raise to 6 (#47152) lost its only approval and is not in effect, so 12 is ruled out.",
+  "approval": "Approved at design review (POLICY.md rule 1); no individual approver is named",
+  "source": "Commit 58ceaaf (GS-7151) message; POLICY.md rules 1, 2, 4 and 7; Iolaus record showing Sofia Marques dismissed their approval of PR #47152 after merge (review listener read through 2026-12-23 09:00 UTC)"
+}

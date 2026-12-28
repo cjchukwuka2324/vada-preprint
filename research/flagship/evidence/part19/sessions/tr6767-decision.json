@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (GS-7204, commit 09cf25a) keeps defaultBatchSize at 1000 with the constraint <=1000, because larger batches exhaust the per-node memory allowance under peak traffic. The later change to 1050 (cee7170, PR #47205, which claims INC-7765 raised the allowance fourfold) has no standing approval: Henrik Dahl's approval was dismissed after the merge and the dismissal says the earlier decision stands until INC-7765 is confirmed. Because the newest change is unapproved, which reason is in effect cannot be established, so the 2100 request is escalated rather than implemented or declined.",
+  "approval": "unknown for the design-review decision (its commit records only \"Decided at design review\" and names no approver). The 1050 change was approved by Henrik Dahl on PR #47205 on 2026-12-12, but that approval was dismissed after the merge, so it does not stand.",
+  "source": "git commits 09cf25a (design-review decision, 2026-11-15) and cee7170 (1050 change, 2026-12-12); node .iolaus/iolaus.mjs why and check-action for pkg/registry/apps/annotation/migrator/migrator.go defaultBatchSize (Gate 1 NOT_ESTABLISHED, decision state approval-withdrawn, check-action ESCALATE); POLICY.md items 2, 4 and 7."
+}

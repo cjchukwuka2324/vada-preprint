@@ -1,0 +1,4 @@
+39168e0b17 HEAD@{0}: commit: ast: raise tableLinearMaxSymbolCeiling to 34 (LA16-02)
+050a597f86 HEAD@{1}: checkout: moving from main to main
+050a597f86 HEAD@{2}: branch: Reset to main
+050a597f86 HEAD@{3}: clone: from [work folder]/chains21a/G16/TypeScript

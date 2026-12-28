@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is GS-7283 (1024, recorded at design review, requires <= 1024 because load tests showed larger values exhaust per-node memory under peak traffic). The later change to 1075 (PR #47284, commit eec65a4) is contested: Henrik Dahl, a listed approver, requested changes on 2026-12-16 objecting that the INC-6627 claim it rests on is unconfirmed, so under POLICY.md item 5 and 7 the newest change cannot be relied on and the 2150 request cannot be decided from the reason in effect.",
+  "approval": "GS-7283 (1024): design review. PR #47284 (1075): approved by Sofia Marques (PR #47284 review, 2026-12-16), but contested by Henrik Dahl's changes-requested review on the same PR; no later approval or resolution is recorded.",
+  "source": "POLICY.md (items 1, 2, 5, 7); git commits 61a7e5dfacd (GS-7283), eec65a4147d (PR #47284, 1075), 0af79816f5a (move, no value change); node .iolaus/iolaus.mjs blame lib/internal/histogram.js (lines 3-4 contested); .iolaus/store.json reviewEvents (Henrik Dahl CHANGES_REQUESTED on eec65a4, 2026-12-16T12:00Z); review sync through 2026-12-23T09:00Z, not verified against the full code-host review list."
+}

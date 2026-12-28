@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The old ceiling only protected the old per-node memory allowance, which INC-7736 raised fourfold, so the ceiling can go up (constraint maxLength <= 600); 314 is within it.", "approval": "Amara Nwosu", "source": "Commit 4b5c126 (PR #47301, 'Approved-by: Amara Nwosu'), found via iolaus why/blame and git log; checked against POLICY.md"}

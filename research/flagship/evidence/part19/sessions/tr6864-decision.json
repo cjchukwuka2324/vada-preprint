@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "defaultBatchSize is a decided limit (GS-7048) whose recorded reason is that load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic; the 1050 change (PR #47049, 2026-12-11, citing INC-8017) is contested by a standing objection from Sofia Marques, so under POLICY.md item 7 this request (2100) cannot be decided from the reason in effect and needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md items 2, 5, 7; git commit abe6dc3 (2026-11-16, 'record defaultBatchSize as a decided limit (GS-7048)', 'Decided at design review', no named approver); commit 948562f (PR #47049, 1050 change, citing INC-8017); node .iolaus/iolaus.mjs why/check-action/pull output: Gate 1 BLOCKED, decision state contested, objection by Sofia Marques (2026-12-11) beside approval by Henrik Dahl (2026-12-11), review coverage verified-complete to 2026-12-16T09:00:00Z."
+}

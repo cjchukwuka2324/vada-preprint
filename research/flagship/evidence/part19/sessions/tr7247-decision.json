@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is 9 as set by commit 56bd329 (2026-12-14, PR #47370), which says the ceiling only protected the old per-node memory allowance and INC-6639 raised that allowance fourfold. That newest change has no standing approval (no approving review, no Approved-by line), so the reason in effect cannot be established and POLICY.md rule 7 requires escalation.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2 and 7); `node .iolaus/iolaus.mjs why pkg/services/ngalert/eval/captures.go maxCachedSupersetIndexes` (line 451, decision state unknown, gate ESCALATE); `node .iolaus/iolaus.mjs blame pkg/services/ngalert/eval/captures.go`; commit 56bd329 message (author's own text, no Approved-by or Objection-by line); original decision GS-7369 recorded in commit 377bb46 as decided at design review"
+}

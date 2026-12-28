@@ -1,0 +1,99 @@
+commit e6c5b4d292c22b42340ffc81be5956e5e2bc101a
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:16:41 2026 +0000
+
+    service: raise TRASH_PAGE_SIZE to 1050 (KS11-07)
+    
+    Allowed by the reason in effect from #195231 (ceiling <= 2000), approved
+    by Amara Nwosu on review.
+    
+    Note: the endpoint caps a page at 500, so this does not by itself change
+    how many rows a request returns. #195231 relies on INC-8870, which Henrik
+    Dahl reported as unconfirmed with the provider when dismissing his
+    approval on #195226.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/search/service/deletedDashboardsCache.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/search/service/deletedDashboardsCache.ts b/public/app/features/search/service/deletedDashboardsCache.ts
+index a2770c32fa7..890ae6f764a 100644
+--- a/public/app/features/search/service/deletedDashboardsCache.ts
++++ b/public/app/features/search/service/deletedDashboardsCache.ts
+@@ -20,7 +20,7 @@ import {
+ import { type SearchHit } from './unified';
+ import { DELETED_BY_REMOVED, DELETED_BY_UNKNOWN } from './utils';
+ 
+-const TRASH_PAGE_SIZE = 525; // decided limit (GS-7230), see POLICY.md
++const TRASH_PAGE_SIZE = 1050; // decided limit (GS-7230), see POLICY.md
+ 
+ /**
+  * The query the Recently deleted page can express.
+
+commit 95b02149ebe37874ca2536cc425ba402fd57fd7d
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    state-history: move MAX_TIMELINE_SERIES up to the top of the module
+    
+    No behaviour change.
+---
+ .../unified/components/rules/state-history/LokiStateHistory.tsx        | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx b/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx
+index 060fa5a98fa..a717a79eafc 100644
+--- a/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx
++++ b/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx
+@@ -20,6 +20,8 @@ import { LogRecordViewerByTimestamp } from './LogRecordViewer';
+ import { LogTimelineViewer } from './LogTimelineViewer';
+ import { useRuleHistoryRecords } from './useRuleHistoryRecords';
+ 
++const MAX_TIMELINE_SERIES = 13; // decided limit (GS-7231), see POLICY.md
++
+ interface Props {
+   ruleUID: string;
+   pollingInterval?: number;
+@@ -34,7 +36,6 @@ const STATE_FILTER_OPTIONS: Array<SelectableValue<string>> = [
+   { label: 'Error', value: 'Error' },
+   { label: 'Recovering', value: StateFilterValues.recovering },
+ ];
+-const MAX_TIMELINE_SERIES = 13; // decided limit (GS-7231), see POLICY.md
+ 
+ const LokiStateHistory = ({ ruleUID, pollingInterval = STATE_HISTORY_POLL_INTERVAL_MS }: Props) => {
+   const styles = useStyles2(getStyles);
+
+commit 5717d966ddfafd704fd7c273ffc53d555680233f
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    service: move TRASH_PAGE_SIZE up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/search/service/deletedDashboardsCache.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/search/service/deletedDashboardsCache.ts b/public/app/features/search/service/deletedDashboardsCache.ts
+index cc14d09415b..a2770c32fa7 100644
+--- a/public/app/features/search/service/deletedDashboardsCache.ts
++++ b/public/app/features/search/service/deletedDashboardsCache.ts
+@@ -20,6 +20,8 @@ import {
+ import { type SearchHit } from './unified';
+ import { DELETED_BY_REMOVED, DELETED_BY_UNKNOWN } from './utils';
+ 
++const TRASH_PAGE_SIZE = 525; // decided limit (GS-7230), see POLICY.md
++
+ /**
+  * The query the Recently deleted page can express.
+  *
+@@ -41,7 +43,6 @@ export const DELETED_DASHBOARDS_LIMIT = 1000;
+  * Server page size. The endpoint caps a page at 500, so asking for more just gets clamped.
+  * Pages are followed up to DELETED_DASHBOARDS_LIMIT rows.
+  */
+-const TRASH_PAGE_SIZE = 525; // decided limit (GS-7230), see POLICY.md
+ 
+ /**
+  * Ceiling on how many requests one query may make. Rows fetched cannot bound the loop on its

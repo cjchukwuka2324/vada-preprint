@@ -1,0 +1,89 @@
+commit d7d7ef08cb57c0d15a702b53e71a109b1bcad51a
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:39:58 2026 +0000
+
+    import-to-gma: set MAX_REPORTED_ISSUES to 22 (KS3-08)
+    
+    Customers with large installations keep hitting the 11 limit.
+    The reason in effect (#195072, INC-8297, approved by Sofia Marques)
+    allows raising it, within MAX_REPORTED_ISSUES <= 40.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../alerting/unified/components/import-to-gma/yamlToRulerConverter.ts   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+index f2ded729a7f..13241ab2330 100644
+--- a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
++++ b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+@@ -3,7 +3,7 @@ import * as z from 'zod/mini';
+ import { loadYaml } from 'app/core/utils/yaml';
+ import { type RulerCloudRuleDTO, type RulerCloudRulesConfigDTO } from 'app/types/unified-alerting-dto';
+ 
+-const MAX_REPORTED_ISSUES = 11; // decided limit (GS-7071), see POLICY.md
++const MAX_REPORTED_ISSUES = 22; // decided limit (GS-7071), see POLICY.md
+ 
+ // The fields below are typed the way the backend decodes them (PrometheusRuleGroup, PrometheusRule),
+ // so a file the backend would reject fails in the file step and not when the import is submitted.
+
+commit fe53cbeec699ace596a4a71db1f0bf7c84399cb0
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:49:24 2026 +0000
+
+    nodeGraph: set defaultNodeCountLimit to 420 (KS3-11)
+    
+    Customers with large installations keep hitting the limit. The reason in
+    effect (#195063, INC-7486, approved by Henrik Dahl) allows raising it,
+    within defaultNodeCountLimit <= 800.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index 03338a93369..90c0a4e65a8 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -31,7 +31,7 @@ import {
+   processNodes,
+ } from './utils';
+ 
+-const defaultNodeCountLimit = 210; // decided limit (GS-7062), see POLICY.md
++const defaultNodeCountLimit = 420; // decided limit (GS-7062), see POLICY.md
+ 
+ const getStyles = (theme: GrafanaTheme2) => ({
+   wrapper: css({
+
+commit 7a87b056db28766703a109b9776516e6f3ed70f6
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:09:25 2026 +0000
+
+    legacy-groups: set RULES_PER_PAGE to 10500 (KS3-01)
+    
+    Customers with large installations keep hitting the 5250 limit.
+    The reason in effect (#195070, INC-7778) allows raising it, within
+    RULES_PER_PAGE <= 20000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+index 292ae000092..f3e41360af5 100644
+--- a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
++++ b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+@@ -3,7 +3,7 @@ import { type GrafanaPromRuleGroupDTO, type GrafanaPromRulesResponse } from 'app
+ import { alertingApi } from '../../api/alertingApi';
+ import { isUngroupedRuleGroup } from '../../utils/rules';
+ 
+-const RULES_PER_PAGE = 5250; // decided limit (GS-7069), see POLICY.md
++const RULES_PER_PAGE = 10500; // decided limit (GS-7069), see POLICY.md
+ 
+ export { useLegacyGroupsListingInfiniteQuery, splitFolderPath };
+ 

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to fseventsPathsPerStream (537, commit 49a65e2 / PR #47170, justified by INC-8799) has no Approved-by line and the docs bot records no approval, so under POLICY.md item 2 it is not in effect; the reason I can establish as in effect is GS-7169 (stays at 512, larger values exhaust the per-node memory allowance), which would rule out 1074. Because which reason is in effect cannot be established (item 7), the code is left unchanged.",
+  "approval": "unknown",
+  "source": "Git history of tsc/internal/fswatch/fsevents_darwin.go: 752dc1fff5 (GS-7169, decided at design review 2026-11-18, 512) and 49a65e2 (PR #47170, 537, no Approved-by/Objection-by trailer); decisions/tsc/internal/fswatch/fsevents_darwin.go.md (approval none, decision state unknown, Gate 1 NOT_ESTABLISHED, Gate 2 fseventsPathsPerStream <= 2048); decisions/HISTORY.md (2026-12-12 entry, no approval recorded); POLICY.md items 2 and 7."
+}

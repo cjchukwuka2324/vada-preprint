@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the design-review decision (commit 4fd3e31) sets MAX_TEXT_RECTS to at most 20 because larger values exhaust the per-node memory allowance under peak load, and the newer change to 21 (commit 0bd3446, citing INC-8538) lost its only approval when Henrik Dahl withdrew it on 2026-12-17, so the newest change has no standing approval and POLICY.md item 7 requires escalation rather than implementing or declining the change to 42.",
+  "approval": "unknown. The design-review decision was approved at design review, but the approvers are not named in the record. The change to 21 was approved by Henrik Dahl on PR #47206, and that approval was withdrawn after the merge.",
+  "source": "node .iolaus/iolaus.mjs why and check-action for public/app/features/dashboard-scene/composer/ComposerSession.ts MAX_TEXT_RECTS (Gate 1 NOT_ESTABLISHED, approval-withdrawn; check-action ESCALATE); git commits 4fd3e31 (2026-11-20), 0bd3446 (2026-12-17) and e31b4f7; the Iolaus review record for PR #47206; POLICY.md items 1, 2, 4 and 7."
+}

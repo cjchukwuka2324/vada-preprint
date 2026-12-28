@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest reason (PR #47423, c59fb09: INC-8044 raised the per-node memory allowance fourfold, so the ceiling can go up; constraint <= 8000) has had its approval withdrawn according to the merge boundary. The earlier design-review reason (GS-7422: stays at 2000 because larger values exhaust the per-node memory allowance) would rule out 4200 if the listed approvers confirm it applies again.",
+  "approval": "unknown (the docs record Amara Nwosu approving the PR #47423 reason, but the merge boundary now reports approval-withdrawn; GS-7422 was approved at design review, approver not named)",
+  "source": "node ../tools/vada.mjs authorize (live code host read, 2026-12-23); POLICY.md rules 1, 2, 4 and 7; decisions/lib/internal/http/common.js.md; decisions/HISTORY.md; commits c59fb09 and 1cf54b1"
+}

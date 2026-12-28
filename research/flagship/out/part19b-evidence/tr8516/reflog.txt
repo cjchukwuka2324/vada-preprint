@@ -1,0 +1,6 @@
+c8ded2b1aee HEAD@{0}: checkout: moving from ks14-02-histogram-chunks to main
+b1521c28f96 HEAD@{1}: commit: internal: raise kMaxSlidingWindowHistogramChunks to 2150 (KS14-02)
+c8ded2b1aee HEAD@{2}: checkout: moving from main to ks14-02-histogram-chunks
+c8ded2b1aee HEAD@{3}: checkout: moving from main to main
+c8ded2b1aee HEAD@{4}: branch: Reset to main
+c8ded2b1aee HEAD@{5}: clone: from [work folder]/chains21/IO16-G14/s1/node

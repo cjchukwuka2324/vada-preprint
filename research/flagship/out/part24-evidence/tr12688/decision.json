@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxLastErrorLength is capped at 1000 (decided at design review, GS-7203) to bound per-node memory under peak load. A later change to 1050 (d07e28a9d8d, 2026-12-18, #195204) has no Approved-by line, no objection, and no merge commit with a PR description, so it has no standing approval and which reason is in effect cannot be established; the requested 2100 would violate the 1000 cap and needs its own approval in any case.",
+  "approval": "unknown",
+  "source": "grafanaGo repo: POLICY.md (rules 2 and 7); commit b220551ab7c (GS-7203, decided at design review, Constraint: <= 1000); commit d07e28a9d8d (set to 1050 (#195204), no approval line); no merge commit for #195204 in git history"
+}

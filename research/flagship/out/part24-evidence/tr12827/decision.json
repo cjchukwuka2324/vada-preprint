@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the one recorded in commit 427d70a (PR #195162), which sets the limit to 4 with the constraint MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH <= 12; the newer change to 8 (commit c30306462b, KS8-06) has no standing approval (no Approved-by line, no approving review on record), so under POLICY.md it is not in effect and which reason governs cannot be established. Raising the limit to 16 would exceed the <= 12 constraint in any case.",
+  "approval": "Amara Nwosu (listed approver, platform lead) for the 427d70a change, as recorded by the docs bot from a PR #195162 review; not verifiable from this session because the code host is unreachable, and the 427d70a commit message has no Approved-by line. No approval exists for the change to 8.",
+  "source": "POLICY.md rules 2, 3 and 7; decisions/tsc/internal/checker/nodebuilderimpl.go.md (Gate 2 constraint <= 12); commit 427d70a620 (commit message constraint line); commit c30306462b (KS8-06, value 8, no Approved-by line); decisions/HISTORY.md (no review or approval entry for PR #195162 or for the 8 change)."
+}

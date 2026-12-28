@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The decision in effect is the design-review decision (GS-7489): symbolTableLinearMax stays at 16 with a constraint of <= 16, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 17 (PR #47490) was approved by Henrik Dahl, but that approval was withdrawn and dismissed after the merge, so it is unapproved and does not supersede the 16 decision; 34 exceeds the <= 16 constraint, so the change is declined and the code is left unchanged.",
+  "approval": "unknown (the design-review decision is recorded as 'Decided at design review' without naming the approvers; the 17 change's approval by Henrik Dahl was withdrawn on 2026-12-14)",
+  "source": "git commit 1afdd60796 (2026-11-20, 'ast: record symbolTableLinearMax as a decided limit (GS-7489)'); git commit 25b8862a15 ('ast: set symbolTableLinearMax to 17 (#47490)'); git commit caed303f9a (move only, no value change); Iolaus 'why' and 'blame' output for tsc/internal/ast/symbol.go (approval-withdrawn status, review coverage through 2026-12-19 09:00 UTC); POLICY.md sections 1, 2, 4, 7."
+}

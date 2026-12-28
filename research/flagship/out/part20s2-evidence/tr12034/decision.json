@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for REMOTE_PAGE_LIMIT is the newest change (0aa0e1f, set to 105): the 100 ceiling only protected an old per-node memory allowance that INC-6508 raised. That change is contested: listed approver Henrik Dahl requested changes on PR #190093 with the objection that the INC-6508 claim has not been confirmed with the provider and that the earlier decision (100, GS-8086) should stand until it is. The objection has not been withdrawn, so under POLICY.md sections 5 and 7 the reason in effect cannot be established and the requested 210 is not decided by this ticket.",
+  "approval": "Amara Nwosu approved the 105 change (approving review on PR #190093, 2026-12-22, re-approved after Henrik Dahl's changes-requested review). Henrik Dahl's objection is unresolved, so the change is contested; the approval is not sufficient by itself.",
+  "source": "Iolaus 'why' and 'pull --paths public/app/core/history/indexedDBMigration.ts' records for REMOTE_PAGE_LIMIT (commit 0aa0e1f, decision record for PR #190093 review events); the replaced decision 550b122 (GS-8086, constraint <= 100, decided at design review); POLICY.md sections 2, 4, 5 and 7 in the repository root."
+}

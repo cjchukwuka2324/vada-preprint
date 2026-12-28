@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to fseventsPathsPerStream, commit 023de80 (PR #47170, set to 537, 2026-12-12), has no approval recorded from a listed approver, and that approval cannot be verified from this session. If it has a standing approval, its reason (the memory allowance was raised fourfold, so the ceiling can go up) would permit 1074. If it has none, the design-review reason in effect (GS-7169, 2026-11-18: stays at 512 because larger values exhaust the per-node memory allowance under peak traffic) rules 1074 out.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 2 and 7; git commit 904149cc65 (GS-7169 design-review record, 512); git commit 023de80 (537, no Approved-by line in its message); decisions/tsc/internal/fswatch/fsevents_darwin.go.md and decisions/HISTORY.md (approval recorded as none, unknown, not refused); docs-status for tsc/internal/fswatch/fsevents_darwin.go reports the docs bot has not yet processed commit 88e8064; the code host (PR #47170 reviews) is not reachable from this session."
+}

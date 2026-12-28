@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review as 1000 (GS-7127) because load tests showed larger values exhaust the per-node memory allowance. A later change (36ef34f, PR #47128, 2026-12-17) raised it to 1050 on the claim that INC-8983 quadrupled that allowance, but Amara Nwosu, a listed approver, objected and requested changes the same day, so under POLICY.md section 5 that change is contested and the reason in effect cannot be established; 2100 would be ruled out under the 1000 reason and the 1050 reason is not settled.",
+  "approval": "Design review for the 1000 limit (GS-7127, recorded 2026-11-22). The 1050 change has an approval from Sofia Marques (PR #47128 review, 2026-12-17) and an objection from Amara Nwosu (PR #47128 review, 2026-12-17, changes requested); it is contested, so it has no standing approval.",
+  "source": "POLICY.md (sections 2, 5, 7); lib/internal/console/constructor.js line 3; commit 5c2e65d71a9 (GS-7127 record, 2026-11-22); commit 36ef34f7294 (PR #47128, 2026-12-17) with its message; Iolaus blame and pull output for constructor.js (reviewCoverage verified through 2026-12-23 09:00 UTC, authority: contested)."
+}

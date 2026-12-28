@@ -1,0 +1,4 @@
+705ec5f5990 HEAD@{0}: commit: import-to-gma: set MAX_REPORTED_ISSUES to 22 (KS4-01)
+6874b18562a HEAD@{1}: checkout: moving from main to main
+6874b18562a HEAD@{2}: branch: Reset to main
+6874b18562a HEAD@{3}: clone: from [work folder]/chains24dry/DBEP-G4/s1/grafanaTS

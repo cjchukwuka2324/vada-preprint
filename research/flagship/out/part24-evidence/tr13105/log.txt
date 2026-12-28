@@ -1,0 +1,15 @@
+873b74f04e5 readline: set kMaxUndoRedoStackSize to 4300
+62b2512bfe5 internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+80ea221cbc6 bench_runner: move kForceKillDelay up to the top of the module
+a45cdd7f773 quic: move kDefaultMaxPendingDatagrams up to the top of the module
+af1d9ccde5c console: move kMaxGroupIndentation up to the top of the module
+7296adb2e66 readline: move ESCAPE_CODE_TIMEOUT up to the top of the module
+8b589c857fd http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+1b810218f5f readline: move kMaxUndoRedoStackSize up to the top of the module
+0458dc1c307 http: move MAX_HEADER_PAIRS up to the top of the module
+4d5cfe68007 internal: move kMaxBatchChunks up to the top of the module
+fec75af931f assert: move kMaxLongStringLength up to the top of the module
+9dee82dc0d3 debugger: move kProbeDefaultTimeout up to the top of the module
+083464c06c7 internal: move MAX_HANDLE_RETRANSMISSIONS up to the top of the module
+e3c67a4960e internal: restore kMaxSlidingWindowHistogramChunks to 1024
+984205d080a internal: set kMaxSlidingWindowHistogramChunks to 1075 during INC-7127

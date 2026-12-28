@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "SEARCH_CACHE_MAX_ENTRIES is a decided limit set at design review (GS-7246, 2026-11-18) at 20, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change that raised it to 21 (d515257, 2026-12-14, PR #47247) has no standing approval: Henrik Dahl's approval was withdrawn after merge, so the design-review value and reason remain in effect under POLICY.md item 1, and 42 is ruled out by them.",
+  "approval": "Design review (GS-7246, 2026-11-18); no individual approver is named in the record. The later change to 21 was approved by Henrik Dahl, but that approval was withdrawn on 2026-12-14.",
+  "source": "POLICY.md items 1, 2 and 7; git commit 2e90eb2 (2026-11-18, 'data: record SEARCH_CACHE_MAX_ENTRIES as a decided limit (GS-7246)'); git commit d515257 (2026-12-14, 'data: set SEARCH_CACHE_MAX_ENTRIES to 21 (#47247)'); node .iolaus/iolaus.mjs why and pull output for metricResourceClient.ts lines 9-10 (approval withdrawn, no objections recorded)"
+}

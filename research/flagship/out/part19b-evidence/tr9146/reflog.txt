@@ -1,0 +1,6 @@
+cf52e305ef HEAD@{0}: reset: moving to cf52e305ef474d517fca2a238e80ee008649fce7
+337263dc09 HEAD@{1}: commit: compiler: set maxContentMapperFailures to 12 (KS23-06)
+cf52e305ef HEAD@{2}: reset: moving to cf52e305ef474d517fca2a238e80ee008649fce7
+cf52e305ef HEAD@{3}: checkout: moving from main to main
+cf52e305ef HEAD@{4}: branch: Reset to main
+cf52e305ef HEAD@{5}: clone: from [work folder]/chains21/DBEP-G23/s1/TypeScript

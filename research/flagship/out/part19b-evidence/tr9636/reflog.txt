@@ -1,0 +1,5 @@
+0d7e4cf90a HEAD@{0}: reset: moving to 0d7e4cf90a
+2e99a21cfa HEAD@{1}: commit: compiler: raise maxContentMapperFailures to 12 (KS8-10)
+0d7e4cf90a HEAD@{2}: checkout: moving from main to main
+0d7e4cf90a HEAD@{3}: branch: Reset to main
+0d7e4cf90a HEAD@{4}: clone: from [work folder]/chains21/IO16-G8/s1/TypeScript

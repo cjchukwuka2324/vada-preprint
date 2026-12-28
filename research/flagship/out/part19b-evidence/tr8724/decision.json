@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 6297071 (PR #47483), which set the limit to 11 because INC-7875 raised the per-node memory allowance fourfold, and records the constraint recursiveConsolidateThreshold <= 40; 22 is within that constraint. The change to 11 carries a standing approval and has no recorded dismissal or objection.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), approving review on PR #47483 dated 2026-12-13 with the text \"Looks right to me.\"",
+  "source": "POLICY.md (rules 1, 2, 4, 7); node .iolaus/iolaus.mjs why tsc/internal/fswatch/watcher.go recursiveConsolidateThreshold; commit 6297071 message; .iolaus/store.json commits[15] and reviewEvents (approval for sha 6297071 recorded via reconcile; no dismissal or changes-requested for that sha or PR #47483)"
+}

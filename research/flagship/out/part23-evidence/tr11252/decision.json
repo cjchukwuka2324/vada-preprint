@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The earlier ceiling only protected the old per-node memory allowance, which INC-8007 raised fourfold, so the limit may go up as far as 512 (kBatchSize <= 512); 268 is within that.", "approval": "Sofia Marques", "source": "Commit message of e654801e570, 'crypto: set kBatchSize to 134 (#47227)', Approved-by line; read with POLICY.md"}

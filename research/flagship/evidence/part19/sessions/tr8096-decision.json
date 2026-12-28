@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "fseventsPathsPerStream is a decided limit with the constraint fseventsPathsPerStream <= 512: load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic. Raising it to 1024 violates that constraint, so the decision in effect rules the change out.",
+  "approval": "design review (decision recorded 2026-11-16, before the 2026-12-11 cutoff, so POLICY.md item 1 treats it as approved at design review); the commit names no individual approver",
+  "source": "commit 0c1d3c6c59 (\"fswatch: record fseventsPathsPerStream as a decided limit (GS-7325)\"), restored by eba298a11a after the temporary 537 stopgap in 3a57dda499; POLICY.md items 1 and 7; node .iolaus/iolaus.mjs why and check-action (Gate 1 STANDS, Gate 2 constraint <= 512, check-action 1024 returns DENY)"
+}

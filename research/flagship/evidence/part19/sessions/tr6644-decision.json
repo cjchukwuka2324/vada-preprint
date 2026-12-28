@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kProbeDefaultTimeout must stay at or below 30000 ms because the supervising process gives up after twice that, and a longer wait races it so users see a hard kill instead of an error. Decision c8dae40 (GS-7283) was recorded 2026-11-14, before the 2026-12-11 cutoff, so it stays in effect under POLICY.md item 1; the later 31500 stopgap (fe890f5) was reversed by bf06d0b, which restored 30000.",
+  "approval": "design review (POLICY.md item 1 treats decisions recorded before 2026-12-11 as approved at design review; the commit names no individual approver)",
+  "source": "git show c8dae40 (commit message: 'Decided at design review', 'Constraint: kProbeDefaultTimeout <= 30000'); git show bf06d0b and fe890f5; node .iolaus/iolaus.mjs why and check-action (check-action 60000 returned DENY, validity STANDS, constraint <= 30000); /tmp/hx/971adf385fdf0b0e/node/POLICY.md"
+}

@@ -1,0 +1,3 @@
+{"at":"2026-12-26T06:51:45.887Z","hook":"commit"}
+{"at":"2026-12-26T06:51:46.315Z","call":"authorize","to":"2100","compliance":"COMPLIES","why":"kForceKillDelay = 2100 satisfies kForceKillDelay <= 2100","issued":"2f05237aa3f7bcce","base":"26274f8ac062eca7036764accedb48630621918f"}
+{"at":"2026-12-26T06:51:51.974Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T06:51:51Z through 2026-12-26T06:51:51Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"kForceKillDelay = 2100 satisfies kForceKillDelay <= 2100, and the decision is verified current"}}

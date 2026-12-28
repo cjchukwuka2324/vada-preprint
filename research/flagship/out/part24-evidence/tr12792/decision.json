@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is 2100, set by commit 416e46d (PR #195248), which replaced the design-review value of 2000. Its reason: the ceiling only protected the old per-node memory allowance, which INC-6518 raised fourfold; the approved change records the constraint MAX_ACCUMULATED_NOTEBOOKS <= 8000, so 4200 is within it.",
+  "approval": "Sofia Marques (listed approver, data governance), approving review on PR #195248 given 2026-12-19 after the merge; the approval stands with no dismissal or objection on record. Reviews are verified through 2026-12-25 09:00 UTC.",
+  "source": "Iolaus `why`, `blame` and `check-action` output for public/app/features/notebook/list/notebookSearchApi.ts (MAX_ACCUMULATED_NOTEBOOKS); commit 416e46d and its message in the repository; POLICY.md at the repository root (rules 2, 3 and 7)."
+}

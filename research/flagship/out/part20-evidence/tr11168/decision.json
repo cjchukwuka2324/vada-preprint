@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit of 1024 (GS-7283, design review 2026-11-18, load tests showed larger values exhaust the per-node memory allowance) is the reason on record. The later change to 1075 (PR #47284) was approved by Sofia Marques but then objected to by Henrik Dahl (a listed approver, changes requested 2026-12-16) with no recorded agreement, so it is contested under POLICY.md sections 2, 5 and 7 and cannot be established as the reason in effect; which reason governs the 2150 request therefore needs a decision.",
+  "approval": "Reason in effect: the design-review decision GS-7283 (1024); named approver not recorded, so unknown. Contested 1075 change: approved by Sofia Marques (PR #47284 review, per Iolaus; not verifiable from this session), objected to by Henrik Dahl (PR #47284 review, 2026-12-16T12:00Z). Neither the objection nor the approval was resolved in the record.",
+  "source": "POLICY.md (sections 1, 2, 4, 5, 7); lib/internal/histogram.js line 3 (currently 1075); git commits 61a7e5dfacd (GS-7283, 1024), eec65a4147d (PR #47284, 1075), 0af79816f5a (move only, no value change); .iolaus/store.json reviewEvents for eec65a4 (CHANGES_REQUESTED by Henrik Dahl) and the decision record for lines 3-4 (authority: contested); node .iolaus/iolaus.mjs blame and pull --paths lib/internal/histogram.js."
+}

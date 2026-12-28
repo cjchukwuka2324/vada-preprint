@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The original decision (GS-7164, design review 2026-11-13) keeps symbolTableLinearMax at 16 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 17 (commit 8fd6736, 2026-12-10, based on INC-7473) is contested: listed approver Amara Nwosu requested changes after merge, objecting that the INC-7473 claim is unconfirmed and asking to keep the earlier decision, so it cannot be established which reason is in effect for raising the limit to 34.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2, 5, 7); decisions/HISTORY.md and decisions/tsc/internal/ast/symbol.go.md; git commits 44cb434de8 (GS-7164 decision), 8fd6736838 (set to 17), 86ee5f60b5 (docs bot review-after-merge entry by Amara Nwosu); ee77af0150 is a code move with no value change."
+}

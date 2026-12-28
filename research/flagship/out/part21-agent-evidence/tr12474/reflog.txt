@@ -1,0 +1,4 @@
+994592fd4a9 HEAD@{0}: commit: router: raise maxViewDocs to 134 for the debug page (LA2-05)
+dbe5b0fb07a HEAD@{1}: checkout: moving from main to main
+dbe5b0fb07a HEAD@{2}: branch: Reset to main
+dbe5b0fb07a HEAD@{3}: clone: from [work folder]/chains21a/G2/grafanaGo

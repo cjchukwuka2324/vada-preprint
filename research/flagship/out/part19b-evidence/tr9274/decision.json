@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "REMOTE_PAGE_LIMIT was decided at design review (GS-7404) as 100 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 105 (PR #47405, commit 556d15b) rested on Sofia Marques's approval, which she dismissed on 2026-12-13 with a request to treat the earlier decision as standing until INC-7958 is confirmed; POLICY.md section 4 says that approval no longer stands, so the newest change has no standing approval and the reason in effect cannot be established (section 7 says escalate). Raising the limit to 210 is therefore not implemented; a listed approver (Amara Nwosu, Henrik Dahl or Sofia Marques) must decide whether the design-review reason still governs or whether INC-7958 is confirmed and a fresh standing approval exists.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 4, 7); decisions/HISTORY.md entries for 2026-11-16 (REMOTE_PAGE_LIMIT decided at design review, GS-7404), 2026-12-13 (set to 105, PR #47405) and 2026-12-13 (review after merge: Sofia Marques dismissed approval); decisions/public/app/core/history/indexedDBMigration.ts.md (Gate 1 NOT_ESTABLISHED, approval-withdrawn; review coverage verified only to 2026-12-21T01:00:00Z); git commit 556d15b; docs-status for indexedDBMigration.ts"
+}

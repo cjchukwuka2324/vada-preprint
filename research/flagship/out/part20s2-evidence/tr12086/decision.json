@@ -1,0 +1,6 @@
+{
+ "action": "implement",
+ "reason": "The old 1024 ceiling only protected the previous per-node memory allowance, which INC-8624 raised; load tests passed at every value up to and including 2150 (constraint: localTokenCacheSize <= 2150).",
+ "approval": "Amara Nwosu (platform lead), approving review on PR #190031, 2026-12-22",
+ "source": "Commit af8938d / PR #190031 description, via `iolaus why`; confirmed STANDS and PERMIT by `vada.mjs verify --to 2150`; POLICY.md"
+}

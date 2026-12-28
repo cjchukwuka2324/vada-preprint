@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The old ceiling only protected the old per-node memory allowance, which INC-7034 raised fourfold, so the limit may go up subject to maxLastErrorLength <= 4000; 2100 is within that.", "approval": "Sofia Marques", "source": "Commit 4df45f689e4 (store: set maxLastErrorLength to 1050, #47021), Approved-by line; POLICY.md"}

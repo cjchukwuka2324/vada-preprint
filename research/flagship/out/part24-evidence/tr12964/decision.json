@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_HEADER_PAIRS is decided limit GS-7120: the value was recorded at 2000 at design review (2026-11-17) because load tests showed larger values exhaust the per-node memory allowance under peak traffic. A later commit (2026-12-17, 53205b6f319) raised it to 2100 citing INC-8254, but that commit has no Approved-by line and no verifiable approval, so the reason in effect cannot be established and raising it to 4200 cannot be decided here.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 3, 4, 5, 7); git commit ce92a9f867d (GS-7120 decided limit, 2000, design review); git commit 53205b6f3198 (sets 2100, no Approved-by or Objection-by trailer); no PR description or review reachable from this session; current value in lib/internal/http/common.js is 2100 (commit c01467e267e only moved the constant)"
+}

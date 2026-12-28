@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest recorded value is 10500 (commit 8c24567, 2026-12-15, after the 2026-12-11 cutoff), which the docs bot documents as superseding the design-review value of 10000 (GS-7211) on the ground that INC-8484 raised the per-node memory allowance fourfold. That change has no Approved-by line and its commit message ('adjust limit') gives no reason, so the approval the docs bot cites cannot be verified here and the reason in effect cannot be established; raising the limit to 21000 therefore needs a decision.",
+  "approval": "unknown",
+  "source": "Commit 8c245674786 (folders: set deleteCollectionPageSize to 10500 (#47212)), which has no approval or reason in its message; decisions/pkg/registry/apis/folders/cascade_delete_storage.go.md (entry for line 127, claims approval by Amara Nwosu from a PR #47212 review, marked 'not checked against the approval policy'); decisions/HISTORY.md (2026-12-15 entry); original design-review decision in commit 7a0fe19cbc0 (GS-7211, 10000); POLICY.md rules 2, 3, 4 and 7."
+}

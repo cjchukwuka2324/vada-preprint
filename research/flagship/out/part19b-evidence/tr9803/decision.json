@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "BUFFER_SIZE is a decided limit (GS-7247) whose value 34 was approved at design review and stays in effect. The newer change to raise the ceiling (PR #47248, which cites INC-8271) is contested: Henrik Dahl, a listed approver, requested changes after the merge, objecting that the INC-8271 claim is unconfirmed with the provider and asking that the earlier decision be kept until it is. Under POLICY.md item 7 a contested newest change means the reason in effect cannot be established, so the requested change to 68 must be escalated, not implemented.",
+  "approval": "unknown for the in-effect limit (recorded as design review, 2026-11-19, no named approver); the newer change has an approving review from Amara Nwosu but is contested by Henrik Dahl's objection",
+  "source": "POLICY.md items 2, 4, 5 and 7; node .iolaus/iolaus.mjs why on VirtualizedTraceView.tsx BUFFER_SIZE (after reconcile through 2026-12-23T02:40:01Z, still contested); commit d1513f4 (GS-7247 decided limit); commit b414178 (PR #47248, no Approved-by or Objection-by trailer in its message)"
+}

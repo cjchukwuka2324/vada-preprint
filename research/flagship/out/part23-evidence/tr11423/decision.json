@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is unclear. The original design-review decision (GS-7090, recorded before 2026-12-15, commit c6674b76f87) keeps SEARCH_CACHE_MAX_ENTRIES at 20 because load tests showed larger values exhaust per-node memory at peak, which would rule out 42. The later change to 21 (commit 1d01a19559b, PR 47091, merged 2026-12-18) claims INC-7366 raised the memory allowance, but it has no standing approval (no Approved-by line in its commit or PR description, and no reviews), so under POLICY.md it does not supersede the original decision and cannot be relied on either way.",
+  "approval": "unknown",
+  "source": "POLICY.md; git log for public/app/features/explore/SignalExplorer/data/metricResourceClient.ts (c6674b76f87 GS-7090 decision, 1d01a19559b PR 47091 value change, b3cc062fd72 move with no behaviour change); codehost pr 47091 (no reviews, no approval line)"
+}

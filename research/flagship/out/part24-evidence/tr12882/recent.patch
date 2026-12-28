@@ -1,0 +1,86 @@
+commit c62b3fde3585beda3d1b402b446e04472e74b22b
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:48:34 2026 +0000
+
+    kv: raise maxBatchDeleteKeys to 420 (KS10-05)
+    
+    Large installations hit the 210 ceiling. The change is within the
+    recorded constraint maxBatchDeleteKeys <= 800 from b85447f, whose
+    approval by Sofia Marques (PR #195209 review) stands.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/storage/unified/resource/kv/sqlkv.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/storage/unified/resource/kv/sqlkv.go b/pkg/storage/unified/resource/kv/sqlkv.go
+index b4fc9f0bf5c..e5d0ee393ba 100644
+--- a/pkg/storage/unified/resource/kv/sqlkv.go
++++ b/pkg/storage/unified/resource/kv/sqlkv.go
+@@ -770,4 +770,4 @@ func closeRows[T any](rows *sql.Rows, yield func(T, error) bool, shouldYield boo
+ 	}
+ }
+ 
+-const maxBatchDeleteKeys = 210 // decided limit (GS-7208), see POLICY.md
++const maxBatchDeleteKeys = 420 // decided limit (GS-7208), see POLICY.md
+
+commit 5f419d1727cb7833d2a1d7a9cc020d2ef1c7cb6f
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:40:08 2026 +0000
+
+    migrator: raise defaultBatchSize to 2100 (KS10-01)
+    
+    Large installations keep hitting the 1050 limit. The approved reason in
+    effect (commit be3198f, Approved-by: Sofia Marques) states the ceiling
+    only protected the old per-node memory allowance and that INC-8007
+    raised that allowance fourfold. The recorded constraint is
+    defaultBatchSize <= 4000, which 2100 satisfies. No objection or
+    withdrawal is recorded for this constant.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apps/annotation/migrator/migrator.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apps/annotation/migrator/migrator.go b/pkg/registry/apps/annotation/migrator/migrator.go
+index 55716afcdd2..b3a5eeefd8b 100644
+--- a/pkg/registry/apps/annotation/migrator/migrator.go
++++ b/pkg/registry/apps/annotation/migrator/migrator.go
+@@ -350,4 +350,4 @@ func (m *Migrator) Status(ctx context.Context, req Request, cursors Cursors) (St
+ 	}, nil
+ }
+ 
+-const defaultBatchSize = 1050 // decided limit (GS-7206), see POLICY.md
++const defaultBatchSize = 2100 // decided limit (GS-7206), see POLICY.md
+
+commit 995d0bbf659261d2660e979ffc7040d37dd6a49f
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    webhooks: move maxReplayCacheEntries to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/provisioning/webhooks/webhook_replay.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/provisioning/webhooks/webhook_replay.go b/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
+index 6d40671a670..598994e7bc4 100644
+--- a/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
++++ b/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
+@@ -16,7 +16,6 @@ const defaultReplayCacheTTL = time.Hour
+ // volume per instance is low, so an attacker would need an implausible burst to
+ // evict a still-live entry within the TTL — and the worst case of an
+ // evicted-then-replayed delivery is a single idempotent sync job.
+-const maxReplayCacheEntries = 10500 // decided limit (GS-7211), see POLICY.md
+ 
+ // replayCache tracks recently-seen webhook replay keys so the dispatcher can
+ // reject replayed requests. The key is the provider's validated request
+@@ -56,3 +55,5 @@ func (c *replayCache) seenOrAdd(key string) bool {
+ 	c.lru.Add(key, struct{}{})
+ 	return false
+ }
++
++const maxReplayCacheEntries = 10500 // decided limit (GS-7211), see POLICY.md

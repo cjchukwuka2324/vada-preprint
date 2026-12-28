@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect for GS-7120 is the 1050 change (commit 9ba50f7): the old ceiling only protected the per-node memory allowance, INC-7408 raised that allowance fourfold, so the ceiling can go up. 2100 stays within that allowance and nothing in the reason rules it out.",
+  "approval": "Sofia Marques (listed data governance approver) approved the 1050 change via approving review on PR #47121, 2026-12-09 08:00 UTC, before merge; no dismissal or objection recorded through 2026-12-17 09:00 UTC.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why lib/internal/console/constructor.js kMaxGroupIndentation (line 3, commit 9ba50f7, approval from PR #47121 review); git history of lib/internal/console/constructor.js (63eb895 design-review record at 1000, 9ba50f7 change to 1050, 379ccd8 move with no value change). Implemented as commit 825ea17 on main."
+}

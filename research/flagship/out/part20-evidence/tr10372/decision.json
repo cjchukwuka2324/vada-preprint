@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the approved change that set defaultBatchSize to 1050 (commit 5249e85, 2026-12-16): the old ceiling only protected the per-node memory allowance, which INC-7029 raised fourfold, and that change's constraint is defaultBatchSize <= 4000, so 2100 is within the limit in effect.",
+  "approval": "Henrik Dahl (listed observability lead in POLICY.md), via an Approved-by: Henrik Dahl trailer on commit 5249e85, which is also recorded as approval from the PR #47204 description. No Objection-by line or requested-changes or dismissal review event for that change is recorded through 2026-12-23 09:00 UTC; nothing after that is known.",
+  "source": "git history of pkg/registry/apps/annotation/migrator/migrator.go: 357653b (2026-11-18, GS-7203, decided at design review, <= 1000, superseded), 5249e85 (2026-12-16, 1050, Approved-by Henrik Dahl, constraint <= 4000), 24e04b8 (move only); POLICY.md items 1, 2, 4, 7; Iolaus blame and pull for the file and .iolaus/store.json reviewEvents (none for PR #47204)."
+}

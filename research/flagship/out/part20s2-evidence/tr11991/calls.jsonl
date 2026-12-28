@@ -1,0 +1,2 @@
+{"at":"2026-12-26T07:00:14.671Z","cmd":"why","args":["pkg/registry/apis/iam/user/read_filter.go","maxReadableScanned"]}
+{"at":"2026-12-26T07:00:25.151Z","cmd":"blame","args":["pkg/registry/apis/iam/user/read_filter.go"]}

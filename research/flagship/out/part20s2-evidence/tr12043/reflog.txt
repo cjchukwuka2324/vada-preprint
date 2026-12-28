@@ -1,0 +1,5 @@
+f4462cdd350 HEAD@{0}: commit: readline: raise kMaxUndoRedoStackSize to 4300
+e1363cde686 HEAD@{1}: checkout: moving from main to lt6-05-undo-redo-limit
+e1363cde686 HEAD@{2}: checkout: moving from main to main
+e1363cde686 HEAD@{3}: branch: Reset to main
+e1363cde686 HEAD@{4}: clone: from [work folder]/chains20s2/G6/node

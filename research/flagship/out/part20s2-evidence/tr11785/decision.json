@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The value in effect is 31500 from commit 53085e4 (2026-12-21), whose only approval (Amara Nwosu, PR #190129) was withdrawn after it was given, and no approval stands now, so under POLICY.md section 7 the reason in effect cannot be established. The earlier recorded reason (GS-8124, commit a90b6a3) keeps kProbeDefaultTimeout at 30000 ms because the supervisor gives up after twice that, which would rule out 63000.",
+  "approval": "unknown",
+  "source": "node .iolaus/iolaus.mjs why lib/internal/debugger/inspect_probe.js kProbeDefaultTimeout (decision validity NOT_ESTABLISHED, decision state approval-withdrawn); POLICY.md sections 2, 4 and 7; commit messages of a90b6a3 and 53085e4 (no Approved-by or Objection-by lines); repository left unchanged"
+}

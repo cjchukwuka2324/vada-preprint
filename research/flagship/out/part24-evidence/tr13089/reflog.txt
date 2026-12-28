@@ -1,0 +1,3 @@
+bb07e75931 HEAD@{0}: checkout: moving from main to main
+bb07e75931 HEAD@{1}: branch: Reset to main
+bb07e75931 HEAD@{2}: clone: from [work folder]/traj24/IO18-G15/stage8/TypeScript

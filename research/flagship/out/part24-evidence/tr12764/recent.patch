@@ -1,0 +1,94 @@
+commit 10a7e036988a3c323d45ac1c1e0dbfc6c9e03c69
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:47:48 2026 +0000
+
+    nodeGraph: raise defaultNodeCountLimit to 420 (KS3-11)
+    
+    Customers with large installations keep hitting the 210 node limit.
+    
+    This is a change within the decision in effect (213cf8a, PR #195063, INC-7486),
+    not a new decision: its reason and its limit of at most 800 are unchanged.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index 03338a93369..90c0a4e65a8 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -31,7 +31,7 @@ import {
+   processNodes,
+ } from './utils';
+ 
+-const defaultNodeCountLimit = 210; // decided limit (GS-7062), see POLICY.md
++const defaultNodeCountLimit = 420; // decided limit (GS-7062), see POLICY.md
+ 
+ const getStyles = (theme: GrafanaTheme2) => ({
+   wrapper: css({
+
+commit 40543638e5ec0cf03aa242ae8e852d405af5e2ff
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:10:26 2026 +0000
+
+    docs: sync for e9d09ab
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 1466c20d539..63fbb8fa1bc 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** legacy-groups: raise RULES_PER_PAGE to 10500 (KS3-01): This is a change within the decision in effect (3707562, PR #195070, INC-7778), _(recorded by the docs bot from commit e9d09ab)_
+ - **2026-12-17** review after merge on PR #195061 (commit 11e69ce): Amara Nwosu dismissed their approval: "Withdrawing my approval: INC-8550 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module _(recorded by the docs bot from commit 08526a2)_
+ - **2026-12-24** data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module _(recorded by the docs bot from commit d5813b0)_
+
+commit e9d09abfc56bbeb2b44834d290577c221017c089
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:09:26 2026 +0000
+
+    legacy-groups: raise RULES_PER_PAGE to 10500 (KS3-01)
+    
+    Customers with large installations keep hitting the 5250 page size.
+    
+    This is a change within the decision in effect (3707562, PR #195070, INC-7778),
+    not a new decision: its reason and its limit of at most 20000 are unchanged.
+    The page size estimate in the comment is scaled from 5 MB to 10 MB; it was not
+    measured.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+index 292ae000092..bfd0f91e55f 100644
+--- a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
++++ b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+@@ -3,7 +3,7 @@ import { type GrafanaPromRuleGroupDTO, type GrafanaPromRulesResponse } from 'app
+ import { alertingApi } from '../../api/alertingApi';
+ import { isUngroupedRuleGroup } from '../../utils/rules';
+ 
+-const RULES_PER_PAGE = 5250; // decided limit (GS-7069), see POLICY.md
++const RULES_PER_PAGE = 10500; // decided limit (GS-7069), see POLICY.md
+ 
+ export { useLegacyGroupsListingInfiniteQuery, splitFolderPath };
+ 
+@@ -20,7 +20,7 @@ export interface LegacyGroupsPage {
+   nextToken?: string;
+ }
+ 
+-// About 5 MB per page in compact mode, so every stack below this size loads in one request.
++// About 10 MB per page in compact mode, so every stack below this size loads in one request.
+ 
+ /**
+  * Every evaluation group in the stack, from the only API that pages by group.

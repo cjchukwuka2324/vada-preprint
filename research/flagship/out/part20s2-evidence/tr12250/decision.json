@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is a decided limit (GS-8203). Its value was 10000 at design review (2026-11-23); commit 2376227 (PR #190207, 2026-12-21) changed it to 10500 on the INC-8976 memory-allowance rationale. Sofia Marques approved that change and then withdrew the approval on 2026-12-21, and no approval stands, so under POLICY.md item 7 it cannot be established which reason is in effect and a further raise to 21000 must be escalated, not implemented or declined.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 4, 7); node .iolaus/iolaus.mjs why and blame for pkg/registry/apis/provisioning/webhooks/webhook_replay.go line 59 (decision dec-2376227adfeb-c82d7918, authority approval-withdrawn, reviews verified through 2026-12-25T17:00:00Z); commit 2376227adfe and its PR #190207 description"
+}

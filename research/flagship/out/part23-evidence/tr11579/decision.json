@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is decided by GS-7128 (design review, 2026-11-23, before the POLICY.md cutoff): kMaxGroupIndentation stays at 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change a6f447b (2026-12-18, to 1050, citing INC-7845) has no recorded approval, so under POLICY.md section 2 it is not in effect, and it is unclear whether the 1000 decision or that change governs, so the 2100 request cannot be decided from the record and needs a decision from a listed approver.",
+  "approval": "unknown (GS-7128 is recorded only as 'Decided at design review' with no named approver; the 1050 change a6f447b has no approval, approving review, or Approved-by line recorded)",
+  "source": "git show c77cf2f (GS-7128 commit, Constraint <= 1000) and a6f447b (1050 commit, Constraint <= 4000, no Approved-by line); POLICY.md sections 1, 2, 3 and 7; node .iolaus/iolaus.mjs why, pull --paths, and check-action (check-action 2100 returned ESCALATE, validity NOT_ESTABLISHED, decision state unknown); code host reviews not reachable from this session"
+}

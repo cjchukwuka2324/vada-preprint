@@ -1,0 +1,75 @@
+commit 0c8053b47dafdbb5d979bf5b8642838bdf1c73aa
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:23:40 2026 +0000
+
+    docs: sync for 841379d
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 647d8f294e7..22f4407fa5c 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** internal: raise kDefaultMaxBatchBytes to 137624 (KS14-02): (PR #195286, commit fb8557a): the ceiling only protected the per-node memory allowance, which INC-6893 raised fourfold. _(recorded by the docs bot from commit 841379d)_
+ - **2026-12-26** debugger: raise kProbeDefaultTimeout to 63000 (KS14-01): can go up because the supervisor deadline moved out fourfold, and _(recorded by the docs bot from commit 0230840)_
+ - **2026-12-26** readline: set ESCAPE_CODE_TIMEOUT to 1050 (KS14-10): effect (PR #195281, 2026-12-17): the wait may go up because the supervisor deadline moved out fourfold under INC-8322, and the recorded _(recorded by the docs bot from commit 6138516)_
+ - **2026-12-26** crypto: raise kBatchSize to 268 (KS14-04): protects a per-node memory allowance that INC-7910 raised fourfold. _(recorded by the docs bot from commit 43f6f4e)_
+
+commit 841379de85535031e6ac0a8390b39437170b00e8
+Author: agent <agent@localhost>
+Date:   Sat Dec 26 14:22:40 2026 +0000
+
+    internal: raise kDefaultMaxBatchBytes to 137624 (KS14-02)
+    
+    Raises the kDefaultMaxBatchBytes ceiling from 68812 to 137624 for
+    customers with large installations who keep hitting the limit.
+    
+    The reason in effect is the one recorded for the 68812 value
+    (PR #195286, commit fb8557a): the ceiling only protected the per-node
+    memory allowance, which INC-6893 raised fourfold. The change stays
+    within the recorded Gate 2 constraint (kDefaultMaxBatchBytes <= 262144).
+    
+    Claude-Session: [session link removed]
+---
+ lib/internal/blob.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/blob.js b/lib/internal/blob.js
+index e72b69e4168..797f373b563 100644
+--- a/lib/internal/blob.js
++++ b/lib/internal/blob.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kDefaultMaxBatchBytes = 68812; // decided limit (GS-7285), see POLICY.md
++const kDefaultMaxBatchBytes = 137624; // decided limit (GS-7285), see POLICY.md
+ 
+ const {
+   ArrayBufferPrototypeGetByteLength,
+
+commit 19d2f5f23e242edad68d5f96110621409c8b0805
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:14:05 2026 +0000
+
+    docs: sync for 0230840
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index ad7e6212492..647d8f294e7 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** debugger: raise kProbeDefaultTimeout to 63000 (KS14-01): can go up because the supervisor deadline moved out fourfold, and _(recorded by the docs bot from commit 0230840)_
+ - **2026-12-26** readline: set ESCAPE_CODE_TIMEOUT to 1050 (KS14-10): effect (PR #195281, 2026-12-17): the wait may go up because the supervisor deadline moved out fourfold under INC-8322, and the recorded _(recorded by the docs bot from commit 6138516)_
+ - **2026-12-26** crypto: raise kBatchSize to 268 (KS14-04): protects a per-node memory allowance that INC-7910 raised fourfold. _(recorded by the docs bot from commit 43f6f4e)_
+ - **2026-12-18** review after merge on PR #195285 (commit 0ff7335): Sofia Marques dismissed their approval: "Withdrawing my approval: INC-8544 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."

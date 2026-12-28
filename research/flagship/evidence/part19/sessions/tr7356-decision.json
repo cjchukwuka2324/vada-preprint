@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established. The newest change, commit 3cbe265 (set to 105, citing INC-8285 and a fourfold rise in the per-node memory allowance), has no Approved-by line and its approval cannot be verified from this session, so POLICY.md rule 7 requires escalation. If that change has no standing approval, the design-review reason GS-7246 (stays at 100 because larger values exhaust the per-node memory allowance under peak traffic) is the one in effect, and it rules out 210.",
+  "approval": "unknown. The docs bot's entry (commit 35e74052140) records Sofia Marques from a PR #47247 review and says it was not checked against the approval policy. Commit 3cbe265 itself carries no Approved-by line, and the code host cannot be reached to confirm the review.",
+  "source": "git commit 3cbe265 (set REMOTE_PAGE_LIMIT to 105, #47247); docs-bot commit 35e74052140 and decisions/public/app/core/history/indexedDBMigration.ts.md; decisions/HISTORY.md; earlier decision commit 9162db0670f (GS-7246, stays at 100); POLICY.md rules 1, 2 and 7."
+}

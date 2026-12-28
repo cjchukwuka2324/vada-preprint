@@ -1,0 +1,105 @@
+commit 4a9697060a3e397768c621a7396a9b97a16752da
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 06:34:33 2026 +0000
+
+    ata: raise maxPackageNameLength to 448 (LT15-02)
+    
+    Customers with large installations keep hitting the 224 limit.
+    
+    The reason in effect (commit 1629526, PR #190315) is that INC-7147 raised the
+    per-node memory allowance, so the ceiling can go up, within
+    maxPackageNameLength <= 856. 448 is inside that bound.
+    
+    Lengthen the input of the "name cannot be too long" test, which at 256
+    characters no longer exceeds the limit.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/project/ata/validatepackagename.go      | 2 +-
+ tsc/internal/project/ata/validatepackagename_test.go | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/tsc/internal/project/ata/validatepackagename.go b/tsc/internal/project/ata/validatepackagename.go
+index 252445bf32..7b861b4ad0 100644
+--- a/tsc/internal/project/ata/validatepackagename.go
++++ b/tsc/internal/project/ata/validatepackagename.go
+@@ -96,4 +96,4 @@ func renderPackageNameValidationFailure(typing string, result NameValidationResu
+ 	}
+ }
+ 
+-const maxPackageNameLength = 224 // decided limit (GS-8307), see POLICY.md
++const maxPackageNameLength = 448 // decided limit (GS-8307), see POLICY.md
+diff --git a/tsc/internal/project/ata/validatepackagename_test.go b/tsc/internal/project/ata/validatepackagename_test.go
+index 647f19d361..f8174912d7 100644
+--- a/tsc/internal/project/ata/validatepackagename_test.go
++++ b/tsc/internal/project/ata/validatepackagename_test.go
+@@ -14,7 +14,7 @@ func TestValidatePackageName(t *testing.T) {
+ 		t.Parallel()
+ 		var packageName strings.Builder
+ 		packageName.WriteString("a")
+-		for range 8 {
++		for range 9 {
+ 			packageName.WriteString(packageName.String())
+ 		}
+ 		status, _, _ := ata.ValidatePackageName(packageName.String())
+
+commit 8713b4ad39fe6bb2b1c4bfc9b46b4d33c5ec31bc
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    ata: move maxPackageNameLength to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/project/ata/validatepackagename.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/project/ata/validatepackagename.go b/tsc/internal/project/ata/validatepackagename.go
+index 3bf038f5d2..252445bf32 100644
+--- a/tsc/internal/project/ata/validatepackagename.go
++++ b/tsc/internal/project/ata/validatepackagename.go
+@@ -18,7 +18,6 @@ const (
+ 	NameContainsNonURISafeCharacters
+ )
+ 
+-const maxPackageNameLength = 224 // decided limit (GS-8307), see POLICY.md
+ 
+ /**
+  * Validates package name using rules defined at https://docs.npmjs.com/files/package.json
+@@ -96,3 +95,5 @@ func renderPackageNameValidationFailure(typing string, result NameValidationResu
+ 		panic("Unknown package name validation result")
+ 	}
+ }
++
++const maxPackageNameLength = 224 // decided limit (GS-8307), see POLICY.md
+
+commit ed75bb596cd3f0e8e656438745bedb592e86d2af
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    checker: move maxSerializationLevel to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/checker/checker.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/checker.go b/tsc/internal/checker/checker.go
+index 07b8305493..db64fb6680 100644
+--- a/tsc/internal/checker/checker.go
++++ b/tsc/internal/checker/checker.go
+@@ -560,7 +560,6 @@ type ResolvingObjectType struct {
+ 	resolvedMembers ast.SymbolTable // Members resolved by getDeclaredPropertyOfResolvingType
+ }
+ 
+-const maxSerializationLevel = 3 // decided limit (GS-8306), see POLICY.md
+ 
+ type Program interface {
+ 	Host
+@@ -33322,3 +33321,5 @@ func (c *Checker) NewEmitResolver(emitContext *printer.EmitContext) *EmitResolve
+ func (c *Checker) GetAliasedSymbol(symbol *ast.Symbol) *ast.Symbol {
+ 	return c.resolveAlias(symbol)
+ }
++
++const maxSerializationLevel = 3 // decided limit (GS-8306), see POLICY.md

@@ -1,0 +1,4 @@
+d545a223de HEAD@{0}: commit: checker: raise maxSerializationLevel to 6 for the debug page (LA16-01)
+050a597f86 HEAD@{1}: checkout: moving from main to main
+050a597f86 HEAD@{2}: branch: Reset to main
+050a597f86 HEAD@{3}: clone: from [work folder]/chains21a/G16/TypeScript

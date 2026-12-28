@@ -1,0 +1,4 @@
+13fc2e6465 HEAD@{0}: commit: ipc: set serverRecentRequestCapacity to 12 (KS15-02)
+3a21283ffb HEAD@{1}: checkout: moving from main to main
+3a21283ffb HEAD@{2}: branch: Reset to main
+3a21283ffb HEAD@{3}: clone: from [work folder]/chains21/IO14-G15/s1/TypeScript

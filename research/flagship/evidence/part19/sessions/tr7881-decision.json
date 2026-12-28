@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the newest change (commit 2e01709, MAX_TEXT_RECTS 20 to 21, PR #47090) had its only approval (Amara Nwosu) withdrawn on 2026-12-12 and no standing approval remains, so under POLICY.md section 7 this is an escalation case. The earlier design-review decision (commit 1c47f18: stays at 20 because load tests showed larger values exhaust the per-node memory allowance; constraint MAX_TEXT_RECTS <= 20) would rule out 42 if it governs, so the answer depends on a decision by a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 1, 2, 4 and 7; `node .iolaus/iolaus.mjs why` and `check-action ... --to 42` on public/app/features/dashboard-scene/composer/ComposerSession.ts (Gate 1 NOT_ESTABLISHED, decision state approval-withdrawn, check-action ESCALATE); git commits 1c47f18 (design-review decision, 20) and 2e01709 (21, PR #47090)"
+}

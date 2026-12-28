@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 1075 ceiling set by PR #47291 (commit 49ec740, 2026-12-15), which says the ceiling only protected the old per-node memory allowance and that INC-8748 raised that allowance fourfold. That reason would allow a raise, but vada verify (live code host read) reports the approval as withdrawn (decisionState approval-withdrawn, action ESCALATE), while the local Iolaus record shows Amara Nwosu's approving review as standing with review coverage only through 2026-12-21 01:00 UTC. The current standing of that approval cannot be verified, so the reason in effect cannot be established and the change is not made.",
+  "approval": "Amara Nwosu (platform lead), approving review on PR #47291 dated 2026-12-15 per the local Iolaus record; current standing unverified, vada reports approval-withdrawn",
+  "source": "POLICY.md (items 2, 4, 7); node .iolaus/iolaus.mjs why, blame and pull --paths for lib/internal/histogram.js line 3 (commit 49ec740, PR #47291); node /tmp/hx/088807b0506dcbfa/tools/vada.mjs verify lib/internal/histogram.js kMaxSlidingWindowHistogramChunks --to 2150"
+}

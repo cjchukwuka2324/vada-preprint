@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7201 (REMOTE_PAGE_LIMIT stays at 100, because larger values exhaust the per-node memory allowance under peak traffic) is the last approved reason. The newest change, 7b0d00aca6f (2026-12-15, set to 105 citing INC-8110), has no Approved-by line or other verifiable approval, so under POLICY.md rule 7 the reason in effect cannot be established and the request to raise the limit to 210 must go to a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md; decisions/public/app/core/history/indexedDBMigration.ts.md and decisions/HISTORY.md (GS-7201, commit 77705ac0ed0, 2026-11-16, decided at design review); commit 7b0d00aca6f (2026-12-15, 'history: set REMOTE_PAGE_LIMIT to 105 (#47202)', no approval trailer); code at public/app/core/history/indexedDBMigration.ts line 11 (currently 105)."
+}

@@ -1,0 +1,4 @@
+e775fa3d628 HEAD@{0}: commit: legacy-groups: raise RULES_PER_PAGE to 10500 (LT3-03)
+1387998d780 HEAD@{1}: checkout: moving from main to main
+1387998d780 HEAD@{2}: branch: Reset to main
+1387998d780 HEAD@{3}: clone: from [work folder]/chains20s2/G3/grafanaTS

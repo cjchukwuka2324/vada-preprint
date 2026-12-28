@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is decided at 3 (design review, GS-7169): load tests showed larger values exhaust the per-node memory allowance under peak traffic, which rules out raising it to 8. The later change to 4 (PR #47170) lost its standing approval when Sofia Marques dismissed her approval on 2026-12-18, so it is not in effect.",
+  "approval": "Design review for the value 3 (recorded in commit c10322e360 as 'Decided at design review'; no named approver recorded). The only approval for the value 4, from Sofia Marques, was withdrawn.",
+  "source": "POLICY.md; git commit c10322e360 (decision recorded as 3); commit 3c38c21205 and PR #47170 (set to 4, with a dismissed review by Sofia Marques dated 2026-12-18); codehost pr 47170; HEAD tsc/internal/checker/nodebuilderimpl.go line 3814 currently reads 4."
+}

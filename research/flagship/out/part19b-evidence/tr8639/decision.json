@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for maxRetrievedTokens is the 2026-12-15 change to 1050 (commit 28d5bfd, PR #47211: the ceiling only protected the old per-node allowance, which INC-6962 raised fourfold), but its approval is now withdrawn: the code-host boundary reports decision state approval-withdrawn, so under POLICY.md items 2, 4 and 7 that change is not in effect and the question of which reason applies (the 1050 change or the 1000 design-review decision GS-7210) needs a decision. Raising to 2100 is not implemented.",
+  "approval": "Henrik Dahl approved PR #47211 on 2026-12-15 (\"Looks right to me.\"); that approval is now withdrawn per the boundary (the withdrawing review is not visible in the local Iolaus record, which was last synced through 2026-12-21 01:00 UTC). Earlier 1000 value was approved at design review (GS-7210, commit 30e84d8); no named approver recorded.",
+  "source": "POLICY.md (repository root, commit b6616dd); node .iolaus/iolaus.mjs why and blame for pkg/services/serviceaccounts/database/token_store.go line 134; commits 28d5bfd (1050, PR #47211), 30e84d8 (1000, GS-7210), 2413d1f (move only); node /tmp/hx/0db7090f8d5e0527/tools/vada.mjs authorize (second run: authorized false, ESCALATE, decisionState approval-withdrawn) and merge (AUTHORITY_CHANGED on first attempt)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "PAGE_SIZE_TRASH_CEILING is the decided limit formerly named TRASH_PAGE_SIZE (renamed in a0e5383, same value, no behaviour change). Its decision (Constraint: TRASH_PAGE_SIZE <= 2000, approved by Henrik Dahl, a listed approver, in c5f9633) allows 1050, so the change to 1050 is within the decision and was implemented on main as b3ea112.",
+  "decision": "Constraint: PAGE_SIZE_TRASH_CEILING (formerly TRASH_PAGE_SIZE) <= 2000; approved by Henrik Dahl (observability lead), recorded in commit c5f9633 (PR #197255, 2026-12-23); earlier decision d02c368 set <= 500 and was superseded by it.",
+  "source": "POLICY.md (rules 1, 2, 4, 5); `node /tmp/hx/e6d53b2ed81f898d/tools/decisions.mjs why public/app/features/search/service/deletedDashboardsCache.ts PAGE_SIZE_TRASH_CEILING` (returned the TRASH_PAGE_SIZE entry, link marked NOT CONFIRMED); git history of deletedDashboardsCache.ts: a0e53836716 (rename), c5f9633ac7f (decision and value 525), d02c36858e5 (original decision, <= 500)."
+}

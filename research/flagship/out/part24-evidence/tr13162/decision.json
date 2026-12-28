@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last approved reason for maxSelectionRangeDepth is GS-7171 (design review, value 1000, to protect per-node memory under peak load). A later change to 1050 (commit 87b7d3934c, \"ls: set maxSelectionRangeDepth to 1050 (#195172)\", 2026-12-21, citing INC-6010) postdates the 2026-12-17 policy cutoff and has no Approved-by or Objection-by line and no verifiable approving review, so it cannot be shown to be in effect. Raising the limit to 2100 therefore needs a decision on which reason applies and an approval from a listed approver.",
+  "approval": "unknown (GS-7171 was approved at design review per POLICY.md item 1, but named approvers are not recorded in the commit; the 1050 change has no standing approval I can verify)",
+  "source": "POLICY.md at repo root (items 1, 2, 7); git commits 36d313ce31 (GS-7171, 1000), 87b7d3934c (1050, #195172), 761fd1d7f5 (file move, no value change); tsc/internal/ls/selectionranges.go line 400 currently reads 1050; no merge commit or notes for #195172 found in the sparse history"
+}

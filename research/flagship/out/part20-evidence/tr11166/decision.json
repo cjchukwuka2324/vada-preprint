@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7283) at 1024, and the newer change to 1075 (commit eec65a4, PR #47284) is contested: Sofia Marques approved it, but Henrik Dahl, a listed observability lead, objected after it landed, so under POLICY.md section 5 it is not in effect and the newest standing reason cannot be established. Raising the limit to 2150 needs a decision from the approvers (Amara Nwosu, Henrik Dahl, Sofia Marques) on whether the 1075 change stands, and on whether the design-review load-test limit is superseded at all.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 2, 5, 7); commit 61a7e5d (design-review decision, 1024, no named approver); commit eec65a4 (1075, PR #47284, approval by Sofia Marques, objection by Henrik Dahl on 2026-12-16 recorded in the Iolaus record for lib/internal/histogram.js lines 3-4); commit 0af7981 (move only, no value change); Iolaus `why` and `blame` output"
+}

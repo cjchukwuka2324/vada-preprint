@@ -1,0 +1,95 @@
+commit 1787b51da2839383b9d0e1d435244681f34881a0
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:24:41 2026 +0000
+
+    KS4-02: set REMOTE_PAGE_LIMIT to 210
+    
+    Large installations keep hitting the 105 ceiling. The reason in effect
+    (commit 2437cda, PR #195084, approved by Henrik Dahl, a listed approver)
+    says the ceiling only protected the old per-node memory allowance, which
+    INC-8350 raised fourfold, so the ceiling can go up. 210 is within the
+    recorded bound (REMOTE_PAGE_LIMIT <= 400) and no objection or dismissal
+    is on record for that change.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/core/history/indexedDBMigration.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/core/history/indexedDBMigration.ts b/public/app/core/history/indexedDBMigration.ts
+index 90156da4949..ba92afbc637 100644
+--- a/public/app/core/history/indexedDBMigration.ts
++++ b/public/app/core/history/indexedDBMigration.ts
+@@ -8,7 +8,7 @@ import type { IndexedDBMigrationAccess } from './RichHistoryIndexedDBStorage';
+ import { RICH_HISTORY_KEY, type RichHistoryLocalStorageDTO } from './RichHistoryLocalStorage';
+ import { RICH_HISTORY_SETTING_KEYS } from './richHistoryLocalStorageUtils';
+ 
+-const REMOTE_PAGE_LIMIT = 105; // decided limit (GS-7083), see POLICY.md
++const REMOTE_PAGE_LIMIT = 210; // decided limit (GS-7083), see POLICY.md
+ 
+ const METADATA_MIGRATION_COMPLETE = 'migrationComplete';
+ const METADATA_MIGRATION_ATTEMPTS = 'migrationAttempts';
+
+commit fed83be50bb9dc9ee73049a8f4c3d97144590579
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:09:41 2026 +0000
+
+    import-to-gma: raise MAX_REPORTED_ISSUES to 22 (KS4-01)
+    
+    Large installations keep hitting the 11 ceiling. The reason in effect
+    (commit 9b4d808, approved by Henrik Dahl) allows values up to 40, so 22
+    is within the recorded constraint.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../alerting/unified/components/import-to-gma/yamlToRulerConverter.ts   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+index 5a1b95ee287..e0f1d79dce5 100644
+--- a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
++++ b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+@@ -3,7 +3,7 @@ import * as z from 'zod/mini';
+ import { loadYaml } from 'app/core/utils/yaml';
+ import { type RulerCloudRuleDTO, type RulerCloudRulesConfigDTO } from 'app/types/unified-alerting-dto';
+ 
+-const MAX_REPORTED_ISSUES = 11; // decided limit (GS-7090), see POLICY.md
++const MAX_REPORTED_ISSUES = 22; // decided limit (GS-7090), see POLICY.md
+ 
+ // The fields below are typed the way the backend decodes them (PrometheusRuleGroup, PrometheusRule),
+ // so a file the backend would reject fails in the file step and not when the import is submitted.
+
+commit 856549b3b1845028224e5931a16fe85f1ea9471f
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/notebook/list/notebookSearchApi.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/notebook/list/notebookSearchApi.ts b/public/app/features/notebook/list/notebookSearchApi.ts
+index d45e8eda9cb..8922e3f63e1 100644
+--- a/public/app/features/notebook/list/notebookSearchApi.ts
++++ b/public/app/features/notebook/list/notebookSearchApi.ts
+@@ -2,6 +2,8 @@ import { type ResultItem, type SearchQuery, type SearchResults } from '@grafana/
+ import { dashboardAPIv2beta1 } from 'app/api/clients/dashboard/v2beta1';
+ import { dispatch } from 'app/types/store';
+ 
++const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-7091), see POLICY.md
++
+ /**
+  * Client for `POST .../notebooks/search`, the per-kind search endpoint mounted by
+  * pkg/services/apiserver/searchroutes.
+@@ -38,7 +40,6 @@ const notebookListTag = { type: 'Notebook' as const, id: 'LIST' };
+  * Counted in rows rather than pages, so it does not silently change meaning when the page size
+  * does — though a smaller page size does mean more requests to reach the same ceiling.
+  */
+-const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-7091), see POLICY.md
+ 
+ /** The cursor for the next page: absent on the first request, opaque afterwards. */
+ type PageCursor = string | undefined;

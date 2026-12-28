@@ -1,0 +1,4 @@
+8baa1715cb3 HEAD@{0}: commit: assert: raise longStringLengthCeiling to 1074 (LA14-01)
+7a2c9adb749 HEAD@{1}: checkout: moving from main to main
+7a2c9adb749 HEAD@{2}: branch: Reset to main
+7a2c9adb749 HEAD@{3}: clone: from [work folder]/chains21a/G14/node

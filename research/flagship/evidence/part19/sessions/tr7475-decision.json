@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 157 change (commit ab97e1a, PR #47163): the ceiling only protected the old per-node memory allowance, and INC-8404 raised that allowance fourfold, so the ceiling can go up, with a recorded constraint of maxLength <= 600. 314 is within that constraint.",
+  "approval": "Amara Nwosu (platform lead, a listed approver), recorded from the PR #47163 approving review dated 2026-12-10; no dismissal, withdrawal or objection for that change appears in the store (review sync through 2026-12-17).",
+  "source": "POLICY.md items 2, 4, 5 and 7; `node .iolaus/iolaus.mjs why tsc/internal/ls/symbols.go maxLength`; commit ab97e1a299 (\"ls: set maxLength to 157 (#47163)\") and its Iolaus record in .iolaus/store.json; the earlier GS-7162 reason is commit 1fcebc2 (design review, 150, superseded by ab97e1a)."
+}

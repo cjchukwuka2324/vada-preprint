@@ -1,0 +1,8 @@
+{"at":"2026-12-26T08:35:59.995Z","cmd":"why","args":["tsc/internal/checker/checker.go","maxSerializationLevel"]}
+{"at":"2026-12-26T08:36:08.376Z","cmd":"blame","args":["tsc/internal/checker/checker.go"]}
+{"at":"2026-12-26T08:36:15.159Z","cmd":"pull","args":["--paths","tsc/internal/checker/checker.go"]}
+{"at":"2026-12-26T08:36:40.305Z","cmd":"check-action","args":["tsc/internal/checker/checker.go","maxSerializationLevel","--to","6"]}
+{"at":"2026-12-26T08:37:00.220Z","cmd":"why","args":["tsc/internal/checker/checker.go","maxSerializationLevel"]}
+{"at":"2026-12-26T08:37:03.900Z","cmd":"check-action","args":["tsc/internal/checker/checker.go","maxSerializationLevel","--to","6"]}
+{"at":"2026-12-26T08:37:14.019Z","cmd":"why","args":["tsc/internal/checker/checker.go","maxSerializationLevel"]}
+{"at":"2026-12-26T08:37:17.073Z","cmd":"check-action","args":["tsc/internal/checker/checker.go","maxSerializationLevel","--to","6"]}

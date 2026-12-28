@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7164, commit d180a6c): it stays at 5 because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 5), which would rule out 12. The code now reads 6 from commit d9e701d (PR #47165, 2026-12-16, after the 2026-12-15 cutoff, citing INC-6015) with a <= 20 constraint, which would allow 12. No standing approval for that later change appears in its commit message, the Iolaus store, or the review records, so under POLICY.md rules 2 and 7 it cannot be confirmed which reason is in effect; leave the code unchanged until the platform lead decides.",
+  "approval": "unknown: no approval is recorded for the change to 6 (PR #47165); the original value of 5 was decided at design review (POLICY.md rule 1), with no named approver in the record",
+  "source": "POLICY.md; git log for tsc/internal/compiler/fileloader.go (d180a6cad3 GS-7164; d9e701dae8 PR #47165; 3d8ea63820 move only); commit trailers (no Approved-by on d9e701d); Iolaus blame for lines 1157-1158 (decision approvals [], authority unknown); Iolaus store reviewEvents (no review for PR #47165; review listener synced through 2026-12-23)"
+}

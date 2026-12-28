@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is commit 5ad7337 (PR #47405), which set MAX_SUGGESTIONS to 5250 because INC-6970 raised the per-node memory allowance fourfold, and it sets the constraint MAX_SUGGESTIONS <= 20000, so 10500 would fall within it. I cannot confirm that its approval still stands: Iolaus has verified review coverage only through 2026-12-19 09:00 UTC, and nothing after that time (including any dismissal or objection) is known.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md), given as an Approved-by line in commit 5ad7337 and recorded by Iolaus from the PR #47405 description; no withdrawal or objection is recorded through 2026-12-19 09:00 UTC.",
+  "source": "POLICY.md (sections 2, 4, 5, 7); git show 5ad7337 (commit message with Constraint and Approved-by lines); git show 8c82dc4 (original design-review reason, limit 5000); node .iolaus/iolaus.mjs why and pull --paths for providers.ts, which show the approval entry, reviewCoverage through 2026-12-19T09:00Z and uncheckedFrom 2026-12-19T09:00Z with no uncheckedTo."
+}

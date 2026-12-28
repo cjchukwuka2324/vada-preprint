@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "basicRolePermBatchSize was decided at design review (GS-7045) to stay at 500 because larger values exhausted the per-node memory allowance under peak load. A later change (PR #47046, commit 003804d, 2026-12-10) set it to 525 on the claim that INC-6443 raised the memory allowance, but that change has no standing approval from a listed approver, so which reason is in effect cannot be established and the ticket's raise to 1050 needs a decision.",
+  "approval": "unknown",
+  "source": "Git history of pkg/services/accesscontrol/database/seeder.go: commit 573cac1 (GS-7045 decided limit, 'Decided at design review') and commit 003804d (525 change, no Approved-by line, no approving review recorded); Iolaus 'why' and 'pull' records for line 639 (decision state unknown, no approval recorded for 003804d); POLICY.md rules 2, 3, 4 and 7."
+}

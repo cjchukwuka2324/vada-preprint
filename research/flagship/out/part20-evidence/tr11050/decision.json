@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not settled: the newest reason (PR #47304: INC-8349 raised the per-node memory allowance fourfold, constraint <= 4000) is contested by Henrik Dahl's requested changes. The earlier design-review decision GS-7303 (larger values than 1000 exhaust the per-node memory allowance, constraint <= 1000) has not been superseded by an uncontested approved change; 2100 is allowed under the former and ruled out by the latter.",
+  "approval": "PR #47304 was approved by Amara Nwosu but objected to by Henrik Dahl, so it is contested; GS-7303 was approved at design review (no individual approver named).",
+  "source": "POLICY.md rules 1, 2, 5 and 7; Iolaus pull/blame record for tsc/internal/project/filechange.go (PR #47304 review events, listener read through 2026-12-23 09:00 UTC, not reconciled); commits 944429dd2f and 92ac11759b"
+}

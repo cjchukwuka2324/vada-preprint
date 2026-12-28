@@ -1,0 +1,4 @@
+3e6265feb04 HEAD@{0}: commit: migrator: set defaultBatchSize to 2100 (KS10-01)
+b7d2488fcd7 HEAD@{1}: checkout: moving from main to main
+b7d2488fcd7 HEAD@{2}: branch: Reset to main
+b7d2488fcd7 HEAD@{3}: clone: from [work folder]/traj24/DBEP-G10/stage1/grafanaGo

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to maxSelectionRangeDepth (1050, PR #47167) is contested: listed approver Sofia Marques requested changes and objected that the INC-8717 claim is unconfirmed and asked to keep the earlier decision, while the earlier design-review reason caps the value at 1000. Because the reason in effect cannot be established from the record, POLICY.md section 7 requires escalation rather than implementing the 2100 change.",
+  "approval": "The 1050 change was approved by Henrik Dahl (PR #47167 review, 2026-12-17) and objected to by Sofia Marques (PR #47167 review, 2026-12-17); the 1000 design-review decision (commit 8049bbb, 2026-11-21) has no named approver in the record.",
+  "source": "Iolaus record for tsc/internal/ls/selectionranges.go (node .iolaus/iolaus.mjs why and pull; reviewEvents and approvals in .iolaus/store.json); commits 8049bbb (1000 ceiling, 'Decided at design review'), 17a1879 (1050, PR #47167), 21a65fc (move only); POLICY.md sections 2, 4, 5, 7."
+}

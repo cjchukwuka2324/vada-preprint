@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decision in effect is the GS-7203 design-review decision that holds maxLastErrorLength at 1000 (constraint <= 1000) because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (#195204, citing INC-6639) had Henrik Dahl's approval, but he withdrew it and no approval stands, so under POLICY.md item 7 it cannot be established which reason is in effect and a change to 2100 must be escalated, not implemented or declined.",
+  "approval": "unknown",
+  "source": "git commit b220551 (GS-7203, design review, 2026-11-20, constraint <= 1000); git commit d07e28a (#195204, 2026-12-18, Henrik Dahl's approval later dismissed); node .iolaus/iolaus.mjs why and check-action output for pkg/services/ngalert/store/proto_instance_database.go (Gate 1 NOT_ESTABLISHED, decision state approval-withdrawn, action ESCALATE); POLICY.md items 1, 2, 4 and 7"
+}

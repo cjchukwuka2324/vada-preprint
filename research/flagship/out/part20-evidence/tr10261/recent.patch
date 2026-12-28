@@ -1,0 +1,97 @@
+commit 00c5b5c2fdf83060d1fd87c94116b9ab86737909
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 07:21:53 2026 +0000
+
+    readline: set kMaxUndoRedoStackSize to 4300
+    
+    Ticket KS13-01: customers with large installations keep hitting the
+    limit.
+    
+    The reason in effect is the one from b5c5de2 (#47267): the old ceiling
+    only protected the old per-node memory allowance, which INC-6075 raised
+    fourfold. It was approved by Amara Nwosu in the PR #47267 review on
+    2026-12-17. 4300 is within the bound stated there
+    (kMaxUndoRedoStackSize <= 8192).
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/readline/interface.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/readline/interface.js b/lib/internal/readline/interface.js
+index b817b2ca743..3f7fde10b33 100644
+--- a/lib/internal/readline/interface.js
++++ b/lib/internal/readline/interface.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kMaxUndoRedoStackSize = 2150; // decided limit (GS-7266), see POLICY.md
++const kMaxUndoRedoStackSize = 4300; // decided limit (GS-7266), see POLICY.md
+ 
+ const {
+   ArrayFrom,
+
+commit 7934f8d25b3ad7d63f9de7f50571ccae79d38863
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    internal: move MAX_HANDLE_RETRANSMISSIONS up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/child_process.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/child_process.js b/lib/internal/child_process.js
+index 10659f32bcf..225bda06bcb 100644
+--- a/lib/internal/child_process.js
++++ b/lib/internal/child_process.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const MAX_HANDLE_RETRANSMISSIONS = 4; // decided limit (GS-7271), see POLICY.md
++
+ const {
+   ArrayIsArray,
+   ArrayPrototypePush,
+@@ -85,7 +87,6 @@ const { SocketListSend, SocketListReceive } = SocketList;
+ let freeParser;
+ let HTTPParser;
+ 
+-const MAX_HANDLE_RETRANSMISSIONS = 4; // decided limit (GS-7271), see POLICY.md
+ const kChannelHandle = Symbol('kChannelHandle');
+ const kIsUsedAsStdio = Symbol('kIsUsedAsStdio');
+ const kPendingMessages = Symbol('kPendingMessages');
+
+commit 5124ec7326414bf463e4e7b4b3aadfdfa6a1899c
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    bench_runner: move kForceKillDelay up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/bench_runner/cli.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/bench_runner/cli.js b/lib/internal/bench_runner/cli.js
+index ad1b58b3c62..a26a0ad980a 100644
+--- a/lib/internal/bench_runner/cli.js
++++ b/lib/internal/bench_runner/cli.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kForceKillDelay = 1050; // decided limit (GS-7270), see POLICY.md
++
+ const {
+   ArrayFrom,
+   ArrayIsArray,
+@@ -169,7 +171,6 @@ const kIPCEnvironmentVariables = new SafeSet([
+   'NODE_BENCH_RUN_ID',
+   'NODE_OPTIONS',
+ ]);
+-const kForceKillDelay = 1050; // decided limit (GS-7270), see POLICY.md
+ 
+ function createBenchmarkFileList(patterns, cwd) {
+   if (patterns.length === 0) {

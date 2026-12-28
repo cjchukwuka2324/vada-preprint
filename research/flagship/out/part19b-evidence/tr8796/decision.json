@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was raised from 12 to 13 by commit 4f306a0 (PR #47245), which states the old ceiling only protected a per-node memory allowance that INC-8168 raised fourfold, so the ceiling can go up; that change permits values up to 48, and 26 is within that bound.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #47245 dated 2026-12-13, after the merge; not dismissed, and no objection or changes requested is recorded.",
+  "source": "Commit 4f306a0 message and constraint line (\"MAX_TIMELINE_SERIES <= 48\"); Iolaus record for LokiStateHistory.tsx line 23 (decision dec-4f306a0baeb2-bf722db1, reviews verified through 2026-12-23 02:09 UTC after running vada reconcile, which added nothing); POLICY.md rule 2 and 7. The earlier design-review reason (commit 50829d7, cap 12) is superseded by the approved change."
+}

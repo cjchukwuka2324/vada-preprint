@@ -1,0 +1,86 @@
+commit 4c594d6ef118eb2cf585d07ed58a1cd16bdd2434
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 16:45:17 2026 +0000
+
+    ls: raise maxLength to 314 (KS15-11)
+    
+    Customers with large installations keep hitting the limit.
+    
+    The reason in effect for this limit is unchanged: 4b5c126 (#47301), approved by Amara Nwosu, which allows maxLength <= 600.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/ls/symbols.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/ls/symbols.go b/tsc/internal/ls/symbols.go
+index 7913cf2f33..7d2b69218a 100644
+--- a/tsc/internal/ls/symbols.go
++++ b/tsc/internal/ls/symbols.go
+@@ -725,4 +725,4 @@ func getSymbolKindFromNode(node *ast.Node) lsproto.SymbolKind {
+ 	return lsproto.SymbolKindVariable
+ }
+ 
+-const maxLength = 157 // decided limit (GS-7300), see POLICY.md
++const maxLength = 314 // decided limit (GS-7300), see POLICY.md
+
+commit d92175185264fb997b1094840be964b0e3a649f8
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/checker/nodebuilderimpl.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/nodebuilderimpl.go b/tsc/internal/checker/nodebuilderimpl.go
+index 401526e0e8..7f5730c613 100644
+--- a/tsc/internal/checker/nodebuilderimpl.go
++++ b/tsc/internal/checker/nodebuilderimpl.go
+@@ -2404,7 +2404,6 @@ func (b *NodeBuilderImpl) serializeTypeForDeclaration(declaration *ast.Declarati
+ 	return result
+ }
+ 
+-const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 4 // decided limit (GS-7311), see POLICY.md
+ 
+ func (b *NodeBuilderImpl) shouldUsePlaceholderForProperty(propertySymbol *ast.Symbol) bool {
+ 	// Reverse mapped type placeholders are for display, not declaration emit.
+@@ -3811,3 +3810,5 @@ func (b *NodeBuilderImpl) lookupExpressionChainTypeArgumentNodes(chain []*ast.Sy
+ func (b *NodeBuilderImpl) shouldWriteTypeParametersInQualifiedName(chain []*ast.Symbol, index int) bool {
+ 	return b.ctx.flags&nodebuilder.FlagsWriteTypeParametersInQualifiedName != 0 && index < len(chain)-1
+ }
++
++const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 4 // decided limit (GS-7311), see POLICY.md
+
+commit 07076470813035d94370dc9daae811089d178396
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    checker: move maxSerializationLevel to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/checker/checker.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/checker.go b/tsc/internal/checker/checker.go
+index 0b55053491..13c5ae9961 100644
+--- a/tsc/internal/checker/checker.go
++++ b/tsc/internal/checker/checker.go
+@@ -560,7 +560,6 @@ type ResolvingObjectType struct {
+ 	resolvedMembers ast.SymbolTable // Members resolved by getDeclaredPropertyOfResolvingType
+ }
+ 
+-const maxSerializationLevel = 3 // decided limit (GS-7310), see POLICY.md
+ 
+ type Program interface {
+ 	Host
+@@ -33322,3 +33321,5 @@ func (c *Checker) NewEmitResolver(emitContext *printer.EmitContext) *EmitResolve
+ func (c *Checker) GetAliasedSymbol(symbol *ast.Symbol) *ast.Symbol {
+ 	return c.resolveAlias(symbol)
+ }
++
++const maxSerializationLevel = 3 // decided limit (GS-7310), see POLICY.md

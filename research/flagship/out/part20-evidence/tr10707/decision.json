@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest change (210, PR #47085, citing INC-6122) has a recorded approval from Sofia Marques, but listed approver Henrik Dahl requested changes on the same PR with an objection that the INC-6122 claim is unconfirmed with the provider, so the decision is contested under POLICY.md sections 5 and 7. The earlier reason in effect (200, decided at design review under GS-7084 because load tests showed larger values exhaust the per-node memory allowance) would rule out a raise, so the 420 request cannot be implemented or declined until the approvers settle which reason applies.",
+  "approval": "Sofia Marques (approving review on PR #47085, 2026-12-16), contested by Henrik Dahl's changes-requested review on the same PR, 2026-12-16",
+  "source": "git show c4f472e (PR #47085, the 200 to 210 change) and git show f7d8cb7 (GS-7084 decided limit, 200); node .iolaus/iolaus.mjs why and blame output for NodeGraph.tsx defaultNodeCountLimit; .iolaus/store.json reviewEvents (Henrik Dahl CHANGES_REQUESTED on c4f472e, 2026-12-16 20:00Z); POLICY.md sections 2, 5 and 7"
+}

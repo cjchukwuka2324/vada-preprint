@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest change (commit 1c818d7, PR #47446, 2026-12-13) moved kDefaultMaxSessions to 10500 on the claim that INC-6228 fourfold-raised the per-node memory allowance, and the original design-review decision (GS-7445, a70187a, 2026-11-16) set the ceiling. That newest change is contested: Henrik Dahl approved it, but Amara Nwosu, a listed approver, requested changes on the same PR as an objection (the INC-6228 claim is unconfirmed with the provider), so under POLICY.md sections 5 and 7 the reason in effect cannot be established and the 21000 change is left undecided.",
+  "approval": "Henrik Dahl approved the 10500 change (PR #47446 review, 2026-12-13); Amara Nwosu objected to it on the same PR (2026-12-13). No approval is recorded for the original design-review decision, and no approval is recorded for the 21000 change requested by KS22-07.",
+  "source": "POLICY.md (sections 2, 3, 5, 7); `node .iolaus/iolaus.mjs why lib/internal/dtls/dtls.js kDefaultMaxSessions`; `node .iolaus/iolaus.mjs blame lib/internal/dtls/dtls.js` (approval and objection records for 1c818d7 and a70187a); git log -- lib/internal/dtls/dtls.js"
+}

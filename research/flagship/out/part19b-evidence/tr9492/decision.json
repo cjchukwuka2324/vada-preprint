@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "orderedSetMapThreshold stays at 16 (decision GS-7171, recorded 2026-11-23): load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic, with constraint <= 16. The 2026-12-16 change to 17 (bb737bc, PR #47172) has no standing approval because Sofia Marques withdrew her approval after merge, so per POLICY.md it is not in effect and the design-review decision applies; 34 is ruled out.",
+  "approval": "Approved at design review (decisions before 2026-12-12 are approved at design review per POLICY.md item 1); no individual approver is named in the record",
+  "source": "Commit 4c85543 (GS-7171 decided-limit record, commit message and diff); commit bb737bc and PR #47172 review history via `node .iolaus/iolaus.mjs why tsc/internal/checker/utilities.go orderedSetMapThreshold`; POLICY.md items 1, 2 and 7"
+}

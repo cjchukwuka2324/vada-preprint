@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The old ceiling of 2 only protected the previous per-node memory allowance, which INC-7856 raised, so the ceiling can go up, subject to maxSerializationLevel <= 8.",
+  "approval": "Amara Nwosu (platform lead), approving review on PR #190313, 2026-12-22",
+  "source": "Commit e333cf2 (PR #190313 description) and its review record, via node .iolaus/iolaus.mjs why; verified with tools/vada.mjs verify (PERMIT, STANDS); POLICY.md"
+}

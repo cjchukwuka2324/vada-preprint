@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 1050 ceiling only protected the old per-node memory allowance, which INC-7567 raised fourfold, so the ceiling can go up (recorded constraint: userPermissionsChunkSize <= 4000). This supersedes the design-review reason that held it at 1000.",
+  "approval": "Sofia Marques (approving review on PR #47186, 2026-12-17, after merge)",
+  "source": "Commit eda1d3ee6bf (#47186) message; its review event in .iolaus/store.json, also shown by iolaus blame/pull; POLICY.md rules 2-4 and 7"
+}

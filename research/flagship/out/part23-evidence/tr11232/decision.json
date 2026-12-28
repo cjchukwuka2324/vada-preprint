@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "recursiveConsolidateThreshold was decided at design review (GS-7163) to stay at 10 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 11 (commit 50ab1fed5f, 2026-12-16, citing INC-6128) has no Approved-by line, no recorded approving review, and no decisions/ entry, so under POLICY.md it is not in effect and the reason in effect cannot be established; the requested value of 22 is a further change with no approval.",
+  "approval": "unknown (the GS-7163 reason was decided at design review; no named approver is recorded. The 11 change has no approval recorded.)",
+  "source": "POLICY.md (sections 1, 2, 7); decisions/HISTORY.md entry for GS-7163; decisions/tsc/internal/fswatch/watcher.go.md; git commit 6f642128d1 (records the decision, value 10); git commit 50ab1fed5f (sets value 11, 2026-12-16, no Approved-by or Objection-by line); git commit ee85ff8d46 (moves the constant to line 1179, value 11, no behaviour change)."
+}

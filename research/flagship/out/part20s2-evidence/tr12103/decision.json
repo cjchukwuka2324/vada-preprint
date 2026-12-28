@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The 65536 ceiling only protected the old per-node memory allowance, which INC-8034 raised, so the ceiling can go up; load tests passed at every value up to and including 137624.", "approval": "Sofia Marques (approving review on PR #190105, 2026-12-21)", "source": "iolaus why lib/internal/blob.js kDefaultMaxBatchBytes; commit 3974688; POLICY.md"}

@@ -1,0 +1,1 @@
+{"at":"2026-12-26T06:56:47.886Z","call":"verify","to":"1050","action":"DENY","validity":"STANDS","decisionState":"approval-recorded","compliance":"VIOLATES","why":"LIST_PAGE_SIZE = 1050 violates LIST_PAGE_SIZE <= 787; the decision in effect rules the proposal out"}

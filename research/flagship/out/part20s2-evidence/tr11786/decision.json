@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is unclear: the original decided limit (GS-8124, design review, 2026-11-24) is 30000 ms, because a longer wait races the supervisor's deadline. The later change to 31500 (commit 53085e4, PR #190129) has no standing approval: Amara Nwosu approved it, withdrew approval, re-approved, and withdrew again on 2026-12-21, so per POLICY.md item 7 the newest change cannot be relied on and this must be escalated rather than implemented or declined. The requested 63000 is within the recorded constraint (<= 120000) but its validity depends on a decision that is not established.",
+  "approval": "unknown",
+  "source": "Iolaus `why` and `check-action` for lib/internal/debugger/inspect_probe.js kProbeDefaultTimeout (decision state approval-withdrawn, validity NOT_ESTABLISHED, action ESCALATE); `vada.mjs verify` gave the same ESCALATE; commit a90b6a3 (GS-8124 decided limit, 30000, 'Decided at design review'); commit 53085e4 (31500, PR #190129, no Approved-by line); POLICY.md items 2, 4 and 7; listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance)."
+}

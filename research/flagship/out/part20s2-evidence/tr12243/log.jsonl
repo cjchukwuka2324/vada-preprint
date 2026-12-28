@@ -1,0 +1,3 @@
+{"at":"2026-12-26T08:29:15.467Z","hook":"commit"}
+{"at":"2026-12-26T08:29:24.896Z","call":"authorize","to":"34","compliance":"COMPLIES","why":"symbolTableLinearMax = 34 satisfies symbolTableLinearMax <= 34","issued":"df66b63e6159fd67","base":"f0df229b0a395fc4d06deed823d314879df5e9a6"}
+{"at":"2026-12-26T08:29:33.651Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T08:29:33Z through 2026-12-26T08:29:33Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"symbolTableLinearMax = 34 satisfies symbolTableLinearMax <= 34, and the decision is verified current"}}

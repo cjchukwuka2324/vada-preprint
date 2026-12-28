@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was raised from 2 to 3 by commit 14f25b6 (PR #47164) because the old ceiling only guarded a per-node memory allowance that INC-7263 raised fourfold; that change sets the constraint maxSerializationLevel <= 8, so raising it to 6 is within the reason in effect.",
+  "approval": "Henrik Dahl (listed observability lead), approving review on PR #47164 dated 2026-12-10, as recorded by Iolaus; no later dismissal or objection recorded through 2026-12-17T09:00Z.",
+  "source": "POLICY.md; git commit 14f25b6 (checker: set maxSerializationLevel to 3 (#47164)); git commit 14a1ffc (original decided limit, <= 2); Iolaus why entry for tsc/internal/checker/checker.go line 33325; check-action --to 6 returned PERMIT."
+}

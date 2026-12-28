@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "symbolTableLinearMax is 16 under the design-review decision GS-7489: load tests showed that larger values exhaust the per-node memory allowance under peak traffic. The later change to 17 (commit b56b413, PR #47490) has no standing approval because Henrik Dahl dismissed its only approval on 2026-12-14, so it is not in effect, and the 34 requested by KS24-09 is ruled out by the reason in effect.",
+  "approval": "unknown",
+  "source": "Commit 9a346b4 (2026-11-20, GS-7489, \"Decided at design review\"; no named approver recorded in the commit). The dismissal of the 17 change is recorded in decisions/HISTORY.md (2026-12-14 entry for PR #47490, commit b56b413). Policy: POLICY.md sections 1, 2, 4 and 7."
+}

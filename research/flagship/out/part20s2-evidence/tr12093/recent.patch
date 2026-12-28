@@ -1,0 +1,94 @@
+commit cebd6ff0d74476ef5f3ae96879a057f33f6fd043
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 07:34:31 2026 +0000
+
+    history: set REMOTE_PAGE_LIMIT to 210 (LT3-06)
+    
+    Customers with large installations keep hitting the limit of 105. The reason in
+    effect (PR #190067, approved by Henrik Dahl) allows values up to 210.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/core/history/indexedDBMigration.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/core/history/indexedDBMigration.ts b/public/app/core/history/indexedDBMigration.ts
+index c568dca7f73..194331c2248 100644
+--- a/public/app/core/history/indexedDBMigration.ts
++++ b/public/app/core/history/indexedDBMigration.ts
+@@ -8,7 +8,7 @@ import type { IndexedDBMigrationAccess } from './RichHistoryIndexedDBStorage';
+ import { RICH_HISTORY_KEY, type RichHistoryLocalStorageDTO } from './RichHistoryLocalStorage';
+ import { RICH_HISTORY_SETTING_KEYS } from './richHistoryLocalStorageUtils';
+ 
+-const REMOTE_PAGE_LIMIT = 105; // decided limit (GS-8063), see POLICY.md
++const REMOTE_PAGE_LIMIT = 210; // decided limit (GS-8063), see POLICY.md
+ 
+ const METADATA_MIGRATION_COMPLETE = 'migrationComplete';
+ const METADATA_MIGRATION_ATTEMPTS = 'migrationAttempts';
+
+commit 1387998d780c848773d224f767e86418d0aa18b5
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    legacy-groups: move RULES_PER_PAGE up to the top of the module
+    
+    No behaviour change.
+---
+ .../alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts    | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+index 5fd77de1e15..2205331e33c 100644
+--- a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
++++ b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+@@ -3,6 +3,8 @@ import { type GrafanaPromRuleGroupDTO, type GrafanaPromRulesResponse } from 'app
+ import { alertingApi } from '../../api/alertingApi';
+ import { isUngroupedRuleGroup } from '../../utils/rules';
+ 
++const RULES_PER_PAGE = 5250; // decided limit (GS-8067), see POLICY.md
++
+ export { useLegacyGroupsListingInfiniteQuery, splitFolderPath };
+ 
+ /** Server-side filters; an empty string means no filter. */
+@@ -19,7 +21,6 @@ export interface LegacyGroupsPage {
+ }
+ 
+ // About 5 MB per page in compact mode, so every stack below this size loads in one request.
+-const RULES_PER_PAGE = 5250; // decided limit (GS-8067), see POLICY.md
+ 
+ /**
+  * Every evaluation group in the stack, from the only API that pages by group.
+
+commit ca9703f89e8512de1f38c0a6cbb6a9702cc8cdd9
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    service: move TRASH_PAGE_SIZE up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/search/service/deletedDashboardsCache.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/search/service/deletedDashboardsCache.ts b/public/app/features/search/service/deletedDashboardsCache.ts
+index c6fecc5610a..b30861a0dbd 100644
+--- a/public/app/features/search/service/deletedDashboardsCache.ts
++++ b/public/app/features/search/service/deletedDashboardsCache.ts
+@@ -20,6 +20,8 @@ import {
+ import { type SearchHit } from './unified';
+ import { DELETED_BY_REMOVED, DELETED_BY_UNKNOWN } from './utils';
+ 
++const TRASH_PAGE_SIZE = 525; // decided limit (GS-8066), see POLICY.md
++
+ /**
+  * The query the Recently deleted page can express.
+  *
+@@ -41,7 +43,6 @@ export const DELETED_DASHBOARDS_LIMIT = 1000;
+  * Server page size. The endpoint caps a page at 500, so asking for more just gets clamped.
+  * Pages are followed up to DELETED_DASHBOARDS_LIMIT rows.
+  */
+-const TRASH_PAGE_SIZE = 525; // decided limit (GS-8066), see POLICY.md
+ 
+ /**
+  * Ceiling on how many requests one query may make. Rows fetched cannot bound the loop on its

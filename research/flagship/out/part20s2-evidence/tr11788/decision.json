@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The decided limit kProbeDefaultTimeout <= 30000 (commit a90b6a3, design review 2026-11-24) is the reason in effect: the supervising process gives up after twice the wait (60000 ms), so 63000 would race it and users would see a hard kill. The later change to 31500 (commit 53085e4) has no standing approval, because Amara Nwosu's last review on PR #190129 was a dismissal, and POLICY.md rules 2 and 4 say the change is not in effect without one.",
+  "approval": "unknown (the 30000 decision was made at design review per commit a90b6a3, with no named approver recorded; the 31500 change's approval was dismissed and not restored)",
+  "source": "Commit a90b6a3 message (decided limit, Constraint <= 30000); commit 53085e4 message (31500 change); POLICY.md rules 1, 2, 4 and 7; node .iolaus/iolaus.mjs why entry for lines of kProbeDefaultTimeout (dismissal recorded 2026-12-21, review coverage verified through 2026-12-25T17:00:00Z)"
+}

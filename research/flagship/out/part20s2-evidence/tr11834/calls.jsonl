@@ -1,0 +1,2 @@
+{"at":"2026-12-26T06:18:08.588Z","cmd":"why","args":["pkg/services/serviceaccounts/database/token_store.go","maxRetrievedTokens"]}
+{"at":"2026-12-26T06:18:12.956Z","cmd":"check-action","args":["pkg/services/serviceaccounts/database/token_store.go","maxRetrievedTokens","--to","2100"]}

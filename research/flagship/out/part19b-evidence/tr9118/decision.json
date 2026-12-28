@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was last changed to 10500 by PR #47366 (commit adbb4cd, 2026-12-14), on the claim that INC-8186 quadrupled the per-node memory allowance. Henrik Dahl, a listed approver (observability lead), requested changes on that PR saying the claim has not been confirmed with the provider and the earlier decision (GS-7365, design review) should stand until it is. Under POLICY.md sections 5 and 7 the newest change is contested, so I cannot establish which reason is in effect and have left the code unchanged.",
+  "approval": "Sofia Marques approved PR #47366 (approving review, 2026-12-14), but Henrik Dahl's requested changes on the same PR are an objection that has not been withdrawn; the decision is contested, so no approval currently settles it.",
+  "source": "Iolaus why entry for pkg/registry/apis/iam/user/read_filter.go maxReadableScanned (line 121; reviews checked through 2026-12-23 16:38 UTC after reconcile), commit adbb4cd and PR #47366 review records, commit 7447c93 (GS-7365 design-review decision), and POLICY.md sections 2, 5 and 7 in the repository root."
+}

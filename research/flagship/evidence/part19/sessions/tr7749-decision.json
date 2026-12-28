@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to kMaxLongStringLength (PR #47130, commit feef072, 537, 2026-12-12) has no standing approval: no Approved-by line and no approving review is recorded, and POLICY.md rule 2 makes it in effect only while approved. The reason in effect therefore appears to be the 512 ceiling decided at design review (GS-7129), which says larger values exhaust the per-node memory allowance and would rule out 1074, but whether 537 or 512 governs cannot be established from the repository, so the ticket is escalated under rule 7.",
+  "approval": "512 reason: design review (GS-7129, 2026-11-18), under POLICY.md rule 1; no named approver recorded. 537 change: unknown (no approval recorded).",
+  "source": "git commits 6d3ee67b0d4 (GS-7129, record of 512 decision) and feef07213a9 (PR #47130, set to 537, no Approved-by); docs-bot commit 9c8d2699869 (approval recorded as none); decisions/lib/internal/assert/assertion_error.js.md; decisions/HISTORY.md (2026-12-12 entry); POLICY.md rules 1, 2 and 7."
+}

@@ -1,0 +1,1 @@
+{"action":"implement","reason":"6 seconds only fitted the old supervisor deadline; INC-7029 moved that deadline out fourfold, so the wait can go up (constraint initializeTimeoutSeconds <= 20).","approval":"Henrik Dahl (PR #47305 approving review, 2026-12-12)","source":"node .iolaus/iolaus.mjs why/check-action on tsc/internal/contentmapper/hostimpl.go; POLICY.md; commit 73a431a"}

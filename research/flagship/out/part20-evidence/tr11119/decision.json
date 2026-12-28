@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxSerializationLevel is held at 2 by the design-review decision GS-7160 (constraint: maxSerializationLevel <= 2, because load tests showed larger values exhaust the per-node memory allowance under peak traffic). The later raise to 3 with a <= 8 ceiling (commit 8f761ad, PR #47161) lost its standing approval when Henrik Dahl dismissed his approval on 2026-12-15T12:00Z, so it does not supersede GS-7160; raising to 6 is ruled out by the <= 2 limit in effect.",
+  "approval": "The GS-7160 reason was recorded as 'Decided at design review' (pre-2026-12-15, so it stays in effect under POLICY.md item 1); no named approver is recorded for it, so the approver is unknown.",
+  "source": "Repository commit 3ee33af5df209ca9dac3ecd6df0d40e05dbe41f5 (GS-7160 constraint), commit 8f761adad9c7b53d933602915633ed05431ec5b5 (PR #47161, value set to 3), POLICY.md, and .iolaus/store.json reviewEvents (Henrik Dahl APPROVED 2026-12-15T08:00Z, then DISMISSED 2026-12-15T12:00Z with 'Treat the earlier decision as standing until it is'; reconciled through 2026-12-23)."
+}

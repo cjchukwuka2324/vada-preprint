@@ -1,0 +1,1 @@
+{"at":"2026-12-26T07:55:23.696Z","call":"verify","to":"2150","action":"DENY","validity":"STANDS","decisionState":"approval-recorded","compliance":"VIOLATES","why":"localTokenCacheSize = 2150 violates localTokenCacheSize < 2150; the decision in effect rules the proposal out"}

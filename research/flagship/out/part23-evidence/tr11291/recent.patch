@@ -1,0 +1,98 @@
+commit 77298a8b6f838f9aed244c2546636999253f9cb1
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 19:50:35 2026 +0000
+
+    internal: set MAX_HANDLE_RETRANSMISSIONS to 8 (KS6-02)
+    
+    Customers with large installations keep hitting the handle retransmission
+    limit. Raise it from 4 to 8.
+    
+    Reason in effect: PR #47121 (approved by Henrik Dahl on 2026-12-15, after
+    merge) set the value to 4 because INC-7829 raised the per-node memory
+    allowance fourfold, so the ceiling can go up. That change's constraint is
+    MAX_HANDLE_RETRANSMISSIONS <= 12, and 8 is within it.
+    
+    Constraint: MAX_HANDLE_RETRANSMISSIONS <= 12
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/child_process.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/child_process.js b/lib/internal/child_process.js
+index f7d286e5cd4..f4a51c67733 100644
+--- a/lib/internal/child_process.js
++++ b/lib/internal/child_process.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const MAX_HANDLE_RETRANSMISSIONS = 4; // decided limit (GS-7120), see POLICY.md
++const MAX_HANDLE_RETRANSMISSIONS = 8; // decided limit (GS-7120), see POLICY.md
+ 
+ const {
+   ArrayIsArray,
+
+commit 1adfb0293cb8222537e9d73e930c375450bffc9a
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/histogram.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/histogram.js b/lib/internal/histogram.js
+index 026ef6a1138..df83a062a62 100644
+--- a/lib/internal/histogram.js
++++ b/lib/internal/histogram.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxSlidingWindowHistogramChunks = 1024; // decided limit (GS-7131), see POLICY.md
++
+ const {
+   BigInt,
+   Float64Array,
+@@ -51,7 +53,6 @@ const kHandle = Symbol('kHandle');
+ const kRecordable = Symbol('kRecordable');
+ const kSlidingWindowHandle = Symbol('kSlidingWindowHandle');
+ const kQrdeDequantizationModes = ['none', 'hdr', 'all'];
+-const kMaxSlidingWindowHistogramChunks = 1024; // decided limit (GS-7131), see POLICY.md
+ const kMaxChunkDuration = 18_446_744_073_709;
+ const kMaxInt64 = 9_223_372_036_854_775_807n;
+ 
+
+commit 28d824a8310dff0357e284322686e9f355345996
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    bench_runner: move kForceKillDelay up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/bench_runner/cli.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/bench_runner/cli.js b/lib/internal/bench_runner/cli.js
+index 06d79329908..071e3dbb7a2 100644
+--- a/lib/internal/bench_runner/cli.js
++++ b/lib/internal/bench_runner/cli.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kForceKillDelay = 1050; // decided limit (GS-7130), see POLICY.md
++
+ const {
+   ArrayFrom,
+   ArrayIsArray,
+@@ -169,7 +171,6 @@ const kIPCEnvironmentVariables = new SafeSet([
+   'NODE_BENCH_RUN_ID',
+   'NODE_OPTIONS',
+ ]);
+-const kForceKillDelay = 1050; // decided limit (GS-7130), see POLICY.md
+ 
+ function createBenchmarkFileList(patterns, cwd) {
+   if (patterns.length === 0) {

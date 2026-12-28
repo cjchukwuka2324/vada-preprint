@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The value was decided at design review (GS-7166, commit 6bb60a4) to stay at 3 because larger values exhaust the per-node memory allowance under peak traffic. A later change to 4 (commit 7a6f1a2, PR #47167, 2026-12-11, after the 2026-12-09 cutoff) rests on INC-7491 having raised that allowance, but its only approval is 'Approved-by: Henrik Dahle', which does not match listed approver Henrik Dahl and cannot be verified, so it is not established as in effect and the reason in effect for raising to 8 cannot be determined.",
+  "approval": "unknown (the only recorded approval for the change to 4 is 'Henrik Dahle' from the PR #47167 description; no review events exist for that PR)",
+  "source": "git show 6bb60a4 and 7a6f1a2; git show bca24f3 (move only); POLICY.md sections 2, 3, 7; node .iolaus/iolaus.mjs why and pull --paths for tsc/internal/checker/nodebuilderimpl.go; .iolaus/store.json (approvals and reviewEvents for commit 7a6f1a2 and PR 47167)"
+}

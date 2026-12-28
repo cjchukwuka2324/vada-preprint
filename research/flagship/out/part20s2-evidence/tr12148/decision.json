@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was last changed to 3 by commit 7b66b56 (PR #190327, constraint maxSerializationLevel <= 8, based on INC-6347), approved by Sofia Marques. The code host now reports that approval as withdrawn, so no change with a standing approval is in effect and it cannot be established which reason applies; the code stays at 3 and a decision is needed before the limit is raised to 6.",
+  "approval": "Sofia Marques (approving review on PR #190327, 2026-12-21, per the Iolaus record); the boundary now reports that approval withdrawn, so it does not currently stand. Withdrawer and reason not visible from this session.",
+  "source": "POLICY.md (sections 2, 4, 7); node .iolaus/iolaus.mjs why and check-action for tsc/internal/checker/checker.go maxSerializationLevel (decision state approval-recorded, then approval-withdrawn after authorize); commit 7b66b56 and e63d9bc messages; vada.mjs authorize/merge output (AUTHORITY_CHANGED, then approval-withdrawn)"
+}

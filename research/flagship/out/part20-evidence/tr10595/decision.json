@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision (GS-7131, commit c390d90) that kMaxUndoRedoStackSize stays at 2048 with a constraint of <= 2048, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 2150 (commit e34d69d, PR #47132) has no standing approval, so it is not in effect, and 4300 is ruled out by the reason in effect.",
+  "approval": "unknown (the 2048 decision is recorded as 'Decided at design review' with no named approver in the commit; POLICY.md item 1 treats it as approved at design review; the 2150 change was approved by Sofia Marques on PR #47132 but that approval was withdrawn on 2026-12-19 and no approval stands)",
+  "source": "POLICY.md (items 1, 2, 7); git show c390d90 (decision commit message); git show e34d69d (2150 change, Constraint <= 8192); node .iolaus/iolaus.mjs why lib/internal/readline/interface.js kMaxUndoRedoStackSize (approval-withdrawn status, Sofia Marques dismissal on PR #47132 review, reviews checked through 2026-12-23 09:00 UTC)"
+}

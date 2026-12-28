@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "basicRolePermBatchSize was decided at design review at 500 (load tests showed larger values exhaust per-node memory under peak traffic). The newest change, commit 6309ad3 (PR #47367, set to 525 citing INC-8126), has no standing approval: its only approval is from Lena Ortiz, who is not a listed approver in POLICY.md, and it has no Approved-by line. So the reason in effect cannot be established and the change to 1050 needs a decision from a listed approver (Amara Nwosu, Henrik Dahl, or Sofia Marques).",
+  "approval": "unknown",
+  "source": "grafanaGo/POLICY.md; `node .iolaus/iolaus.mjs why pkg/services/accesscontrol/database/seeder.go basicRolePermBatchSize` (re-checked after `vada.mjs reconcile`, which added nothing); git commits c8ff4e7 (design-review decision, limit 500) and 6309ad3 (set to 525, approval-not-recognized) in grafanaGo/pkg/services/accesscontrol/database/seeder.go"
+}

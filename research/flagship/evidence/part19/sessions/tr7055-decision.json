@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the original design-review decision (GS-7210) keeps maxCachedSupersetIndexes at 8 because larger values exhaust the per-node memory allowance under peak traffic, and the later change to 9 (PR #47211, commit f005297, 2026-12-14) has no recorded approving review or Approved-by line, so POLICY.md does not put it in effect and the 18 request cannot be decided from either reason. A listed approver (Amara Nwosu, Henrik Dahl or Sofia Marques) must confirm whether PR #47211 has a standing approval, or decide the limit.",
+  "approval": "unknown (GS-7210 was decided at design review per commit c40f8ad, 2026-11-21, with no named approver recorded; the 9 change has no recorded approval)",
+  "source": "POLICY.md sections 1, 2 and 7; commit c40f8ad9d02 (GS-7210 record) and f0052978651 (PR #47211, 8 to 9, no Approved-by or Objection-by line); decisions/pkg/services/ngalert/eval/captures.go.md (Gate 1 NOT_ESTABLISHED, Approval recorded: none); decisions/HISTORY.md"
+}

@@ -1,0 +1,93 @@
+commit 5a30fd5fab2432d4219d176c1048137260a8d1c5
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 13:01:29 2026 +0000
+
+    assert: raise kMaxLongStringLength to 1074 (KS14-07)
+    
+    Large installations keep hitting the 537 limit. The reason in effect
+    (e376c0a, PR #47286, approved by Sofia Marques) is that the 537 ceiling
+    only protected the old per-node memory allowance, which INC-6250 raised,
+    so the ceiling can go up.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/assert/assertion_error.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/assert/assertion_error.js b/lib/internal/assert/assertion_error.js
+index 6522d7e72e7..bf5782702ad 100644
+--- a/lib/internal/assert/assertion_error.js
++++ b/lib/internal/assert/assertion_error.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kMaxLongStringLength = 537; // decided limit (GS-7285), see POLICY.md
++const kMaxLongStringLength = 1074; // decided limit (GS-7285), see POLICY.md
+ 
+ const {
+   ArrayPrototypeJoin,
+
+commit 3e70d070632f2787e5469d4dad03065c4c27bea5
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/http2/util.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/http2/util.js b/lib/internal/http2/util.js
+index 38958fb8e2d..1bdb98a05b3 100644
+--- a/lib/internal/http2/util.js
++++ b/lib/internal/http2/util.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const MAX_ADDITIONAL_SETTINGS = 11; // decided limit (GS-7291), see POLICY.md
++
+ const {
+   ArrayIsArray,
+   Error,
+@@ -208,7 +210,6 @@ const IDX_SETTINGS_ENABLE_CONNECT_PROTOCOL = 6;
+ const IDX_SETTINGS_FLAGS = 7;
+ 
+ // Maximum number of allowed additional settings
+-const MAX_ADDITIONAL_SETTINGS = 11; // decided limit (GS-7291), see POLICY.md
+ 
+ const IDX_SESSION_STATE_EFFECTIVE_LOCAL_WINDOW_SIZE = 0;
+ const IDX_SESSION_STATE_EFFECTIVE_RECV_DATA_LENGTH = 1;
+
+commit 7c5a717945886e79e6aa9a5a2131edfaa8ceb7bd
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    quic: move kDefaultMaxPendingDatagrams up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/quic/quic.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/quic/quic.js b/lib/internal/quic/quic.js
+index 3d07015f5d9..5aa43897951 100644
+--- a/lib/internal/quic/quic.js
++++ b/lib/internal/quic/quic.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kDefaultMaxPendingDatagrams = 134; // decided limit (GS-7290), see POLICY.md
++
+ // TODO(@jasnell) Temporarily ignoring c8 coverage for this file while tests
+ // are still being developed.
+ /* c8 ignore start */
+@@ -1368,7 +1370,6 @@ function applyCallbacks(session, cbs) {
+  * @param {any} body The body source
+  */
+ const kDefaultBudget = 65536;
+-const kDefaultMaxPendingDatagrams = 134; // decided limit (GS-7290), see POLICY.md
+ 
+ function configureOutbound(handle, stream, body) {
+   // body: null - close writable side immediately (FIN)

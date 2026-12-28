@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "excessiveChangeThreshold is a decided limit (GS-7244, recorded at design review on 2026-11-19 with a constraint of <= 1000) because load tests showed that larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (PR #47245, INC-6294) has no standing approval because its only approval was dismissed, so it is not in effect; the 2100 request exceeds the in-effect limit and is ruled out by that reason.",
+  "approval": "GS-7244: approved at design review (pre-2026-12-15, POLICY.md clause 1). The 1050 change: approval by Amara Nwosu was dismissed on 2026-12-16, so no standing approval.",
+  "source": "POLICY.md clauses 1, 2, 4 and 7; commit ac2c62dc67 (GS-7244, value 1000); commit d20f026592 and PR #47245 (1050, reviews: APPROVED then DISMISSED by Amara Nwosu, the dismissal says to treat the earlier decision as standing); commit 82bb0e61c5 (move only, no value change); tsc/internal/project/filechange.go is unchanged in this session."
+}

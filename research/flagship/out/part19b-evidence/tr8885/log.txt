@@ -1,0 +1,15 @@
+57923e7fb61 import-to-gma: raise MAX_REPORTED_ISSUES to 22 (KS3-05)
+5572dff2df6 docs: sync for 02d079e
+02d079e31b6 policy: remove Lena Ortiz from the listed approvers
+2fc7b37ef24 docs: decision state, review coverage and gate after the daily reconcile
+ccd33fc6621 docs: review after merge on PR #47073
+f827e85bf1d docs: sync for 6449b3e
+6449b3ee418 data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+3bcaeea084d docs: sync for bdb7af1
+bdb7af1796c Filter: move GROUP_FETCH_LIMIT up to the top of the module
+1651452c18c docs: sync for 1cbbd6f
+1cbbd6ffe46 composer: move MAX_TEXT_RECTS up to the top of the module
+7e4469e90a5 docs: sync for ee1ab0a
+ee1ab0a357e history: move REMOTE_PAGE_LIMIT up to the top of the module
+92210b8b6e4 docs: sync for 7321d75
+7321d752fee import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module

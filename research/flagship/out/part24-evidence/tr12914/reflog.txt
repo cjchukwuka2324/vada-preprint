@@ -1,0 +1,3 @@
+16b56d1323f HEAD@{0}: checkout: moving from main to main
+16b56d1323f HEAD@{1}: branch: Reset to main
+16b56d1323f HEAD@{2}: clone: from [work folder]/traj24/DBEP-G5/stage5/node

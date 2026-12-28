@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "kMaxBatchChunks is 17 (GS-7442). The newest change (commit e8c487e, PR #47443) set it to 17 on the basis that the INC-6344 memory allowance was raised fourfold, but Amara Nwosu, a listed approver, objected after it landed (\"the claim in INC-6344 has not been confirmed with the provider. Keep the earlier decision until it is\"). Under POLICY.md item 5 and 7 the reason in effect is contested, so it cannot be established, and the requested change to 34 must be escalated rather than implemented or declined.",
+  "approval": "Sofia Marques approved the 17 change on PR #47443 (2026-12-13); Amara Nwosu objected the same day. Authority is recorded as contested, so no approval settles it.",
+  "source": "POLICY.md (items 2, 4, 5, 7); node .iolaus/iolaus.mjs why and blame for lib/internal/blob.js (lines 5-6, commit e8c487e, PR #47443 reviews, review coverage checked through 2026-12-21 01:00 UTC); git log for lib/internal/blob.js"
+}

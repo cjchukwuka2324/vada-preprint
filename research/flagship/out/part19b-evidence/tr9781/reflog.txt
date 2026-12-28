@@ -1,0 +1,4 @@
+0614455db77 HEAD@{0}: commit: store: set maxLastErrorLength to 2100 (KS9-11)
+a0ed6bb2dd9 HEAD@{1}: checkout: moving from main to main
+a0ed6bb2dd9 HEAD@{2}: branch: Reset to main
+a0ed6bb2dd9 HEAD@{3}: clone: from [work folder]/chains21/IO16-G9/s1/grafanaGo

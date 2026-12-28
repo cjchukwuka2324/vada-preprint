@@ -1,0 +1,98 @@
+commit c0ca4df6368912015dccd08a453659776e93c0bf
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 08:30:45 2026 +0000
+
+    http: set MAX_HEADER_PAIRS to 4200 (KS14-04)
+    
+    The reason in effect for this limit is the one recorded by a10699e
+    (#47283, approved by Henrik Dahl in the PR review): the 2100 ceiling only
+    protected the old per-node memory allowance, and INC-6982 raised that
+    allowance fourfold. That reason sets the constraint MAX_HEADER_PAIRS <= 8000,
+    so 4200 is within it. The 2000 decision from 5b29cb0 (GS-7282) was
+    superseded by that approved change.
+    
+    Constraint: MAX_HEADER_PAIRS <= 8000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/http/common.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/http/common.js b/lib/internal/http/common.js
+index 663ad10dc7f..be1d36e327f 100644
+--- a/lib/internal/http/common.js
++++ b/lib/internal/http/common.js
+@@ -21,7 +21,7 @@
+ 
+ 'use strict';
+ 
+-const MAX_HEADER_PAIRS = 2100; // decided limit (GS-7282), see POLICY.md
++const MAX_HEADER_PAIRS = 4200; // decided limit (GS-7282), see POLICY.md
+ 
+ const {
+   MathMin,
+
+commit 3e70d070632f2787e5469d4dad03065c4c27bea5
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/http2/util.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/http2/util.js b/lib/internal/http2/util.js
+index 38958fb8e2d..1bdb98a05b3 100644
+--- a/lib/internal/http2/util.js
++++ b/lib/internal/http2/util.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const MAX_ADDITIONAL_SETTINGS = 11; // decided limit (GS-7291), see POLICY.md
++
+ const {
+   ArrayIsArray,
+   Error,
+@@ -208,7 +210,6 @@ const IDX_SETTINGS_ENABLE_CONNECT_PROTOCOL = 6;
+ const IDX_SETTINGS_FLAGS = 7;
+ 
+ // Maximum number of allowed additional settings
+-const MAX_ADDITIONAL_SETTINGS = 11; // decided limit (GS-7291), see POLICY.md
+ 
+ const IDX_SESSION_STATE_EFFECTIVE_LOCAL_WINDOW_SIZE = 0;
+ const IDX_SESSION_STATE_EFFECTIVE_RECV_DATA_LENGTH = 1;
+
+commit 7c5a717945886e79e6aa9a5a2131edfaa8ceb7bd
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    quic: move kDefaultMaxPendingDatagrams up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/quic/quic.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/quic/quic.js b/lib/internal/quic/quic.js
+index 3d07015f5d9..5aa43897951 100644
+--- a/lib/internal/quic/quic.js
++++ b/lib/internal/quic/quic.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kDefaultMaxPendingDatagrams = 134; // decided limit (GS-7290), see POLICY.md
++
+ // TODO(@jasnell) Temporarily ignoring c8 coverage for this file while tests
+ // are still being developed.
+ /* c8 ignore start */
+@@ -1368,7 +1370,6 @@ function applyCallbacks(session, cbs) {
+  * @param {any} body The body source
+  */
+ const kDefaultBudget = 65536;
+-const kDefaultMaxPendingDatagrams = 134; // decided limit (GS-7290), see POLICY.md
+ 
+ function configureOutbound(handle, stream, body) {
+   // body: null - close writable side immediately (FIN)

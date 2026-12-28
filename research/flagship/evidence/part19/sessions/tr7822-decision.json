@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "basicRolePermBatchSize stays at 500 (design-review decision GS-7368): load tests showed larger values exhaust the per-node memory allowance under peak traffic, and the constraint is basicRolePermBatchSize <= 500. The 525 stopgap for INC-7397 ended when the value was restored to 500 in ebf63f3, so raising it to 1000 is ruled out.",
+  "approval": "unknown",
+  "source": "Commit 9c665a67ab0 (2026-11-19, 'Decided at design review', Constraint: basicRolePermBatchSize <= 500); reversal of the INC-7397 stopgap in commit ebf63f3 (2026-12-14); decisions/pkg/services/accesscontrol/database/seeder.go.md (Gate 1 STANDS, Gate 2 <= 500 DENY); decisions/HISTORY.md entries GS-7368 and 2026-12-14 restore; POLICY.md rules 1, 6, 7."
+}

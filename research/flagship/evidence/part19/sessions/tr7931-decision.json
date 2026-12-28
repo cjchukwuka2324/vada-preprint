@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The ceiling in effect is the 5000 limit decided at design review (commit b8ec790, GS-7248): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The newer change to 5250 (PR #47249, commit f7fc841, 2026-12-14) has no recorded approval, so under POLICY.md it is not in effect, and whether the reason has changed cannot be established, so the 10500 request needs a decision.",
+  "approval": "unknown",
+  "source": "Repository POLICY.md (rules 1, 2, 7); git commit b8ec790 (2026-11-19, 'legacy-groups: record RULES_PER_PAGE as a decided limit (GS-7248)'); git commit f7fc841 (2026-12-14, 'legacy-groups: set RULES_PER_PAGE to 5250 (#47249)'); node .iolaus/iolaus.mjs why/blame/pull output for legacyGroupsApi.ts, which shows approvals [] and no Approved-by or Objection-by trailers on either commit"
+}

@@ -1,0 +1,5 @@
+6ba3627b29f HEAD@{0}: reset: moving to 6ba3627b29f4cee10e373cb37ff6c50eecac4366
+48bee85876c HEAD@{1}: commit: composer: raise MAX_TEXT_RECTS to 42 (KS12-03)
+6ba3627b29f HEAD@{2}: checkout: moving from main to main
+6ba3627b29f HEAD@{3}: branch: Reset to main
+6ba3627b29f HEAD@{4}: clone: from [work folder]/chains21/IO16-G12/s1/grafanaTS

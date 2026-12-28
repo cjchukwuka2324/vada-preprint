@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7489 (commit 1afdd60): symbolTableLinearMax stays at 16 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 17 (commit 25b8862, citing INC-6645) has no standing approval, since Henrik Dahl's approval was withdrawn, so it cannot be relied on to permit 34, and the withdrawal says the INC-6645 premise is not confirmed.",
+  "approval": "unknown. The 16 limit is recorded only as 'Decided at design review' with no named approver. The 17 change's approval from Henrik Dahl (PR #47490) was withdrawn and does not stand.",
+  "source": "POLICY.md items 1, 2, 4 and 7; node .iolaus/iolaus.mjs why tsc/internal/ast/symbol.go symbolTableLinearMax (validity NOT_ESTABLISHED, state approval-withdrawn); check-action --to 34 returned ESCALATE; git commits 1afdd60796 (GS-7489, design review) and 25b8862a15 (#47490, value 17)."
+}

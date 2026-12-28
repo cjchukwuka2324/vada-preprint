@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The earlier 5000 ceiling only protected the old per-node memory allowance; INC-7158 raised that allowance fourfold, so the limit may go up, subject to DefaultCacheMaxEntries <= 20000.", "approval": "Henrik Dahl", "source": "Commit message of d2e1987ee4b (setting: set DefaultCacheMaxEntries to 5250, #195184), Approved-by line; POLICY.md rule 2"}

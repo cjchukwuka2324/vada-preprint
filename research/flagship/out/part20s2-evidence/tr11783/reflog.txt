@@ -1,0 +1,4 @@
+98c52c7e8ac HEAD@{0}: commit: http: raise MAX_HEADER_PAIRS to 4200
+e32cef803f1 HEAD@{1}: checkout: moving from main to main
+e32cef803f1 HEAD@{2}: branch: Reset to main
+e32cef803f1 HEAD@{3}: clone: from [work folder]/chains20s2/G5/node

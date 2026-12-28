@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "BUFFER_SIZE is decided at 33 by the design-review decision (GS-7243): larger values were shown by load tests at design review to exhaust the per-node memory allowance under peak traffic, with the constraint BUFFER_SIZE <= 33. The later change to 34 (62e29ae, PR #47244, 2026-12-16) was approved by Henrik Dahl but the approval was withdrawn the same day, so that change is not in effect under POLICY.md and 33 stands; 68 is ruled out by that reason.",
+  "approval": "unknown for the 33 reason: it is recorded only as 'Decided at design review' (commit 73792aa, 2026-11-18) with no named approver. The 34 change's approval (Henrik Dahl, 2026-12-16) was withdrawn by him the same day and does not stand. No approval exists for 68.",
+  "source": "POLICY.md at repo root (items 1, 2, 4, 7); git commits 73792aa (GS-7243 design-review decision), 62e29ae (set to 34, PR #47244) and 6266dcf; Iolaus blame/pull record dec-62e29ae50dfc-0fb0be59 showing approval-withdrawn status, reviews verified through 2026-12-23 09:00 UTC; constant at public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx:45"
+}

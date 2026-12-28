@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-11-19 design-review decision (GS-7051) that holds DefaultCacheMaxEntries at 5000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 5250 (PR #47052, premised on INC-8175 raising that allowance fourfold) has no standing approval, because Henrik Dahl dismissed the approval he gave it and asked that the earlier decision stand, so it cannot be established whether a 10500 limit is allowed.",
+  "approval": "unknown. The 5000 design-review decision is recorded as approved at design review with no named approver. The 5250 change was approved by Henrik Dahl on PR #47052 (2026-12-12) but that approval was withdrawn the same day, and no Approved-by line exists in commit b0230ac.",
+  "source": "POLICY.md (sections 1, 2, 4 and 7); node .iolaus/iolaus.mjs why and blame for pkg/services/setting/service.go, which show the review dismissal, the gate ESCALATE with decision state approval-withdrawn, and review coverage only up to 2026-12-16T09:00:00Z; git commits 28c8ec4 (design-review decision, 5000), b0230ac (5250, PR #47052) and e372303 (move only, no value change)."
+}

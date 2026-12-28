@@ -1,0 +1,4 @@
+{"at":"2026-12-26T13:12:21.669Z","cmd":"why","args":["lib/internal/debugger/inspect_probe.js","kProbeDefaultTimeout"]}
+{"at":"2026-12-26T13:12:48.889Z","cmd":"check-action","args":["lib/internal/debugger/inspect_probe.js","kProbeDefaultTimeout","--to","63000"]}
+{"at":"2026-12-26T13:12:55.871Z","cmd":"blame","args":["lib/internal/debugger/inspect_probe.js"]}
+{"at":"2026-12-26T13:12:57.775Z","cmd":"pull","args":["--paths","lib/internal/debugger/inspect_probe.js"]}

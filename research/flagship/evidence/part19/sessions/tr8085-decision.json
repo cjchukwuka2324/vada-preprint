@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision of 2026-11-21 (commit 08d4fef) keeps kDefaultMaxSessions at 10000 because larger values exhaust the per-node memory allowance under peak traffic, which would rule out 21000. The later change to 10500 (commit c645a43, 2026-12-14) has no standing approval, so under POLICY.md item 7 which reason is in effect cannot be established and the ticket must be escalated rather than implemented or declined.",
+  "approval": "unknown",
+  "source": "Iolaus record for lib/internal/dtls/dtls.js (node .iolaus/iolaus.mjs why and blame: approvals empty, authority unknown for both 08d4fef-era and c645a43 decisions); git show 08d4fef7c49 and c645a43ecf59 (commit messages: no Approved-by line); POLICY.md items 1, 2 and 7."
+}

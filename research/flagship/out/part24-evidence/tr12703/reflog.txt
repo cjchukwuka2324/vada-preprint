@@ -1,0 +1,4 @@
+f62ca936c6 HEAD@{0}: commit: ls: set maxLength to 314 (KS15-06)
+fa01d098ed HEAD@{1}: checkout: moving from main to main
+fa01d098ed HEAD@{2}: branch: Reset to main
+fa01d098ed HEAD@{3}: clone: from [work folder]/chains24dry/GIT-G15/s1/TypeScript

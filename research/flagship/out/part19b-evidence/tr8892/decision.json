@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-14 change to 11 (PR #47087), which says the ceiling can go up because INC-6974 raised the per-node memory allowance fourfold; 22 fits that reason and its recorded constraint (<= 40). But that change's standing approval cannot be verified as of today: the Iolaus record checks reviews only through 2026-12-21 01:00 UTC, so a dismissal or requested change after that time is unknown, and POLICY.md section 7 requires escalation in that case.",
+  "approval": "Amara Nwosu (approving review on PR #47087, 2026-12-14 12:00 UTC, a listed approver in POLICY.md); standing not verified after 2026-12-21 01:00 UTC",
+  "source": "Repository commit a54cd44 (hooks: set CONCURRENCY_LIMIT to 11 (#47087), with its Constraint line); node .iolaus/iolaus.mjs why and pull output for useRuleSourcesWithRuler.ts line 10 (review coverage through 2026-12-21T01:00:00Z); POLICY.md sections 2, 4 and 7; original decision eb65dd8 (GS-7086, design review, value 10, constraint <= 10)"
+}

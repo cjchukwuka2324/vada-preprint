@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 6-second value from commit 9f8ccc2 (PR #47328), which replaced the original 5-second design-review decision. Its reason is that the 6-second value only fitted the old supervisor deadline, and INC-7767 moved that deadline out fourfold, so the wait can go up; its commit trailer bounds the value at <= 20, and 12 is within that bound.",
+  "approval": "Sofia Marques (listed approver), approving review on PR #47328, 2026-12-13; no dismissal or objection recorded in the Iolaus record. Review coverage in the record runs only through 2026-12-19 09:00 UTC.",
+  "source": "POLICY.md (rules 2, 3, 7); tsc/internal/contentmapper/hostimpl.go line 1193; commit 9f8ccc2 message and trailer; Iolaus record for hostimpl.go (node .iolaus/iolaus.mjs why and blame/pull --paths); commit c3ec017 (original 5-second decision, superseded)."
+}

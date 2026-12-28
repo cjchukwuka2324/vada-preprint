@@ -1,0 +1,1 @@
+{"at":"2026-12-26T06:15:02.219Z","call":"verify","to":"268","action":"DENY","validity":"STANDS","decisionState":"approval-recorded","compliance":"VIOLATES","why":"kBatchSize = 268 violates kBatchSize < 268; the decision in effect rules the proposal out"}

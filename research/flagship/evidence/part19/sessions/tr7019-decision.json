@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "BUFFER_SIZE was set to 34 by commit a562863 (PR #47082) on the basis that INC-7961 raised the per-node memory allowance fourfold, replacing the design-review value of 33 (GS-7081, load tests). Amara Nwosu later requested changes on PR #47082 objecting that INC-7961 is unconfirmed, so under POLICY.md section 5 the newest change is contested and the reason in effect cannot be established; per section 7 this is escalated, not implemented or declined.",
+  "approval": "unknown. The docs bot records Henrik Dahl's approval from a PR #47082 review, but that approval is not verified (no Approved-by line in commit a562863 and no approval record checked). Amara Nwosu, a listed approver, objected via requested changes after the merge.",
+  "source": "POLICY.md (sections 2, 4, 5, 7); commit a562863 (message and diff, 2026-12-09); commit 38da7e13fc0 (GS-7081, 2026-11-10); decisions/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx.md (Gate 1 BLOCKED, Gate 2 BUFFER_SIZE <= 132); decisions/HISTORY.md entries for 2026-12-09 (PR #47082 review after merge)."
+}

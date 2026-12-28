@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The value in effect is contested: the 10500 set by commit 23be8e0 (citing INC-8113) was objected to after merge by listed approver Henrik Dahl, who asked that the earlier design-review decision (10000, GS-7208) be kept until INC-8113 is confirmed with the provider, so under POLICY.md item 5 the 10500 change is contested and the reason in effect for raising the limit to 21000 cannot be established.",
+  "approval": "unknown - the docs bot records Sofia Marques as approving PR #47209 (the commit 23be8e0 has no Approved-by line), but this cannot be verified from the repository; Henrik Dahl requested changes after merge, which is an objection, not an approval.",
+  "source": "Commit 8d734c10 (GS-7208 design-review decision, 10000); commit 23be8e0 (10500, PR #47209); decisions/pkg/registry/apis/iam/user/read_filter.go.md and decisions/HISTORY.md, including docs-bot commits a512b68 (approval status) and a65d2716 (review after merge by Henrik Dahl); POLICY.md items 2, 4, 5 and 7."
+}

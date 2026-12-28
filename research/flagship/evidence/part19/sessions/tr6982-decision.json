@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "kBatchSize is a decided limit (GS-7442) that stays at 128 per the design-review decision, with a ceiling of 128 (load tests showed higher values exhaust per-node memory). The later change to 134 (commit 4b7db9e, PR #47443) was approved by Amara Nwosu, but that approval was dismissed after merge, so no change has a standing approval and the reason in effect cannot be established (Iolaus Gate 1: NOT_ESTABLISHED; check-action: ESCALATE). Raising to 268 is not permitted under the 128 decision, and the 512 bound in the 134 commit is not a standing approval.",
+  "approval": "unknown (the 128 decision is recorded only as 'decided at design review' with no named approver; the 134 change's approval by Amara Nwosu was withdrawn)",
+  "source": "POLICY.md (rules 1, 2, 4, 7); git log/show of lib/internal/crypto/random.js (a02a605 GS-7442 record; 4b7db9e set 134 for PR #47443; 37eaa3b moved the constant with no value change); node .iolaus/iolaus.mjs why and check-action output for lib/internal/crypto/random.js kBatchSize"
+}

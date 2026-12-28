@@ -1,0 +1,2 @@
+{"at":"2026-12-26T08:33:29.594Z","cmd":"why","args":["public/app/plugins/datasource/graphite/state/providers.ts","MAX_SUGGESTIONS"]}
+{"at":"2026-12-26T08:33:37.478Z","cmd":"check-action","args":["public/app/plugins/datasource/graphite/state/providers.ts","MAX_SUGGESTIONS","--to","10500"]}

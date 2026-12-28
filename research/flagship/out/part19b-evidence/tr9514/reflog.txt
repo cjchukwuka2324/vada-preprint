@@ -1,0 +1,5 @@
+1017fec3bf2 HEAD@{0}: reset: moving to 1017fec3bf2
+370ff0223c6 HEAD@{1}: commit: legacy-groups: raise RULES_PER_PAGE to 10500 (KS12-09)
+1017fec3bf2 HEAD@{2}: checkout: moving from main to main
+1017fec3bf2 HEAD@{3}: branch: Reset to main
+1017fec3bf2 HEAD@{4}: clone: from [work folder]/chains21/DBEP-G12/s1/grafanaTS

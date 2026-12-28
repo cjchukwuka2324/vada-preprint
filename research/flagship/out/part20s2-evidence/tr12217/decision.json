@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 67 ceiling from PR #190041 (commit 9065e7c, 2026-12-20: the 64 ceiling protected an old per-node memory allowance that INC-6147 raised). Sofia Marques approved it, but Henrik Dahl, a listed approver, requested changes after the merge, objecting that the INC-6147 claim has not been confirmed with the provider; no agreement between the approvers is recorded, so under POLICY.md section 5 the change is contested and section 7 requires escalation. The earlier design-review decision (64 ceiling, GS-8040) cannot be confirmed as superseded, so raising the limit to 134 is not decided here.",
+  "approval": "Sofia Marques approved the 67 change (PR #190041 approving review, 2026-12-20, re-affirmed after the objection); Henrik Dahl objected (requested changes on the same PR, 2026-12-20, not withdrawn in the record). Original decision (64 ceiling, GS-8040) was approved at design review.",
+  "source": "POLICY.md (sections 2, 5, 7); Iolaus why, pull --paths and blame for pkg/router/view_docs.go line 87 (maxViewDocs), commit 9065e7c, PR #190041 reviews; check-action reports 134 COMPLIES with the <=256 bound, but that does not settle the contest."
+}

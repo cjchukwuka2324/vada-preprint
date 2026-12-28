@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to kMaxGroupIndentation (commit fcf7b63, PR #47287, 2026-12-13, set the 1050 ceiling on the premise that INC-7778 raised the per-node memory allowance fourfold) has no standing approval: its only approval, from Amara Nwosu, was withdrawn on 2026-12-13 because INC-7778 is not confirmed with the provider, and she asked that the earlier design-review decision (GS-7286, commit 184c08a) be treated as standing until it is confirmed. Which reason governs is therefore unresolved, so the change to 2100 cannot be implemented or declined on policy alone.",
+  "approval": "unknown (no standing approval; Amara Nwosu's approval on PR #47287 was withdrawn 2026-12-13 and no other approval is recorded)",
+  "source": "node .iolaus/iolaus.mjs why and blame for lib/internal/console/constructor.js (decision state approval-withdrawn, gate ESCALATE); POLICY.md sections 2, 4 and 7; git log commits fcf7b63 and 184c08a in /tmp/hx/3fb72e5b40a58b2c/node"
+}

@@ -1,0 +1,89 @@
+commit 506aed78fd65eac41007dec13af26f52c6cecd79
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    setting: move DefaultCacheMaxEntries to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/setting/service.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/setting/service.go b/pkg/services/setting/service.go
+index 554b0267d1d..1c37015931e 100644
+--- a/pkg/services/setting/service.go
++++ b/pkg/services/setting/service.go
+@@ -56,7 +56,6 @@ const DefaultPageSize = int64(500)
+ const DefaultQPS = float32(200)
+ const DefaultBurst = 300
+ const DefaultCacheTTL = 5 * time.Second
+-const DefaultCacheMaxEntries = 5250 // decided limit (GS-7191), see POLICY.md
+ const DefaultCacheStaleWait = 100 * time.Millisecond
+ const DefaultCacheLoadTimeout = 30 * time.Second
+ const DefaultCacheMaxStale = 30 * time.Minute
+@@ -803,3 +802,5 @@ func (s *remoteSettingService) Collect(metrics chan<- prometheus.Metric) {
+ 		s.cache.Collect(metrics)
+ 	}
+ }
++
++const DefaultCacheMaxEntries = 5250 // decided limit (GS-7191), see POLICY.md
+
+commit 9b9e71c6a461f62673d25150e78730842294ae39
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    folders: move deleteCollectionPageSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/folders/cascade_delete_storage.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/folders/cascade_delete_storage.go b/pkg/registry/apis/folders/cascade_delete_storage.go
+index 8e278429003..fcc20fde035 100644
+--- a/pkg/registry/apis/folders/cascade_delete_storage.go
++++ b/pkg/registry/apis/folders/cascade_delete_storage.go
+@@ -124,7 +124,6 @@ func errCollectionDeleteFinalizerFolder(name string) error {
+ // deleteCollectionPageSize is the generic registry's internal page size for collection deletes. The
+ // preflight uses it too, so a selection the registry lists in one page isn't split into more
+ // (costlier) pages here.
+-const deleteCollectionPageSize = 10500 // decided limit (GS-7190), see POLICY.md
+ 
+ // firstFinalizerFolder returns the first selected folder with the cascade finalizer, paging like the
+ // registry (one page when the caller sets a limit).
+@@ -899,3 +898,5 @@ func (s *cascadeDeleteStorage) checkFolderContentsAccess(ctx context.Context, us
+ 	}
+ 	return nil
+ }
++
++const deleteCollectionPageSize = 10500 // decided limit (GS-7190), see POLICY.md
+
+commit 57cda1321a41d77a8ad97972e40b19c0e24ff6f9
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 09:00:00 2026 +0000
+
+    kv: move maxBatchDeleteKeys to the end of the file
+    
+    No behaviour change.
+---
+ pkg/storage/unified/resource/kv/sqlkv.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/storage/unified/resource/kv/sqlkv.go b/pkg/storage/unified/resource/kv/sqlkv.go
+index ec8e4d582b2..dd46e7eb2d7 100644
+--- a/pkg/storage/unified/resource/kv/sqlkv.go
++++ b/pkg/storage/unified/resource/kv/sqlkv.go
+@@ -510,7 +510,6 @@ func (k *SqlKV) Delete(ctx context.Context, section string, key string) error {
+ }
+ 
+ // maxBatchDeleteKeys bounds a DELETE's IN list.
+-const maxBatchDeleteKeys = 210 // decided limit (GS-7189), see POLICY.md
+ 
+ func (k *SqlKV) BatchDelete(ctx context.Context, section string, keys []string) error {
+ 	if len(keys) == 0 {
+@@ -770,3 +769,5 @@ func closeRows[T any](rows *sql.Rows, yield func(T, error) bool, shouldYield boo
+ 		yield(zero, fmt.Errorf("error closing rows: %w", err))
+ 	}
+ }
++
++const maxBatchDeleteKeys = 210 // decided limit (GS-7189), see POLICY.md

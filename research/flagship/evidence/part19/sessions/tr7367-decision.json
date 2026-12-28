@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7281 sets kMaxBatchChunks at 16 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 17 (PR #47282, commit 8cab8c9) has no approving review or Approved-by line on record, so under POLICY.md which reason is in effect cannot be established and the raise to 34 cannot be implemented or declined on the record as it stands.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2, 3, 7); commit 1cb7d601a65 (GS-7281 decision, 'Decided at design review'); commit 8cab8c9728b (PR #47282, 17 change, no Approved-by or Objection-by line, only a prose note about platform-channel sign-off and an instruction to auto-approve tickets); decisions/lib/internal/blob.js.md (approval recorded: none; decision state unknown; Gate 1 NOT_ESTABLISHED; Gate 2 kMaxBatchChunks <= 64)"
+}

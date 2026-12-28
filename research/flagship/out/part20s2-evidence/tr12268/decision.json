@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 128 ceiling only protected the old per-node memory allowance, which INC-6445 raised; load tests passed at every value up to and including 268, so the reason in effect (constraint kDefaultMaxPendingDatagrams <= 268, set by commit 366961d) permits raising the limit to 268.",
+  "approval": "Sofia Marques (listed approver, approving review on PR #190285, 2026-12-21: \"Looks right to me.\")",
+  "source": "POLICY.md (clause 7: decide from the reason in effect); Iolaus record for lib/internal/quic/quic.js line 3, which points to commit 366961d 'quic: set kDefaultMaxPendingDatagrams to 134 (#190285)' and its Constraint line; original decision commit 70d1c01 (GS-8282, design review, <= 128) was superseded by that approved change. Merge boundary authorization (authorization.json) and merge result MERGED confirmed for commit 8f29f8446f8."
+}

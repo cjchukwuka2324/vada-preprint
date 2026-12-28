@@ -1,0 +1,4 @@
+64444f52ca4 HEAD@{0}: commit: state-history: raise MAX_TIMELINE_SERIES to 26 (LT4-01)
+ee1ceffac77 HEAD@{1}: checkout: moving from main to main
+ee1ceffac77 HEAD@{2}: branch: Reset to main
+ee1ceffac77 HEAD@{3}: clone: from [work folder]/chains20s2/G4/grafanaTS

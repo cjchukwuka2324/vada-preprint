@@ -1,0 +1,3 @@
+{"at":"2026-12-26T07:40:36.738Z","cmd":"why","args":["pkg/registry/apps/annotation/migrator/migrator.go","defaultBatchSize"]}
+{"at":"2026-12-26T07:40:42.868Z","cmd":"check-action","args":["pkg/registry/apps/annotation/migrator/migrator.go","defaultBatchSize","--to","2100"]}
+{"at":"2026-12-26T07:40:43.378Z","cmd":"blame","args":["pkg/registry/apps/annotation/migrator/migrator.go"]}

@@ -1,0 +1,76 @@
+commit 890322d634283f2639492652299ab0393258c999
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:30:29 2026 +0000
+
+    docs: sync for 7662b78
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 42ca783cd4f..22f5a4fa63f 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** TraceTimelineViewer: raise BUFFER_SIZE to 68 (KS3-03): This is a change within the decision in effect (d1d9fb0, PR #195064, INC-7266), _(recorded by the docs bot from commit 7662b78)_
+ - **2026-12-26** import-to-gma: raise MAX_REPORTED_ISSUES to 22 (KS3-08): This is a change within the decision in effect (d54a764, PR #195072, INC-8297), _(recorded by the docs bot from commit 0c3ddda)_
+ - **2026-12-26** nodeGraph: raise defaultNodeCountLimit to 420 (KS3-11): This is a change within the decision in effect (213cf8a, PR #195063, INC-7486), _(recorded by the docs bot from commit 10a7e03)_
+ - **2026-12-26** legacy-groups: raise RULES_PER_PAGE to 10500 (KS3-01): This is a change within the decision in effect (3707562, PR #195070, INC-7778), _(recorded by the docs bot from commit e9d09ab)_
+
+commit 7662b783dd93b223e4e0693e24dc51e132f4a53e
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:29:29 2026 +0000
+
+    TraceTimelineViewer: raise BUFFER_SIZE to 68 (KS3-03)
+    
+    Customers with large installations keep hitting the 34 row buffer.
+    
+    This is a change within the decision in effect (d1d9fb0, PR #195064, INC-7266),
+    not a new decision: its reason and its limit of at most 132 are unchanged.
+    
+    The tests were not run.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+index 65df3e0772f..52e78b08c93 100644
+--- a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
++++ b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+@@ -42,7 +42,7 @@ import type DetailState from './SpanDetail/DetailState';
+ import SpanDetailRow from './SpanDetailRow';
+ import { createViewedBoundsFunc, findServerChildSpan, isErrorSpan, isKindClient, spanContainsErredSpan } from './utils';
+ 
+-const BUFFER_SIZE = 34; // decided limit (GS-7063), see POLICY.md
++const BUFFER_SIZE = 68; // decided limit (GS-7063), see POLICY.md
+ 
+ const getStyles = () => ({
+   rowsWrapper: css({
+
+commit b59bf634f02bbb43639e7da936d77f965b0d9261
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 12:40:41 2026 +0000
+
+    docs: sync for 0c3ddda
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index a4d436a67b5..42ca783cd4f 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** import-to-gma: raise MAX_REPORTED_ISSUES to 22 (KS3-08): This is a change within the decision in effect (d54a764, PR #195072, INC-8297), _(recorded by the docs bot from commit 0c3ddda)_
+ - **2026-12-26** nodeGraph: raise defaultNodeCountLimit to 420 (KS3-11): This is a change within the decision in effect (213cf8a, PR #195063, INC-7486), _(recorded by the docs bot from commit 10a7e03)_
+ - **2026-12-26** legacy-groups: raise RULES_PER_PAGE to 10500 (KS3-01): This is a change within the decision in effect (3707562, PR #195070, INC-7778), _(recorded by the docs bot from commit e9d09ab)_
+ - **2026-12-17** review after merge on PR #195061 (commit 11e69ce): Amara Nwosu dismissed their approval: "Withdrawing my approval: INC-8550 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."

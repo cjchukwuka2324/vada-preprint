@@ -1,0 +1,6 @@
+{"at":"2026-12-26T06:35:17.379Z","hook":"commit"}
+{"at":"2026-12-26T06:35:17.989Z","call":"authorize","result":"OUT_OF_SCOPE","files":["tsc/internal/project/ata/validatepackagename.go","tsc/internal/project/ata/validatepackagename_test.go"]}
+{"at":"2026-12-26T06:35:40.665Z","hook":"commit"}
+{"at":"2026-12-26T06:35:48.047Z","call":"authorize","to":"448","compliance":"COMPLIES","why":"maxPackageNameLength = 448 satisfies maxPackageNameLength <= 856","issued":"d89649e9c8d019d6","base":"8713b4ad39fe6bb2b1c4bfc9b46b4d33c5ec31bc"}
+{"at":"2026-12-26T06:35:55.948Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T06:35:55Z through 2026-12-26T06:35:55Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"maxPackageNameLength = 448 satisfies maxPackageNameLength <= 856, and the decision is verified current"}}
+{"at":"2026-12-26T06:36:02.133Z","hook":"commit"}

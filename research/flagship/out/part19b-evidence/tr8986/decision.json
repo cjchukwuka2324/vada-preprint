@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_TIMELINE_SERIES is a decided limit at 12 (GS-7406, design review, 2026-11-18): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 13 (c1aed03, PR #47407) was approved by Henrik Dahl, but that approval was dismissed after the merge and no approval stands, so under POLICY.md the newest change is not in effect; the raise to 26 cannot be established as permitted and needs a decision from a listed approver (Amara Nwosu, Henrik Dahl or Sofia Marques).",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 4, 7); git commit e26c03d (decision recorded at design review); git commit c1aed03 (value 13); node .iolaus/iolaus.mjs why for LokiStateHistory.tsx MAX_TIMELINE_SERIES (approval-withdrawn on PR #47407, dismissed 2026-12-14); vada.mjs verify --to 26 returned ESCALATE, validity NOT_ESTABLISHED, decisionState approval-withdrawn"
+}

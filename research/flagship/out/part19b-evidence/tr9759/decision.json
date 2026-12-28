@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "No reason is settled: the newest one (PR #47101, e364be0: INC-8262 moved the supervisor deadline out fourfold, so the wait can go up) is contested by Sofia Marques as unconfirmed with the provider. The reason it replaced (GS-7100: the supervisor gives up after 60000 ms, so a longer wait races it) would not allow 63000.",
+  "approval": "Henrik Dahl approved the PR #47101 reason, but Sofia Marques objected after merge, so it is contested. The earlier GS-7100 reason was approved at design review.",
+  "source": "POLICY.md rules 2, 5 and 7; decisions/lib/internal/debugger/inspect_probe.js.md; decisions/HISTORY.md (2026-12-12 entries, review coverage through 2026-12-21T01:00:00Z); git commits 0355b6fc624 and 323c104"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was last changed to 10500 (commit 2376227, PR #190207, reason: the 10000 ceiling only protected the old per-node memory allowance that INC-8976 raised), but that change has no standing approval: Sofia Marques approved it, dismissed the approval, re-approved, and then dismissed it again, and the record shows the approval withdrawn with no approval standing. Under POLICY.md rules 2 and 7 the newest change is not in effect and the reason in effect cannot be established, so the requested change to 21000 cannot be implemented or declined on the basis of a reason; it needs a decision by a listed approver (Amara Nwosu, Henrik Dahl or Sofia Marques) on whether the 10500 change, and so the 21000 request, stands.",
+  "approval": "unknown",
+  "source": "Iolaus record for pkg/registry/apis/provisioning/webhooks/webhook_replay.go line 59 (node .iolaus/iolaus.mjs why, blame; review coverage verified-complete through 2026-12-25T17:00:00Z); commit 2376227 message; POLICY.md rules 2, 3, 4 and 7; check-action and vada.mjs verify both returned ESCALATE (decision state approval-withdrawn, validity NOT_ESTABLISHED, constraint maxReplayCacheEntries <= 40000 would be complied with)."
+}

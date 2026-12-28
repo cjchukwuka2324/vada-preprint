@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was recorded at 200 under GS-7209 (\"Decided at design review\", before 2026-12-15, so it stays in effect under POLICY.md section 1), but the newest change, commit 51ee8ca (PR #47210, 2026-12-18, 200 to 210), has no standing approval: no Approved-by line, no approving review, and no review event for #47210 in the Iolaus store. Under POLICY.md section 7 the reason in effect cannot be established, so the request to raise the limit to 420 must be escalated rather than implemented or declined.",
+  "approval": "unknown (the GS-7209 decision names no approver; the 210 change in commit 51ee8ca has no recorded approval)",
+  "source": "git commits fa02a301620 (GS-7209 record, 200) and 51ee8ca6808 (#47210, 210); .iolaus/store.json (approvals [] for 51ee8ca, no reviewEvents for PR 47210, reviewSync reconciledThrough 2026-12-23); POLICY.md sections 1, 2 and 7; pkg/storage/unified/resource/kv/sqlkv.go line 773 currently reads 210"
+}

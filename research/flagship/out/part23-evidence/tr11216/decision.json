@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The old ceiling only protected the previous per-node memory allowance, which INC-8611 raised fourfold, so kMaxBatchChunks may go up subject to kMaxBatchChunks <= 64; this supersedes the GS-7110 design-review reason, and 34 is within it.",
+  "approval": "Henrik Dahl (observability lead, listed approver), via an Approved-by line",
+  "source": "Commit message of eda02e90c8b (internal: set kMaxBatchChunks to 17, #47111), checked against POLICY.md"
+}

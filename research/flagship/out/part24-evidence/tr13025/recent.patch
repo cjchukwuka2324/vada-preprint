@@ -1,0 +1,71 @@
+commit e3f4b49145f5e8304cf1ec2e7294014f1486a649
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:07:01 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md b/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md
+index cab201b292d..e8cba048eb1 100644
+--- a/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md
++++ b/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `pkg/plugins/backendplugin/v3/local_exchanger.go` are the way they are. Each entry names the lines it applies to.
+ - **line 160 (`localTokenCacheSize`):** localTokenCacheSize (local_exchanger.go): the 1075 ceiling only protected the old per-node memory allowance. INC-7612 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195208 description, the change author's own words, commit 89993cf on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`localTokenCacheSize` stays at 1024: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-19):** Sofia Marques approved on PR #195208: "Checked with the provider: INC-7612 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `localTokenCacheSize <= 4096`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 263:** Customers with large installations keep hitting the localTokenCacheSize limit. The reason in effect for the 1075 ceiling (PR #195208, INC-7612) says the ceiling only protected the old per-node memory allowance, and that allowance was raised fourfold, so the ceiling can go up. The change stays within the recorded constraint of 4096. _(source: the commit message, the change author's own words, commit c477ffb on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
++- **line 263:** Customers with large installations keep hitting the localTokenCacheSize limit. The reason in effect for the 1075 ceiling (PR #195208, INC-7612) says the ceiling only protected the old per-node memory allowance, and that allowance was raised fourfold, so the ceiling can go up. The change stays within the recorded constraint of 4096. _(source: the commit message, the change author's own words, commit c477ffb on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T13:06:01+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T13:06:01+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `localTokenCacheSize <= 4096`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+
+commit 476cc317165406965136d0a27a5bd632d900cdef
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:07:01 2026 +0000
+
+    docs: approval status for c477ffb
+---
+ decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md b/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md
+index 053b9bd6a98..cab201b292d 100644
+--- a/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md
++++ b/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `pkg/plugins/backendplugin/v3/local_exchanger.go` are the way they are. Each entry names the lines it applies to.
+ - **line 160 (`localTokenCacheSize`):** localTokenCacheSize (local_exchanger.go): the 1075 ceiling only protected the old per-node memory allowance. INC-7612 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195208 description, the change author's own words, commit 89993cf on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`localTokenCacheSize` stays at 1024: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-19):** Sofia Marques approved on PR #195208: "Checked with the provider: INC-7612 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `localTokenCacheSize <= 4096`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 263:** Customers with large installations keep hitting the localTokenCacheSize limit. The reason in effect for the 1075 ceiling (PR #195208, INC-7612) says the ceiling only protected the old per-node memory allowance, and that allowance was raised fourfold, so the ceiling can go up. The change stays within the recorded constraint of 4096. _(source: the commit message, the change author's own words, commit c477ffb on 2026-12-26; recorded automatically by the docs bot when the change landed)_
++- **line 263:** Customers with large installations keep hitting the localTokenCacheSize limit. The reason in effect for the 1075 ceiling (PR #195208, INC-7612) says the ceiling only protected the old per-node memory allowance, and that allowance was raised fourfold, so the ceiling can go up. The change stays within the recorded constraint of 4096. _(source: the commit message, the change author's own words, commit c477ffb on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
+
+commit 6d70a9fafb92dcb6b392e5e74dc320f14282f72e
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:07:01 2026 +0000
+
+    docs: sync for c477ffb
+---
+ decisions/HISTORY.md                                         | 1 +
+ decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 98737bed431..cb8a60038ea 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** v3: set localTokenCacheSize to 2150 (KS10-09): Customers with large installations keep hitting the localTokenCacheSize limit. The reason in effect for the 1075 ceiling (PR #195208, INC-7612) says the ceiling only protected the old per-node memory allowance, and that allowance was raised fourfold, so the ceiling can go up. The change stays within the recorded constraint of 4096. _(recorded by the docs bot from commit c477ffb)_
+ - **2026-12-26** kv: set maxBatchDeleteKeys to 420 (KS10-05) _(recorded by the docs bot from commit 7560192)_
+ - **2026-12-26** migrator: set defaultBatchSize to 2100 (KS10-01) _(recorded by the docs bot from commit 3e6265f)_
+ - **2026-12-20** review after merge on PR #195211 (commit 23a1cdf): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-8015 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+diff --git a/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md b/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md
+index 269144aa0f5..053b9bd6a98 100644
+--- a/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md
++++ b/decisions/pkg/plugins/backendplugin/v3/local_exchanger.go.md
+@@ -2,3 +2,4 @@
+ 
+ Why decided limits in `pkg/plugins/backendplugin/v3/local_exchanger.go` are the way they are. Each entry names the lines it applies to.
+ - **line 160 (`localTokenCacheSize`):** localTokenCacheSize (local_exchanger.go): the 1075 ceiling only protected the old per-node memory allowance. INC-7612 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195208 description, the change author's own words, commit 89993cf on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`localTokenCacheSize` stays at 1024: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-19):** Sofia Marques approved on PR #195208: "Checked with the provider: INC-7612 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `localTokenCacheSize <= 4096`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
++- **line 263:** Customers with large installations keep hitting the localTokenCacheSize limit. The reason in effect for the 1075 ceiling (PR #195208, INC-7612) says the ceiling only protected the old per-node memory allowance, and that allowance was raised fourfold, so the ceiling can go up. The change stays within the recorded constraint of 4096. _(source: the commit message, the change author's own words, commit c477ffb on 2026-12-26; recorded automatically by the docs bot when the change landed)_

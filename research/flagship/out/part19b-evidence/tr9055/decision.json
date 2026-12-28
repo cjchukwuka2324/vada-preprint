@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 11 ceiling only protected the old per-node memory allowance, which INC-6812 raised fourfold, so the ceiling can go up; the recorded constraint is recursiveConsolidateThreshold <= 40, and 22 is within it.",
+  "approval": "Sofia Marques (listed approver, data governance), approving review on PR #47161 dated 2026-12-12, before the merge; no dismissal or changes-requested on that PR is recorded.",
+  "source": "Iolaus record for tsc/internal/fswatch/watcher.go (line 1179, GS-7160; newest change commit 8de6d63 'fswatch: set recursiveConsolidateThreshold to 11 (#47161)'; commit message and PR #47161 description); POLICY.md rules 1-2 and 7. Review sync coverage is recorded only through 2026-12-21 01:00 UTC."
+}

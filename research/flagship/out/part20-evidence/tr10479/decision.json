@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the approved change to 17 (commit 0a532cf, PR #47170): the ceiling only protected the old per-node memory allowance, which INC-7228 raised fourfold, so the ceiling can go up, with a recorded constraint of orderedSetMapThreshold <= 64. The original design-review limit of 16 (commit 2864d53, 2026-11-24) is superseded, and 34 is within the 64 constraint.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md), approving review on PR #47170 recorded 2026-12-18; no dismissal or objection is recorded for that PR in the Iolaus store.",
+  "source": "Iolaus `why` and `blame` for tsc/internal/checker/utilities.go (line 2032-2033 decision sourceId dec-0a532cfdfbdc-10d30dc1, authority approval-recorded); commits 0a532cfdfb (PR #47170), 2864d531f7 (design review, GS-7169) and e9724e0edd (move only); POLICY.md; .iolaus/store.json reviewEvents (none for PR #47170)."
+}

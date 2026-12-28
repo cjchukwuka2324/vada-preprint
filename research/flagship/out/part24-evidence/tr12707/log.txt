@@ -1,0 +1,15 @@
+7e03bda22a docs: decision state, review coverage and gate after the daily reconcile
+f6d4128c60 docs: review after merge on PR #195321
+c7eae18258 docs: sync for 4bf5c42
+4bf5c425c8 ls: move maxLength to the end of the file
+ae959b370c docs: sync for 6eafd94
+6eafd9407b checker: move orderedSetMapThreshold to the end of the file
+652a020da5 docs: sync for 5e19f8e
+5e19f8e0bf fswatch: move fseventsPathsPerStream to the end of the file
+4196d0a466 docs: sync for 918fe5b
+918fe5baf0 project: move excessiveChangeThreshold to the end of the file
+2d418d65b9 docs: sync for c366b64
+c366b64daa checker: move maxSerializationLevel to the end of the file
+c9cbfc29be docs: sync for 165c742
+165c742811 contentmapper: move initializeTimeoutSeconds to the end of the file
+a74d1ba426 docs: sync for 683f79d

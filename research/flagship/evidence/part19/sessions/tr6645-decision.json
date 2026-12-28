@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kProbeDefaultTimeout is 30000 ms because the supervising process gives up after twice that; a longer wait races it and users see a hard kill instead of an error. Raising it to 60000 is exactly that ruled-out case.",
+  "approval": "design review (GS-7283, 2026-11-14), which POLICY.md item 1 treats as approved; no named approver is recorded in the commit",
+  "source": "commit 0d1803c427d 'debugger: record kProbeDefaultTimeout as a decided limit (GS-7283)' (decided at design review); the temporary 31500 stopgap from INC-6178 (bd8daf1, Approved-by Amara Nwosu) was ended by c4015d9 on 2026-12-12, so per POLICY.md item 6 the GS-7283 reason applies again; decisions/lib/internal/debugger/inspect_probe.js.md and decisions/HISTORY.md agree"
+}

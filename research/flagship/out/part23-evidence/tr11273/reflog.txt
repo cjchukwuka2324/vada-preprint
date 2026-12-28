@@ -1,0 +1,4 @@
+c5d53719046 HEAD@{0}: commit: list: set MAX_ACCUMULATED_NOTEBOOKS to 4200 (KS3-05)
+3d9c25d3996 HEAD@{1}: checkout: moving from main to main
+3d9c25d3996 HEAD@{2}: branch: Reset to main
+3d9c25d3996 HEAD@{3}: clone: from [work folder]/chains23/DBEP-G3/s1/grafanaTS

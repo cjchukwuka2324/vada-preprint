@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxLength stays at 150 because load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic (constraint maxLength <= 150). The later change to 157 (commit ab97e1a, PR #47163) has no standing approval: Amara Nwosu's approving review was dismissed after the merge and never reinstated, so under POLICY.md it is not in effect and the design-review limit applies, which rules out 314.",
+  "approval": "unknown",
+  "source": "Commit 1fcebc2 (2026-11-11, 'ls: record maxLength as a decided limit (GS-7162)'), which says 'Decided at design review' and 'Constraint: maxLength <= 150'; the Iolaus entry for tsc/internal/ls/symbols.go maxLength (decision state approval-withdrawn, Amara Nwosu's approval on PR #47163 dismissed 2026-12-10); POLICY.md items 1, 2 and 4. The record names no individual approver for the design-review decision."
+}

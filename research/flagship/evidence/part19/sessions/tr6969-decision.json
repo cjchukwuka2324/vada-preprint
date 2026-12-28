@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The decision in effect is 3a5141c (GS-7410), which keeps SEARCH_CACHE_MAX_ENTRIES at 20 because larger values exhaust the per-node memory allowance under peak traffic; it predates 2026-12-11, so POLICY.md item 1 keeps it in effect. Raising the limit to 40 is a later change to a decided limit, and no standing approval from a listed approver (Amara Nwosu, Henrik Dahl, Sofia Marques) exists for it, so the reason in effect rules it out.",
+  "approval": "unknown",
+  "source": "git show 3a5141c (commit message: 'Decided at design review', Constraint: <= 20); POLICY.md items 1, 2 and 7; Iolaus why/blame for metricResourceClient.ts line 9 (restore of 0828ab7 back to 3a5141c; no approvals or objections on the 20 or 40 change); git log shows the only Approved-by line (Henrik Dahl, 0828ab7) belongs to the reverted stopgap of 21, not to 40."
+}

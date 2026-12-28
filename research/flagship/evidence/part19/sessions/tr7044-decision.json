@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to orderedSetMapThreshold (17, commit 6ca657f, 2026-12-12) is in effect only with a standing approval from a listed approver, and that approval cannot be verified: the commit has no Approved-by line and the docs bot's record of an approval from a PR #47171 review cannot be checked from this session. If that approval stands, the 17 reason (the old memory allowance was raised fourfold) applies; if not, the design-review reason (GS-7170, value 16: larger values exhaust the per-node memory allowance under peak traffic) applies and 34 is ruled out.",
+  "approval": "unknown: the docs bot records Amara Nwosu (platform lead) as approving from a PR #47171 review, but that review is not verifiable here and the commit carries no Approved-by line",
+  "source": "git show 6ca657f8c0 (commit message has no approval trailer); decisions/tsc/internal/checker/utilities.go.md and decisions/HISTORY.md (2026-12-12 entry, 'Approval recorded ... not checked against the approval policy'); commit 61017f5ad1 (GS-7170 design-review record of 16); POLICY.md rules 2, 4 and 7"
+}

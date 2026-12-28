@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for the limit is contested. The 10500 change (PR #47446, commit 1c818d7) says the ceiling only guarded an old per-node memory allowance that INC-6228 raised fourfold, but listed approver Amara Nwosu requested changes saying that claim is not confirmed with the provider and the earlier decision should stand until it is; the earlier design-review decision (GS-7445, value 10000) rests on load tests showing larger values exhaust per-node memory, and the Iolaus check of 21000 is DENY/BLOCKED while the objection stands.",
+  "approval": "Henrik Dahl approved the 10500 change (approving review on PR #47446, 2026-12-13); Amara Nwosu objected (changes requested on the same PR, 2026-12-13), so the approval is contested. The original design-review decision has no named approver in the record (unknown).",
+  "source": "Repository POLICY.md (rules 2, 5, 7); node .iolaus/iolaus.mjs why and blame for lib/internal/dtls/dtls.js kDefaultMaxSessions; check-action --to 21000 returned DENY (validity BLOCKED, decision contested); commit messages 1c818d7 and a70187a."
+}

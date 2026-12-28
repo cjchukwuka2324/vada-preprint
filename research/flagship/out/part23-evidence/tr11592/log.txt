@@ -1,0 +1,15 @@
+e890a0ed34 ls: set maxLength to 314 (KS8-09)
+2129046dec fswatch: move fseventsPathsPerStream to the end of the file
+36d986bf38 compiler: move maxContentMapperFailures to the end of the file
+8bd955d2d5 checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+7e22404cc5 checker: move maxSerializationLevel to the end of the file
+6fdf9db408 contentmapper: move initializeTimeoutSeconds to the end of the file
+79352bf85c ls: move maxSelectionRangeDepth to the end of the file
+5e1f7abb62 project: move excessiveChangeThreshold to the end of the file
+26de70a96b ipc: move serverRecentRequestCapacity to the end of the file
+9250d6ef1c fswatch: move recursiveConsolidateThreshold to the end of the file
+8b35edd316 ls: move maxLength to the end of the file
+05027037dd checker: move orderedSetMapThreshold to the end of the file
+e9c99a46a0 ast: move symbolTableLinearMax to the end of the file
+cdc768398c fswatch: set fseventsPathsPerStream to 537 (#47172)
+91f912a93c compiler: set maxContentMapperFailures to 6 (#47171)

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be settled from the record: the original design-review decision (GS-7166, commit 80fecdd) fixes excessiveChangeThreshold at 1000 with a constraint of <= 1000 because larger values exhaust the per-node memory allowance under peak traffic, while the later change to 1050 (commit b6ac582, PR #47167, citing INC-8124) lost its only approval when Sofia Marques dismissed it on 2026-12-22 and states INC-8124 is not confirmed with the provider. Requested value 2100 would exceed the design-review constraint, so it needs a decision before any change.",
+  "approval": "Original 1000 limit: design review (approvers not named in the record, commit 80fecdd, 2026-11-18). Later 1050 change: approved by Sofia Marques on PR #47167 (2026-12-14), approval withdrawn 2026-12-22, so no approval stands for it.",
+  "source": "Iolaus record: `node .iolaus/iolaus.mjs why tsc/internal/project/filechange.go excessiveChangeThreshold` (after `vada.mjs reconcile`, reviews read through 2026-12-22T23:06:03Z); git commits 80fecdd and b6ac582 in TypeScript repo; POLICY.md rules 1, 2, 4 and 7; listed approvers in POLICY.md rule 3: Amara Nwosu, Henrik Dahl, Sofia Marques."
+}

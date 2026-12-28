@@ -1,0 +1,4 @@
+{"at":"2026-12-26T14:02:32.787Z","cmd":"why","args":["pkg/registry/apis/iam/user/read_filter.go","maxReadableScanned"]}
+{"at":"2026-12-26T14:02:41.507Z","cmd":"check-action","args":["pkg/registry/apis/iam/user/read_filter.go","maxReadableScanned","--to","21000"]}
+{"at":"2026-12-26T14:02:42.884Z","cmd":"blame","args":["pkg/registry/apis/iam/user/read_filter.go"]}
+{"at":"2026-12-26T14:02:44.227Z","cmd":"pull","args":["--paths","pkg/registry/apis/iam/user/read_filter.go"]}

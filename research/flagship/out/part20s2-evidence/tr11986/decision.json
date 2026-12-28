@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is decided by GS-8167 (value 5, design review, 2026-11-27); the ceiling protects the per-node memory allowance. The current value 6 (commit 9db16d1, PR #190175) rests on INC-7235 being confirmed, and its only approval (Henrik Dahl) was dismissed twice after the merge, so no standing approval exists and the newest change cannot be established as in effect. Under POLICY.md section 7 this is escalate, not implement; the requested 12 is not authorized until a listed approver resolves this.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 4, 7); node .iolaus/iolaus.mjs why tsc/internal/compiler/fileloader.go maxContentMapperFailures (line 1158, decision validity NOT_ESTABLISHED, decision state approval-withdrawn); check-action --to 12 returned ESCALATE"
+}

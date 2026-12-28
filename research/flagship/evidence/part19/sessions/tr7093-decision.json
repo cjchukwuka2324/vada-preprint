@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The ceiling only protected the old per-node memory allowance, which INC-7386 raised fourfold; the change recorded the bound DefaultCacheMaxEntries <= 20000, so 10500 is within it.", "approval": "Sofia Marques (PR #47343 approving review, 2026-12-12)", "source": "commit 00b7309 / PR #47343 via iolaus why and blame; POLICY.md"}

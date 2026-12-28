@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit's value of 11 was changed by dc96f0c (PR #47247), which is the newest change to the decided limit and states the ceiling can go up because the per-node memory allowance was raised fourfold; its recorded constraint is CONCURRENCY_LIMIT <= 40, so 22 is within the reason in effect. The original GS-7246 design-review decision (value 10, constraint <= 10) is superseded by that approved change.",
+  "approval": "Amara Nwosu (listed approver; Approved-by line in commit dc96f0c1b2bc message, PR #47247). No dismissal, objection or changes-requested review is recorded against PR #47247.",
+  "source": "git show dc96f0c (commit message Approved-by line); git log on useRuleSourcesWithRuler.ts; POLICY.md; Iolaus blame for line 10 and .iolaus/store.json reviewEvents (none for PR 47247; dismissals and objections there concern PRs 47244, 47245 and 47251)."
+}

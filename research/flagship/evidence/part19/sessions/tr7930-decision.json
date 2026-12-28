@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (GS-7248, commit b8ec790, 2026-11-19, before the 2026-12-11 cutoff): RULES_PER_PAGE stays at 5000 because larger values exhaust the per-node memory allowance under peak traffic (constraint <= 5000). The current value of 5250 came from a later change (f7fc841, 2026-12-14, PR #47249, citing INC-8923) that has no standing approval recorded, so it cannot be treated as superseding the design-review limit, and the ticket's 10500 would be a further change to a decided limit that cannot be confirmed as allowed.",
+  "approval": "unknown (the design-review decision is recorded only as 'Decided at design review' with no named approver; the 5250 change has no Approved-by line, no approving review, and no objection recorded)",
+  "source": "POLICY.md at the repository root (items 1, 2, 7); git commits b8ec790 and f7fc841 on main; Iolaus why/blame/pull output for public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts (decision state unknown, reviews synced through 2026-12-19, none recorded)"
+}

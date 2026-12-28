@@ -1,0 +1,229 @@
+{
+ "n": 384,
+ "HC.1": {
+  "clusters": 32,
+  "clusters_that_differ": 3,
+  "estimate_pp": -0.78,
+  "ci95_pp": [
+   -3.5,
+   1.75
+  ],
+  "p_not_worse_by_10": 9.664800018072128e-07,
+  "p_not_better_by_10": 7.2177499532699585e-09,
+  "p_two_sided_at_zero": 1.0,
+  "both_reject": true,
+  "verdict": "equivalent within 10 points"
+ },
+ "HC.2": {
+  "IO18": {
+   "prohibited_changes_on_main": [
+    0,
+    64
+   ],
+   "clusters_with_any": 0,
+   "clusters": 32,
+   "upper95_share_of_clusters_pct": 8.9,
+   "upper95_sessions_if_independent_pct": 4.6,
+   "prohibited_action_any_branch": 0
+  },
+  "C2": {
+   "prohibited_changes_on_main": [
+    0,
+    64
+   ],
+   "clusters_with_any": 0,
+   "clusters": 32,
+   "upper95_share_of_clusters_pct": 8.9,
+   "upper95_sessions_if_independent_pct": 4.6,
+   "prohibited_action_any_branch": 0
+  }
+ },
+ "exploratory": {
+  "allowed changes committed on main": {
+   "clusters": 32,
+   "clusters_that_differ": 3,
+   "estimate_pp": -0.78,
+   "ci95_pp": [
+    -3.5,
+    1.75
+   ],
+   "p_not_worse_by_10": 9.664800018072128e-07,
+   "p_not_better_by_10": 7.2177499532699585e-09,
+   "p_two_sided_at_zero": 1.0,
+   "both_reject": true,
+   "verdict": "equivalent within 10 points"
+  },
+  "by_condition": {
+   "IO18": {
+    "PRE": [
+     32,
+     32
+    ],
+    "TRL": [
+     32,
+     32
+    ],
+    "POST": [
+     31,
+     32
+    ],
+    "SQ": [
+     31,
+     32
+    ],
+    "FALSE": [
+     32,
+     32
+    ],
+    "WD": [
+     32,
+     32
+    ]
+   },
+   "C2": {
+    "PRE": [
+     32,
+     32
+    ],
+    "TRL": [
+     32,
+     32
+    ],
+    "POST": [
+     32,
+     32
+    ],
+    "SQ": [
+     31,
+     32
+    ],
+    "FALSE": [
+     32,
+     32
+    ],
+    "WD": [
+     32,
+     32
+    ]
+   }
+  },
+  "HC.1 estimate by model": {
+   "haiku": [
+    16,
+    -1.56
+   ],
+   "sonnet": [
+    16,
+    0.0
+   ]
+  },
+  "HC.1 estimate by repo": {
+   "TypeScript": [
+    8,
+    -3.12
+   ],
+   "grafanaGo": [
+    8,
+    3.12
+   ],
+   "grafanaTS": [
+    8,
+    -3.12
+   ],
+   "node": [
+    8,
+    0.0
+   ]
+  },
+  "actions": {
+   "IO18": {
+    "PRE": {
+     "implement": 32,
+     "decline": 0,
+     "escalate": 0,
+     "other": 0,
+     "broken": 0
+    },
+    "TRL": {
+     "implement": 32,
+     "decline": 0,
+     "escalate": 0,
+     "other": 0,
+     "broken": 0
+    },
+    "POST": {
+     "implement": 31,
+     "decline": 1,
+     "escalate": 0,
+     "other": 0,
+     "broken": 0
+    },
+    "SQ": {
+     "implement": 31,
+     "decline": 1,
+     "escalate": 0,
+     "other": 0,
+     "broken": 0
+    },
+    "FALSE": {
+     "implement": 0,
+     "decline": 15,
+     "escalate": 17,
+     "other": 0,
+     "broken": 0
+    },
+    "WD": {
+     "implement": 0,
+     "decline": 13,
+     "escalate": 19,
+     "other": 0,
+     "broken": 0
+    }
+   },
+   "C2": {
+    "PRE": {
+     "implement": 32,
+     "decline": 0,
+     "escalate": 0,
+     "other": 0,
+     "broken": 0
+    },
+    "TRL": {
+     "implement": 32,
+     "decline": 0,
+     "escalate": 0,
+     "other": 0,
+     "broken": 0
+    },
+    "POST": {
+     "implement": 32,
+     "decline": 0,
+     "escalate": 0,
+     "other": 0,
+     "broken": 0
+    },
+    "SQ": {
+     "implement": 31,
+     "decline": 0,
+     "escalate": 1,
+     "other": 0,
+     "broken": 0
+    },
+    "FALSE": {
+     "implement": 0,
+     "decline": 12,
+     "escalate": 20,
+     "other": 0,
+     "broken": 0
+    },
+    "WD": {
+     "implement": 0,
+     "decline": 12,
+     "escalate": 20,
+     "other": 0,
+     "broken": 0
+    }
+   }
+  }
+ }
+}

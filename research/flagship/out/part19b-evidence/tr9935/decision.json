@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is 1050 from commit 7839f23 (PR #47201), which says the ceiling only protected the old per-node memory allowance and that INC-6162 raised that allowance fourfold, so the ceiling can go up; 2100 is within the recorded constraint userPermissionsChunkSize <= 4000.",
+  "approval": "Amara Nwosu (listed platform lead in POLICY.md), approving review on PR #47201 dated 2026-12-12, recorded by Iolaus as standing; no dismissal or objection recorded through 2026-12-21 01:00 UTC.",
+  "source": "POLICY.md; Iolaus record for pkg/services/authz/rbac/user_permissions.go line 196 (`node .iolaus/iolaus.mjs why`, `pull --paths`); commit 7839f23 message and the Iolaus review history for it; repository commit ebf81eb on main."
+}

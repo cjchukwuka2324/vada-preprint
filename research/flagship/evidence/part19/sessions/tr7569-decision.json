@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 157 change (PR #47488), which replaced the design-review value of 150 and recorded the constraint maxLength <= 600, because the per-node memory allowance was raised fourfold under INC-6409. 314 is within that constraint.",
+  "approval": "Amara Nwosu (platform lead), approving review on PR #47488 dated 2026-12-13; no objection or withdrawal recorded in Iolaus through 2026-12-19T09:00Z",
+  "source": "POLICY.md (rule 7 and the standing-approval rule); commit ebfe9576f0 'ls: set maxLength to 157 (#47488)' with its Constraint trailer; commit 7cd1fc297e (design-review value 150); node .iolaus/iolaus.mjs why and pull output for tsc/internal/ls/symbols.go"
+}

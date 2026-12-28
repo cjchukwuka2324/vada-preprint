@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit is 12 (design review, GS-7206, commit 851f541): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 13 (commit 3d06da9, PR #47207, 2026-12-17, citing INC-7838) has no recorded standing approval from a listed approver, so under POLICY.md item 7 it cannot be established which reason is in effect for raising the limit to 26; the change is escalated to the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques).",
+  "approval": "unknown",
+  "source": "git show 851f541 and 3d06da9 (commit messages); POLICY.md items 2, 3, 6 and 7; iolaus why (Gate 1 NOT_ESTABLISHED, no approvals or objections recorded); iolaus check-action --to 26 returned ESCALATE"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the one recorded with the 210 ceiling change (#47401, 2026-12-12): the ceiling protected an old per-node memory allowance that INC-8817 raised fourfold, so it can go up, with a recorded constraint of <= 800. That change's approval is now reported withdrawn by the merge boundary (authorize returned approval-withdrawn), so the newest change to the limit has no standing approval and the reason in effect cannot be established. Per POLICY.md item 7 the ticket is escalated and the code is left unchanged.",
+  "approval": "Amara Nwosu approved #47401 (approving review, 2026-12-12, \"Looks right to me.\"); the merge boundary now reports that approval withdrawn, so no standing approval.",
+  "source": "Iolaus record for public/app/plugins/panel/nodeGraph/NodeGraph.tsx line 34 (commit 7b7b0d3, PR #47401 description and approval review); POLICY.md at HEAD; `node /tmp/hx/563e670f68aadd8a/tools/vada.mjs authorize` refusal (decisionState approval-withdrawn)."
+}

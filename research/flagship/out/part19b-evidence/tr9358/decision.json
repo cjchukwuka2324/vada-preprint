@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is decided at design review to stay at 8, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. A later change to 9 (PR #47209, commit 037536c) has no standing approval from a listed approver, so it is not in effect, and whether 18 is allowed cannot be established from the reason in effect without a decision.",
+  "approval": "unknown for the in-effect decision: the design-review entry (commit 519c2d9) does not name its approver. The change to 9 was approved only by Lena Ortiz, who is not a listed approver in POLICY.md (Amara Nwosu, Henrik Dahl, Sofia Marques).",
+  "source": "POLICY.md rules 2 and 7; iolaus why on pkg/services/ngalert/eval/captures.go (maxCachedSupersetIndexes, after running vada reconcile through 2026-12-23T01:07:27Z); git commits 519c2d9 (design review, stays at 8) and 037536c (PR #47209, set to 9)."
+}

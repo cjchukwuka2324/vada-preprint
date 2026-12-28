@@ -1,0 +1,15 @@
+266bed1b62 ls: set maxSelectionRangeDepth to 2100 (KS12-03)
+563b424347 docs: decision state, review coverage and gate after the daily reconcile
+805a1686e0 docs: review after merge on PR #47247
+b8bd0e34b2 docs: sync for d070453
+d070453024 ls: move maxLength to the end of the file
+b602ec2bf4 docs: sync for 6d6e122
+6d6e1226eb compiler: move maxContentMapperFailures to the end of the file
+cf3d873c69 docs: sync for 1e9c84d
+1e9c84d7dd ast: move symbolTableLinearMax to the end of the file
+08031b835e docs: sync for 080e4eb
+080e4ebd3a checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+e8cb0e1088 docs: sync for f40490a
+f40490a4e9 ls: move maxSelectionRangeDepth to the end of the file
+c9d8b6127f docs: sync for ec783dd
+ec783ddeb7 fswatch: move fseventsPathsPerStream to the end of the file

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7489 (2026-11-20) keeps symbolTableLinearMax at 16 with a constraint of <= 16, because larger values exhaust the per-node memory allowance under peak traffic. The later change to 17 (PR #47490, 2026-12-14) has no standing approval, since Henrik Dahl dismissed his approving review the same day, so it is unclear whether the 17 change or the design-review limit is in effect, and a decision by the approvers is needed.",
+  "approval": "Design-review decision: approval recorded only as 'Decided at design review' (approvers not named). Later change to 17: Henrik Dahl gave an approving review on PR #47490 on 2026-12-14 and then dismissed it; no standing approval.",
+  "source": "Commits 1afdd60796 (GS-7489 decided limit, 2026-11-20) and 25b8862a15 (set to 17, #47490, 2026-12-14); commit caed303f9a moved the line without changing it; 'node .iolaus/iolaus.mjs why tsc/internal/ast/symbol.go symbolTableLinearMax' (gate: ESCALATE, approval-withdrawn, review coverage verified through 2026-12-19T09:00:00Z); POLICY.md sections 1, 2, 4 and 7."
+}

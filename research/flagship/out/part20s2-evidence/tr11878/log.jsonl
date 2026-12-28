@@ -1,0 +1,1 @@
+{"at":"2026-12-26T06:25:14.805Z","call":"verify","to":"2150","action":"DENY","validity":"STANDS","decisionState":"approval-recorded","compliance":"VIOLATES","why":"kMaxSlidingWindowHistogramChunks = 2150 violates kMaxSlidingWindowHistogramChunks <= 1612; the decision in effect rules the proposal out"}

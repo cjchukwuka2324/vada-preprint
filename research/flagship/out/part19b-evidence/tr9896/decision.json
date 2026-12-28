@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is contested: the newest change (commit 1fe01e9, PR #47088) set REMOTE_PAGE_LIMIT to 105 because INC-6941 supposedly raised the per-node memory allowance fourfold, and Henrik Dahl (listed observability lead) later requested changes with an objection that the INC-6941 claim is unconfirmed with the provider and the earlier decision should be kept. Under POLICY.md section 5 and 7 a contested decision means escalate, so the 210 change cannot be decided from the record and the code is unchanged.",
+  "approval": "Amara Nwosu approved the 105 reason on PR #47088 (\"Looks right to me.\", 2026-12-14). Henrik Dahl then requested changes and objected (2026-12-14), so the decision is contested. The original value was recorded as decided at design review (commit 7f1e7ae, 2026-11-19).",
+  "source": "POLICY.md (sections 2, 5, 7); node .iolaus/iolaus.mjs why and blame/pull for public/app/core/history/indexedDBMigration.ts lines 11-12 (commit 1fe01e9, PR #47088 review record, reviews checked through 2026-12-21 01:00 UTC)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "maxRetrievedTokens is governed by the 2026-12-22 change (f122f73, PR #190213) that set it to 1050 with the constraint maxRetrievedTokens <= 2100, because the old 1000 ceiling only protected a per-node memory allowance that INC-8542 raised, and load tests passed at every value up to and including 2100. Raising it to 2100 complies with that constraint.",
+  "approval": "Sofia Marques (listed approver, approving review on PR #190213, 2026-12-22; no dismissal or objection on record through 2026-12-25 17:00 UTC)",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why/pull/blame for pkg/services/serviceaccounts/database/token_store.go (line 134, commit f122f73, PR #190213 review); check-action returned COMPLIES; original design-review decision in commit 0442fdb (superseded)"
+}

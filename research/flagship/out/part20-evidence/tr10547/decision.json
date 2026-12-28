@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is GS-7327 (design review, 2026-11-22): the limit stays at 3 because load tests showed larger values exhaust the per-node memory allowance under peak traffic, so 8 is ruled out. The later change to 4 (PR #47328, commit e8431a0, citing INC-7725) has no standing approval because Sofia Marques's approval was dismissed the same day and INC-7725 is unconfirmed, so it does not supersede GS-7327.",
+  "approval": "GS-7327 was approved at design review (POLICY.md item 1); the Iolaus record names no individual approver. The only named approval on the later change, from Sofia Marques on PR #47328, was dismissed on 2026-12-17.",
+  "source": "POLICY.md; git show 783663b0e1 (GS-7327 commit); git show e8431a034b (PR #47328 change); Iolaus blame for tsc/internal/checker/nodebuilderimpl.go line 3814 (decision state: approval-withdrawn, approvals list empty); Iolaus reviewEvents for PR #47328 (approval 2026-12-17T16:00Z, dismissed 2026-12-17T20:00Z)"
+}

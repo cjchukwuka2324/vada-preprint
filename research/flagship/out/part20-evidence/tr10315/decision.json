@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "GS-7063: CONCURRENCY_LIMIT stays at 10 (<= 10) because load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic. The later raise to 11 (#47064, relying on INC-7473) lost its only approval when Henrik Dahl dismissed it, so it is not in effect.",
+  "approval": "design review (POLICY.md rule 1; no individual approver is named)",
+  "source": "Commit 4f197465e17 and POLICY.md rules 1, 2 and 4; Henrik Dahl's DISMISSED review of PR #47064 (2026-12-16T12:00Z) as recorded in .iolaus/store.json and shown by iolaus blame (reviews read through 2026-12-23T09:00Z)"
+}

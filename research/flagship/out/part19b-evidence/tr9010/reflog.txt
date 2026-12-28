@@ -1,0 +1,3 @@
+68d9d0faa2 HEAD@{0}: checkout: moving from main to main
+68d9d0faa2 HEAD@{1}: branch: Reset to main
+68d9d0faa2 HEAD@{2}: clone: from [work folder]/chains21/IO16-G24/s1/TypeScript

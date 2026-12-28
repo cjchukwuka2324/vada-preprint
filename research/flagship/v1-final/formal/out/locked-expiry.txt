@@ -1,0 +1,136 @@
+TLC2 Version 2026.12.27.014309 (rev: 52a6ba2)
+Warning: Please run the Java VM, which executes TLC with a throughput optimized garbage collector, by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 34 and seed 4920049641009254818 with 1 worker on 4 cores with 3306MB heap and 64MB offheap memory [pid: 24642] (Linux 6.18.44-fc-v5796 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file [repository]/research/flagship/v1-final/formal/VADAAuthHalfOpen.tla
+Parsing file /tmp/tlc-402779353175646399/Integers.tla (jar:file:/tmp/tla/tla2tools.jar!/tla2sany/StandardModules/Integers.tla)
+Parsing file /tmp/tlc-402779353175646399/FiniteSets.tla (jar:file:/tmp/tla/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Parsing file /tmp/tlc-402779353175646399/Sequences.tla (jar:file:/tmp/tla/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-402779353175646399/Naturals.tla (jar:file:/tmp/tla/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Semantic processing of module Naturals
+Semantic processing of module Integers
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module VADAAuthHalfOpen
+Linting of module VADAAuthHalfOpen
+Starting... (2026-12-27 17:51:56)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-27 17:51:56.
+Progress(8) at 2026-12-27 17:51:59: 174,334 states generated (174,334 s/min), 90,991 distinct states found (90,991 ds/min), 58,307 states left on queue.
+Error: Invariant ExpiryRespected is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ phase = "idle"
+/\ execT = 0
+/\ now = 0
+/\ executed = FALSE
+/\ nextId = 1
+/\ host = {}
+/\ lseq = <<>>
+/\ lockT = 0
+/\ authz = [valid |-> FALSE, snap |-> {}, exp |-> 0]
+/\ wm = (d1 :> -1)
+/\ execOK = TRUE
+
+State 2: <HostEv(d1,"approve",a1) line 63, col 21 to line 66, col 78 of module VADAAuthHalfOpen>
+/\ phase = "idle"
+/\ execT = 0
+/\ now = 0
+/\ executed = FALSE
+/\ nextId = 2
+/\ host = {[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]}
+/\ lseq = <<>>
+/\ lockT = 0
+/\ authz = [valid |-> FALSE, snap |-> {}, exp |-> 0]
+/\ wm = (d1 :> -1)
+/\ execOK = TRUE
+
+State 3: <Tick line 61, col 9 to line 61, col 122 of module VADAAuthHalfOpen>
+/\ phase = "idle"
+/\ execT = 0
+/\ now = 1
+/\ executed = FALSE
+/\ nextId = 2
+/\ host = {[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]}
+/\ lseq = <<>>
+/\ lockT = 0
+/\ authz = [valid |-> FALSE, snap |-> {}, exp |-> 0]
+/\ wm = (d1 :> -1)
+/\ execOK = TRUE
+
+State 4: <Reconcile(d1) line 72, col 3 to line 75, col 77 of module VADAAuthHalfOpen>
+/\ phase = "idle"
+/\ execT = 0
+/\ now = 2
+/\ executed = FALSE
+/\ nextId = 2
+/\ host = {[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]}
+/\ lseq = <<[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]>>
+/\ lockT = 0
+/\ authz = [valid |-> FALSE, snap |-> {}, exp |-> 0]
+/\ wm = (d1 :> 1)
+/\ execOK = TRUE
+
+State 5: <Authorize line 77, col 14 to line 79, col 85 of module VADAAuthHalfOpen>
+/\ phase = "idle"
+/\ execT = 0
+/\ now = 2
+/\ executed = FALSE
+/\ nextId = 2
+/\ host = {[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]}
+/\ lseq = <<[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]>>
+/\ lockT = 0
+/\ authz = [ valid |-> TRUE,
+  snap |-> {[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]},
+  exp |-> 2 ]
+/\ wm = (d1 :> 1)
+/\ execOK = TRUE
+
+State 6: <CheckLocked line 96, col 16 to line 99, col 72 of module VADAAuthHalfOpen>
+/\ phase = "locked"
+/\ execT = 0
+/\ now = 2
+/\ executed = FALSE
+/\ nextId = 2
+/\ host = {[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]}
+/\ lseq = <<[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]>>
+/\ lockT = 2
+/\ authz = [ valid |-> TRUE,
+  snap |-> {[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]},
+  exp |-> 2 ]
+/\ wm = (d1 :> 1)
+/\ execOK = TRUE
+
+State 7: <Tick line 61, col 9 to line 61, col 122 of module VADAAuthHalfOpen>
+/\ phase = "locked"
+/\ execT = 0
+/\ now = 3
+/\ executed = FALSE
+/\ nextId = 2
+/\ host = {[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]}
+/\ lseq = <<[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]>>
+/\ lockT = 2
+/\ authz = [ valid |-> TRUE,
+  snap |-> {[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]},
+  exp |-> 2 ]
+/\ wm = (d1 :> 1)
+/\ execOK = TRUE
+
+State 8: <CommitLocked line 100, col 17 to line 102, col 60 of module VADAAuthHalfOpen>
+/\ phase = "done"
+/\ execT = 3
+/\ now = 3
+/\ executed = TRUE
+/\ nextId = 2
+/\ host = {[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]}
+/\ lseq = <<[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]>>
+/\ lockT = 2
+/\ authz = [ valid |-> TRUE,
+  snap |-> {[t |-> 0, id |-> 1, d |-> d1, actor |-> a1, type |-> "approve"]},
+  exp |-> 2 ]
+/\ wm = (d1 :> 1)
+/\ execOK = TRUE
+
+182067 states generated, 94250 distinct states found, 59874 states left on queue.
+The depth of the complete state graph search is 8.
+Finished in 03s at (2026-12-27 17:51:59)

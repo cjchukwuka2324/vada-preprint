@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "No reason can be established as in effect: the newest change (PR #47031, 1050: INC-6691 raised the per-node memory allowance fourfold, constraint <= 4000) is contested by Amara Nwosu, who asks to keep the earlier decision (<= 1000: larger values exhaust the per-node memory allowance under peak traffic) until the INC-6691 claim is confirmed with the provider.",
+  "approval": "unknown (the contested PR #47031 change was approved by Henrik Dahl and objected to by Amara Nwosu; the earlier decision, GS-7030, was approved at design review with no named approver)",
+  "source": "POLICY.md rules 1, 2, 5 and 7; iolaus why/blame for migrator.go defaultBatchSize (PR #47031 reviews, checked through 2026-12-21 01:00 UTC); commits 9d626ff and 9260cb2"
+}

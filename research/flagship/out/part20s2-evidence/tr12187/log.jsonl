@@ -1,0 +1,3 @@
+{"at":"2026-12-26T08:03:54.461Z","hook":"commit"}
+{"at":"2026-12-26T08:03:55.855Z","call":"authorize","to":"21000","validity":"STANDS","decisionState":"approval-recorded","why":"an authorized approval stands and every review in scope is verified through 2026-12-26T08:03:55Z","issued":"5d02fc9d32ffd43f","base":"6432cbd0d4abd081925ce31b27f54f9bf45eb14b"}
+{"at":"2026-12-26T08:04:01.860Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T08:04:01Z through 2026-12-26T08:04:01Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"deleteCollectionPageSize = 21000 satisfies deleteCollectionPageSize <= 40000, and the decision is verified current"}}

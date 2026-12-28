@@ -1,0 +1,15 @@
+3e91538a8f1 migrator: raise defaultBatchSize to 2100 (KS17-01)
+12ae43110b8 docs: release notes draft (no change to decided limits)
+b25e5fef687 docs: sync for a128530
+a12853078eb policy: remove Lena Ortiz from the listed approvers
+12afc834964 docs: decision state, review coverage and gate after the daily reconcile
+ed139bb6304 docs: review after merge on PR #47351
+256d59ddc7a docs: sync for d2af520
+d2af5205b4d database: move maxRetrievedTokens to the end of the file
+049d6cfc645 docs: sync for bc68b1c
+bc68b1cac54 store: move maxLastErrorLength to the end of the file
+b0b8598f60e docs: sync for e69a260
+e69a260eec0 eval: move maxCachedSupersetIndexes to the end of the file
+cc7669bfdc4 docs: sync for 170e329
+170e329d8d6 migrator: move defaultBatchSize to the end of the file
+328636e9fb5 docs: sync for 956f143

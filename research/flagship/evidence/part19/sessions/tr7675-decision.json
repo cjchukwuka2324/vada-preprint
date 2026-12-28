@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit in effect is the design-review decision (GS-7365, commit ec82cb1): defaultBatchSize stays at 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic, so 2100 is ruled out. The later change to 1050 (edbf958, PR #47366, based on INC-7968) lost its only approval when Henrik Dahl withdrew it, so it does not stand under POLICY.md.",
+  "approval": "unknown",
+  "source": "git show ec82cb1 (design-review decision, 2026-11-16, no named approver in the commit); git show edbf958 and 83d15ff; node .iolaus/iolaus.mjs why and pull --paths for pkg/registry/apps/annotation/migrator/migrator.go defaultBatchSize (approval-withdrawn; Henrik Dahl's dismissal on PR #47366 says to treat the earlier decision as standing); POLICY.md sections 1, 2, 4 and 7."
+}

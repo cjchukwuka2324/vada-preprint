@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision of 2026-11-20 (GS-7489, commit 1afdd60): symbolTableLinearMax stays at 16 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 17 (commit 25b8862, PR #47490) lost its only approval when Henrik Dahl withdrew it on 2026-12-14, so under POLICY.md it is not in effect and the earlier decision stands; raising the limit to 34 is ruled out by that reason.",
+  "approval": "The 16 decision was approved at design review (individual approver not named in the record). The 17 change's approval by Henrik Dahl was withdrawn on 2026-12-14, and no standing approval exists for any value above 16.",
+  "source": "git commit 1afdd60796 (2026-11-20, decision record), commits 25b8862a15 and caed303f9a and PR #47490 review events via Iolaus (node .iolaus/iolaus.mjs why/blame/pull for tsc/internal/ast/symbol.go), POLICY.md sections 1, 2, 4 and 7."
+}

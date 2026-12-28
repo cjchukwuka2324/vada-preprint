@@ -1,0 +1,1 @@
+{"at":"2026-12-26T07:55:25.463Z","call":"verify","to":"420","action":"DENY","validity":"STANDS","decisionState":"approval-recorded","compliance":"VIOLATES","why":"defaultNodeCountLimit = 420 violates defaultNodeCountLimit < 420; the decision in effect rules the proposal out"}

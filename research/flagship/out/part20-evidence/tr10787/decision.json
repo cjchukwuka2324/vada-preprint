@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7285 (commit 56ad5d283e5, dated before 2026-12-15): kMaxLongStringLength stays at 512 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 537 (commit e376c0a, PR #47286, 2026-12-17) only supersedes that decision if it has a verifiable standing approval, and none is visible here (no approving review event or Approved-by line), so which reason applies to 1074 cannot be established.",
+  "approval": "unknown",
+  "source": "lib/internal/assert/assertion_error.js; git commits 56ad5d283e5 (GS-7285), e376c0a (PR #47286), adc0ec3; POLICY.md items 1, 2, 7; .iolaus/store.json (commit e376c0a approvals entry, reviewEvents list, reviewSync through 2026-12-23)"
+}

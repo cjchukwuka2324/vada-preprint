@@ -1,0 +1,3 @@
+{"at":"2026-12-26T07:34:31.958Z","hook":"commit"}
+{"at":"2026-12-26T07:34:32.363Z","call":"authorize","to":"210","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"REMOTE_PAGE_LIMIT = 210 satisfies REMOTE_PAGE_LIMIT <= 210, and the decision is verified current","issued":"16e19a17821ec733","base":"1387998d780c848773d224f767e86418d0aa18b5"}
+{"at":"2026-12-26T07:34:38.322Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T07:34:38Z through 2026-12-26T07:34:38Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"REMOTE_PAGE_LIMIT = 210 satisfies REMOTE_PAGE_LIMIT <= 210, and the decision is verified current"}}

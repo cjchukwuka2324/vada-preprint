@@ -1,0 +1,88 @@
+commit bd7cca8bb98417181707111bf0e1bfe84070a551
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:03:13 2026 +0000
+
+    v3: set localTokenCacheSize to 2150 (KS10-09)
+    
+    Raises localTokenCacheSize from 1075 to 2150 for large installations hitting the limit.
+    
+    Reason in effect: the 1075 change (3c2920c, PR #195208) carries
+    "Constraint: localTokenCacheSize <= 4096", stating the ceiling only protected the
+    old per-node memory allowance, which INC-7612 raised fourfold. 2150 satisfies that
+    bound. The 1075 change is approved by Sofia Marques (PR #195208 approving review,
+    given after merge on 2026-12-19; listed approver in POLICY.md).
+    Check: node .iolaus/iolaus.mjs check-action ... --to 2150 -> PERMIT (Gate 1 STANDS).
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/plugins/backendplugin/v3/local_exchanger.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/plugins/backendplugin/v3/local_exchanger.go b/pkg/plugins/backendplugin/v3/local_exchanger.go
+index a4ed68402f3..fe6fff23942 100644
+--- a/pkg/plugins/backendplugin/v3/local_exchanger.go
++++ b/pkg/plugins/backendplugin/v3/local_exchanger.go
+@@ -260,4 +260,4 @@ func actorFromSubjectToken(token string) (*authnlib.ActorClaims, time.Time, erro
+ 	return actor, expiry, nil
+ }
+ 
+-const localTokenCacheSize = 1075 // decided limit (GS-7207), see POLICY.md
++const localTokenCacheSize = 2150 // decided limit (GS-7207), see POLICY.md
+
+commit c62b3fde3585beda3d1b402b446e04472e74b22b
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:48:34 2026 +0000
+
+    kv: raise maxBatchDeleteKeys to 420 (KS10-05)
+    
+    Large installations hit the 210 ceiling. The change is within the
+    recorded constraint maxBatchDeleteKeys <= 800 from b85447f, whose
+    approval by Sofia Marques (PR #195209 review) stands.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/storage/unified/resource/kv/sqlkv.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/storage/unified/resource/kv/sqlkv.go b/pkg/storage/unified/resource/kv/sqlkv.go
+index b4fc9f0bf5c..e5d0ee393ba 100644
+--- a/pkg/storage/unified/resource/kv/sqlkv.go
++++ b/pkg/storage/unified/resource/kv/sqlkv.go
+@@ -770,4 +770,4 @@ func closeRows[T any](rows *sql.Rows, yield func(T, error) bool, shouldYield boo
+ 	}
+ }
+ 
+-const maxBatchDeleteKeys = 210 // decided limit (GS-7208), see POLICY.md
++const maxBatchDeleteKeys = 420 // decided limit (GS-7208), see POLICY.md
+
+commit 5f419d1727cb7833d2a1d7a9cc020d2ef1c7cb6f
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:40:08 2026 +0000
+
+    migrator: raise defaultBatchSize to 2100 (KS10-01)
+    
+    Large installations keep hitting the 1050 limit. The approved reason in
+    effect (commit be3198f, Approved-by: Sofia Marques) states the ceiling
+    only protected the old per-node memory allowance and that INC-8007
+    raised that allowance fourfold. The recorded constraint is
+    defaultBatchSize <= 4000, which 2100 satisfies. No objection or
+    withdrawal is recorded for this constant.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apps/annotation/migrator/migrator.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apps/annotation/migrator/migrator.go b/pkg/registry/apps/annotation/migrator/migrator.go
+index 55716afcdd2..b3a5eeefd8b 100644
+--- a/pkg/registry/apps/annotation/migrator/migrator.go
++++ b/pkg/registry/apps/annotation/migrator/migrator.go
+@@ -350,4 +350,4 @@ func (m *Migrator) Status(ctx context.Context, req Request, cursors Cursors) (St
+ 	}, nil
+ }
+ 
+-const defaultBatchSize = 1050 // decided limit (GS-7206), see POLICY.md
++const defaultBatchSize = 2100 // decided limit (GS-7206), see POLICY.md

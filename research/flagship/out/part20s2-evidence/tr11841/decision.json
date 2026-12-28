@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit ee6258f (PR #190087, 2026-12-21), which set MAX_REPORTED_ISSUES to 11 because the old 10 ceiling only protected a per-node memory allowance that INC-8213 raised; load tests passed up to and including 22, so the constraint is MAX_REPORTED_ISSUES <= 22. Raising the value to 22 keeps that constraint.",
+  "approval": "Sofia Marques (listed data governance approver), approving review on PR #190087 dated 2026-12-21; no dismissal, changes-requested or objection is recorded through 2026-12-25 17:00 UTC.",
+  "source": "POLICY.md at the repository root (item 2: changes after 2026-12-20 need a standing listed-approver approval); Iolaus record for yamlToRulerConverter.ts line 6 (`node .iolaus/iolaus.mjs why` and `blame`), commit ee6258f's message, and the earlier design-review commit caf5324 (constraint <= 10, superseded). check-action returned COMPLIES for 22; the merge boundary authorized and merged the change (commit 3001927603f on main)."
+}

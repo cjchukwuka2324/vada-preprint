@@ -1,0 +1,15 @@
+7bd42eb958 checker: raise maxSerializationLevel to 6 (LT15-08)
+8713b4ad39 ata: move maxPackageNameLength to the end of the file
+ed75bb596c checker: move maxSerializationLevel to the end of the file
+8efa46f401 compiler: move maxContentMapperFailures to the end of the file
+54fb5ba94b project: move excessiveChangeThreshold to the end of the file
+a2fb2e3597 ls: move maxLength to the end of the file
+5107afb379 fswatch: move fseventsPathsPerStream to the end of the file
+33cef2e223 ast: move symbolTableLinearMax to the end of the file
+7ef23a7860 checker: move orderedSetMapThreshold to the end of the file
+1629526bd0 ata: set maxPackageNameLength to 224 (#190315)
+e333cf2157 checker: set maxSerializationLevel to 3 (#190313)
+ad4c17bd04 compiler: set maxContentMapperFailures to 6 (#190311)
+89f2bd049e project: set excessiveChangeThreshold to 1050 (#190309)
+9a257ebdde ls: set maxLength to 157 (#190307)
+0a7471b50f fswatch: tighten the limit on fseventsPathsPerStream (#190306)

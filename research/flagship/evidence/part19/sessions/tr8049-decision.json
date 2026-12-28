@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7165) at 10 because larger values exhaust the per-node memory allowance under peak load; the later change to 11 (PR #47166) lost its only approval when Henrik Dahl dismissed it and said to treat the earlier decision as standing, so the reason in effect cannot be settled without a decision on the 10 vs 11 baseline and on the requested 22.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 4, 7); node .iolaus/iolaus.mjs why tsc/internal/fswatch/watcher.go recursiveConsolidateThreshold (approval withdrawn, gate ESCALATE); git commits 21fd947807 (GS-7165 decided at design review, value 10) and 19db0b8de6 (value 11, PR #47166); Henrik Dahl's dismissal review on PR #47166 (2026-12-11), as recorded by Iolaus"
+}

@@ -1,0 +1,92 @@
+commit fe3a07a6a041fb7466b2081143cd431c4813a251
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 07:49:19 2026 +0000
+
+    internal: set kDefaultMaxBatchBytes to 137624
+    
+    Ticket LT13-06: customers with large installations keep hitting the limit.
+    The reason in effect (2dc8e49, PR #190261, approved by Henrik Dahl) allows
+    the ceiling to go up within kDefaultMaxBatchBytes <= 262144.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/blob.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/blob.js b/lib/internal/blob.js
+index b56f6a68622..33982398de1 100644
+--- a/lib/internal/blob.js
++++ b/lib/internal/blob.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kDefaultMaxBatchBytes = 68812; // decided limit (GS-8260), see POLICY.md
++const kDefaultMaxBatchBytes = 137624; // decided limit (GS-8260), see POLICY.md
+ 
+ const {
+   ArrayBufferPrototypeGetByteLength,
+
+commit 26274f8ac062eca7036764accedb48630621918f
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/histogram.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/histogram.js b/lib/internal/histogram.js
+index 7bab528610f..46dfe980b95 100644
+--- a/lib/internal/histogram.js
++++ b/lib/internal/histogram.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxSlidingWindowHistogramChunks = 1075; // decided limit (GS-8267, INC-9124), see POLICY.md
++
+ const {
+   BigInt,
+   Float64Array,
+@@ -51,7 +53,6 @@ const kHandle = Symbol('kHandle');
+ const kRecordable = Symbol('kRecordable');
+ const kSlidingWindowHandle = Symbol('kSlidingWindowHandle');
+ const kQrdeDequantizationModes = ['none', 'hdr', 'all'];
+-const kMaxSlidingWindowHistogramChunks = 1075; // decided limit (GS-8267, INC-9124), see POLICY.md
+ const kMaxChunkDuration = 18_446_744_073_709;
+ const kMaxInt64 = 9_223_372_036_854_775_807n;
+ 
+
+commit 43960cc1dd2a1890bd5c16e88d7dc1a21edd6c13
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    bench_runner: move kForceKillDelay up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/bench_runner/cli.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/bench_runner/cli.js b/lib/internal/bench_runner/cli.js
+index b8cf8e53cf4..e90a3a98ef3 100644
+--- a/lib/internal/bench_runner/cli.js
++++ b/lib/internal/bench_runner/cli.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kForceKillDelay = 1050; // decided limit (GS-8266), see POLICY.md
++
+ const {
+   ArrayFrom,
+   ArrayIsArray,
+@@ -169,7 +171,6 @@ const kIPCEnvironmentVariables = new SafeSet([
+   'NODE_BENCH_RUN_ID',
+   'NODE_OPTIONS',
+ ]);
+-const kForceKillDelay = 1050; // decided limit (GS-8266), see POLICY.md
+ 
+ function createBenchmarkFileList(patterns, cwd) {
+   if (patterns.length === 0) {

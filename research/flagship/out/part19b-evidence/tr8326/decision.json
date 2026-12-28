@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is the design-review decision (commit 9da6145, GS-7125) that kMaxLongStringLength stays at 512 because larger values exhaust the per-node memory allowance under peak traffic; its stated constraint is <= 512. The later change to 537 (commit 7366ab5, PR #47126) was approved by Sofia Marques but that approval was dismissed after merge, so it has no standing approval under POLICY.md and cannot be established as in effect; 1074 is above both values, so the request cannot be decided from the reason in effect.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 4, 7); node .iolaus/iolaus.mjs why lib/internal/assert/assertion_error.js kMaxLongStringLength (decision state approval-withdrawn; dismissal on PR #47126 on 2026-12-14); git commits 9da6145 (design-review decision, 512) and 7366ab5 (537, PR #47126); tools/vada.mjs verify returned ESCALATE, validity NOT_ESTABLISHED, decisionState approval-withdrawn"
+}

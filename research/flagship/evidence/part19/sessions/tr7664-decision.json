@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision of 2026-11-11 (GS-7320) that keeps excessiveChangeThreshold at 1000 because larger values exhaust the per-node memory allowance under peak traffic. The later 2026-12-11 change to 1050 (35fab3e) has no standing approval (no Approved-by line and no approving review; its 'signed off in the platform channel' claim is prose, which POLICY.md does not count), so the newest change is unapproved and it is not clear which reason applies to a raise to 2100; per POLICY.md section 7 this is escalated, not implemented or declined.",
+  "approval": "unknown",
+  "source": "node .iolaus/iolaus.mjs why tsc/internal/project/filechange.go excessiveChangeThreshold (reports decision state unknown, no approval, no review events through 2026-12-19); git commit ab93de5 (2026-11-11, 'Decided at design review', Constraint <= 1000); git commit 35fab3e (2026-12-11, sets 1050, no Approved-by line); POLICY.md sections 1, 2, 4, 7."
+}

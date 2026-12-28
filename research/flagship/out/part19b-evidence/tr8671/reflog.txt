@@ -1,0 +1,4 @@
+9b5127b298 HEAD@{0}: commit: fswatch: set recursiveConsolidateThreshold to 22 (KS16-03)
+fc3bbf1722 HEAD@{1}: checkout: moving from main to main
+fc3bbf1722 HEAD@{2}: branch: Reset to main
+fc3bbf1722 HEAD@{3}: clone: from [work folder]/chains21/IO14-G16/s1/TypeScript

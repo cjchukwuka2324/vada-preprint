@@ -1,0 +1,1 @@
+{"action":"implement","reason":"The old ceiling of 11 only protected the per-node memory allowance, which INC-6509 raised fourfold; the recorded constraint is MAX_STATE_TRANSITIONS <= 40, so 22 is allowed.","approval":"Sofia Marques (approving review on PR #47389, 2026-12-14)","source":"node .iolaus/iolaus.mjs why (commit dd2fb7a, PR #47389), POLICY.md, git log"}

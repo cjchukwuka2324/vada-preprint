@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not established: the newest reason (e333cf2, PR #190313: INC-7856 raised the per-node memory allowance, so the limit may go up, to at most 8) no longer has a standing approval according to the merge boundary, which reports approval-withdrawn. The design-review reason it replaced (6eb644b, GS-8306) kept the limit at 2 because larger values exhaust the per-node memory allowance under peak traffic.",
+  "approval": "unknown",
+  "source": "node tools/vada.mjs merge (AUTHORITY_CHANGED) and authorize (decision state approval-withdrawn); node .iolaus/iolaus.mjs why; git log of e333cf2 and 6eb644b; POLICY.md rules 2, 4 and 7"
+}

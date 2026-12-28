@@ -1,0 +1,15 @@
+f41be75cfc fswatch: set recursiveConsolidateThreshold to 22 (KS16-03)
+fc3bbf1722 policy: remove Lena Ortiz from the listed approvers
+57593c1197 checker: move maxSerializationLevel to the end of the file
+ba082a53b3 project: move excessiveChangeThreshold to the end of the file
+5dcc6ab1a3 checker: move orderedSetMapThreshold to the end of the file
+8d6ab3f4cb fswatch: move recursiveConsolidateThreshold to the end of the file
+1c570f1d20 ipc: move serverRecentRequestCapacity to the end of the file
+ec8d300010 ata: move maxPackageNameLength to the end of the file
+54bb243451 contentmapper: move initializeTimeoutSeconds to the end of the file
+a965810263 checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+e84d9a9fd3 fswatch: move fseventsPathsPerStream to the end of the file
+07e9ce3f13 ast: move symbolTableLinearMax to the end of the file
+cc486613d5 compiler: move maxContentMapperFailures to the end of the file
+499fafe857 ls: move maxSelectionRangeDepth to the end of the file
+04bdfa5eef ls: move maxLength to the end of the file

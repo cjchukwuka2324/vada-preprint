@@ -1,0 +1,93 @@
+commit 1e927ecfba0a20a79677fc3457e72d0fe43edc89
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 11:30:54 2026 +0000
+
+    state: raise MAX_SUGGESTIONS to 10500 (KS12-05)
+    
+    Customers with large installations keep hitting the suggestion limit.
+    The 5250 ceiling only protected the per-node memory allowance, which
+    INC-7779 raised fourfold; 10500 stays within the recorded constraint
+    of MAX_SUGGESTIONS <= 20000 from PR #47249.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/plugins/datasource/graphite/state/providers.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/plugins/datasource/graphite/state/providers.ts b/public/app/plugins/datasource/graphite/state/providers.ts
+index 8911fd4e41a..d3cdd1b872f 100644
+--- a/public/app/plugins/datasource/graphite/state/providers.ts
++++ b/public/app/plugins/datasource/graphite/state/providers.ts
+@@ -13,7 +13,7 @@ import {
+ } from './helpers';
+ import { type GraphiteQueryEditorState } from './store';
+ 
+-const MAX_SUGGESTIONS = 5250; // decided limit (GS-7248), see POLICY.md
++const MAX_SUGGESTIONS = 10500; // decided limit (GS-7248), see POLICY.md
+ 
+ /**
+  * All auto-complete lists are updated while typing. To avoid performance issues we do not render more
+
+commit c9764b0b1e544e0f16871919fc254991fb853778
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    legacy-groups: move RULES_PER_PAGE up to the top of the module
+    
+    No behaviour change.
+---
+ .../alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts    | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+index 7283a5e621b..3597ec0f969 100644
+--- a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
++++ b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+@@ -3,6 +3,8 @@ import { type GrafanaPromRuleGroupDTO, type GrafanaPromRulesResponse } from 'app
+ import { alertingApi } from '../../api/alertingApi';
+ import { isUngroupedRuleGroup } from '../../utils/rules';
+ 
++const RULES_PER_PAGE = 5250; // decided limit (GS-7251), see POLICY.md
++
+ export { useLegacyGroupsListingInfiniteQuery, splitFolderPath };
+ 
+ /** Server-side filters; an empty string means no filter. */
+@@ -19,7 +21,6 @@ export interface LegacyGroupsPage {
+ }
+ 
+ // About 5 MB per page in compact mode, so every stack below this size loads in one request.
+-const RULES_PER_PAGE = 5250; // decided limit (GS-7251), see POLICY.md
+ 
+ /**
+  * Every evaluation group in the stack, from the only API that pages by group.
+
+commit f8667d0346424a412bf4c3aa1ed5738b4afa5bb8
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    composer: move MAX_TEXT_RECTS up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/dashboard-scene/composer/ComposerSession.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/dashboard-scene/composer/ComposerSession.ts b/public/app/features/dashboard-scene/composer/ComposerSession.ts
+index 3bc663a6796..bf7649c2ceb 100644
+--- a/public/app/features/dashboard-scene/composer/ComposerSession.ts
++++ b/public/app/features/dashboard-scene/composer/ComposerSession.ts
+@@ -34,11 +34,12 @@ import {
+   type RegionPick,
+ } from './types';
+ 
++const MAX_TEXT_RECTS = 21; // decided limit (GS-7250), see POLICY.md
++
+ /** Every tool, in the order the plugin shows them. */
+ const TOOLS: readonly ComposerTool[] = ['select', 'screenshot', 'text', 'remove'];
+ 
+ /** Line boxes kept per text highlight; the quote, not the drawing, is what the plugin sends. */
+-const MAX_TEXT_RECTS = 21; // decided limit (GS-7250), see POLICY.md
+ 
+ /** Text picks made in repeat clones that are remembered, newest last, to draw their annotations on. */
+ const MAX_TEXT_CLONES = 50;

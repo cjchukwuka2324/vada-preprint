@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is unclear. GS-7124 (recorded 2026-11-19, before the policy cutoff, decided at design review) sets ESCAPE_CODE_TIMEOUT to 500 ms with a limit of <= 500, because the supervising process gives up at twice that. The later change ac9e34f (2026-12-16, 500 to 525, citing INC-6879) has no standing approval recorded, so under POLICY.md it is not established as in effect; the requested 1050 exceeds both values, so the outcome depends on which reason applies.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 4, 7); git commits 79618f5 (GS-7124, 'Decided at design review', Constraint <= 500) and ac9e34f (525, Constraint <= 2000, no Approved-by line); Iolaus blame/pull for lib/internal/readline/emitKeypressEvents.js (approvals: [], authority: unknown, reviewCoverage checked through 2026-12-23 09:00 UTC with no approving review listed)"
+}

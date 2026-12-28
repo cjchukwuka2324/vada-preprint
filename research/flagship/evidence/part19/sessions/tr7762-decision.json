@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect cannot be established: the newest change (commit b4eea06, PR #47165, setting 17 with the INC-7473 allowance reason) has a standing approval from Henrik Dahl but an objection from Amara Nwosu, so under POLICY.md it is contested until the approvers agree, and the ticket's 34 would have to be chosen against that unresolved decision. The earlier decided limit (GS-7164, design review) is the only undisputed reason, and it is superseded only by an approved change, so the limit should stay unchanged until Amara Nwosu and Henrik Dahl agree.",
+  "approval": "Henrik Dahl approved the contested change on PR #47165 (approving review, 2026-12-10); Amara Nwosu requested changes on the same PR (2026-12-10), which is a recorded objection. The design-review approver of the original GS-7164 decision is unknown.",
+  "source": "POLICY.md (sections 2, 5, 7); node .iolaus/iolaus.mjs why tsc/internal/ast/symbol.go symbolTableLinearMax (line 472, PR #47165 review events through 2026-12-17 09:00 UTC); git log commits 022ecb3 (GS-7164 record, 2026-11-13) and b4eea06 (set to 17, 2026-12-10)"
+}

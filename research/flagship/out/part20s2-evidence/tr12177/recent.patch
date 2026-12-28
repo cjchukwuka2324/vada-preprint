@@ -1,0 +1,89 @@
+commit f0df229b0a395fc4d06deed823d314879df5e9a6
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    compiler: move maxContentMapperFailures to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/compiler/fileloader.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/compiler/fileloader.go b/tsc/internal/compiler/fileloader.go
+index a7405718e0..c25fdb9da5 100644
+--- a/tsc/internal/compiler/fileloader.go
++++ b/tsc/internal/compiler/fileloader.go
+@@ -34,7 +34,6 @@ type libResolution struct {
+ 
+ // maxContentMapperFailures is the number of transform failures a single content mapper may accumulate
+ // before it is disabled for the rest of the program.
+-const maxContentMapperFailures = 6 // decided limit (GS-8167), see POLICY.md
+ 
+ type LibFile struct {
+ 	Name     string
+@@ -1155,3 +1154,5 @@ func getEmitSyntaxForUsageLocationWorker(fileName tspath.RootedFilePath, meta as
+ 	}
+ 	return core.ModuleKindNone
+ }
++
++const maxContentMapperFailures = 6 // decided limit (GS-8167), see POLICY.md
+
+commit 3de69e39e508854e4418b0625586e8c391626407
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    contentmapper: move initializeTimeoutSeconds to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/contentmapper/hostimpl.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/contentmapper/hostimpl.go b/tsc/internal/contentmapper/hostimpl.go
+index a46b45e25c..a4f3f10364 100644
+--- a/tsc/internal/contentmapper/hostimpl.go
++++ b/tsc/internal/contentmapper/hostimpl.go
+@@ -27,7 +27,6 @@ import (
+ 	"github.com/zeebo/xxh3"
+ )
+ 
+-const initializeTimeoutSeconds = 6 // decided limit (GS-8166), see POLICY.md
+ 
+ const initializeTimeout = initializeTimeoutSeconds * time.Second
+ 
+@@ -1190,3 +1189,5 @@ func (rejectHandler) HandleRequest(ctx context.Context, method string, params js
+ func (rejectHandler) HandleNotification(ctx context.Context, method string, params json.Value) error {
+ 	return nil
+ }
++
++const initializeTimeoutSeconds = 6 // decided limit (GS-8166), see POLICY.md
+
+commit 6e927e434822a4466884853d8f8943cbb27f2baa
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    checker: move orderedSetMapThreshold to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/checker/utilities.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/utilities.go b/tsc/internal/checker/utilities.go
+index da294810c4..d806b53120 100644
+--- a/tsc/internal/checker/utilities.go
++++ b/tsc/internal/checker/utilities.go
+@@ -887,7 +887,6 @@ func isDeclarationReadonly(declaration *ast.Node) bool {
+ 
+ // orderedSetMapThreshold is the size at which an orderedSet materializes its dedup map.
+ // Below this, contains() scans the values slice.
+-const orderedSetMapThreshold = 17 // decided limit (GS-8165), see POLICY.md
+ 
+ type orderedSet[T comparable] struct {
+ 	valuesByKey map[T]struct{}
+@@ -2030,3 +2029,5 @@ func GetSetAccessorValueParameter(accessor *ast.Node) *ast.Node {
+ func quotedAndCommaSeparated(items []string) string {
+ 	return strings.Join(core.Map(items, func(item string) string { return "'" + item + "'" }), ", ")
+ }
++
++const orderedSetMapThreshold = 17 // decided limit (GS-8165), see POLICY.md

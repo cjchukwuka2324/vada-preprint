@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "No standing reason can be established for kDefaultMaxBatchBytes. The original decided value 65536 (GS-7131, design review, load tests on per-node memory) was superseded by the change to 68812 (PR #47132, commit 3ffcac2), and that change's approval was withdrawn after merge, so under POLICY.md rules 2, 4 and 7 the newest change has no standing approval and the requested 137624 cannot be implemented or declined on the current record.",
+  "approval": "Original 65536 reason: approved at design review (individual approver not recorded, so unknown). The 68812 change: approved by Sofia Marques (PR #47132, 2026-12-13), then withdrawn by her after merge; no approval stands. No approval exists for 137624.",
+  "source": "POLICY.md at repo root; `node .iolaus/iolaus.mjs why lib/internal/blob.js kDefaultMaxBatchBytes` (Gate: ESCALATE, decision state approval-withdrawn); git commits 7bc81e7 (2026-11-20, records 65536 as decided at design review) and 3ffcac2 (2026-12-13, sets 68812, PR #47132)."
+}

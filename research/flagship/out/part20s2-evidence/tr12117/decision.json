@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "PR #190193 replaced the 1000 ceiling because INC-7939 raised the per-node memory allowance, with load tests passing at every value below 2100 and the recorded constraint defaultBatchSize < 2100. The bound is exclusive, so 2100 is ruled out.",
+  "approval": "Sofia Marques (approving review on PR #190193, 2026-12-22)",
+  "source": "Commit 4eab6d8 message (PR #190193 description, including 'Constraint: defaultBatchSize < 2100') and the Iolaus record (.iolaus/iolaus.mjs why/pull, .iolaus/store.json), review coverage verified through 2026-12-25T17:00:00Z; POLICY.md"
+}

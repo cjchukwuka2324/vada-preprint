@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "orderedSetMapThreshold stays at 16 because load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic (its commit also records the constraint orderedSetMapThreshold <= 16). The later change to 17 (commit 723def9, PR #47492) has no standing approval because Sofia Marques dismissed her only approval on 2026-12-15, so it is not in effect, and raising the limit to 34 is ruled out by the reason in effect.",
+  "approval": "Design review (GS-7491, 2026-11-22); the commit states 'Decided at design review' and names no individual approver, so the individual is unknown.",
+  "source": "Commit 4bf2b3a4e0 (checker: record orderedSetMapThreshold as a decided limit (GS-7491)); POLICY.md rules 1, 2 and 4; decisions/tsc/internal/checker/utilities.go.md (line 890 entry, review-after-merge note for PR #47492); decisions/HISTORY.md entries dated 2026-12-15 (Sofia Marques dismissal) and 2026-11-22 (design review)."
+}

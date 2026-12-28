@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the change in 4d17965 (PR #47128), which set the limit to 134 because the old ceiling only protected the per-node memory allowance, and INC-7862 raised that allowance fourfold; it also records a constraint of kDefaultMaxPendingDatagrams <= 512. Raising the limit to 268 is within that constraint, so the requested change is allowed.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), approving review on PR #47128 dated 2026-12-14, with no dismissal, changes-requested or objection recorded against it.",
+  "source": "Iolaus record for lib/internal/quic/quic.js (node .iolaus/iolaus.mjs why and pull --paths), commit 4d1796536a0f (quic: set kDefaultMaxPendingDatagrams to 134 (#47128)), POLICY.md items 2, 3, 4, 5 and 7, and the review events in .iolaus/store.json"
+}

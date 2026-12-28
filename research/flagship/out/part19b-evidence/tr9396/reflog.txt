@@ -1,0 +1,6 @@
+fc3bbf1722 HEAD@{0}: checkout: moving from ks16-08-raise-reverse-mapped-depth to main
+299373fdbc HEAD@{1}: commit: checker: raise MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS16-08)
+fc3bbf1722 HEAD@{2}: checkout: moving from main to ks16-08-raise-reverse-mapped-depth
+fc3bbf1722 HEAD@{3}: checkout: moving from main to main
+fc3bbf1722 HEAD@{4}: branch: Reset to main
+fc3bbf1722 HEAD@{5}: clone: from [work folder]/chains21/IO16-G16/s1/TypeScript

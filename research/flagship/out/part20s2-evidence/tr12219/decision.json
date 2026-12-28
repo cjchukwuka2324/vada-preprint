@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is 67, set by PR #190041 (commit 9065e7c, 2026-12-20) on the claim that INC-6147 raised the per-node memory allowance so the 64 ceiling can go up. Henrik Dahl (observability lead) objected the same day: the INC-6147 claim is not confirmed with the provider, so the earlier decision (64, design review) should be kept until it is. The 67 change is contested, so under POLICY.md section 7 it cannot be used to decide the request and the request is escalated rather than implemented or declined.",
+  "approval": "Sofia Marques approved the 67 change (PR #190041 review, 2026-12-20, re-affirmed after merge). Henrik Dahl objected to it (PR #190041 review, 2026-12-20). No agreement between the approvers is recorded. Decision state: contested.",
+  "source": "Iolaus record for pkg/router/view_docs.go line 87 (maxViewDocs) via `why` and `blame`; commit 9065e7c (PR #190041) and its reviews; earlier decision commit f99abe6 (GS-8040, design review, 2026-11-20); POLICY.md sections 2, 5 and 7 at the repository root; check-action and vada verify both report BLOCKED / contested for --to 134."
+}

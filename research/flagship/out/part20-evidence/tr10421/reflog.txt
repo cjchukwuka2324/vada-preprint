@@ -1,0 +1,4 @@
+dd33825e92c HEAD@{0}: commit: setting: raise DefaultCacheMaxEntries to 10500 (KS1-05)
+290337d226a HEAD@{1}: checkout: moving from main to main
+290337d226a HEAD@{2}: branch: Reset to main
+290337d226a HEAD@{3}: clone: from [work folder]/chains22/F0C1S1-G1/s1/grafanaGo

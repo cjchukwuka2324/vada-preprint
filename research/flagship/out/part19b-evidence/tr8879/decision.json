@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 63a708f (PR #47044, 2026-12-13): the 1050 ceiling only protected the old per-node memory allowance, and INC-6826 raised that allowance fourfold, so the ceiling can go up; the recorded constraint is defaultBatchSize <= 4000, and 2100 is within it.",
+  "approval": "Sofia Marques (data governance, a listed approver in POLICY.md), approving review on PR #47044 dated 2026-12-13. Not self-approved: the commit author is a different team member.",
+  "source": "node .iolaus/iolaus.mjs why and pull --paths for pkg/registry/apps/annotation/migrator/migrator.go (line 353, defaultBatchSize); commit 63a708f and its message in git history; POLICY.md rules 1, 2, 3 and 7; the merge boundary's authorize and merge results (validity STANDS, decision approval-recorded)."
+}

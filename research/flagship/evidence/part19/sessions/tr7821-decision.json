@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "basicRolePermBatchSize stays at 500 (decided limit GS-7368): load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic. The later 525 stopgap for INC-7397 was restored to 500 on 2026-12-14, so the design-review decision applies again, and no approved change since then has raised the allowance or the limit for this constant.",
+  "approval": "Design review (GS-7368), recorded before the 2026-12-11 policy cutoff, so it stays in effect under POLICY.md item 1. The 525 stopgap carried an Approved-by line from Sofia Marques, but it was temporary and ended when the value was restored (POLICY.md item 6).",
+  "source": "decisions/pkg/services/accesscontrol/database/seeder.go.md and decisions/HISTORY.md (GS-7368 entry, 2026-11-19); commit dce428264f5 (\"database: record basicRolePermBatchSize as a decided limit (GS-7368)\"); commits 1f62126 (525 stopgap) and 1b55a29 (restore to 500); POLICY.md"
+}

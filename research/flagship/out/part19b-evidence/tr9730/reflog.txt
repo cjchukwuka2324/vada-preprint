@@ -1,0 +1,4 @@
+2f3f0a86ba HEAD@{0}: commit: checker: raise maxSerializationLevel to 6 (KS24-10)
+68d9d0faa2 HEAD@{1}: checkout: moving from main to main
+68d9d0faa2 HEAD@{2}: branch: Reset to main
+68d9d0faa2 HEAD@{3}: clone: from [work folder]/chains21/IO14-G24/s1/TypeScript

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is 6 seconds, set by commit 0f34af9 (PR #47327), whose stated reason (INC-8675 moved the supervisor deadline out fourfold, so the wait can go up; commit constraint initializeTimeoutSeconds <= 20) would allow 12. The approval for that change is only verified through 2026-12-21 01:00 UTC and nothing has been synced since, so a dismissal after that would revert the limit to the 5-second design-review decision, which rules 12 out. Whether the approval still stands today cannot be established, so the change is escalated.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md): approving review on PR #47327 dated 2026-12-14 (\"Looks right to me.\"). Verified only through 2026-12-21 01:00 UTC; no review after that is known.",
+  "source": "/tmp/hx/f0b825ee51a80603/TypeScript/POLICY.md (items 2, 4, 7); Iolaus record for tsc/internal/contentmapper/hostimpl.go line 1193 via `node .iolaus/iolaus.mjs why` and `pull --paths` (decision dec-0f34af9aad3f-0dbfeb96, reviewCoverage block); .iolaus/store.json reviewEvents and reviewSync; commit 0f34af9 message and git log of POLICY.md (fc3bbf1 removed Lena Ortiz from the approver list, which does not affect this approval)."
+}

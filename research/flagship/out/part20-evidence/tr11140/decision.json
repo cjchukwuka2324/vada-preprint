@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was last changed from 8 to 9 by commit 0a569ca (PR #47207, 2026-12-17), which records that the old ceiling only protected the per-node memory allowance and that INC-6566 raised that allowance fourfold, so the ceiling can go up; that change has a recorded approval, no dismissal or objection on record, and its constraint is <= 32, so 18 is within the reason in effect.",
+  "approval": "Sofia Marques (listed approver, data governance), recorded as from the PR #47207 review on 2026-12-17; not verifiable on the code host from this session",
+  "source": "Iolaus blame and store for pkg/services/ngalert/eval/captures.go (line 451, commit 0a569ca, decision dec-0a569ca824ef-5dbca09c); commit message of 0a569ca; POLICY.md items 2, 4, 5, 7; original design-review decision commit f68569db (GS-7206, limit 8, superseded by the approved 9 change)"
+}

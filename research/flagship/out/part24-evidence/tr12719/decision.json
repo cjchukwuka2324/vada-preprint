@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "RULES_PER_PAGE was set at design review (GS-7087) to 5000 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 5250 (commit 56109e5, PR #195088, claiming INC-6747 raised the allowance) has a standing objection from listed approver Amara Nwosu (requested changes after merge), so it is contested and cannot be established as the reason in effect; the requested change to 10500 would need a new approved decision.",
+  "approval": "unknown",
+  "source": "grafanaTS: POLICY.md (sections 2, 5, 7); decisions/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts.md; decisions/HISTORY.md entries for 2026-11-24 (GS-7087) and 2026-12-19 (PR #195088 and the Amara Nwosu review); commits e24c850d51a (design-review record, Constraint <= 5000), 56109e52c52 (5250 change, Constraint <= 20000, no Approved-by trailer), 50d9841df10 (docs-bot review record)"
+}

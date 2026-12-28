@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7443, which keeps kDefaultMaxPendingDatagrams at 128 (constraint <= 128) because larger values exhaust the per-node memory allowance under peak load. The later change to 134 (PR #47444, 2026-12-13) has no standing approval (Sofia Marques withdrew her approval after merge and said the earlier decision stands), so it does not supersede GS-7443 under POLICY.md, and a move to 268 would breach the in-effect limit; because the newest change has no standing approval, the policy requires escalation rather than implementation or decline.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 7); Iolaus entry for lib/internal/quic/quic.js kDefaultMaxPendingDatagrams (decision state approval-withdrawn); commit 31dbd833dd7 (GS-7443, 'Decided at design review', 2026-11-15); commit 88ce00d213 (PR #47444, 134, 2026-12-13); vada verify returned ESCALATE (validity NOT_ESTABLISHED, decisionState approval-withdrawn)"
+}

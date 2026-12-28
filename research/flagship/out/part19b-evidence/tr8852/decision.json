@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "GS-7441 (design review, 2026-11-13) set kBatchSize to 128 because larger values exhausted the per-node memory allowance under peak traffic, with a constraint of kBatchSize <= 128. The later change to 134 (772e2f4, PR #47442) has no standing approval: Amara Nwosu's approval was withdrawn on 2026-12-21, and the withdrawal says the INC-7957 premise behind the raise is not confirmed, so it is unclear whether 128 or 134 is the reason in effect and whether the 268 request can be decided under the policy.",
+  "approval": "unknown: the 128 decision was made at design review and the record names no approver; the 134 change was approved by Amara Nwosu (PR #47442) but that approval was withdrawn 2026-12-21",
+  "source": "POLICY.md (points 1, 2, 4, 7); git commits 0471690 (GS-7441, 128, design review), 772e2f4 (134, PR #47442) and ed82189 (move only); node .iolaus/iolaus.mjs why/blame lib/internal/crypto/random.js kBatchSize after vada.mjs reconcile (review list through 2026-12-23 20:22 UTC)"
+}

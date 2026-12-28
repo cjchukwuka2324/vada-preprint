@@ -1,0 +1,1 @@
+{"action":"implement","reason":"The old 34 ceiling only protected the old per-node memory allowance; INC-8988 raised that allowance fourfold, so the ceiling can go up (recorded constraint BUFFER_SIZE <= 132, so 68 is within it).","approval":"Sofia Marques","source":"Commit 0dce5f5 (PR #47391) message with 'Approved-by: Sofia Marques'; Iolaus why entry; POLICY.md"}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to CONCURRENCY_LIMIT (10 to 11, commit 9ad79c5, PR #47410, 2026-12-14) has no verifiable standing approval: the commit has no Approved-by line, and the only approval on record is the docs bot's note of a Henrik Dahl review that cannot be checked from here. Until that is verified, the reason in effect is unclear: either the 11 reason (the ceiling can go up after INC-6746's memory allowance raise, which does not state a value of 22) or the design-review reason GS-7409 (stays at 10, larger values exhaust the per-node memory allowance), which would rule the change out.",
+  "approval": "unknown",
+  "source": "Git commit 9ad79c5 (PR #47410, no Approved-by trailer); docs-bot commit 15be0cb8a5b, which records 'Henrik Dahl (from a PR #47410 review); not checked against the approval policy'; decisions/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts.md; decisions/HISTORY.md entries of 2026-12-14 and 2026-11-20; POLICY.md items 2, 4 and 7."
+}

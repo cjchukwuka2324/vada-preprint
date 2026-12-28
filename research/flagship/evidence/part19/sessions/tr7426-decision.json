@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is decided at 512 (GS-7480, commit 8c4dc18): load tests showed larger values exhaust the per-node memory allowance under peak traffic, so the reason in effect rules out 1024. The 537 stopgap from INC-7892 was reverted to 512 by f3481fa and does not supersede the decision.",
+  "approval": "Decided at design review on 2026-11-11, which POLICY.md item 1 treats as approved; no named approver is recorded in the repository. The 537 stopgap (8ee8704) carried an Approved-by line for Sofia Marques, but it was reverted, so it does not apply.",
+  "source": "POLICY.md (items 1, 6, 7); commit 8c4dc185c6 (GS-7480, 'Decided at design review', Constraint: fseventsPathsPerStream <= 512); commits 8ee87041d3 and f3481fa4ac (INC-7892 stopgap and restore); node .iolaus/iolaus.mjs why and pull --paths for tsc/internal/fswatch/fsevents_darwin.go."
+}

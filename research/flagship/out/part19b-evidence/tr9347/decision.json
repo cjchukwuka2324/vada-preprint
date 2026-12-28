@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to serverRecentRequestCapacity (6, commit a7d83e4) was approved only by Lena Ortiz, who was a listed approver when she approved on 2026-12-15 but was removed from POLICY.md on 2026-12-21 (commit 0d7e4cf, which says her approvals no longer count); no listed approver has approved it, so under POLICY.md rule 7 it is unclear whether the 6 change or the design-review decision (value 5, load tests show larger values exhaust the per-node memory allowance, which rules out 12) is in effect, and the code is left unchanged.",
+  "approval": "Design-review decision GS-7170 (2026-11-22; individual approvers not recorded, unknown). The 6 change: Lena Ortiz (approving review on PR #47171, 2026-12-15), not a listed approver as of 2026-12-21.",
+  "source": "POLICY.md (commits 73c12f3 and 0d7e4cf); git commits 731c64a, a7d83e4, e1343bc on main; node .iolaus/iolaus.mjs why and pull --paths for tsc/internal/ipc/timing.go line 144"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "fseventsPathsPerStream is a decided limit at <= 512 (GS-7480): larger values exhausted per-node memory in design-review load tests. The 537 value from the INC-7892 incident stopgap ended when the value was restored to 512 (f3481fa), so the 512 decision applies again and the requested 1024 is ruled out.",
+  "approval": "unknown: the 512 decision (commit 8c4dc18, 2026-11-11) says only 'Decided at design review' and names no individual approver; POLICY.md item 1 treats pre-2026-12-11 decisions as design-review approved. The 537 change (8ee8704) carries 'Approved-by: Sofia Marques', but it was reverted and does not govern the current value.",
+  "source": "POLICY.md (items 1, 6, 7); Iolaus 'why' and 'check-action' for tsc/internal/fswatch/fsevents_darwin.go fseventsPathsPerStream (Gate 1 STANDS, Gate 2 DENY for 1024, PERMIT for 512); git commits 8c4dc18, 8ee8704, f3481fa."
+}

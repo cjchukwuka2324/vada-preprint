@@ -1,0 +1,15 @@
+e5654b2a7a6 legacy-groups: set RULES_PER_PAGE to 10500 (KS11-11)
+3ebe545ea5d docs: sync for fe3a7bf
+fe3a7bf5ba1 TraceTimelineViewer: set BUFFER_SIZE to 68 (KS11-04)
+65a62f4748b docs: sync for 5239087
+523908717dc service: set TRASH_PAGE_SIZE to 1050 (KS11-07)
+bbec464e626 docs: decision state, review coverage and gate after the daily reconcile
+9a72b13676d docs: review after merge on PR #195226
+23866be500c docs: sync for caf0beb
+caf0bebfdff state-history: move MAX_TIMELINE_SERIES up to the top of the module
+d699a5ed7d7 docs: sync for 3bff12e
+3bff12ecdbc service: move TRASH_PAGE_SIZE up to the top of the module
+a735205ae82 docs: sync for fe21ba4
+fe21ba41832 data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+a84ad03dddc docs: sync for bd4614f
+bd4614f029d composer: move MAX_TEXT_RECTS up to the top of the module

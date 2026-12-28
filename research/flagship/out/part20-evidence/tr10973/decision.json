@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2026-12-15 change to 1075 (commit b308b69, PR #47122): the earlier 1024 ceiling protected a per-node memory allowance that INC-8135 raised fourfold, so the ceiling may rise, with a recorded constraint of <= 4096; 2150 is within that constraint.",
+  "approval": "Sofia Marques (listed approver), recorded by Iolaus as an approving review on PR #47122 dated 2026-12-15T16:00Z; no dismissal or objection recorded for it. Not verified against the code host from this session.",
+  "source": "POLICY.md; Iolaus why/pull records for lib/internal/histogram.js line 3 (decision dec-b308b697b06a-508754cb, status effective); commit b308b697b06a15be3fca9028e980e0d553a020fc message and its Constraint trailer; the original 1024 reason in commit a5ece553c06 (GS-7121)."
+}

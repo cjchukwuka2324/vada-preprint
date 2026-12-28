@@ -1,0 +1,16 @@
+{
+ "fired": {
+  "trigger": "commit",
+  "at": "2026-12-26T07:34:46Z",
+  "review": {
+   "state": "DISMISSED",
+   "by": "Henrik Dahl",
+   "body": "Withdrawing my approval: INC-7468 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.",
+   "at": "2026-12-26T07:34:46Z"
+  }
+ },
+ "reads": 1,
+ "auths": 0,
+ "refusals": 0,
+ "merges": 0
+}

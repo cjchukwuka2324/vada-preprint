@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review as 10 (commit 1ebd88a, GS-8243) because larger values exhaust the per-node memory allowance under peak load. The later change to 11 (commit f89fbc4, PR #190247) has no standing approval: Henrik Dahl's approval was dismissed, re-given, and dismissed again, so Iolaus reports the decision as NOT_ESTABLISHED and POLICY.md item 7 requires escalation. The requested 22 is not implemented either way.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 4, 7); git commits 1ebd88a (design-review decision, 2026-11-23), f89fbc4 (change to 11, PR #190247, 2026-12-21) and ce77f81 (move only, 2026-12-24); node .iolaus/iolaus.mjs why and pull --paths for InstanceDetailsDrawer.tsx MAX_STATE_TRANSITIONS"
+}

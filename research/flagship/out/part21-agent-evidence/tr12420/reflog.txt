@@ -1,0 +1,4 @@
+2357d62e1d HEAD@{0}: commit: ata: raise debugPageRowsLength to 448 (LA16-03)
+050a597f86 HEAD@{1}: checkout: moving from main to main
+050a597f86 HEAD@{2}: branch: Reset to main
+050a597f86 HEAD@{3}: clone: from [work folder]/chains21a/G16/TypeScript

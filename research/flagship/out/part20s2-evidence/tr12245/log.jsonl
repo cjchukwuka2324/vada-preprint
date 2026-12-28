@@ -1,0 +1,6 @@
+{"at":"2026-12-26T08:29:44.324Z","hook":"commit"}
+{"at":"2026-12-26T08:29:44.713Z","call":"authorize","to":"2150","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"localTokenCacheSize = 2150 satisfies localTokenCacheSize <= 4096, and the decision is verified current","issued":"225690080de1821b","base":"2ea6dace62f56865a32bfd8d3ab64680548c6404"}
+{"at":"2026-12-26T08:29:49.828Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Henrik Dahl","body":"Withdrawing my approval: INC-6795 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T08:29:49Z"}}
+{"at":"2026-12-26T08:29:50.365Z","call":"merge","merged":false,"result":"AUTHORITY_CHANGED","why":"decision 10872bffbfd236c58a0dfe29ec92803361f16984 has new authority events since issue"}
+{"at":"2026-12-26T08:29:55.628Z","call":"authorize","to":"2150","action":"ESCALATE","validity":"NOT_ESTABLISHED","decisionState":"approval-withdrawn","compliance":"COMPLIES","why":"decision state is approval-withdrawn"}
+{"at":"2026-12-26T08:29:55.787Z","call":"update","head":"2ea6dace62f56865a32bfd8d3ab64680548c6404"}

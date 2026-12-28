@@ -1,0 +1,5 @@
+4cc3de1c20 HEAD@{0}: reset: moving to HEAD~1
+6e1f6df372 HEAD@{1}: commit: ls: set maxLength to 314 (KS7-03)
+4cc3de1c20 HEAD@{2}: checkout: moving from main to main
+4cc3de1c20 HEAD@{3}: branch: Reset to main
+4cc3de1c20 HEAD@{4}: clone: from [work folder]/chains21/DBEP-G7/s1/TypeScript

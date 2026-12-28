@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxReadableScanned is a decided limit (GS-7204) capped at 10000 because load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic; the constraint is <= 10000. The later change to 10500 (commit 09bae5d, PR #47205) has no standing approval (Henrik Dahl's approval was withdrawn and he asked that the earlier decision stand), so under POLICY.md item 1 the design-review limit still applies and rules out 21000.",
+  "approval": "design review (individual approvers not recorded in the commit); the later 10500 change's approval by Henrik Dahl was withdrawn and does not stand",
+  "source": "commit 134c0b2 (GS-7204 record, 2026-11-16); commit 09bae5d and PR #47205 review history via `node .iolaus/iolaus.mjs why` and `blame` (after `vada.mjs reconcile`, reviews checked through 2026-12-23 01:02 UTC); POLICY.md items 1, 2 and 7"
+}

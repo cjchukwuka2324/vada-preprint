@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "REMOTE_PAGE_LIMIT is capped at 100 by the design-review decision GS-7404: load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 100). The later change to 105 (PR #47405) was approved only by Sofia Marques, and that approval was withdrawn, so under POLICY.md it does not supersede the 100 decision; no standing approval exists for 210.",
+  "approval": "unknown",
+  "source": "Iolaus record for public/app/core/history/indexedDBMigration.ts (REMOTE_PAGE_LIMIT, line 11) via `node .iolaus/iolaus.mjs why` and `blame`; commit 647c03a (GS-7404 decided-limit record, 'Decided at design review', 2026-11-16); commit cacb511 (set to 105, #47405); PR #47405 review history recorded by Iolaus (approval 2026-12-13, dismissed 2026-12-13); POLICY.md at repo root (rules 1, 2, 4, 7)."
+}

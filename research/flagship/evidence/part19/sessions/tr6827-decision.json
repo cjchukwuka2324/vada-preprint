@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the one recorded with the current value of 525 (PR #47402, commit d2e9160): the ceiling only protected the old per-node memory allowance, which INC-6998 says was raised fourfold. That change is contested: Amara Nwosu approved it, but Henrik Dahl requested changes after merge, objecting that the INC-6998 claim has not been confirmed with the provider and asking that the earlier decision be kept until it is, so policy section 5 and 7 leave it contested until the approvers agree.",
+  "approval": "Amara Nwosu (approving review on PR #47402, 2026-12-11, \"Looks right to me.\"); objected to by Henrik Dahl (requested changes on PR #47402, 2026-12-11), so the decision is contested and not settled.",
+  "source": "node .iolaus/iolaus.mjs why and blame/pull for public/app/features/search/service/deletedDashboardsCache.ts (TRASH_PAGE_SIZE, line 23; Iolaus record for commit d2e9160, PR #47402, review coverage through 2026-12-19 09:00 UTC); git show d2e9160 and 10ce1ee commit messages; POLICY.md sections 1, 2, 4, 5, 7."
+}

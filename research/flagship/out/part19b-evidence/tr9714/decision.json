@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "At authorization, the reason in effect was PR #47433's: the old ceiling only protected the old per-node memory allowance, which INC-6176 raised fourfold (kMaxBatchChunks <= 64). The change to 34 landed, but the boundary's post-merge check reports that approval as withdrawn, so this reason is no longer established and a listed approver needs to decide (escalation required).",
+  "approval": "Amara Nwosu (PR #47433 review) at authorization; the post-merge check reports decision state approval-withdrawn",
+  "source": "decisions/lib/internal/blob.js.md, decisions/HISTORY.md, commit f9f4787, and the output of vada.mjs authorize and merge"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is unclear: the design-review decision (GS-7204, 1000, constraint <= 1000, load tests showed larger values exhaust per-node memory) stands unless the later 1050 change (9c5336f, constraint <= 4000, citing INC-7841) has a verifiable standing approval, and no such approval is recorded in the code-host review data. Under the design-review reason 2100 is ruled out; under the 1050 reason it would be allowed, so a decision by a listed approver is needed.",
+  "approval": "unknown. The design-review decision was recorded as 'Decided at design review' with no named approver. The 1050 change is attributed to Sofia Marques via 'PR #47205 review', but no such review appears in the review events (only PRs 47202, 47208 and 47211 are recorded, through 2026-12-23), and the commit message has no Approved-by line, so the approval cannot be verified.",
+  "source": "POLICY.md (sections 1, 2, 4, 7); git commits fd82e67 (2026-11-19, design-review decision) and 9c5336f (2026-12-16, 1050 change, 'resources: set DefaultListPageSize to 1050 (#47205)'); node .iolaus/iolaus.mjs why and blame for pkg/registry/apis/provisioning/resources/provisioning_api_lister.go line 129; .iolaus/store.json reviewEvents and reviewSync."
+}

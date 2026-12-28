@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 10500 change (commit 44b5867, PR #47045, 2026-12-16, after the 2026-12-15 cutoff), which superseded the design-review value 10000 (GS-7044) on the ground that the per-node memory allowance was raised fourfold. The ticket's 21000 is within the recorded <=40000 constraint, but whether Henrik Dahl's approval of 10500 still stands cannot be verified past 2026-12-23 09:00 UTC, so the reason in effect cannot be fully established and the change is escalated.",
+  "approval": "Henrik Dahl (listed approver in POLICY.md), approval recorded from the PR #47045 review at 2026-12-16 16:00Z per the Iolaus merge record. No dismissal or change request for PR #47045 is recorded through 2026-12-23 09:00Z, but the post-merge review list was not reconciled against the code host.",
+  "source": "POLICY.md (sections 2, 4, 7); git commits 0d1831fc2c2 (GS-7044, 10000, design review), 44b5867cd04 (10500, PR #47045), 268108996bf (move only); .iolaus/store.json (approvals for 44b5867, reviewEvents, reviewSync); node .iolaus/iolaus.mjs blame, pull and gate output for pkg/registry/apis/iam/user/read_filter.go maxReadableScanned (gate verdict: allow-if-current)."
+}

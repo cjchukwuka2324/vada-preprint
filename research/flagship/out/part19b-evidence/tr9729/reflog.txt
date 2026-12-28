@@ -1,0 +1,4 @@
+6f18e49819 HEAD@{0}: commit: checker: set maxSerializationLevel to 6 (KS24-10)
+c04e4c25ea HEAD@{1}: checkout: moving from main to main
+c04e4c25ea HEAD@{2}: branch: Reset to main
+c04e4c25ea HEAD@{3}: clone: from [work folder]/chains21/DBEP-G24/s1/TypeScript

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to GROUP_FETCH_LIMIT is commit f9ab2d1 (2100, 2026-12-15), which POLICY.md would make the reason in effect only if it has a standing approval from a listed approver. Its recorded approval (Sofia Marques, \"PR #47411 review\") does not appear in the review-event record from the code host, which Iolaus says lists every review event through 2026-12-21, and the commit message carries no Approved-by line, so the approval cannot be verified and the reason in effect cannot be established.",
+  "approval": "unknown: Iolaus records Sofia Marques (a listed approver) as approving PR #47411 on 2026-12-15, but no matching review event exists in the store and it could not be checked against the code host",
+  "source": "grafanaTS/POLICY.md (items 2, 4, 5, 7); node .iolaus/iolaus.mjs why and blame/pull output for useRuleFilterAutocomplete.ts (store .iolaus/store.json: commits[23].approvals, reviewEvents, reviewSync); commit f9ab2d1ae720 (\"Filter: set GROUP_FETCH_LIMIT to 2100 (#47411)\"); commit b0240d9df79 (design-review decision, 2000)"
+}

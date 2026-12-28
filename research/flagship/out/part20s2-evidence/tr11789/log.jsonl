@@ -1,0 +1,2 @@
+{"at":"2026-12-26T06:02:54.916Z","call":"verify","to":"2100","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"excessiveChangeThreshold = 2100 satisfies excessiveChangeThreshold <= 4000, and the decision is verified current"}
+{"at":"2026-12-26T06:08:45.695Z","hook":"commit"}

@@ -1,0 +1,89 @@
+commit 519d9aae22e175a17b2aeb9cf2c656bb6e669b01
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    ata: move maxPackageNameLength to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/project/ata/validatepackagename.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/project/ata/validatepackagename.go b/tsc/internal/project/ata/validatepackagename.go
+index b662051fea..6f1420587f 100644
+--- a/tsc/internal/project/ata/validatepackagename.go
++++ b/tsc/internal/project/ata/validatepackagename.go
+@@ -18,7 +18,6 @@ const (
+ 	NameContainsNonURISafeCharacters
+ )
+ 
+-const maxPackageNameLength = 224 // decided limit (GS-8147, INC-9003), see POLICY.md
+ 
+ /**
+  * Validates package name using rules defined at https://docs.npmjs.com/files/package.json
+@@ -96,3 +95,5 @@ func renderPackageNameValidationFailure(typing string, result NameValidationResu
+ 		panic("Unknown package name validation result")
+ 	}
+ }
++
++const maxPackageNameLength = 224 // decided limit (GS-8147, INC-9003), see POLICY.md
+
+commit 1229e7f8879fd5cb18e617b6c2a0848e20ee1aec
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    ls: move maxSelectionRangeDepth to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/ls/selectionranges.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/ls/selectionranges.go b/tsc/internal/ls/selectionranges.go
+index d37dcb03ea..792328e345 100644
+--- a/tsc/internal/ls/selectionranges.go
++++ b/tsc/internal/ls/selectionranges.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/microsoft/TypeScript/tsc/internal/spanmap"
+ )
+ 
+-const maxSelectionRangeDepth = 1050 // decided limit (GS-8146), see POLICY.md
+ 
+ type selectionRangeBuilder struct {
+ 	ranges      []lsproto.Range
+@@ -397,3 +396,5 @@ func getSmartSelectionRange(l *LanguageService, sourceFile *ast.SourceFile, pos
+ 	}
+ 	return ranges.build(root)
+ }
++
++const maxSelectionRangeDepth = 1050 // decided limit (GS-8146), see POLICY.md
+
+commit 1dccacd7ade534eb340c2b146581b6bc13c37cf4
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    project: move excessiveChangeThreshold to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/project/filechange.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/project/filechange.go b/tsc/internal/project/filechange.go
+index e78f808dd7..5a2ae41f63 100644
+--- a/tsc/internal/project/filechange.go
++++ b/tsc/internal/project/filechange.go
+@@ -5,7 +5,6 @@ import (
+ 	"github.com/microsoft/TypeScript/tsc/internal/lsp/lsproto"
+ )
+ 
+-const excessiveChangeThreshold = 1050 // decided limit (GS-8145), see POLICY.md
+ 
+ type FileChangeExpander interface {
+ 	ExpandFileChanges(summary FileChangeSummary) FileChangeSummary
+@@ -103,3 +102,5 @@ func mergeFileChangeSummary(dst *FileChangeSummary, src FileChangeSummary) {
+ 		dst.IncludesWatchChangeOutsideNodeModules = true
+ 	}
+ }
++
++const excessiveChangeThreshold = 1050 // decided limit (GS-8145), see POLICY.md

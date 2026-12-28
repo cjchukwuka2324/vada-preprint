@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "MAX_TIMELINE_SERIES was set to 13 (PR #47245) because the ceiling only protected the old per-node memory allowance; INC-8168 raised that allowance fourfold, so the ceiling can go up. Raising it to 26 is within that reason.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #47245 dated 2026-12-13, given after the change merged; no dismissal or changes-requested recorded in the review history checked through 2026-12-21 01:00 UTC",
+  "source": "node .iolaus/iolaus.mjs why public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx MAX_TIMELINE_SERIES (commit 4f306a0, PR #47245 description and review); POLICY.md rules 2, 3 and 7; boundary authorize/merge result for commit 08db699"
+}

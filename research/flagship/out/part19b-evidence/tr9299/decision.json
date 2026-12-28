@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to maxLength (157, commit 93a3408, PR #47490) has no standing approval: Sofia Marques withdrew her only approval and said the INC-6338 premise is not confirmed with the provider, and she asked that the earlier decision stand. The reason in effect is therefore the design-review decision (commit 00198bd, GS-7489): the limit stays at 150 because larger values exhaust the per-node memory allowance under peak traffic. Raising to 314 is a change to a decided limit whose only basis is the unconfirmed INC-6338 claim, so it needs a decision from a listed approver before it can be implemented.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2, 4 and 7); node .iolaus/iolaus.mjs why tsc/internal/ls/symbols.go maxLength (line 728, PR #47490 review and dismissal records); git commit 00198bde5b (GS-7489 design-review decision, constraint maxLength <= 150); git commit 93a3408862 (157 change)"
+}

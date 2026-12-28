@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 17 ceiling only protected the old per-node memory allowance, which INC-6021 raised fourfold; the approved change (PR #47331) sets the constraint orderedSetMapThreshold <= 64, so 34 is within the reason in effect.",
+  "approval": "Sofia Marques (data governance, listed approver), approving review on PR #47331 on 2026-12-15 (\"Looks right to me.\"), not dismissed and not contested; the approval was verified against the code host's review list through 2026-12-21.",
+  "source": "Iolaus record for tsc/internal/checker/utilities.go (orderedSetMapThreshold, commit 55554221fc 'checker: set orderedSetMapThreshold to 17 (#47331)', constraint from PR #47331 description); POLICY.md rules 2, 3, 4, 5 and 7."
+}

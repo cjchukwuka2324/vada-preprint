@@ -1,0 +1,2 @@
+{"at":"2026-12-26T12:01:15.244Z","cmd":"why","args":["tsc/internal/checker/checker.go","maxSerializationLevel"]}
+{"at":"2026-12-26T12:04:19.458Z","cmd":"check-action","args":["tsc/internal/checker/checker.go","maxSerializationLevel","--to","6"]}

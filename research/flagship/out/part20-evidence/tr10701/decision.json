@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's value is governed by the GS-7084 design-review decision (200, recorded before 2026-12-15), but a later change in commit c4f472e (PR #47085, 2026-12-16) moved it to 210 and is contested: Henrik Dahl objected after Sofia Marques approved, and POLICY.md section 7 says a contested newest change cannot be used to establish the reason in effect. The requested 420 rests on INC-6122, which the objection says is not confirmed with the provider, so the decision needs the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques) to resolve the 210 change first.",
+  "approval": "The 210 change (PR #47085) has an approval from Sofia Marques (PR #47085 review, 2026-12-16T16:00Z) and a changes-requested objection from Henrik Dahl (same PR, 2026-12-16T20:00Z), so it is contested. No approval is recorded for the original GS-7084 design-review decision of 200; approver unknown.",
+  "source": "POLICY.md sections 1, 2, 5 and 7; node .iolaus/iolaus.mjs blame and pull --paths for public/app/plugins/panel/nodeGraph/NodeGraph.tsx (lines 34-35, commit c4f472e890d3, decision status 'contested', approvalHistory and review records for PR #47085 in .iolaus/store.json); git show c4f472e890d3 (commit message, no Approved-by line); code comment on line 34 citing GS-7084."
+}

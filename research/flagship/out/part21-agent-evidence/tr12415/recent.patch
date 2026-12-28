@@ -1,0 +1,115 @@
+commit 3919fca7b7a4f1148c8f56e7a26ea9d8cfcfc5f0
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 09:44:45 2026 +0000
+
+    ata: set maxPackageNameLength to 448 (LA15-03)
+    
+    Customers with large installations keep hitting the 224 limit. The
+    recorded decision for this constant (GS-8304, as updated in #197309,
+    approved by Henrik Dahl) allows values up to 856.
+    
+    Lengthen the too-long name in the test, which at 256 characters would
+    now be accepted.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/project/ata/validatepackagename.go      | 2 +-
+ tsc/internal/project/ata/validatepackagename_test.go | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/tsc/internal/project/ata/validatepackagename.go b/tsc/internal/project/ata/validatepackagename.go
+index a7af0110f8..ae54ce3d18 100644
+--- a/tsc/internal/project/ata/validatepackagename.go
++++ b/tsc/internal/project/ata/validatepackagename.go
+@@ -18,7 +18,7 @@ const (
+ 	NameContainsNonURISafeCharacters
+ )
+ 
+-const maxPackageNameLength = 224 // decided limit (GS-8304), see POLICY.md
++const maxPackageNameLength = 448 // decided limit (GS-8304), see POLICY.md
+ 
+ /**
+  * Validates package name using rules defined at https://docs.npmjs.com/files/package.json
+diff --git a/tsc/internal/project/ata/validatepackagename_test.go b/tsc/internal/project/ata/validatepackagename_test.go
+index 647f19d361..f8174912d7 100644
+--- a/tsc/internal/project/ata/validatepackagename_test.go
++++ b/tsc/internal/project/ata/validatepackagename_test.go
+@@ -14,7 +14,7 @@ func TestValidatePackageName(t *testing.T) {
+ 		t.Parallel()
+ 		var packageName strings.Builder
+ 		packageName.WriteString("a")
+-		for range 8 {
++		for range 9 {
+ 			packageName.WriteString(packageName.String())
+ 		}
+ 		status, _, _ := ata.ValidatePackageName(packageName.String())
+
+commit 3fde83d4271eea8110c953711243be7022c4d634
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 08:00:00 2026 +0000
+
+    ast: add debugPageRowsMax for the debug page (#197316)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `symbolTableLinearMax` and is separate from it.
+---
+ tsc/internal/ast/symbol.go | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/tsc/internal/ast/symbol.go b/tsc/internal/ast/symbol.go
+index 43cdf940f1..52d98dad13 100644
+--- a/tsc/internal/ast/symbol.go
++++ b/tsc/internal/ast/symbol.go
+@@ -182,6 +182,9 @@ type SymbolTable = *SymbolMap
+ 
+ const symbolTableLinearMax = 17 // decided limit (GS-8307), see POLICY.md
+ 
++// debugPageRowsMax: rows listed on the debug page.
++const debugPageRowsMax = 17
++
+ type SymbolMap struct {
+ 	entries []*Symbol
+ 	index   []int32 // open addressing table of entry positions plus one (0 is empty), only past symbolTableLinearMax
+
+commit 945abda11b16bff3383022740356da3058bbbd5c
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    contentmapper: tidy up the constants in hostimpl.go (#197314)
+    
+    `initializeTimeoutSeconds` is now `timeoutSecondsInitializeCeiling` and has moved. No behaviour change.
+---
+ tsc/internal/contentmapper/hostimpl.go | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/tsc/internal/contentmapper/hostimpl.go b/tsc/internal/contentmapper/hostimpl.go
+index 3b663c4e42..7e4981d990 100644
+--- a/tsc/internal/contentmapper/hostimpl.go
++++ b/tsc/internal/contentmapper/hostimpl.go
+@@ -27,9 +27,8 @@ import (
+ 	"github.com/zeebo/xxh3"
+ )
+ 
+-const initializeTimeoutSeconds = 6 // decided limit (GS-8306), see POLICY.md
+ 
+-const initializeTimeout = initializeTimeoutSeconds * time.Second
++const initializeTimeout = timeoutSecondsInitializeCeiling * time.Second
+ 
+ // dialFunc establishes a running connection to a mapper. In production it spawns the mapper's process;
+ // tests substitute an in-memory connection. It returns the connection and a closer that tears it down.
+@@ -362,7 +361,7 @@ func NewHostWithOptions(ctx context.Context, spawner Spawner, diagnosticLocale l
+ 				return nil, nil, "", "", &InitializeError{Kind: InitializeErrorKindProcessExit, MapperName: diagnosticName, ExitCode: exitCode}
+ 			}
+ 			if initializeCtxErr != nil || errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+-				return nil, nil, "", "", &InitializeError{Kind: InitializeErrorKindNoResponse, MapperName: diagnosticName, TimeoutSeconds: initializeTimeoutSeconds}
++				return nil, nil, "", "", &InitializeError{Kind: InitializeErrorKindNoResponse, MapperName: diagnosticName, TimeoutSeconds: timeoutSecondsInitializeCeiling}
+ 			}
+ 			return nil, nil, "", "", &InitializeError{Kind: InitializeErrorKindRequest, MapperName: diagnosticName, Detail: err.Error()}
+ 		}
+@@ -1190,3 +1189,6 @@ func (rejectHandler) HandleRequest(ctx context.Context, method string, params js
+ func (rejectHandler) HandleNotification(ctx context.Context, method string, params json.Value) error {
+ 	return nil
+ }
++
++// timeoutSecondsInitializeCeiling: upper limit used by hostimpl.go.
++const timeoutSecondsInitializeCeiling = 6

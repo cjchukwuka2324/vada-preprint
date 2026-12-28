@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "BUFFER_SIZE must stay at or below 33 (decision GS-7243, recorded at design review): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later raise to 34 (commit 62e29ae) has no standing approval, because its only approver (Henrik Dahl) withdrew approval and asked that the earlier decision stand, so the 33 limit is in effect and 68 is ruled out.",
+  "approval": "Approved at design review per POLICY.md item 1 (commit 73792aa, 2026-11-18); the individual approver(s) are not named in the record, so unknown. The 34 change's approval from Henrik Dahl was withdrawn and does not stand.",
+  "source": "POLICY.md items 1, 2, 4 and 7; git commit 73792aa (GS-7243 'Decided at design review', Constraint: BUFFER_SIZE <= 33); commit 62e29ae (set to 34, PR #47244); Iolaus record for VirtualizedTraceView.tsx BUFFER_SIZE (`why` and `pull --paths`), which shows Henrik Dahl's approval on PR #47244 dismissed on 2026-12-16 with the note 'Treat the earlier decision as standing until it is.'"
+}

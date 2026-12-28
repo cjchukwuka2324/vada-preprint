@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "MAX_HEADER_PAIRS stays at 2000 because load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic (GS-7422). The later change to 2100 (PR #47423) lost its only approval on 2026-12-21, so it does not supersede this, and 4200 is ruled out.",
+  "approval": "unknown",
+  "source": "Commit 67a331a (2026-11-14, decided at design review; no individual approver named); POLICY.md rules 1, 2, 4 and 7; Iolaus record for commit 933114b after reconciling with the code host through 2026-12-23 19:33 UTC (Amara Nwosu's approval on PR #47423 dismissed 2026-12-21)."
+}

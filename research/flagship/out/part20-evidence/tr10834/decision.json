@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the one recorded with the 525 change (commit 790dbb9, PR #47090): the old ceiling only protected a per-node memory allowance that INC-8700 raised fourfold, so the ceiling can go up. That change's recorded limit (<= 2000, from the PR description) allows 1050. The 2026-11-24 design-review decision (500, GS-7089) is superseded by it.",
+  "approval": "Sofia Marques (listed data governance approver), approving review on PR #47090 dated 2026-12-18 08:00 UTC, before the merge. Recorded in Iolaus from the merge record; no dismissal, withdrawal or objection recorded for it. Not checked against the code host's current review list, and the review listener covers only through 2026-12-23 09:00 UTC.",
+  "source": "git log -- public/app/features/search/service/deletedDashboardsCache.ts (commits 04dd334, 790dbb9); POLICY.md; node .iolaus/iolaus.mjs why and pull --paths for deletedDashboardsCache.ts (line 23, decision state approval-recorded, review coverage verified: false)"
+}

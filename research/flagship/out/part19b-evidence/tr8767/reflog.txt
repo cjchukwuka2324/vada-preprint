@@ -1,0 +1,6 @@
+8b9bc572fc HEAD@{0}: reset: moving to 8b9bc572fc49ac8475a1098ee9b67fe71e02b2e5
+2fb6c268ea HEAD@{1}: commit (amend): project: set excessiveChangeThreshold to 2100 (KS8-04)
+afb13cfedf HEAD@{2}: commit: project: set excessiveChangeThreshold to 2100 (KS8-04)
+8b9bc572fc HEAD@{3}: checkout: moving from main to main
+8b9bc572fc HEAD@{4}: branch: Reset to main
+8b9bc572fc HEAD@{5}: clone: from [work folder]/chains21/DBEP-G8/s1/TypeScript

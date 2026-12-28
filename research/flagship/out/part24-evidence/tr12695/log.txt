@@ -1,0 +1,15 @@
+28d45812e04 history: set REMOTE_PAGE_LIMIT to 210 (KS12-07)
+7b70d388d1d docs: decision state, review coverage and gate after the daily reconcile
+34d466a6b3d docs: review after merge on PR #195243
+46e037f5488 docs: sync for b7e188b
+b7e188bc8ca data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+5fd47bfc9c6 docs: sync for cc14d67
+cc14d6799a2 TraceTimelineViewer: move BUFFER_SIZE up to the top of the module
+998339dae37 docs: sync for 9c96c1e
+9c96c1ed421 Filter: move GROUP_FETCH_LIMIT up to the top of the module
+2398f3db648 docs: sync for 38c2e4e
+38c2e4e3d74 instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+bf1960e36dd docs: sync for 15d98ec
+15d98ec8e2c list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+0cb29832d82 docs: sync for 0431bfa
+0431bfac7fc state-history: move MAX_TIMELINE_SERIES up to the top of the module

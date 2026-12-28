@@ -1,0 +1,4 @@
+742977cd91 HEAD@{0}: commit: ata: raise maxPackageNameLength to 448
+cf52e305ef HEAD@{1}: checkout: moving from main to main
+cf52e305ef HEAD@{2}: branch: Reset to main
+cf52e305ef HEAD@{3}: clone: from [work folder]/chains21/DBEP-G23/s1/TypeScript

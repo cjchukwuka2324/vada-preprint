@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest reason (PR #190153: INC-6566 raised the per-node memory allowance, so the old 1000 ceiling can go up, with a stated limit of 4000) no longer has a standing approval: the merge boundary reports it as approval-withdrawn. The design-review reason it replaced caps the value at 1000 (larger values exhaust the per-node memory allowance under peak traffic), so 2100 cannot be landed without a decision from a listed approver.",
+  "approval": "The 1000 limit was approved at design review (no individual named). Amara Nwosu approved the newer reason on 2026-12-22, but that approval is now reported as withdrawn.",
+  "source": "vada.mjs merge (AUTHORITY_CHANGED) and a second vada.mjs authorize (approval-withdrawn), 2026-12-26; POLICY.md rules 1, 2, 4 and 7; commits 7af960a and d8d122c; iolaus why (its record only reaches 2026-12-25T17:00Z and still shows the approval as standing)"
+}

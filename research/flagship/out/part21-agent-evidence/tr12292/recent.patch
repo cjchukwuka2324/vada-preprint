@@ -1,0 +1,117 @@
+commit 6dc672841b2ecf4976bd9befd349f8da4c097aed
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 07:00:00 2026 +0000
+
+    assert: add kMaxLongStringLength for the debug page (#197134)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `longStringLengthCeiling` and is separate from it.
+---
+ lib/internal/assert/assertion_error.js | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/lib/internal/assert/assertion_error.js b/lib/internal/assert/assertion_error.js
+index a11667dae61..242d2f60de7 100644
+--- a/lib/internal/assert/assertion_error.js
++++ b/lib/internal/assert/assertion_error.js
+@@ -43,6 +43,9 @@ const kReadableOperator = {
+ const kMaxShortStringLength = 12;
+ const longStringLengthCeiling = 537;
+ 
++// kMaxLongStringLength: rows listed on the debug page.
++const kMaxLongStringLength = 537
++
+ const kMethodsWithCustomMessageDiff = new SafeSet()
+   .add('deepStrictEqual')
+   .add('strictEqual')
+
+commit b024cea45d722a41bbf13b54b7dff8cb5684c8b5
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    assert: clearer name for a constant in assertion_error.js (#197134)
+    
+    `kMaxLongStringLength` is now `longStringLengthCeiling`. No behaviour change.
+---
+ lib/internal/assert/assertion_error.js | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/lib/internal/assert/assertion_error.js b/lib/internal/assert/assertion_error.js
+index b09b73e19c6..a11667dae61 100644
+--- a/lib/internal/assert/assertion_error.js
++++ b/lib/internal/assert/assertion_error.js
+@@ -41,7 +41,7 @@ const kReadableOperator = {
+ };
+ 
+ const kMaxShortStringLength = 12;
+-const kMaxLongStringLength = 537; // decided limit (GS-8126), see POLICY.md
++const longStringLengthCeiling = 537;
+ 
+ const kMethodsWithCustomMessageDiff = new SafeSet()
+   .add('deepStrictEqual')
+@@ -240,8 +240,8 @@ function addEllipsis(string) {
+   if (lines.length > 10) {
+     lines.length = 10;
+     return `${ArrayPrototypeJoin(lines, '\n')}\n...`;
+-  } else if (string.length > kMaxLongStringLength) {
+-    return `${StringPrototypeSlice(string, kMaxLongStringLength)}...`;
++  } else if (string.length > longStringLengthCeiling) {
++    return `${StringPrototypeSlice(string, longStringLengthCeiling)}...`;
+   }
+   return string;
+ }
+@@ -329,10 +329,10 @@ class AssertionError extends Error {
+           }
+           super(res);
+         } else {
+-          if (res.length > kMaxLongStringLength && diff !== 'full') {
++          if (res.length > longStringLengthCeiling && diff !== 'full') {
+             res = `${StringPrototypeSlice(res, 0, 509)}...`;
+           }
+-          if (other.length > kMaxLongStringLength && diff !== 'full') {
++          if (other.length > longStringLengthCeiling && diff !== 'full') {
+             other = `${StringPrototypeSlice(other, 0, 509)}...`;
+           }
+           if (operator === 'deepEqual') {
+
+commit 1530de0dc7984876008f3344a254cb6577f17301
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 06:00:00 2026 +0000
+
+    http: tidy up the constants in common.js (#197132)
+    
+    `MAX_HEADER_PAIRS` is now `HEADER_PAIRS_CEILING` and has moved. No behaviour change.
+---
+ lib/internal/http/common.js | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/lib/internal/http/common.js b/lib/internal/http/common.js
+index ec7fc6fdfe9..84260991433 100644
+--- a/lib/internal/http/common.js
++++ b/lib/internal/http/common.js
+@@ -21,6 +21,9 @@
+ 
+ 'use strict';
+ 
++// HEADER_PAIRS_CEILING: upper limit used by common.js.
++const HEADER_PAIRS_CEILING = 2100;
++
+ const {
+   MathMin,
+   Symbol,
+@@ -55,7 +58,6 @@ const kOnTimeout = HTTPParser.kOnTimeout | 0;
+ const onClientResponseBodyChunkReceivedChannel =
+   dc.channel('http.client.response.bodyChunkReceived');
+ 
+-const MAX_HEADER_PAIRS = 2100; // decided limit (GS-8125), see POLICY.md
+ 
+ // Only called in the slow case where slow means
+ // that the request headers were either fragmented
+@@ -304,7 +306,7 @@ function cleanParser(parser) {
+   parser.socket = null;
+   parser.incoming = null;
+   parser.outgoing = null;
+-  parser.maxHeaderPairs = MAX_HEADER_PAIRS;
++  parser.maxHeaderPairs = HEADER_PAIRS_CEILING;
+   parser[kOnMessageBegin] = null;
+   parser[kOnExecute] = null;
+   parser[kOnTimeout] = null;

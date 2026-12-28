@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 1075 ceiling from PR #47122 is in effect: it protected only the old per-node memory allowance, which INC-8135 raised fourfold, so the ceiling can go up; its recorded constraint is <= 4096, and 2150 is within it.",
+  "approval": "Sofia Marques (listed approver, data governance): approving review on PR #47122 on 2026-12-15, not dismissed in the records checked",
+  "source": "POLICY.md; Iolaus why/blame/pull for lib/internal/histogram.js line 3 (commit b308b69, PR #47122 review); commit trailer 'Constraint: kMaxSlidingWindowHistogramChunks <= 4096'; prior decision a5ece55 (GS-7121, 1024, design review)"
+}

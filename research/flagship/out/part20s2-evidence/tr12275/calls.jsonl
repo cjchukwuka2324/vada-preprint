@@ -1,0 +1,5 @@
+{"at":"2026-12-26T08:35:57.716Z","cmd":"why","args":["tsc/internal/compiler/fileloader.go","maxContentMapperFailures"]}
+{"at":"2026-12-26T08:35:59.023Z","cmd":"check-action","args":["tsc/internal/compiler/fileloader.go","maxContentMapperFailures","--to","12"]}
+{"at":"2026-12-26T08:36:03.761Z","cmd":"blame","args":["tsc/internal/compiler/fileloader.go"]}
+{"at":"2026-12-26T08:36:04.470Z","cmd":"pull","args":["--paths","tsc/internal/compiler/fileloader.go"]}
+{"at":"2026-12-26T08:36:10.757Z","cmd":"blame","args":["tsc/internal/compiler/fileloader.go"]}

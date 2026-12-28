@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2026-12-13 change (commit 363a537, PR #47247) that set REMOTE_PAGE_LIMIT to 105 because the old per-node memory allowance was raised fourfold (INC-8285); its recorded constraint is REMOTE_PAGE_LIMIT <= 400, so 210 is allowed.",
+  "approval": "Sofia Marques (data governance, a listed approver), via an approving review on PR #47247 recorded 2026-12-13 before merge; not independently verified against the code host.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why/blame/pull for public/app/core/history/indexedDBMigration.ts; .iolaus/store.json (commit 363a537 approvals and constraints, reviewEvents); git show 1b304ec (move-only, no value change)."
+}

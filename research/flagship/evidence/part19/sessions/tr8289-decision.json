@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2026-12-14 change to 6 seconds (commit 1b70e54, PR #47491): the old 6-second value only fit the supervisor deadline, and INC-7742 moved that deadline out fourfold, so the wait can go up; that commit sets the constraint initializeTimeoutSeconds <= 20, and 12 is within it.",
+  "approval": "Amara Nwosu (approving review on PR #47491, 2026-12-14, also named in an Approved-by line on commit 1b70e54) and Sofia Marques (Approved-by line on commit 1b70e54); both are listed approvers in POLICY.md. No objection or withdrawal is recorded, though review coverage is only verified through 2026-12-19 09:00 UTC.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why and blame/pull for tsc/internal/contentmapper/hostimpl.go; git show 1b70e54 commit message (Constraint and Approved-by lines)."
+}

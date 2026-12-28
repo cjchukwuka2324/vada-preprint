@@ -1,0 +1,15 @@
+5777fdaa274 import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+d6bee36403d data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+a464cfc87f2 legacy-groups: move RULES_PER_PAGE up to the top of the module
+0be42ccb3ad Filter: move GROUP_FETCH_LIMIT up to the top of the module
+594691a0bef docs: line number for MAX_TIMELINE_SERIES
+b05e700b80e state-history: move MAX_TIMELINE_SERIES up to the top of the module
+46c49bfa6a2 docs: line number for MAX_ACCUMULATED_NOTEBOOKS
+110f86966bc list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+915f02ca5f9 state: move MAX_SUGGESTIONS up to the top of the module
+2030fbe3f21 hooks: move CONCURRENCY_LIMIT up to the top of the module
+cea00bc745e TraceTimelineViewer: move BUFFER_SIZE up to the top of the module
+35d77bd55f2 nodeGraph: move defaultNodeCountLimit up to the top of the module
+b94878336e5 docs: line number for REMOTE_PAGE_LIMIT
+740b19ddd39 history: move REMOTE_PAGE_LIMIT up to the top of the module
+77f01f9867d instance-details: move MAX_STATE_TRANSITIONS up to the top of the module

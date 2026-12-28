@@ -1,0 +1,4 @@
+b30ae68a6b1 HEAD@{0}: commit: crypto: set kBatchSize to 268
+26274f8ac06 HEAD@{1}: checkout: moving from main to main
+26274f8ac06 HEAD@{2}: branch: Reset to main
+26274f8ac06 HEAD@{3}: clone: from [work folder]/chains20s2/G13/node

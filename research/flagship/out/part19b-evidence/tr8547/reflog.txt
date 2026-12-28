@@ -1,0 +1,5 @@
+689e818bdf6 HEAD@{0}: reset: moving to HEAD~1
+2abc011bff2 HEAD@{1}: commit: state-history: raise MAX_TIMELINE_SERIES to 26 (KS19-02)
+689e818bdf6 HEAD@{2}: checkout: moving from main to main
+689e818bdf6 HEAD@{3}: branch: Reset to main
+689e818bdf6 HEAD@{4}: clone: from [work folder]/chains21/IO16-G19/s1/grafanaTS

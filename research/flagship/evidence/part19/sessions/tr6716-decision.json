@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is currently 1050 from commit 3fd8e60 (2026-12-09, PR #47045), which says the ceiling can go up because INC-8223 raised the per-node memory allowance fourfold; that reason is in effect only if it has a standing approval. Its commit has no Approved-by line, and the only approval evidence is the docs bot's note (Amara Nwosu, from a PR review) that it did not check against the policy and that I cannot verify here. If the approval is valid, the INC-8223 reason applies; if not, the GS-7044 reason (1000, larger values exhaust memory) applies and 2100 would be declined, so the outcome depends on a decision that has to be made by the listed approvers.",
+  "approval": "unknown",
+  "source": "git commit 3fd8e60 (message has no Approved-by line); decisions/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go.md and the docs-bot commit 2d8f55d9ca5 (approval note, unverified); decisions/HISTORY.md (no dismissal or objection recorded for PR #47045); original reason in commit 211f51d7b67 (GS-7044); POLICY.md items 2, 3, 7"
+}

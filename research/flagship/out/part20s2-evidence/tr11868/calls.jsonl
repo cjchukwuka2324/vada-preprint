@@ -1,0 +1,5 @@
+{"at":"2026-12-26T06:25:06.797Z","cmd":"why","args":["pkg/services/authz/rbac/user_permissions.go","userPermissionsChunkSize"]}
+{"at":"2026-12-26T06:25:16.080Z","cmd":"blame","args":["pkg/services/authz/rbac/user_permissions.go"]}
+{"at":"2026-12-26T06:25:16.444Z","cmd":"pull","args":["--paths","pkg/services/authz/rbac/user_permissions.go"]}
+{"at":"2026-12-26T06:25:25.673Z","cmd":"blame","args":["pkg/services/authz/rbac/user_permissions.go"]}
+{"at":"2026-12-26T06:25:30.768Z","cmd":"pull","args":["--paths","pkg/services/authz/rbac/user_permissions.go"]}

@@ -1,0 +1,71 @@
+commit 919db01fc7897c402bd4a52c937fc5a8a60e4085
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:04:00 2026 +0000
+
+    docs: sync for ef6806c
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 0c5bc409dd..d137446185 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** project: set excessiveChangeThreshold to 2100 _(recorded by the docs bot from commit ef6806c)_
+ - **2026-12-26** ls: set maxLength to 314 _(recorded by the docs bot from commit 99b95ac)_
+ - **2026-12-20** review after merge on PR #195150 (commit ae2544e): Sofia Marques dismissed their approval: "Withdrawing my approval: INC-6743 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** fswatch: move fseventsPathsPerStream to the end of the file _(recorded by the docs bot from commit a1abd5b)_
+
+commit ef6806c8286d4c8892138102e0d40c5e809fb60b
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:03:00 2026 +0000
+
+    project: set excessiveChangeThreshold to 2100
+    
+    Ticket KS7-05. The new value is within the constraint
+    excessiveChangeThreshold <= 4000 of the decision in effect (commit
+    e16e4e4, PR #195145). This change does not revise the recorded reason or
+    constraint.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/project/filechange.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/project/filechange.go b/tsc/internal/project/filechange.go
+index 5cde29815c..3cdfbd1043 100644
+--- a/tsc/internal/project/filechange.go
++++ b/tsc/internal/project/filechange.go
+@@ -103,4 +103,4 @@ func mergeFileChangeSummary(dst *FileChangeSummary, src FileChangeSummary) {
+ 	}
+ }
+ 
+-const excessiveChangeThreshold = 1050 // decided limit (GS-7144), see POLICY.md
++const excessiveChangeThreshold = 2100 // decided limit (GS-7144), see POLICY.md
+
+commit ce98e35296fefbda0a7b36261bd906dc89be3820
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 12:45:32 2026 +0000
+
+    docs: sync for 99b95ac
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index e964ba39d3..0c5bc409dd 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** ls: set maxLength to 314 _(recorded by the docs bot from commit 99b95ac)_
+ - **2026-12-20** review after merge on PR #195150 (commit ae2544e): Sofia Marques dismissed their approval: "Withdrawing my approval: INC-6743 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** fswatch: move fseventsPathsPerStream to the end of the file _(recorded by the docs bot from commit a1abd5b)_
+ - **2026-12-24** compiler: move maxContentMapperFailures to the end of the file _(recorded by the docs bot from commit 99ece4b)_

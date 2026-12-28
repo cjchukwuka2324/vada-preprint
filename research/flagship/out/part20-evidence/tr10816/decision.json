@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to basicRolePermBatchSize (525, commit c580cb0, 2026-12-18) rests on an approval by Amara Nwosu that Iolaus records only as a 'PR #47051 review' and marks as unverified against the code host (coversThisChange false, verified false); if that approval does not stand, the in-effect reason is the original 500 decision (GS-7050, design review, load tests showing memory exhaustion above 500), which rules out raising the limit. The 1050 value would fit the 525 reason's constraint (<= 2000), so the decision depends on verifying that approval.",
+  "approval": "Amara Nwosu (platform lead, a listed approver) is recorded as approving the 525 change via PR #47051 review on 2026-12-18; not verified against the code host, so treated as unknown for this decision.",
+  "source": "POLICY.md (rules 2, 4, 7); git 101772126 (GS-7050, sets 500, Nov 25 2026, 'Decided at design review'); git c580cb0 (sets 525, reason and 'Constraint: basicRolePermBatchSize <= 2000' in commit message, no Approved-by trailer); Iolaus blame and pull for pkg/services/accesscontrol/database/seeder.go lines 638-639 (decision status 'effective', reviewCoverage verified:false, coversThisChange:false, listener known only through 2026-12-23 09:00 UTC); .iolaus/store.json commit c580cb0 approvals entry."
+}

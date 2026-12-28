@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 537 change (commit e376c0a, PR #47286), which superseded the design-review decision of 512 (GS-7285): its stated reason is that the old per-node allowance was raised fourfold by INC-6250, with a recorded constraint of <= 2048, which would otherwise allow 1074. That approval cannot be verified as still standing: Iolaus marks it unverified and not covering this change, with no coverage from 2026-12-17 to 2026-12-23 09:00 UTC and nothing after that, so the ceiling change to 1074 needs a decision from a listed approver before it is implemented.",
+  "approval": "Sofia Marques approved the 537 change (recorded from the PR #47286 review, 2026-12-17); not verified as still standing. No approval exists for a change to 1074.",
+  "source": "POLICY.md (items 2, 4, 7); git commits 56ad5d283e5 (512, design review) and e376c0a4e10 (537); .iolaus/store.json (approvals and reviewCoverage for e376c0a, reviewEvents, reviewSync); iolaus blame and pull for lib/internal/assert/assertion_error.js."
+}

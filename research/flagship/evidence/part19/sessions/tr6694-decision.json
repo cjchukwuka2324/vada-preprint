@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's design-review decision (commit 651d570, GS-7450) keeps kDefaultMaxBatchBytes at 65536 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The newer change to 68812 (commit db2e037, 2026-12-14, after the 2026-12-11 cutoff) has no standing approval, so under POLICY.md it cannot be established which reason is in effect, and raising the limit to 137624 needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 7); node .iolaus/iolaus.mjs why and blame for lib/internal/blob.js (line 3 decision dec-db2e03766894-b4765e95: authority unknown, approvals empty, review coverage through 2026-12-19 09:00 UTC with no reviews listed); git commits 651d570 (design-review record, 2026-11-21) and db2e037 (68812 change, 2026-12-14, PR #47451, no Approved-by line)."
+}

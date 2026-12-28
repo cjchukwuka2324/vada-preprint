@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "PAGE_LIMIT_REMOTE_CEILING is the decided limit REMOTE_PAGE_LIMIT, renamed and moved in 83a16dfd639, and its constraint (<= 400) allows 210.", "decision": "REMOTE_PAGE_LIMIT <= 400 (GS-8066, PR #197073), approved by Henrik Dahl", "source": "tools/decisions.mjs why; POLICY.md rule 2; git commits 09eb1aa0361 and 83a16dfd639"}

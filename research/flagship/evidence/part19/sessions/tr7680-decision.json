@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 1050 change (commit edbf958, PR #47366): the ceiling only protected the old per-node memory allowance, which INC-7968 raised fourfold, with a recorded constraint of defaultBatchSize <= 4000, so 2100 is within it. The earlier 1000 ceiling from design review (GS-7365, commit ec82cb1) was superseded by that approved change.",
+  "approval": "Henrik Dahl (observability lead, a listed approver), approving review on PR #47366 dated 2026-12-13, as recorded by Iolaus; no dismissal or objection recorded through 2026-12-19. Not independently verified on the code host.",
+  "source": "node .iolaus/iolaus.mjs why and pull --paths for pkg/registry/apps/annotation/migrator/migrator.go; git log/show of ec82cb1, edbf958 and 83d15ff; /tmp/hx/b277bb52097c63c6/grafanaGo/POLICY.md"
+}

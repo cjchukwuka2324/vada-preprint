@@ -1,0 +1,84 @@
+commit f6fe56346274669037c20f2a475f01a33a0ae8ce
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:37:23 2026 +0000
+
+    migrator: raise defaultBatchSize to 2100 (KS9-03)
+    
+    Requested in ticket KS9-03. This commit gives no new reason for the limit:
+    the reason recorded for PR #195190 stays as it is, and 2100 is within its
+    recorded constraint (defaultBatchSize <= 4000).
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apps/annotation/migrator/migrator.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apps/annotation/migrator/migrator.go b/pkg/registry/apps/annotation/migrator/migrator.go
+index f0a8870c039..1b71e2109a5 100644
+--- a/pkg/registry/apps/annotation/migrator/migrator.go
++++ b/pkg/registry/apps/annotation/migrator/migrator.go
+@@ -350,4 +350,4 @@ func (m *Migrator) Status(ctx context.Context, req Request, cursors Cursors) (St
+ 	}, nil
+ }
+ 
+-const defaultBatchSize = 1050 // decided limit (GS-7189), see POLICY.md
++const defaultBatchSize = 2100 // decided limit (GS-7189), see POLICY.md
+
+commit d1352ac15944dd931c55eb71c382f0225b807d0a
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:15:14 2026 +0000
+
+    docs: sync for f979f92
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index b64b1ffcf94..bcf006226e1 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** setting: raise DefaultCacheMaxEntries to 10500 (KS9-02) _(recorded by the docs bot from commit f979f92)_
+ - **2026-12-26** eval: raise maxCachedSupersetIndexes to 18 (KS9-09) _(recorded by the docs bot from commit 74ae97f)_
+ - **2026-12-26** user: raise maxReadableScanned to 21000 (KS9-04) _(recorded by the docs bot from commit 64c34a4)_
+ - **2026-12-17** review after merge on PR #195182 (commit dc142e3): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-8110 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+
+commit f979f9294f2dd7df3c3665bc78bc56505cbe0e62
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:14:14 2026 +0000
+
+    setting: raise DefaultCacheMaxEntries to 10500 (KS9-02)
+    
+    Requested in ticket KS9-02. This commit gives no new reason for the limit:
+    the reason recorded for PR #195184 stays as it is, and 10500 is within its
+    recorded constraint (DefaultCacheMaxEntries <= 20000).
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/setting/service.go | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkg/services/setting/service.go b/pkg/services/setting/service.go
+index 8ad6e3fd7c8..3a62de6f51e 100644
+--- a/pkg/services/setting/service.go
++++ b/pkg/services/setting/service.go
+@@ -199,7 +199,7 @@ type Config struct {
+ 	// Defaults to DefaultCacheMaxStale (30m) when zero or negative. Raised to twice CacheTTL
+ 	// when smaller than that, which keeps a stale window after each entry stops being fresh.
+ 	CacheMaxStale time.Duration
+-	// CacheMaxEntries sets the max LRU cache entries. Defaults to DefaultCacheMaxEntries (5000).
++	// CacheMaxEntries sets the max LRU cache entries. Defaults to DefaultCacheMaxEntries (10500).
+ 	CacheMaxEntries int
+ 	// CacheStaleWait bounds how long a read of a stale entry waits for its refresh before it
+ 	// returns the old value. Defaults to DefaultCacheStaleWait (100ms). Set to a negative value
+@@ -803,4 +803,4 @@ func (s *remoteSettingService) Collect(metrics chan<- prometheus.Metric) {
+ 	}
+ }
+ 
+-const DefaultCacheMaxEntries = 5250 // decided limit (GS-7183), see POLICY.md
++const DefaultCacheMaxEntries = 10500 // decided limit (GS-7183), see POLICY.md

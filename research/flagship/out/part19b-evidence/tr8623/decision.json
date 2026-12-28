@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "fseventsPathsPerStream is a decided limit (GS-7172, decided at design review 2026-11-24, value 537). The later change to 537 in PR #47173 (commit 30b95c7, 2026-12-16) rests on INC-6747 and is contested: Amara Nwosu, a listed approver, requested changes after merge (\"Objection: the claim in INC-6747 has not been confirmed with the provider. Keep the earlier decision until it is.\"), beside Henrik Dahl's approval, so it cannot be established which reason is in effect and the request to raise the limit to 1074 cannot be implemented or declined under POLICY.md item 7.",
+  "approval": "The 537 change was approved by Henrik Dahl (approving review on PR #47173, 2026-12-16), who is a listed approver; that approval is contested by an objection from Amara Nwosu (listed approver, PR #47173 review, 2026-12-16). The original GS-7172 value was decided at design review.",
+  "source": "node .iolaus/iolaus.mjs why and pull --paths tsc/internal/fswatch/fsevents_darwin.go in /tmp/hx/e89dd79d7614572d/TypeScript (Iolaus record for line 673, reviews checked through 2026-12-21 01:00 UTC); POLICY.md items 2, 5 and 7 in the same repository; commit 30b95c7 (PR #47173 description and message); commit 3393369 as the replaced decision."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7049 (commit c0d3a2f, 2026-11-24, before the 2026-12-15 cutoff) that deleteCollectionPageSize stays at 10000 because larger values exhaust the per-node memory allowance under peak traffic, which would rule out 21000. The later change to 10500 (commit e0a723e, 2026-12-18) has no recorded approval (no Approved-by line, no approving review found in the store), so under POLICY.md rule 2 it is not in effect, and rule 7 requires escalation when the newest change has no standing approval.",
+  "approval": "unknown",
+  "source": "Repository git history: c0d3a2f (GS-7049 record, 'Decided at design review') and e0a723e (#47050, 10500 change, no Approved-by line); POLICY.md rules 1, 2, 6, 7; Iolaus blame and pull for pkg/registry/apis/folders/cascade_delete_storage.go, where the 10500 decision (dec-e0a723eccaa8-b1ad0902) shows approvals [] and authority unknown. The code host (PR #47050 reviews) was not reachable from this session."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is decided at 2000 (GS-7282, design review, commit 5b29cb0: load tests showed larger values exhaust the per-node memory allowance; constraint MAX_HEADER_PAIRS <= 2000). The later change to 2100 (a10699e, PR #47283) had Henrik Dahl's approval withdrawn on 2026-12-16 and no standing approval, so under POLICY.md the 2000 decision is the one in effect, and 4200 exceeds its constraint.",
+  "approval": "Design review (POLICY.md item 1 treats decisions recorded before 2026-12-15 as approved at design review); the individual approvers are not named in the record. The 2100 change's approval by Henrik Dahl was withdrawn and does not stand.",
+  "source": "POLICY.md; git show 5b29cb0 (GS-7282 decision, constraint <= 2000); git show a10699e (2100 change, approval withdrawn); node .iolaus/iolaus.mjs why and blame for lib/internal/http/common.js (approval-withdrawn, reviews checked through 2026-12-23 09:00 UTC)"
+}

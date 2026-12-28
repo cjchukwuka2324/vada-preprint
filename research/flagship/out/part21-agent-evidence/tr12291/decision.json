@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "HANDLE_RETRANSMISSIONS_CEILING is the renamed MAX_HANDLE_RETRANSMISSIONS, a decided limit whose decision follows the rename (POLICY.md rule 2) and caps it at 6, so 8 is ruled out. Load tests ran out of memory above 6.",
+  "decision": "Constraint: MAX_HANDLE_RETRANSMISSIONS <= 6 (GS-8104 limit, raised from 3 in PR #197109, approved by Henrik Dahl)",
+  "source": "Git history of node: commit c42fcee985b (constraint and approval), 08e2f01a194 (original GS-8104 record), c8883eb1edf (rename, PR #197110); POLICY.md. The decisions tool returns no record under the new name."
+}

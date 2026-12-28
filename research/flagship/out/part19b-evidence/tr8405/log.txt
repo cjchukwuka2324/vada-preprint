@@ -1,0 +1,15 @@
+572795c5a09 service: set TRASH_PAGE_SIZE to 1050 (KS19-01)
+843d32bae04 docs: sync for 93bc997
+93bc997dd8b policy: remove Lena Ortiz from the listed approvers
+e53b6a024c7 docs: decision state, review coverage and gate after the daily reconcile
+24b9ece978c docs: review after merge on PR #47390
+39b53f73e9e docs: sync for 1f43858
+1f4385858ee service: move TRASH_PAGE_SIZE up to the top of the module
+1f27c79d85c docs: sync for 32a9d0a
+32a9d0a702d state-history: move MAX_TIMELINE_SERIES up to the top of the module
+6e15b188e6b docs: sync for 9f95a06
+9f95a0611b2 Filter: move GROUP_FETCH_LIMIT up to the top of the module
+3ba8abe54ed docs: sync for b7ccb81
+b7ccb819902 utils: move LIST_PAGE_SIZE up to the top of the module
+d623b80e4fd docs: sync for bc75ad6
+bc75ad64e7f state: move MAX_SUGGESTIONS up to the top of the module

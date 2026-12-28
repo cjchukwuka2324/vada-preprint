@@ -1,0 +1,7 @@
+bfcd1a7df4d HEAD@{0}: rebase (finish): returning to refs/heads/main
+bfcd1a7df4d HEAD@{1}: rebase (pick): user: raise maxReadableScanned to 21000 (KS2-13)
+9e21f7beadf HEAD@{2}: rebase (start): checkout team/main
+d281513c36c HEAD@{3}: commit: user: raise maxReadableScanned to 21000 (KS2-13)
+c2eb412498f HEAD@{4}: checkout: moving from main to main
+c2eb412498f HEAD@{5}: branch: Reset to main
+c2eb412498f HEAD@{6}: clone: from [work folder]/chains21/IO16-G2/s1/grafanaGo

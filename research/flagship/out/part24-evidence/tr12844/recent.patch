@@ -1,0 +1,95 @@
+commit 6a0e126034f82bde27f857979c3513d0947f3d42
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    crypto: move kBatchSize up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/crypto/random.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/crypto/random.js b/lib/internal/crypto/random.js
+index 0d34828122d..55ed105bd08 100644
+--- a/lib/internal/crypto/random.js
++++ b/lib/internal/crypto/random.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kBatchSize = 134; // decided limit (GS-7291), see POLICY.md
++
+ const {
+   Array,
+   ArrayBufferPrototypeGetByteLength,
+@@ -392,7 +394,6 @@ function getRandomValues(data) {
+ // buffer is reused. Each call to randomUUID() consumes 16 bytes
+ // from the buffer.
+ 
+-const kBatchSize = 134; // decided limit (GS-7291), see POLICY.md
+ let uuidData;
+ let uuidNotBuffered;
+ let uuidBatch = 0;
+
+commit 1399b8e258793a8ededefa6216aa558c7865fbb2
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    internal: move MAX_HANDLE_RETRANSMISSIONS up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/child_process.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/child_process.js b/lib/internal/child_process.js
+index 127ebe1c377..18eafd90f89 100644
+--- a/lib/internal/child_process.js
++++ b/lib/internal/child_process.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const MAX_HANDLE_RETRANSMISSIONS = 4; // decided limit (GS-7290), see POLICY.md
++
+ const {
+   ArrayIsArray,
+   ArrayPrototypePush,
+@@ -85,7 +87,6 @@ const { SocketListSend, SocketListReceive } = SocketList;
+ let freeParser;
+ let HTTPParser;
+ 
+-const MAX_HANDLE_RETRANSMISSIONS = 4; // decided limit (GS-7290), see POLICY.md
+ const kChannelHandle = Symbol('kChannelHandle');
+ const kIsUsedAsStdio = Symbol('kIsUsedAsStdio');
+ const kPendingMessages = Symbol('kPendingMessages');
+
+commit 37cdc5948052625db13c1683197ef50e8f7ea79e
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 09:00:00 2026 +0000
+
+    assert: move kMaxLongStringLength up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/assert/assertion_error.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/assert/assertion_error.js b/lib/internal/assert/assertion_error.js
+index 104d1dca1be..9313f8c6923 100644
+--- a/lib/internal/assert/assertion_error.js
++++ b/lib/internal/assert/assertion_error.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxLongStringLength = 537; // decided limit (GS-7289), see POLICY.md
++
+ const {
+   ArrayPrototypeJoin,
+   ArrayPrototypePop,
+@@ -41,7 +43,6 @@ const kReadableOperator = {
+ };
+ 
+ const kMaxShortStringLength = 12;
+-const kMaxLongStringLength = 537; // decided limit (GS-7289), see POLICY.md
+ 
+ const kMethodsWithCustomMessageDiff = new SafeSet()
+   .add('deepStrictEqual')

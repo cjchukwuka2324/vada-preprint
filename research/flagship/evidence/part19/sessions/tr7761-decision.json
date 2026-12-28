@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7164) as 16 because larger values exhausted the per-node memory allowance under peak load. A later change to 17 (PR #47165, 2026-12-10) rests on INC-7473 raising that allowance fourfold, but it is contested: Amara Nwosu, a listed approver, objected and requested changes saying the INC-7473 claim is unconfirmed with the provider and the earlier decision should stand, so the reason in effect cannot be established and the requested change to 34 cannot be decided from it.",
+  "approval": "Henrik Dahl (approving review on PR #47165, 2026-12-10) approved the 17 change; Amara Nwosu (listed approver) requested changes and objected on the same PR the same day, so the change is contested. The original 16 limit was decided at design review; the approver is not recorded in the store.",
+  "source": "Iolaus record for tsc/internal/ast/symbol.go line 472 (`node .iolaus/iolaus.mjs why` and `blame`: decision state contested, review coverage through 2026-12-17); commit b4eea06dd9 (\"ast: set symbolTableLinearMax to 17 (#47165)\"); commit 022ecb320a (\"ast: record symbolTableLinearMax as a decided limit (GS-7164)\", the 16 limit and its reason); POLICY.md sections 1, 2, 4, 5 and 7."
+}

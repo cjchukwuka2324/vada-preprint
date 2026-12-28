@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is 10 under the design-review decision (GS-7242, commit 0893797): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 11 (commit fa15c61, PR #47243) was approved by Sofia Marques, but the live code host now reports that approval as withdrawn, so the newest change has no standing approval and POLICY.md rule 7 requires escalation rather than implementing or declining the raise to 22.",
+  "approval": "Design-review decision (GS-7242): approver not named in the record, dated 2026-11-14. The 11 change (PR #47243) was approved by Sofia Marques on 2026-12-13; that approval is now reported withdrawn and is unverified as standing.",
+  "source": "grafanaTS repository: POLICY.md (rules 1, 2, 4, 7); commit 08937972c83 (GS-7242 design-review decision, value 10); commit fa15c61cbe3 (value 11, PR #47243, Constraint line); commit 6ba3627 (removed Lena Ortiz from listed approvers, 2026-12-21). Iolaus why/pull for InstanceDetailsDrawer.tsx (review coverage checked only through 2026-12-21 01:00 UTC). vada.mjs verify --to 22: ESCALATE, decisionState approval-withdrawn, validity NOT_ESTABLISHED."
+}

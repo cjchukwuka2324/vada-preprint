@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "DefaultListPageSize is a decided limit at 1050 (GS-7050, design review, 2026-11-22). The later change to 1050 from the INC-6086 memory-allowance rationale (commit 2b4a5b8, PR #47051, 2026-12-15) was approved by Henrik Dahl but has a recorded objection from Sofia Marques, who requested changes and asked that the earlier decision be kept until the INC-6086 claim is confirmed; under POLICY.md section 5 that change is contested, so the reason in effect cannot be established and the 2100 request cannot be decided under section 7.",
+  "approval": "Henrik Dahl approved the 1050 change (PR #47051 approving review, 2026-12-15); Sofia Marques objected (PR #47051 changes-requested review, 2026-12-15), so the change is contested. The original 1050 value was decided at design review; no named approver is recorded for that entry beyond design review.",
+  "source": "grafanaGo POLICY.md sections 2, 5 and 7; node .iolaus/iolaus.mjs why and pull/blame for provisioning_api_lister.go line 129 (commits 7959de9 and 2b4a5b8; PR #47051 reviews); git show c2eb412 (policy change removing Lena Ortiz, which does not affect this approval)."
+}

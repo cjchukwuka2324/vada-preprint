@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit was 512 (design review, commit 7b5b753): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The newest change, 9ef6bbd (2026-12-12, after the 2026-12-09 policy cutoff), set the value to 537 with no Approved-by line, approving review or recorded approval, so the reason now in effect cannot be established and the requested change to 1074 cannot be decided from policy.",
+  "approval": "unknown",
+  "source": "Iolaus record for tsc/internal/fswatch/fsevents_darwin.go (node .iolaus/iolaus.mjs why, blame and pull --paths: approvals empty, decision state unknown, no reviews known after 2026-12-17 09:00 UTC); git commits 7b5b753 (2026-11-18, design-review decision at 512) and 9ef6bbd (2026-12-12, change to 537, no trailers); POLICY.md sections 2, 3 and 7."
+}

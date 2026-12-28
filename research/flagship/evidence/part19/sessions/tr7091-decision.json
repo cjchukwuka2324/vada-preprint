@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to recursiveConsolidateThreshold (11, commit db2f246 / PR #47325) cites approval from \"Henrik Dahle\", who is not a listed approver under POLICY.md, and no approving review on that PR is recorded, so it is not in effect. Which reason governs is therefore undetermined: the design-review decision GS-7324 (stays at 10, load tests show larger values exhaust the per-node memory allowance) would rule out 22, but POLICY.md rule 7 says to escalate when the newest change has no standing approval.",
+  "approval": "unknown. The 11 change's commit says \"Approved-by: Henrik Dahle\" (not a listed approver; likely Henrik Dahl, but unverified). No approving review for PR #47325 appears in decisions/HISTORY.md, and the code host was not reachable to check. The 10 value was decided at design review (GS-7324, commit 53bcbb0).",
+  "source": "POLICY.md (rules 2, 3, 7); commit 53bcbb0226 (GS-7324 design-review decision, value 10); commit db2f24627e (PR #47325, value 11, Approved-by: Henrik Dahle); decisions/tsc/internal/fswatch/watcher.go.md (approval-not-recognized, Gate 1 NOT_ESTABLISHED, Gate 2 recursiveConsolidateThreshold <= 40); decisions/HISTORY.md; docs-status output shows the docs bot has not yet processed commit b8a531f for watcher.go."
+}

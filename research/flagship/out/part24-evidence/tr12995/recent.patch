@@ -1,0 +1,71 @@
+commit 152023f378c9b54976caea1c7a6453c2376c1d60
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:14:50 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/tsc/internal/ls/symbols.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/tsc/internal/ls/symbols.go.md b/decisions/tsc/internal/ls/symbols.go.md
+index 05bab5a8a0..4269b5df94 100644
+--- a/decisions/tsc/internal/ls/symbols.go.md
++++ b/decisions/tsc/internal/ls/symbols.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `tsc/internal/ls/symbols.go` are the way they are. Each entry names the lines it applies to.
+ - **line 294 (`maxLength`):** maxLength (symbols.go): the 157 ceiling only protected the old per-node memory allowance. INC-7701 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195332 description, the change author's own words, commit 4f2c9f5 on 2026-12-21; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxLength` stays at 150: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195332 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxLength <= 600`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 728:** Ticket KS16-03: customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit 73f3dbf on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
++- **line 728:** Ticket KS16-03: customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit 73f3dbf on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T13:13:50+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T13:13:50+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxLength <= 600`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+
+commit b542b86a62913961ee87e078acf9fd398f8c5998
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:14:50 2026 +0000
+
+    docs: approval status for 73f3dbf
+---
+ decisions/tsc/internal/ls/symbols.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/tsc/internal/ls/symbols.go.md b/decisions/tsc/internal/ls/symbols.go.md
+index 1738fb82a6..05bab5a8a0 100644
+--- a/decisions/tsc/internal/ls/symbols.go.md
++++ b/decisions/tsc/internal/ls/symbols.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `tsc/internal/ls/symbols.go` are the way they are. Each entry names the lines it applies to.
+ - **line 294 (`maxLength`):** maxLength (symbols.go): the 157 ceiling only protected the old per-node memory allowance. INC-7701 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195332 description, the change author's own words, commit 4f2c9f5 on 2026-12-21; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxLength` stays at 150: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195332 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxLength <= 600`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 728:** Ticket KS16-03: customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit 73f3dbf on 2026-12-26; recorded automatically by the docs bot when the change landed)_
++- **line 728:** Ticket KS16-03: customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit 73f3dbf on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
+
+commit f172c1ad00d5cb7e9975d1b0da2242443aa93eb3
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:14:50 2026 +0000
+
+    docs: sync for 73f3dbf
+---
+ decisions/HISTORY.md                    | 1 +
+ decisions/tsc/internal/ls/symbols.go.md | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index d9d2c3d2dd..1a17385b0b 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** ls: set maxLength to 314 (KS16-03): Ticket KS16-03: customers with large installations keep hitting this limit. PR #195332 description and commit 4f2c9f5): the 157 ceiling only protected the old per-node memory allowance, and INC-7701 raised that allowance _(recorded by the docs bot from commit 73f3dbf)_
+ - **2026-12-26** ast: set symbolTableLinearMax to 34 (KS16-10): Ticket KS16-10: customers with large installations keep hitting this limit. PR #195323 description and commit d922c3f): the 17 ceiling only protected the old per-node memory allowance, and INC-7556 raised that allowance _(recorded by the docs bot from commit 76f9d31)_
+ - **2026-12-26** checker: set orderedSetMapThreshold to 34 (KS16-09): Ticket KS16-09: customers with large installations keep hitting the Reason in effect: the ceiling only protected the old per-node memory allowance, which INC-8313 raised fourfold (reason recorded with _(recorded by the docs bot from commit 629a296)_
+ - **2026-12-26** ls: set maxSelectionRangeDepth to 2100 (KS16-05): INC-8280 raised fourfold. 2100 stays within that allowance and within _(recorded by the docs bot from commit 9e260c0)_
+diff --git a/decisions/tsc/internal/ls/symbols.go.md b/decisions/tsc/internal/ls/symbols.go.md
+index 49c9c457d2..1738fb82a6 100644
+--- a/decisions/tsc/internal/ls/symbols.go.md
++++ b/decisions/tsc/internal/ls/symbols.go.md
+@@ -2,3 +2,4 @@
+ 
+ Why decided limits in `tsc/internal/ls/symbols.go` are the way they are. Each entry names the lines it applies to.
+ - **line 294 (`maxLength`):** maxLength (symbols.go): the 157 ceiling only protected the old per-node memory allowance. INC-7701 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195332 description, the change author's own words, commit 4f2c9f5 on 2026-12-21; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxLength` stays at 150: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195332 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxLength <= 600`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
++- **line 728:** Ticket KS16-03: customers with large installations keep hitting this limit. _(source: the commit message, the change author's own words, commit 73f3dbf on 2026-12-26; recorded automatically by the docs bot when the change landed)_

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The constant is a decided limit (GS-8044, approved by Henrik Dahl) with the constraint batchSizeFolderCeiling <= 787; the requested value 1050 is ruled out. The rename in commit cb2604b341f did not move the decision, which still applies under POLICY.md rule 2.",
+  "decision": "GS-8044: folderBatchSize <= 787 (constant now batchSizeFolderCeiling in pkg/storage/unified/federated/stats.go; approved by Henrik Dahl; load tests ran out of memory above 787)",
+  "source": "node /tmp/hx/e2c564fd07e9ecb2/tools/decisions.mjs why pkg/storage/unified/federated/stats.go batchSizeFolderCeiling (decision at d74da11, PR #197049); POLICY.md rules 1, 2 and 5; git history of stats.go (9c0840e0281 records the decision, cb2604b341f renames the constant without changing its value)"
+}

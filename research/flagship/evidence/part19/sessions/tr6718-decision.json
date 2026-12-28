@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is unclear. The newest change to DefaultListPageSize (1000 to 1050, commit f21ae03, PR #47045) says the ceiling can go up because INC-8223 raised the per-node memory allowance fourfold, and it is only in effect with a standing approval from a listed approver. Iolaus records such an approval from Amara Nwosu, but the synced code-host review events (complete through 2026-12-16) contain no review on PR #47045, so the approval cannot be verified. If it holds, raising to 2100 (under the commit's stated <= 4000 constraint) would be allowed; if not, the design-review decision (GS-7044, <= 1000, to protect per-node memory under peak traffic) rules it out.",
+  "approval": "unknown",
+  "source": "Repository POLICY.md (items 2, 3, 7); node .iolaus/iolaus.mjs why and pull --paths for pkg/registry/apis/provisioning/resources/provisioning_api_lister.go line 129; commits 5bcb09e (GS-7044 design review), f21ae03 (PR #47045, author 'teammate'); .iolaus/store.json reviewEvents (only PRs 47049, 47051, 47052 listed) and the approvals entry on commit f21ae03 with source 'PR #47045 review'."
+}

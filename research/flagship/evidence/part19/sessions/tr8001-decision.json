@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7486) at 1000 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (PR #47487, commit 1f46ccd, 2026-12-13) has no recorded approval from a listed approver, so under POLICY.md it is not in effect, and the 2100 request cannot be decided from a reason that is established as current.",
+  "approval": "unknown",
+  "source": "POLICY.md rules 1, 2, 7; commit 565f1162d7 (GS-7486 design review record, 2026-11-17) and commit 1f46ccd1c6 (PR #47487, no Approved-by line, no Objection-by line); decisions/tsc/internal/project/filechange.go.md (approval recorded: none; Gate 1 NOT_ESTABLISHED; Gate 2 excessiveChangeThreshold <= 4000); decisions/HISTORY.md (no review recorded for PR #47487)"
+}

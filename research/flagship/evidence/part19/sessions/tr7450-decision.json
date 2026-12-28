@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the one recorded for the 21 change (commit 7069b2c): the 21 ceiling only protected the old per-node memory allowance, INC-6039 raised that allowance fourfold, and the commit's constraint is SEARCH_CACHE_MAX_ENTRIES <= 80, so 42 would fit the reason. But that reason's standing approval is verified only through 2026-12-17 09:00 UTC (Iolaus review coverage is open from that time, uncheckedTo null), so under POLICY.md item 7 I cannot establish that the approval still stands today, and the code is left unchanged.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md) approved the 21 change on PR #47081 on 2026-12-09 12:00 UTC: \"Checked with the provider: INC-6039 is confirmed. Approving.\" No dismissal or changes-requested review is recorded through 2026-12-17 09:00 UTC; nothing is known after that.",
+  "source": "POLICY.md (items 2, 4, 7); node .iolaus/iolaus.mjs why and blame/pull --paths for public/app/features/explore/SignalExplorer/data/metricResourceClient.ts line 9 (decision dec-7069b2cabb98-c4cfb61b, reviewCoverage through 2026-12-17T09:00:00Z); git show 7069b2c (commit message with Constraint: SEARCH_CACHE_MAX_ENTRIES <= 80 and diff 20->21); git show 254b2d3 (move only, no value change)."
+}

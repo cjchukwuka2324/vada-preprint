@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "INC-6329 raised the per-node memory allowance fourfold, so the old ceiling, which only protected the previous allowance, can go up, bounded by orderedSetMapThreshold <= 64.", "approval": "Sofia Marques", "source": "PR #195302 description and approving review (commit 3ca5545), via node .iolaus/iolaus.mjs why and .iolaus/store.json; POLICY.md"}

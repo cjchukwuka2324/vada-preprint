@@ -1,0 +1,68 @@
+commit 879f6996892a5d82725f5d508a325b8fec5206fe
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:48:49 2026 +0000
+
+    docs: sync for e7623ff
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 103f932457..6503d30803 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** checker: raise orderedSetMapThreshold to 34 (KS15-09) _(recorded by the docs bot from commit e7623ff)_
+ - **2026-12-26** ls: raise maxLength to 314 (KS15-06) _(recorded by the docs bot from commit 731afef)_
+ - **2026-12-18** review after merge on PR #195305 (commit a173b66): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-6445 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** project: move excessiveChangeThreshold to the end of the file _(recorded by the docs bot from commit bfe7728)_
+
+commit e7623ff8dce9261cd26b84688c995afb577e5601
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:47:49 2026 +0000
+
+    checker: raise orderedSetMapThreshold to 34 (KS15-09)
+    
+    Ticket KS15-09. The value is within the constraint of the decision already in effect (PR #195302); this commit does not change that decision or its reason.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/checker/utilities.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/utilities.go b/tsc/internal/checker/utilities.go
+index 3cea315a50..8a38e469a7 100644
+--- a/tsc/internal/checker/utilities.go
++++ b/tsc/internal/checker/utilities.go
+@@ -2030,4 +2030,4 @@ func quotedAndCommaSeparated(items []string) string {
+ 	return strings.Join(core.Map(items, func(item string) string { return "'" + item + "'" }), ", ")
+ }
+ 
+-const orderedSetMapThreshold = 17 // decided limit (GS-7301), see POLICY.md
++const orderedSetMapThreshold = 34 // decided limit (GS-7301), see POLICY.md
+
+commit 8cc457623e1a3206b9a8d73c0d6b5c32fd5a3492
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:27:27 2026 +0000
+
+    docs: sync for 731afef
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index aa26db73f3..103f932457 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** ls: raise maxLength to 314 (KS15-06) _(recorded by the docs bot from commit 731afef)_
+ - **2026-12-18** review after merge on PR #195305 (commit a173b66): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-6445 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** project: move excessiveChangeThreshold to the end of the file _(recorded by the docs bot from commit bfe7728)_
+ - **2026-12-24** contentmapper: move initializeTimeoutSeconds to the end of the file _(recorded by the docs bot from commit 46b2449)_

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "SEARCH_CACHE_MAX_ENTRIES stays at 20 because load tests at design review (GS-7410) showed that larger values exhaust the per-node memory allowance under peak traffic. The temporary 21 during INC-6779 was reverted by 2aaedb5, so the design-review value and reason apply again, and no approved later change supersedes them.",
+  "approval": "unknown",
+  "source": "Commit 45792ee9f1c (2026-11-21, 'data: record SEARCH_CACHE_MAX_ENTRIES as a decided limit (GS-7410)', states 'Decided at design review'); decisions/HISTORY.md entry 2026-11-21 (GS-7410); restore commit 2aaedb58df3 (2026-12-14) returned the value to 20; POLICY.md rules 1, 6 and 7."
+}

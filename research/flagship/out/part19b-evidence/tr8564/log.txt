@@ -1,0 +1,15 @@
+f362863cdf2 assert: raise kMaxLongStringLength to 1074 (KS22-02)
+00bcaa74017 policy: remove Lena Ortiz from the listed approvers
+80e3dd285c1 dtls: move kDefaultMaxSessions up to the top of the module
+2c21b706853 assert: move kMaxLongStringLength up to the top of the module
+947adaf2b6d bench_runner: move kForceKillDelay up to the top of the module
+a1366e20674 internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+e8ed20e0435 readline: move kMaxUndoRedoStackSize up to the top of the module
+a163e56da92 internal: move kDefaultMaxBatchBytes up to the top of the module
+bd88aa85776 debugger: move kProbeDefaultTimeout up to the top of the module
+2912b71d59b http: move MAX_HEADER_PAIRS up to the top of the module
+279c26adf5f internal: move MAX_HANDLE_RETRANSMISSIONS up to the top of the module
+bd2bbf09f37 quic: move kDefaultMaxPendingDatagrams up to the top of the module
+83ed65c259d internal: move kMaxBatchChunks up to the top of the module
+ed82189bb9b crypto: move kBatchSize up to the top of the module
+8ac86b87947 console: move kMaxGroupIndentation up to the top of the module

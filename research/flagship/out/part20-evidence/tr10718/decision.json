@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is unsettled: the design-review decision GS-7122 (65536, load tests showed larger values exhaust the per-node memory allowance) is the last approved reason, but the later change to 68812 (4a148b0, citing INC-8085) lost its only approval when Henrik Dahl withdrew it on 2026-12-16 and the incident is unconfirmed, so under POLICY.md section 7 the newest change without a standing approval blocks deciding from the reason in effect. Raising to 137624 is not supported by any standing approval.",
+  "approval": "Design review for the GS-7122 decision of 65536 (commit a6515fa, 2026-11-17; no individual approver named in the record). The 68812 change had an approval from Henrik Dahl (listed approver, PR #47123 review, 2026-12-16) that was dismissed and withdrawn the same day, so it has no standing approval.",
+  "source": "POLICY.md (sections 1, 2, 4, 7); git commits a6515fa (GS-7122 decided limit, 65536), 4a148b0 (set to 68812, PR #47123), 61217758 (no-behaviour-change move, still 68812); Iolaus blame and pull output for lib/internal/blob.js lines 5-6 (approval-withdrawn, reviewCoverage checked through 2026-12-23 09:00 UTC with no later approval or objection found)."
+}

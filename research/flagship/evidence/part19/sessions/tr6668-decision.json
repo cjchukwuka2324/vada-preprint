@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is that the 1050 ceiling only protected the old per-node memory allowance, which INC-6075 raised fourfold, so the ceiling can go up; 2100 is within the recorded <= 4000 bound. The original design-review limit of 1000 (load tests, GS-7366) was superseded by the approved change to 1050.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #47367 dated 2026-12-13, given after the merge and still standing as of Iolaus's check through 2026-12-19 09:00 UTC.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why and blame/pull for pkg/services/serviceaccounts/database/token_store.go (line 134); commit d30a5ec (\"database: set maxRetrievedTokens to 1050 (#47367)\"); commit 0341a65 (original design-review decision, 2026-11-17)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "userPermissionsChunkSize was set to 1050 by commit 0d83be9 (PR #47368, 2026-12-13, citing INC-7044), after the 2026-12-11 cutoff, and that change has no Approved-by line and no approval recorded by the docs bot. Under POLICY.md point 7 the reason in effect cannot be established, so the limit is escalated for a decision: either the 1050 change is confirmed to have a standing approval from a listed approver, or the original design-review reason (GS-7367, 1000) applies, which rules out raising it to 2100.",
+  "approval": "unknown",
+  "source": "POLICY.md (points 2, 3, 4, 7); decisions/pkg/services/authz/rbac/user_permissions.go.md (line 20 entry, 'Approval recorded: none'); git commits 0d83be9 (1050 change, no Approved-by line), 34178128f2b (docs-bot approval status), 7d4eef1525e (original GS-7367 decision, 1000); decisions/HISTORY.md (no review entry for PR #47368)"
+}

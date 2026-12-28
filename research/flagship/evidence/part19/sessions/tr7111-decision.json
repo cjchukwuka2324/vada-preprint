@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision GS-7408: REMOTE_PAGE_LIMIT stays at 100 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 105 (commit caee55b, PR #47409) has no standing approval because Sofia Marques dismissed her approval on 2026-12-14, so it is not in effect; raising the limit to 210 is ruled out by the reason in effect.",
+  "approval": "unknown. The GS-7408 reason is recorded only as 'decided at design review' (commit 8e90ab25286, 2026-11-19) with no named approver in the repository. The 105 change was approved by Sofia Marques, but that approval was withdrawn on 2026-12-14 and does not stand.",
+  "source": "POLICY.md rules 1, 2, 4 and 7; git commits 8e90ab25286 (GS-7408 design-review decision) and caee55b (105 change, no Approved-by line); decisions/public/app/core/history/indexedDBMigration.ts.md (Sofia Marques dismissal, Gate 1 NOT_ESTABLISHED); decisions/HISTORY.md entries dated 2026-12-14 and 2026-11-19."
+}

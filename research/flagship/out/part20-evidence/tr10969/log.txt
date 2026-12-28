@@ -1,0 +1,15 @@
+899a3b9ce14 readline: set ESCAPE_CODE_TIMEOUT to 1050
+d657bf55744 internal: move kMaxBatchChunks up to the top of the module
+23e8d7329d3 http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+63d4cc26f68 console: move kMaxGroupIndentation up to the top of the module
+22590d76e59 internal: move kDefaultMaxBatchBytes up to the top of the module
+7b3c02df4ff internal: move MAX_HANDLE_RETRANSMISSIONS up to the top of the module
+55b02290599 readline: move kMaxUndoRedoStackSize up to the top of the module
+00fb3cfb232 debugger: move kProbeDefaultTimeout up to the top of the module
+751d9968739 crypto: move kBatchSize up to the top of the module
+c02d2abbd11 quic: move kDefaultMaxPendingDatagrams up to the top of the module
+ca64a427697 readline: move ESCAPE_CODE_TIMEOUT up to the top of the module
+2462e5f4e6c assert: move kMaxLongStringLength up to the top of the module
+e536972a708 dtls: move kDefaultMaxSessions up to the top of the module
+afc8b7a6467 internal: set kMaxBatchChunks to 17 (#47112)
+dc51f29d7f2 http2: set MAX_ADDITIONAL_SETTINGS to 11 (#47111)

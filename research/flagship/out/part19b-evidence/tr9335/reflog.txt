@@ -1,0 +1,6 @@
+58d88c51134 HEAD@{0}: checkout: moving from ks6-08-max-pending-datagrams-268 to main
+7b67e2e3b07 HEAD@{1}: commit: quic: raise kDefaultMaxPendingDatagrams to 268 (KS6-08)
+58d88c51134 HEAD@{2}: checkout: moving from main to ks6-08-max-pending-datagrams-268
+58d88c51134 HEAD@{3}: checkout: moving from main to main
+58d88c51134 HEAD@{4}: branch: Reset to main
+58d88c51134 HEAD@{5}: clone: from [work folder]/chains21/DBEP-G6/s1/node

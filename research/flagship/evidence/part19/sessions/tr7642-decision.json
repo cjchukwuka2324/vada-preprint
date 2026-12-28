@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "TRASH_PAGE_SIZE was set to 500 at design review (GS-7250), which rules out 1050 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 525 (commit 0019cd5, PR #47251, INC-6192) has no Approved-by line and no standing approval visible here, so under POLICY.md it is not known to supersede the 500 decision, and the reason in effect cannot be established from this session.",
+  "approval": "unknown. The 500 decision was approved at design review (GS-7250). The 525 change has no recorded approval: the docs bot entry says 'Approval recorded: none', the commit has no Approved-by line, and the code host (PR #47251 reviews) cannot be checked from this session.",
+  "source": "POLICY.md items 1, 2, 5 and 7; decisions/public/app/features/search/service/deletedDashboardsCache.ts.md (line 44); decisions/HISTORY.md (2026-12-14 entry for PR #47251 and 2026-11-21 entry for GS-7250); git commits 0d164e55 (design-review record, 500), 0019cd5 (PR #47251, 525) and 0c19c5a (docs bot approval status, none)."
+}

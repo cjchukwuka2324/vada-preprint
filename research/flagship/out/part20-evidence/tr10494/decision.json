@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's value is 525, but that change (PR #47202, INC-6292 claim) is contested: Sofia Marques approved it, and after merge Amara Nwosu, a listed approver, requested changes with an objection that the INC-6292 claim is unconfirmed and the earlier decision should be kept. Under POLICY.md section 5 and 7 the reason in effect cannot be established, so the ticket's 1050 cannot be implemented or declined from the record; the last uncontested decision is the design-review value of 500 (GS-7201, load tests showed memory exhaustion above it), which rules out 1050.",
+  "approval": "Design-review decision GS-7201 (approver not named in the record, so unknown). The 525 change has an approval from Sofia Marques (PR #47202, 2026-12-15) and an objection from Amara Nwosu (PR #47202, 2026-12-15).",
+  "source": "POLICY.md sections 4, 5, 7; node .iolaus/iolaus.mjs why and pull for pkg/services/accesscontrol/database/seeder.go line 639 (authority: contested, objection afterTheChangeLanded); commits 35a979b (design-review decision, bounds <= 500), 1ded059 (PR #47202, sets 525, bounds <= 2000), 5aa77fb (move only, no behaviour change)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7330 (commit b88497b, 2026-11-21): maxLength stays at 150 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 157 (commit ed23cfb, 2026-12-14, justified by INC-7288) has no standing approval, so it is not in effect, and the 314 request rests on that unapproved change's claim, so it cannot be established whether the limit can be raised.",
+  "approval": "unknown",
+  "source": "Iolaus why/blame/pull for tsc/internal/ls/symbols.go (maxLength): no approval, objection or review events recorded for the 157 change through 2026-12-19; git log of tsc/internal/ls/symbols.go: b88497b ('Decided at design review', no named approver, 150) and ed23cfb ('ls: set maxLength to 157 (#47331)', no Approved-by line); POLICY.md rules 1, 2 and 7."
+}

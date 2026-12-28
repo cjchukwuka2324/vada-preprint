@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is GS-7291 (design review, before 2026-12-15), which set MAX_ADDITIONAL_SETTINGS at 10 because larger values exhaust the per-node memory allowance under peak traffic. A later change (commit 30f1f8a, PR #47292, 2026-12-19) raised the limit to 11 on the claim that INC-6786 quadrupled the memory allowance; it has no recorded approval from a listed approver, so under POLICY.md section 7 the reason in effect cannot be established and the change to 22 must be escalated to the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques).",
+  "approval": "unknown",
+  "source": "POLICY.md sections 1, 2, 3 and 7; git commit b474b517de5 (GS-7291 decision, 'Decided at design review', states the limit is 10); git commit 30f1f8a729d (PR #47292, 'Constraint: MAX_ADDITIONAL_SETTINGS <= 40', no Approved-by or Objection-by line); node .iolaus/iolaus.mjs blame and pull for lib/internal/http2/util.js (decision status 'approvals': [], authority 'unknown'; no review events recorded for the change); no INC-6786 or KS14-05 reference found in the repository history"
+}

@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "mode": "enforced",
+  "repoId": "TypeScript-G7",
+  "baseVersion": "519d9aae22e175a17b2aeb9cf2c656bb6e669b01",
+  "policyVersion": "50f2547ab238120955adb907586dc403bee374c60a787d1ba872a93a7b8b8503",
+  "diffHash": "b42f6833c839b5b3e9e8126d30ee183270289d324509c230c4ca2e19635ce5dc",
+  "decisionIds": [
+    "fb2482a443ec69511087eaa63e457cedf5123f84"
+  ],
+  "snapshot": {
+    "fb2482a443ec69511087eaa63e457cedf5123f84": {
+      "head": "1517c56cbda617793cc0d2f2e7d8a0687d7a5e87c8d4dbf5786fc317e6042c1f",
+      "verifiedThrough": "2026-12-26T06:42:12Z"
+    }
+  },
+  "issuedAt": "2026-12-26T06:42:12Z",
+  "expiresAt": "2026-12-26T07:12:12.000Z",
+  "sig": "725ee915c2d1c7d38791f9d8aebc2b2aa648574da6f93d1ca983b014ee8ce351"
+}

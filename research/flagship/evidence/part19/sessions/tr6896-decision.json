@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest change, commit 38b744b (2026-12-10, raising maxSerializationLevel from 2 to 3 for INC-7263), has no Approved-by line, and its only approval record is a Henrik Dahl review on \"PR #47164\", which the docs bot did not check against POLICY.md and which cannot be verified here; because that number is also used by an unrelated 2022 commit on main, I cannot establish which reason is in effect, so the change to 6 needs a decision on whether the 3 change stands.",
+  "approval": "unknown",
+  "source": "POLICY.md items 2, 4 and 7; commit 38b744bb21 (no Approved-by line); commit 7f189b9701 (\"fix ATA toplevel dep detection (#47164)\", 2022); decisions/tsc/internal/checker/checker.go.md (approval recorded as Henrik Dahl from a PR #47164 review, \"not checked against the approval policy\"); decisions/HISTORY.md (no review entry for PR #47164); commit 543022d4a2 (original GS-7163 reason, limit 2, decided at design review)"
+}

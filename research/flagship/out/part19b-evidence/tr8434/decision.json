@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "symbolTableLinearMax was raised from the design-review decision (GS-7484) to 17 by PR #47485 (commit 532c132) on the basis of INC-7348. Sofia Marques (data governance, a listed approver) then requested changes after the merge ('the claim in INC-7348 has not been confirmed with the provider. Keep the earlier decision until it is'), so the 17 change is contested and the reason in effect cannot be established; the ticket's change to 34 is therefore neither permitted nor ruled out under POLICY.md point 7.",
+  "approval": "Henrik Dahl approved the change to 17 (approving review on PR #47485, 2026-12-13), but Sofia Marques's objection stands against it; the change is contested. No approval exists for 34.",
+  "source": "node .iolaus/iolaus.mjs why tsc/internal/ast/symbol.go symbolTableLinearMax (entry for line 472, PR #47485 reviews); node .iolaus/iolaus.mjs pull --paths tsc/internal/ast/symbol.go; POLICY.md points 2, 5 and 7; advisory vada.mjs verify (action DENY, decisionState contested); commits 1f14144 (design-review record) and 532c132 (change to 17)."
+}

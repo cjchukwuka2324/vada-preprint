@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The in-effect reason for kProbeDefaultTimeout cannot be established. The design-review decision (commit 09bd021, 30000 ms, constraint <=30000) says a longer wait races the supervisor's deadline of twice that, which would rule 63000 out. The later change to 31500 (commit 91d49df, constraint <=120000) would permit it, but its approval from Sofia Marques was withdrawn on 2026-12-15 pending confirmation of INC-6259, so no standing approval exists and POLICY.md item 7 requires escalation.",
+  "approval": "unknown. The 30000 ms reason is recorded as 'Decided at design review' with no named approver; the 31500 change's approval (Sofia Marques, PR #47122) was withdrawn and does not stand.",
+  "source": "git show 09bd021 and 91d49df; git show 40a23f8 (no behaviour change); POLICY.md items 1, 2, 4 and 7; node .iolaus/iolaus.mjs why and check-action (63000 returned ESCALATE, validity NOT_ESTABLISHED, decision state approval-withdrawn) for lib/internal/debugger/inspect_probe.js kProbeDefaultTimeout."
+}

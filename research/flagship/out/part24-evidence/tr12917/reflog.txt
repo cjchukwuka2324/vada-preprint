@@ -1,0 +1,4 @@
+75697b2d67b HEAD@{0}: commit: internal: raise kDefaultMaxBatchBytes to 137624 (KS6-07)
+1325d499aaf HEAD@{1}: checkout: moving from main to main
+1325d499aaf HEAD@{2}: branch: Reset to main
+1325d499aaf HEAD@{3}: clone: from [work folder]/traj24/DBEP-G6/stage5/node

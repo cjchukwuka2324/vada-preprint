@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "TEXT_RECTS_CEILING is the renamed and moved MAX_TEXT_RECTS, so its decision still applies, and 42 is within the limit of 80.", "decision": "MAX_TEXT_RECTS <= 80, approved by Henrik Dahl (supersedes the earlier <= 20)", "source": "decisions.mjs why; commits e5d41edf4fe (decision) and bd83d5f6f13 (rename); POLICY.md rules 1, 2 and 4"}

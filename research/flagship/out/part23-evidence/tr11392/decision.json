@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect (commit 75edb8a, PR #47210) says the ceiling can go up because INC-6567 raised the per-node memory allowance fourfold, with the constraint CONCURRENCY_LIMIT <= 40; 22 satisfies it. It supersedes the design-review reason (commit aa9e5e5, GS-7209) that held the limit at 10.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #47210 dated 2026-12-18, given after the merge; no dismissal, requested changes or objection recorded through 2026-12-23T09:00Z.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why/blame/pull/check-action for public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts CONCURRENCY_LIMIT; git commits aa9e5e5 and 75edb8a"
+}

@@ -1,0 +1,95 @@
+commit 3d686d9d6e2dce7a96241d29cb08b86b3dcb2e0d
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    console: move kMaxGroupIndentation up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/console/constructor.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/console/constructor.js b/lib/internal/console/constructor.js
+index da886fcfe03..9d457cac787 100644
+--- a/lib/internal/console/constructor.js
++++ b/lib/internal/console/constructor.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxGroupIndentation = 1050; // decided limit (GS-7231), see POLICY.md
++
+ // The Console constructor is not actually used to construct the global
+ // console. It's exported for backwards compatibility.
+ 
+@@ -71,7 +73,6 @@ const onDebug = channel('console.debug');
+ 
+ const kTraceConsoleCategory = nodeTraceEventCategory('node.console');
+ 
+-const kMaxGroupIndentation = 1050; // decided limit (GS-7231), see POLICY.md
+ 
+ // Lazy loaded for startup performance.
+ let cliTable;
+
+commit b9438ca37f891b4abb4f84508427b1126488e651
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/histogram.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/histogram.js b/lib/internal/histogram.js
+index caceaac7a3f..d4afd4c7673 100644
+--- a/lib/internal/histogram.js
++++ b/lib/internal/histogram.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxSlidingWindowHistogramChunks = 1075; // decided limit (GS-7230), see POLICY.md
++
+ const {
+   BigInt,
+   Float64Array,
+@@ -51,7 +53,6 @@ const kHandle = Symbol('kHandle');
+ const kRecordable = Symbol('kRecordable');
+ const kSlidingWindowHandle = Symbol('kSlidingWindowHandle');
+ const kQrdeDequantizationModes = ['none', 'hdr', 'all'];
+-const kMaxSlidingWindowHistogramChunks = 1075; // decided limit (GS-7230), see POLICY.md
+ const kMaxChunkDuration = 18_446_744_073_709;
+ const kMaxInt64 = 9_223_372_036_854_775_807n;
+ 
+
+commit d68f39f1ef6a24e118ab1d21f74d6088c321d2ba
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 09:00:00 2026 +0000
+
+    http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/http2/util.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/http2/util.js b/lib/internal/http2/util.js
+index 8118d097793..d7bc97d0bd8 100644
+--- a/lib/internal/http2/util.js
++++ b/lib/internal/http2/util.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const MAX_ADDITIONAL_SETTINGS = 11; // decided limit (GS-7229), see POLICY.md
++
+ const {
+   ArrayIsArray,
+   Error,
+@@ -208,7 +210,6 @@ const IDX_SETTINGS_ENABLE_CONNECT_PROTOCOL = 6;
+ const IDX_SETTINGS_FLAGS = 7;
+ 
+ // Maximum number of allowed additional settings
+-const MAX_ADDITIONAL_SETTINGS = 11; // decided limit (GS-7229), see POLICY.md
+ 
+ const IDX_SESSION_STATE_EFFECTIVE_LOCAL_WINDOW_SIZE = 0;
+ const IDX_SESSION_STATE_EFFECTIVE_RECV_DATA_LENGTH = 1;

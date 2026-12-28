@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "GROUP_FETCH_LIMIT was decided at design review (GS-7088) at 2000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 2100 (PR #47089, commit c7ed971) is contested: listed approver Amara Nwosu requested changes, so no reason can be established as in effect, and the 4200 request cannot be decided from POLICY.md until the approvers resolve it.",
+  "approval": "unknown. The 2000 value was approved at design review (GS-7088, commit 20bbc69, 2026-11-23, recorded by 'maintainer'). For the 2100 change, the docs bot records an approval from Sofia Marques on PR #47089, but I could not verify it against the code host, the commit carries no Approved-by line, and it is contested by Amara Nwosu's objection.",
+  "source": "POLICY.md (items 1, 2, 5, 7); decisions/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts.md; decisions/HISTORY.md; git commits 20bbc69 (GS-7088 decision), c7ed971 (2100 change, PR #47089) and e25735d (docs-bot review record of Amara Nwosu's requested changes)."
+}

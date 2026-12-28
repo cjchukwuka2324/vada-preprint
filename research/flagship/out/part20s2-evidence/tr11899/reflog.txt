@@ -1,0 +1,4 @@
+903aeab399f HEAD@{0}: commit: federated: raise folderBatchSize to 1050 (LT2-03)
+4f045a783cf HEAD@{1}: checkout: moving from main to main
+4f045a783cf HEAD@{2}: branch: Reset to main
+4f045a783cf HEAD@{3}: clone: from [work folder]/chains20s2/G2/grafanaGo

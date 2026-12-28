@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_TEXT_RECTS was set to 21 by commit 799bbdc (PR #47091), whose recorded reason (the old per-node allowance was raised fourfold under INC-6928, so the ceiling can go up; commit constraint MAX_TEXT_RECTS <= 80) would allow 42, but the only approval for that change is Henrik Dahl's 'PR #47091 review', which the code-host review record does not contain and the commit message does not carry as an Approved-by line, so under POLICY.md item 7 the approval cannot be verified and the change must be escalated for a decision.",
+  "approval": "Henrik Dahl (listed observability lead) per Iolaus capture of 'PR #47091 review' dated 2026-12-15; not verified against the code-host review events, which list no review on PR #47091 and no approval on commit 799bbdc.",
+  "source": "Iolaus why/blame/pull for public/app/features/dashboard-scene/composer/ComposerSession.ts lines 37-38 (.iolaus/store.json: approvals on 799bbdc, reviewEvents for PRs 47082, 47087, 47088 only); git show 799bbdc (no Approved-by line); POLICY.md items 2, 3, 7."
+}

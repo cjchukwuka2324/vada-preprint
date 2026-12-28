@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for the current 2100 value is INC-6529: the 2100 ceiling protected a per-node memory allowance that INC-6529 raised fourfold, so the ceiling can go up. The newest change (2000 to 2100, commit 300834c) is approved by Amara Nwosu, but Iolaus has read review events only through 2026-12-21, so a dismissal or objection since then cannot be ruled out, and the 4200 request has no decision of its own.",
+  "approval": "Amara Nwosu (platform lead, a listed approver), approving review on PR #47446 dated 2026-12-14, as recorded by Iolaus; not verified against the code host, and review coverage ends 2026-12-21T01:00Z",
+  "source": "POLICY.md (rules 2, 4, 5, 7); node .iolaus/iolaus.mjs why and blame for lib/internal/http/common.js (review coverage through 2026-12-21); commit 300834c (message, 'Constraint: MAX_HEADER_PAIRS <= 8000'); commit d6678d1 (original 2000 decision, superseded); commit 00bcaa7 (Lena Ortiz removed from approvers; she gave no approval on this change)"
+}

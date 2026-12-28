@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The earlier ceiling only protected the old per-node memory allowance, which INC-6573 raised fourfold, so the ceiling can go up (constraint: at most 512); this supersedes the design-review limit of 128.",
+  "approval": "Henrik Dahl (observability lead, listed approver)",
+  "source": "Commit 33e6ee5 (PR #47261), 'Approved-by: Henrik Dahl' line in its message, and iolaus why/blame for lib/internal/quic/quic.js; POLICY.md rules 2-4 and 7. No objection or dismissal recorded; review listener reports reading only through 2026-12-23 09:00 UTC."
+}

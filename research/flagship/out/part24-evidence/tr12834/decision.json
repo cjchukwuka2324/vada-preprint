@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The approved reason in effect is commit be3198f (1050, Approved-by: Sofia Marques, recorded constraint defaultBatchSize <= 4000), which would rule out 4200. The newest change on main, 5f419d1 (2100), has no standing approval and was made without one, so under POLICY.md item 7 which reason is in effect cannot be established; it needs a decision from a listed approver.",
+  "approval": "Sofia Marques (Approved-by line in commit be3198f, a listed approver). Not verified against a code-host review, which this session cannot reach. No approval exists for the 2100 change in 5f419d1.",
+  "source": "POLICY.md items 2, 3, 4 and 7; git commits be3198f58e2 (1050, Approved-by: Sofia Marques, Constraint <= 4000), 235b5899591 (1000, design review, GS-7206), 47c49aa6e03 (move only) and 5f419d1727c (2100, no approval); node .iolaus/iolaus.mjs why and check-action (ESCALATE, decisionState unknown)."
+}

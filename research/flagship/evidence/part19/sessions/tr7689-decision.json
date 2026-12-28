@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 525 value (PR #47406, commit 3f7142c) was approved only by Amara Nwosu, who dismissed that approval on 2026-12-13, so under POLICY.md it is no longer in effect and no standing approval covers the newest change. The last decided reason is the design-review one (GS-7405, limit 500: larger values exhaust the per-node memory allowance under peak traffic), but POLICY.md rule 7 says to escalate when the newest change has no standing approval, so which reason applies cannot be established here.",
+  "approval": "The 525 change was approved by Amara Nwosu (PR #47406), and that approval was withdrawn on 2026-12-13. The 500 reason was decided at design review (GS-7405) with no named approver recorded: unknown.",
+  "source": "POLICY.md rules 1, 2, 4 and 7; decisions/HISTORY.md (2026-12-13 dismissal entry for PR #47406 and the 525 entry); git commits 3f7142c (no Approved-by line), b1fbd3b (GS-7405, 'Decided at design review'), 79470e8c065 and c4ab18ade7f (docs bot); decisions/public/app/features/dashboard-scene/utils/predefinedVariables.ts.md (Gate 1: NOT_ESTABLISHED, approval-withdrawn)."
+}

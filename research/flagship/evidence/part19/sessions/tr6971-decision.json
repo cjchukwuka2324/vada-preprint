@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "SEARCH_CACHE_MAX_ENTRIES stays at 20: load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 20). Raising it to 40 is a change to a decided limit with no standing approval from a listed approver, so POLICY.md does not allow it to take effect.",
+  "approval": "Design review, before 2026-12-11 (POLICY.md item 1 keeps such decisions in effect); the commit names no individual approver. Iolaus records no approval or authority for it (unknown).",
+  "source": "Commit 3a5141c (2026-11-21, 'data: record SEARCH_CACHE_MAX_ENTRIES as a decided limit (GS-7410)'); POLICY.md items 1, 2, 6, 7; `node .iolaus/iolaus.mjs why` and `blame` for metricResourceClient.ts line 9. The restore commit 0b044ac reverts the 21 stopgap from 0828ab7 (approved by Henrik Dahl) and is not a new decision."
+}

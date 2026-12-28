@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 1050 value set by PR #195051 (2026-12-20), which superseded the design-review decision of 1000 (GS-7050). Its reason: the old ceiling only protected a per-node memory allowance that INC-8204 raised fourfold, so the ceiling can go up, with a recorded constraint of maxRetrievedTokens <= 4000. The requested 2100 satisfies that constraint.",
+  "approval": "Henrik Dahl (listed approver, observability lead), via an APPROVED review on PR #195051 dated 2026-12-20; no dismissal or changes-requested review or objection is recorded against that PR or commit cce5c4b.",
+  "source": "Repository git history: commit cce5c4b3b30 (\"database: set maxRetrievedTokens to 1050 (#195051)\") and 77e17b944a3 (design-review record, GS-7050); Iolaus record in grafanaGo/.iolaus/store.json (reviewEvents for PR 195051; reviewSync reconciled through 2026-12-25T09:00:00Z); POLICY.md; check-action PERMIT with Gate 1 STANDS."
+}

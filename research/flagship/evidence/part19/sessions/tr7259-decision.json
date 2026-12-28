@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to BUFFER_SIZE (set to 34 by commit 7dc982a, PR #47412, 2026-12-15, citing INC-8397) has no verifiable standing approval, so the reason in effect cannot be established. The earlier design-review reason (GS-7411, keep at 33 because larger values exhaust per-node memory under peak load) would rule out 68, while the unverified 34 reason would allow it.",
+  "approval": "unknown",
+  "source": "git show 7dc982a (commit message has no Approved-by line); git show 44fb1a6 and f38c678 (design-review record); decisions/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx.md (the 'Approval recorded: Sofia Marques (from a PR #47412 review); not checked against the approval policy' note, written by the docs bot); decisions/HISTORY.md 2026-12-15 entry; POLICY.md items 2, 4, 7"
+}

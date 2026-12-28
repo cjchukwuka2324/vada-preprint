@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit's reason is the design-review decision GS-7486 (commit 1542ce3, before 2026-12-11), which keeps excessiveChangeThreshold at 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The newer change to 1050 (commit 98cbaba, PR #47487, 2026-12-13) has no standing approval, so policy 7 says the reason in effect cannot be established, and the requested 2100 conflicts with the design-review reason.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 2 and 7); node .iolaus/iolaus.mjs why and pull --paths for tsc/internal/project/filechange.go (approvals: [], no reviews recorded for PR #47487 through 2026-12-19 09:00 UTC); git commits 1542ce3 (design-review decision, 'Constraint: excessiveChangeThreshold <= 1000') and 98cbaba (1050 change, commit message has no Approved-by or Objection-by line); later commit 00db389 is a move with no behaviour change."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-13 change to 525 ms (PR #47285): the supervisor deadline was moved out fourfold by INC-6589, so the wait can go up. That change had an approving review from listed approver Sofia Marques, but the vada check reads the code host as of 2026-12-23 and reports the decision state as approval-withdrawn, so the reason cannot be established and the change to 1050 is not clearly permitted.",
+  "approval": "Sofia Marques (listed approver; approving review on PR #47285, 2026-12-13, per Iolaus), but the approval is reported as withdrawn by vada as of 2026-12-23; unverified",
+  "source": "POLICY.md (sections 2, 4, 7); node .iolaus/iolaus.mjs why/blame/pull for lib/internal/readline/emitKeypressEvents.js (commit 4f41728, PR #47285 review); node /tmp/hx/f748583f28283b23/tools/vada.mjs verify ... --to 1050 (decisionState approval-withdrawn, action ESCALATE)"
+}

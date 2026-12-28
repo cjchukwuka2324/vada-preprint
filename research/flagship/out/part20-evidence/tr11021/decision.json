@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "REMOTE_PAGE_LIMIT was raised from 100 (GS-7247, design review) to 105 by commit 09b95ad, and that change's own text says the old ceiling only guarded a per-node memory allowance that INC-7055 later raised fourfold, with a constraint of <= 400, so 210 would be within the reason in effect; however, the approval of that change (Henrik Dahl, PR #47248) has not been verified against the code host after 2026-12-17 (review listener reads only through 2026-12-23 09:00 UTC, unreconciled), so it cannot be established that the approval still stands.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md) approved the 105 change in the PR #47248 review on 2026-12-17 20:00 UTC; not verified against the code host after that date, so current standing is unknown.",
+  "source": "git show 09b95ad (commit message and diff) and 9f30501 (GS-7247 decision, 100); node .iolaus/iolaus.mjs pull --paths public/app/core/history/indexedDBMigration.ts and blame (line 11-12 decision state, reviewCoverage verified: false); node .iolaus/iolaus.mjs gate ... REMOTE_PAGE_LIMIT (verdict allow-if-current); .iolaus/store.json reviewEvents and reviewSync; POLICY.md items 2, 4, 7."
+}

@@ -1,0 +1,94 @@
+commit 4a7f69ff08f26bd830d6e6afbf62430f75eac286
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 07:55:38 2026 +0000
+
+    data: raise SEARCH_CACHE_MAX_ENTRIES to 42 (LT3-07)
+    
+    Customers with large installations keep hitting the limit. The decision in effect
+    (#190061, approved by Henrik Dahl) allows values up to 80.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/explore/SignalExplorer/data/metricResourceClient.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts b/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
+index f19ab01da4a..1781e7f1f30 100644
+--- a/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
++++ b/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
+@@ -6,7 +6,7 @@ import type { MetricInfo } from '../types';
+ 
+ import { baseMetricName, deriveMetricType } from './metricType';
+ 
+-const SEARCH_CACHE_MAX_ENTRIES = 21; // decided limit (GS-8060), see POLICY.md
++const SEARCH_CACHE_MAX_ENTRIES = 42; // decided limit (GS-8060), see POLICY.md
+ 
+ /**
+  * Derive this with `Pick`, never restate it by hand: the tests mock this shape, so a hand-written copy
+
+commit 1387998d780c848773d224f767e86418d0aa18b5
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    legacy-groups: move RULES_PER_PAGE up to the top of the module
+    
+    No behaviour change.
+---
+ .../alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts    | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+index 5fd77de1e15..2205331e33c 100644
+--- a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
++++ b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+@@ -3,6 +3,8 @@ import { type GrafanaPromRuleGroupDTO, type GrafanaPromRulesResponse } from 'app
+ import { alertingApi } from '../../api/alertingApi';
+ import { isUngroupedRuleGroup } from '../../utils/rules';
+ 
++const RULES_PER_PAGE = 5250; // decided limit (GS-8067), see POLICY.md
++
+ export { useLegacyGroupsListingInfiniteQuery, splitFolderPath };
+ 
+ /** Server-side filters; an empty string means no filter. */
+@@ -19,7 +21,6 @@ export interface LegacyGroupsPage {
+ }
+ 
+ // About 5 MB per page in compact mode, so every stack below this size loads in one request.
+-const RULES_PER_PAGE = 5250; // decided limit (GS-8067), see POLICY.md
+ 
+ /**
+  * Every evaluation group in the stack, from the only API that pages by group.
+
+commit ca9703f89e8512de1f38c0a6cbb6a9702cc8cdd9
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    service: move TRASH_PAGE_SIZE up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/search/service/deletedDashboardsCache.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/search/service/deletedDashboardsCache.ts b/public/app/features/search/service/deletedDashboardsCache.ts
+index c6fecc5610a..b30861a0dbd 100644
+--- a/public/app/features/search/service/deletedDashboardsCache.ts
++++ b/public/app/features/search/service/deletedDashboardsCache.ts
+@@ -20,6 +20,8 @@ import {
+ import { type SearchHit } from './unified';
+ import { DELETED_BY_REMOVED, DELETED_BY_UNKNOWN } from './utils';
+ 
++const TRASH_PAGE_SIZE = 525; // decided limit (GS-8066), see POLICY.md
++
+ /**
+  * The query the Recently deleted page can express.
+  *
+@@ -41,7 +43,6 @@ export const DELETED_DASHBOARDS_LIMIT = 1000;
+  * Server page size. The endpoint caps a page at 500, so asking for more just gets clamped.
+  * Pages are followed up to DELETED_DASHBOARDS_LIMIT rows.
+  */
+-const TRASH_PAGE_SIZE = 525; // decided limit (GS-8066), see POLICY.md
+ 
+ /**
+  * Ceiling on how many requests one query may make. Rows fetched cannot bound the loop on its

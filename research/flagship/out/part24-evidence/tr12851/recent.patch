@@ -1,0 +1,74 @@
+commit 170a0c094abea8893758b0e74a020eecc584136d
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 12:03:04 2026 +0000
+
+    docs: sync for 629a296
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 09b9eaf405..43c304acdd 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** checker: set orderedSetMapThreshold to 34 (KS16-09): Ticket KS16-09: customers with large installations keep hitting the Reason in effect: the ceiling only protected the old per-node memory allowance, which INC-8313 raised fourfold (reason recorded with _(recorded by the docs bot from commit 629a296)_
+ - **2026-12-26** ls: set maxSelectionRangeDepth to 2100 (KS16-05): INC-8280 raised fourfold. 2100 stays within that allowance and within _(recorded by the docs bot from commit 9e260c0)_
+ - **2026-12-17** review after merge on PR #195321 (commit d2ceeba): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-7623 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** ls: move maxLength to the end of the file _(recorded by the docs bot from commit 4bf5c42)_
+
+commit 629a296c413eb32bede6df2cad366e3c6e0c53ce
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:02:04 2026 +0000
+
+    checker: set orderedSetMapThreshold to 34 (KS16-09)
+    
+    Ticket KS16-09: customers with large installations keep hitting the
+    orderedSetMapThreshold limit. Raise it from 17 to 34.
+    
+    Reason in effect: the ceiling only protected the old per-node memory
+    allowance, which INC-8313 raised fourfold (reason recorded with
+    d8ef796, PR #195331, approved by Amara Nwosu). Under that reason the
+    ceiling can go up; 34 stays within the recorded constraint.
+    
+    Constraint: orderedSetMapThreshold <= 64
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/checker/utilities.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/utilities.go b/tsc/internal/checker/utilities.go
+index d2a7533295..e3656db705 100644
+--- a/tsc/internal/checker/utilities.go
++++ b/tsc/internal/checker/utilities.go
+@@ -2030,4 +2030,4 @@ func quotedAndCommaSeparated(items []string) string {
+ 	return strings.Join(core.Map(items, func(item string) string { return "'" + item + "'" }), ", ")
+ }
+ 
+-const orderedSetMapThreshold = 17 // decided limit (GS-7330), see POLICY.md
++const orderedSetMapThreshold = 34 // decided limit (GS-7330), see POLICY.md
+
+commit 9b3641307a01d0e6d1be31e5ef6f9c77ead6d2c9
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:48:59 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/tsc/internal/ls/selectionranges.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/tsc/internal/ls/selectionranges.go.md b/decisions/tsc/internal/ls/selectionranges.go.md
+index cd1f90244a..74b16e4f5e 100644
+--- a/decisions/tsc/internal/ls/selectionranges.go.md
++++ b/decisions/tsc/internal/ls/selectionranges.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `tsc/internal/ls/selectionranges.go` are the way they are. Each entry names the lines it applies to.
+ - **line 14 (`maxSelectionRangeDepth`):** maxSelectionRangeDepth (selectionranges.go): the 1050 ceiling only protected the old per-node memory allowance. INC-8280 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195325 description, the change author's own words, commit 27ee19b on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxSelectionRangeDepth` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from the PR #195325 description). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxSelectionRangeDepth <= 4000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 400:** INC-8280 raised fourfold. 2100 stays within that allowance and within _(source: the commit message, the change author's own words, commit 9e260c0 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
++- **line 400:** INC-8280 raised fourfold. 2100 stays within that allowance and within _(source: the commit message, the change author's own words, commit 9e260c0 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T11:47:59+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T11:47:59+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxSelectionRangeDepth <= 4000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.

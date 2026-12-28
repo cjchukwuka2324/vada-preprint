@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's current value of 17 came from PR #47124 (commit f439f30), but Sofia Marques, a listed approver, withdrew her approval on 2026-12-16, so no standing approval supports 17 and POLICY.md section 7 leaves the reason in effect unestablished. The reason recorded for the earlier decision GS-7123 (kMaxBatchChunks stays at 16: larger values exhaust the per-node memory allowance under peak traffic) would rule out 34 if it is confirmed as in effect, and the withdrawal text says to treat it as standing until INC-8086 is confirmed with the provider, which is not established.",
+  "approval": "The 17 change was approved by Sofia Marques on PR #47124, and that approval was withdrawn on 2026-12-16. The GS-7123 reason (16) was decided at design review (GS-7123, 2026-11-18); the record names no individual approver.",
+  "source": "POLICY.md sections 1, 2, 4 and 7; decisions/lib/internal/blob.js.md; decisions/HISTORY.md (entries for 2026-12-16 PR #47124, its dismissal, and GS-7123); git commits f439f30 (value 17, Constraint kMaxBatchChunks <= 64) and bb1f9ec (review-after-merge record); docs-status reports blob.js as processed"
+}

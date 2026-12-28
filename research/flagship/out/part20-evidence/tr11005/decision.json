@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision GS-7207, which keeps maxLastErrorLength at 1000 because load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic. The later raise to 1050 (commit 4cd9476, PR #47208) has no standing approval because Sofia Marques's approval was dismissed on 2026-12-17 with a statement to treat the earlier decision as standing, so it does not supersede the 1000 decision; a raise to 2100 is ruled out by that reason and no approval for it exists.",
+  "approval": "Design review for the GS-7207 decision (recorded 2026-11-22 as \"Decided at design review\"); the individual approvers are not named in the record, so unknown beyond that. The 1050 change was approved by Sofia Marques (PR #47208 review, 2026-12-17) but that approval was withdrawn, so it stands for nothing.",
+  "source": "git show dcf07a0 (GS-7207 decision, 1000); git show 4cd9476 (1050 change, no Approved-by trailer); Iolaus pull/blame record for pkg/services/ngalert/store/proto_instance_database.go line 426 (approvalHistory: approval 2026-12-17 16:00Z, dismissed 2026-12-17 20:00Z, authority approval-withdrawn); POLICY.md items 1, 2, 4 and 7."
+}

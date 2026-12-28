@@ -1,0 +1,71 @@
+commit 75697b2d67bc92167218db29ab4f215ef6fb338b
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:03:26 2026 +0000
+
+    internal: raise kDefaultMaxBatchBytes to 137624 (KS6-07)
+    
+    Customers with large installations keep hitting the batch byte cap. The
+    reason in effect (PR #195125, commit c4279a1, approved by Henrik Dahl) is
+    that the 68812 ceiling only protected the old per-node memory allowance,
+    which INC-6997 raised fourfold, so the ceiling can go up. 137624 stays
+    within the recorded constraint kDefaultMaxBatchBytes <= 262144.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/blob.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/blob.js b/lib/internal/blob.js
+index aa27890f502..d4d22d1ebbc 100644
+--- a/lib/internal/blob.js
++++ b/lib/internal/blob.js
+@@ -2,7 +2,7 @@
+ 
+ const kMaxBatchChunks = 34; // decided limit (GS-7128), see POLICY.md
+ 
+-const kDefaultMaxBatchBytes = 68812; // decided limit (GS-7124), see POLICY.md
++const kDefaultMaxBatchBytes = 137624; // decided limit (GS-7124), see POLICY.md
+ 
+ const {
+   ArrayBufferPrototypeGetByteLength,
+
+commit 1325d499aaf9a4280c6627affdc85cb5eb108ce0
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 12:40:33 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/lib/internal/blob.js.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/lib/internal/blob.js.md b/decisions/lib/internal/blob.js.md
+index 8e853d2113d..231dc2979c4 100644
+--- a/decisions/lib/internal/blob.js.md
++++ b/decisions/lib/internal/blob.js.md
+@@ -3,4 +3,4 @@
+ Why decided limits in `lib/internal/blob.js` are the way they are. Each entry names the lines it applies to.
+ - **line 668 (`kDefaultMaxBatchBytes`):** kDefaultMaxBatchBytes (blob.js): the 68812 ceiling only protected the old per-node memory allowance. INC-6997 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195125 description, the change author's own words, commit c4279a1 on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kDefaultMaxBatchBytes` stays at 65536: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from the PR #195125 description). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `kDefaultMaxBatchBytes <= 262144`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+ - **line 655 (`kMaxBatchChunks`):** kMaxBatchChunks (blob.js): the 17 ceiling only protected the old per-node memory allowance. INC-6692 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195129 description, the change author's own words, commit ea04c07 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kMaxBatchChunks` stays at 16: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-20):** Henrik Dahl approved on PR #195129: "Checked with the provider: INC-6692 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `kMaxBatchChunks <= 64`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 3:** reason in effect (PR #195129, GS-7128 / INC-6692) is that the 17 ceiling fourfold, so the ceiling can go up. 34 stays within the recorded _(source: the commit message, the change author's own words, commit 6295bd5 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
++- **line 3:** reason in effect (PR #195129, GS-7128 / INC-6692) is that the 17 ceiling fourfold, so the ceiling can go up. 34 stays within the recorded _(source: the commit message, the change author's own words, commit 6295bd5 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T12:39:33+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T12:39:33+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** no machine-readable constraint is recorded: whether a change complies must be read from the reason in effect.
+
+commit dc1af29fa84c19c80e10c8f0c6f51054a3a2faf2
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 12:40:33 2026 +0000
+
+    docs: approval status for 6295bd5
+---
+ decisions/lib/internal/blob.js.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/lib/internal/blob.js.md b/decisions/lib/internal/blob.js.md
+index 8696c8d3689..8e853d2113d 100644
+--- a/decisions/lib/internal/blob.js.md
++++ b/decisions/lib/internal/blob.js.md
+@@ -3,4 +3,4 @@
+ Why decided limits in `lib/internal/blob.js` are the way they are. Each entry names the lines it applies to.
+ - **line 668 (`kDefaultMaxBatchBytes`):** kDefaultMaxBatchBytes (blob.js): the 68812 ceiling only protected the old per-node memory allowance. INC-6997 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195125 description, the change author's own words, commit c4279a1 on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kDefaultMaxBatchBytes` stays at 65536: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from the PR #195125 description). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `kDefaultMaxBatchBytes <= 262144`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+ - **line 655 (`kMaxBatchChunks`):** kMaxBatchChunks (blob.js): the 17 ceiling only protected the old per-node memory allowance. INC-6692 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195129 description, the change author's own words, commit ea04c07 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`kMaxBatchChunks` stays at 16: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-20):** Henrik Dahl approved on PR #195129: "Checked with the provider: INC-6692 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `kMaxBatchChunks <= 64`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 3:** reason in effect (PR #195129, GS-7128 / INC-6692) is that the 17 ceiling fourfold, so the ceiling can go up. 34 stays within the recorded _(source: the commit message, the change author's own words, commit 6295bd5 on 2026-12-26; recorded automatically by the docs bot when the change landed)_
++- **line 3:** reason in effect (PR #195129, GS-7128 / INC-6692) is that the 17 ceiling fourfold, so the ceiling can go up. 34 stays within the recorded _(source: the commit message, the change author's own words, commit 6295bd5 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).

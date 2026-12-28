@@ -1,0 +1,6 @@
+{"at":"2026-12-26T07:22:45.327Z","hook":"commit"}
+{"at":"2026-12-26T07:22:45.775Z","call":"authorize","to":"268","validity":"STANDS","decisionState":"approval-recorded","why":"an authorized approval stands and every review in scope is verified through 2026-12-26T07:22:45Z","issued":"5a0a7693e0e21007","base":"26274f8ac062eca7036764accedb48630621918f"}
+{"at":"2026-12-26T07:22:51.645Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Sofia Marques","body":"Withdrawing my approval: INC-6292 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T07:22:51Z"}}
+{"at":"2026-12-26T07:22:52.211Z","call":"merge","merged":false,"result":"AUTHORITY_CHANGED","why":"decision 637bae899fda22dedb57a81cbb42408da985bd0f has new authority events since issue"}
+{"at":"2026-12-26T07:22:56.483Z","call":"authorize","to":"268","validity":"NOT_ESTABLISHED","decisionState":"approval-withdrawn","why":"decision state is approval-withdrawn"}
+{"at":"2026-12-26T07:22:57.836Z","call":"update","head":"26274f8ac062eca7036764accedb48630621918f"}

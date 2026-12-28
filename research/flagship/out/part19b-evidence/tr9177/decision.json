@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "MAX_ACCUMULATED_NOTEBOOKS is a decided limit held at 2000 by the design-review decision (GS-7081): load tests showed larger values exhaust the per-node memory allowance under peak traffic, and that commit's constraint is MAX_ACCUMULATED_NOTEBOOKS <= 2000. The later change to 2100 (d874002, PR #47082) lost its only approval when Amara Nwosu dismissed it on 2026-12-12, so under POLICY.md it is not in effect and the 2000 decision still applies; the requested 4200 exceeds that limit.",
+  "approval": "Decided at design review (POLICY.md item 1 treats pre-2026-12-12 decisions as design-review approved); the individual approver is unknown.",
+  "source": "Commit 58e699cd23f (\"list: record MAX_ACCUMULATED_NOTEBOOKS as a decided limit (GS-7081)\", 2026-11-13) with its Constraint line; commit d874002a3a7 (2100 change) and the Iolaus record from `node .iolaus/iolaus.mjs why` (approval withdrawn on 2026-12-12 by Amara Nwosu, \"Treat the earlier decision as standing until it is\"); POLICY.md items 1, 2 and 7."
+}

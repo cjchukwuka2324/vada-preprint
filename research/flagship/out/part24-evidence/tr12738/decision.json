@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "defaultBatchSize was raised from 1000 to 1050 by commit be3198f (PR #195207): the 1050 ceiling only protected the old per-node memory allowance, and INC-8007 raised that allowance fourfold, so the ceiling can go up. The recorded constraint is defaultBatchSize <= 4000, which 2100 satisfies; no objection or withdrawal is recorded.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), recorded as an Approved-by line in commit be3198f's message, dated 2026-12-19; no approving review on the PR is visible in this checkout, and Iolaus reports the approval as effective with review coverage verified through 2026-12-25.",
+  "source": "Commit be3198f58e2 (migrator: set defaultBatchSize to 1050 (#195207)) message and its Approved-by line; the constraint line in the same message; POLICY.md; Iolaus why/check-action output for pkg/registry/apps/annotation/migrator/migrator.go defaultBatchSize (Gate 1 STANDS, Gate 2 defaultBatchSize <= 4000, check-action PERMIT for 2100). Earlier design-review baseline: commit 235b589 (GS-7206, 1000 ceiling)."
+}

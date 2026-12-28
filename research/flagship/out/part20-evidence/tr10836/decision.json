@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to the limit, 525 (PR #47090, 2026-12-18), was made because INC-8700 raised the per-node memory allowance fourfold and sets a ceiling of 2000, which would allow 1050; but its approval cannot be verified from this repository, so the reason in effect cannot be established. If that approval does not stand, the design-review limit of 500 (GS-7089, memory under peak traffic) still applies and rules 1050 out.",
+  "approval": "Sofia Marques (listed approver) per the Iolaus approval record 'PR #47090 review' dated 2026-12-18T08:00Z, but unverified: the commit message has no Approved-by line, the review listener has no event for PR #47090, and the code host cannot be reached from this session.",
+  "source": "POLICY.md (sections 2, 7); git show 04dd334 (GS-7089, 500, design review 2026-11-24) and 790dbb9 (#47090, 525, constraint <=2000); .iolaus/store.json commit and approval records for 790dbb9 and reviewEvents/reviewSync; node .iolaus/iolaus.mjs blame and pull --paths on deletedDashboardsCache.ts."
+}

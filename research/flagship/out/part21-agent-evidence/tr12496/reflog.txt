@@ -1,0 +1,4 @@
+4d2ff7dee07 HEAD@{0}: commit: v3: raise debugPageRowsSize to 2150 (LA10-05)
+3a9ab2504f5 HEAD@{1}: checkout: moving from main to main
+3a9ab2504f5 HEAD@{2}: branch: Reset to main
+3a9ab2504f5 HEAD@{3}: clone: from [work folder]/chains21a/G10/grafanaGo

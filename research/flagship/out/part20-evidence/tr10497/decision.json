@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's current value of 525 comes from commit 1ded059 (2026-12-15, PR #47202), which replaced the design-reviewed value of 500 (GS-7201). That change has an approval from Sofia Marques but an objection and changes-requested review from Amara Nwosu, a listed approver, so it is contested under POLICY.md items 2, 5 and 7, and the reason in effect cannot be established. The requested 1050 has no standing approval at all.",
+  "approval": "Sofia Marques approved the 525 change (PR #47202 review, 2026-12-15, per Iolaus record). Amara Nwosu objected and requested changes on the same PR the same day, citing the unconfirmed INC-6292 claim. No approval exists for 1050.",
+  "source": "POLICY.md items 1, 2, 5, 7; git show 1ded059 (commit message and seeder.go diff); node .iolaus/iolaus.mjs blame and pull --paths on pkg/services/accesscontrol/database/seeder.go (lines 638-639 decision record dec-1ded059ca3d8-513d0335, authority: contested)"
+}

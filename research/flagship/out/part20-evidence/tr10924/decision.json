@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "GS-7307: fseventsPathsPerStream is capped at 512 because load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic. The later change raising the ceiling to 2048 (PR #47308, citing INC-8970) has no standing approval, so it never superseded that decision, and 1074 is ruled out.",
+  "approval": "Approved at design review (recorded 2026-11-22; no individual approver is named). Henrik Dahl's approval of the later PR #47308 change was dismissed on 2026-12-17.",
+  "source": "Commit 63f3d0850b (GS-7307) and POLICY.md rules 1, 2, 4 and 7; Iolaus record for e3da41433a (PR #47308 review events in .iolaus/store.json, checked against the code host's full review list through 2026-12-23 09:00 UTC)."
+}

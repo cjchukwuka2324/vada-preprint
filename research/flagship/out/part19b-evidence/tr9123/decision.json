@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "No reason is settled: the newest change (740dcbe, PR #47389: the 5000 ceiling only protected the old per-node memory allowance, which INC-8448 raised fourfold; code now 5250) is contested, approved by Henrik Dahl but objected to by Amara Nwosu, who says the INC-8448 claim is unconfirmed with the provider. The earlier design-review decision (stay at 5000, since larger values exhaust per-node memory under peak traffic) would rule out 10500, so Amara Nwosu and Henrik Dahl need to agree first.",
+  "approval": "unknown (PR #47389's reason has Henrik Dahl's approval but is contested by Amara Nwosu; the earlier 5000 decision was approved at design review, no individual named)",
+  "source": "POLICY.md rules 1, 5 and 7; Iolaus why/blame after reconcile (code host review list read through 2026-12-23 17:06 UTC); commits e1a09f2 and 740dcbe"
+}

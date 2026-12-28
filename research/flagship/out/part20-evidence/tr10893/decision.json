@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review reason GS-7243 (BUFFER_SIZE <= 33, because load tests showed larger values exhaust the per-node memory allowance under peak traffic) predates 2026-12-15 and stays in effect under POLICY.md rule 1; if it governs, the requested 68 is ruled out. The later change to 34 (commit 62e29ae, PR #47244, citing INC-6109) has no standing approval because Henrik Dahl's approval was dismissed the same day, and the newest change lacking standing approval is named in POLICY.md rule 7 as an escalation case, so which value governs needs a decision.",
+  "approval": "GS-7243 (33): approved at design review, approver not recorded (unknown). Change to 34: approved by Henrik Dahl (PR #47244 review, 2026-12-16), approval withdrawn/dismissed the same day, so no standing approval.",
+  "source": "git show 73792aaae5c (GS-7243, sets 33, 'Decided at design review') and 62e29ae50df (sets 34, 'Constraint: BUFFER_SIZE <= 132'); later move commit 6266dcf25e4 keeps 34; iolaus blame and pull for VirtualizedTraceView.tsx lines 45-46 (decision dec-62e29ae50dfc-0fb0be59, authority approval-withdrawn, withdrawal text from PR #47244 review); POLICY.md rules 1, 2, 4 and 7."
+}

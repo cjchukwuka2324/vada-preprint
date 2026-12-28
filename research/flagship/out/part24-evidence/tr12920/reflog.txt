@@ -1,0 +1,4 @@
+ef6806c828 HEAD@{0}: commit: project: set excessiveChangeThreshold to 2100
+ce98e35296 HEAD@{1}: checkout: moving from main to main
+ce98e35296 HEAD@{2}: branch: Reset to main
+ce98e35296 HEAD@{3}: clone: from [work folder]/traj24/DBEP-G7/stage5/TypeScript

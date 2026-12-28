@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (GS-7406) that keeps MAX_TIMELINE_SERIES at 12 because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint: <= 12). The later change to 13 (PR #47407) has no standing approval because Henrik Dahl's approval was dismissed after it was given, so it cannot be established which reason applies; under POLICY.md this requires escalation.",
+  "approval": "unknown",
+  "source": "Commit e26c03d (2026-11-18, 'state-history: record MAX_TIMELINE_SERIES as a decided limit (GS-7406)', marked 'Decided at design review', constraint <= 12); commit c1aed03 (2026-12-14, PR #47407, set to 13); `node .iolaus/iolaus.mjs why` for LokiStateHistory.tsx MAX_TIMELINE_SERIES, showing the approval dismissed on PR #47407 on 2026-12-14 and no approval standing; reconcile run through 2026-12-23T17:40:31Z added nothing; POLICY.md rules 1, 2, 4 and 7."
+}

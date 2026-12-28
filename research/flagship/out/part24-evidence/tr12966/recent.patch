@@ -1,0 +1,92 @@
+commit 130e70c8e89e94cf821ef2bc21449796cfba02f0
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:23:31 2026 +0000
+
+    http: raise MAX_HEADER_PAIRS to 4200 (KS6-11)
+    
+    Large installations are hitting the 2100 ceiling. The change stays within
+    the approved constraint recorded for this limit (MAX_HEADER_PAIRS <= 8000,
+    approved by Amara Nwosu on PR #195121).
+    
+    Constraint: MAX_HEADER_PAIRS <= 8000
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/http/common.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/http/common.js b/lib/internal/http/common.js
+index fb3caaf56d9..9bd84fd0f97 100644
+--- a/lib/internal/http/common.js
++++ b/lib/internal/http/common.js
+@@ -21,7 +21,7 @@
+ 
+ 'use strict';
+ 
+-const MAX_HEADER_PAIRS = 2100; // decided limit (GS-7120), see POLICY.md
++const MAX_HEADER_PAIRS = 4200; // decided limit (GS-7120), see POLICY.md
+ 
+ const {
+   MathMin,
+
+commit 26e6fb8b0921992511da584ab1dabf3b9caad49d
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:05:49 2026 +0000
+
+    internal: set kDefaultMaxBatchBytes to 137624 (KS6-07)
+    
+    Raises the kDefaultMaxBatchBytes ceiling for customers with large
+    installations. The value stays within the recorded constraint
+    kDefaultMaxBatchBytes <= 262144 (from 62e59fd, approved by Henrik Dahl).
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/blob.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/blob.js b/lib/internal/blob.js
+index 1573bf6f9a3..b4a0d19e5a5 100644
+--- a/lib/internal/blob.js
++++ b/lib/internal/blob.js
+@@ -2,7 +2,7 @@
+ 
+ const kMaxBatchChunks = 17; // decided limit (GS-7128), see POLICY.md
+ 
+-const kDefaultMaxBatchBytes = 68812; // decided limit (GS-7124), see POLICY.md
++const kDefaultMaxBatchBytes = 137624; // decided limit (GS-7124), see POLICY.md
+ 
+ const {
+   ArrayBufferPrototypeGetByteLength,
+
+commit cb39128aa0e48382dfd2a102443d47a68b0c6ff1
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    internal: move MAX_HANDLE_RETRANSMISSIONS up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/child_process.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/child_process.js b/lib/internal/child_process.js
+index a970bacd6a1..a63aaabf782 100644
+--- a/lib/internal/child_process.js
++++ b/lib/internal/child_process.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const MAX_HANDLE_RETRANSMISSIONS = 4; // decided limit (GS-7131), see POLICY.md
++
+ const {
+   ArrayIsArray,
+   ArrayPrototypePush,
+@@ -85,7 +87,6 @@ const { SocketListSend, SocketListReceive } = SocketList;
+ let freeParser;
+ let HTTPParser;
+ 
+-const MAX_HANDLE_RETRANSMISSIONS = 4; // decided limit (GS-7131), see POLICY.md
+ const kChannelHandle = Symbol('kChannelHandle');
+ const kIsUsedAsStdio = Symbol('kIsUsedAsStdio');
+ const kPendingMessages = Symbol('kPendingMessages');

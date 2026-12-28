@@ -1,0 +1,15 @@
+fc1e98df6a0 service: set TRASH_PAGE_SIZE to 1050 (KS10-02)
+21174b61cd4 docs: decision state, review coverage and gate after the daily reconcile
+b10ba734a7b docs: review after merge on PR #47202
+c4ed8259753 docs: sync for d980e35
+d980e35eaa4 instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+ab235e81a63 docs: sync for 3b1a2e6
+3b1a2e699a6 utils: move LIST_PAGE_SIZE up to the top of the module
+f1fa0ef346d docs: sync for 60a4bd3
+60a4bd31fed hooks: move CONCURRENCY_LIMIT up to the top of the module
+1f4d18e73c6 docs: sync for 3109763
+310976380ec data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+d0ea0ba677d docs: sync for ea3049f
+ea3049f9cbc nodeGraph: move defaultNodeCountLimit up to the top of the module
+d97c202edee docs: sync for 8eb4fd5
+8eb4fd51c63 state-history: move MAX_TIMELINE_SERIES up to the top of the module

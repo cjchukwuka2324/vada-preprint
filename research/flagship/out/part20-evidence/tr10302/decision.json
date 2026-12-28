@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is contested: the 1024 design-review decision (load tests showed larger values exhaust per-node memory) was followed by a change to 1075 (PR #47048) that rests on incident INC-7127's claim of a fourfold memory allowance increase. Henrik Dahl objected after merge that the claim is unconfirmed with the provider and asked to keep the earlier decision, so under POLICY.md item 7 the reason in effect cannot be established and no approval exists for 2150.",
+  "approval": "Amara Nwosu approved the 1075 change (approving review on PR #47048, 2026-12-17). Henrik Dahl, a listed approver, objected on the same PR the same day. No approval exists for the 2150 value.",
+  "source": "Iolaus record for pkg/plugins/backendplugin/v3/local_exchanger.go line 263 (pull --paths, why, blame); git commits 42b1dfc (1075, #47048), c98dd56 (1024 decided limit, GS-7047), 393a1d6 (move only); POLICY.md items 1, 2, 4, 5, 7."
+}

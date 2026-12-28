@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "MAX_TEXT_RECTS stays at 20 (constraint MAX_TEXT_RECTS <= 20): load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic, so raising it to 40 is ruled out. The 21 set during INC-8391 was a temporary incident change that ended when the value was restored, so the design-review decision applies again.",
+  "approval": "unknown",
+  "source": "POLICY.md rules 1, 6 and 7; commit 79fc09c (2026-11-22, \"composer: record MAX_TEXT_RECTS as a decided limit (GS-7251)\", \"Decided at design review\", no named approver); commits 38288a3 (set to 21 during INC-8391, Approved-by: Sofia Marques) and 73e3391 (restore to 20); node .iolaus/iolaus.mjs why and pull --paths for public/app/features/dashboard-scene/composer/ComposerSession.ts line 37. No objections or dismissed approvals recorded for these lines."
+}

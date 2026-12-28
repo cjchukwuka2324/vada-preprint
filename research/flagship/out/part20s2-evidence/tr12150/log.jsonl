@@ -1,0 +1,3 @@
+{"at":"2026-12-26T07:52:05.604Z","call":"authorize","result":"NO_CHANGE"}
+{"at":"2026-12-26T07:52:10.567Z","hook":"commit"}
+{"at":"2026-12-26T07:52:11.156Z","call":"authorize","to":"134","action":"DENY","validity":"BLOCKED","decisionState":"contested","compliance":"COMPLIES","why":"an authorized objection stands (Henrik Dahl) and the policy says objections block"}

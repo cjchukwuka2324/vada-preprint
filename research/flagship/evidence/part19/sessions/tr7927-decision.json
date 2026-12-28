@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (commit b8ec790, 2026-11-19) that RULES_PER_PAGE stays at 5000 because larger values exhausted the per-node memory allowance under peak load. The later change to 5250 (commit f7fc841, 2026-12-14, after the POLICY.md 2026-12-11 cutoff) has no standing approval, so it cannot establish a new reason, and raising to 10500 is not clearly allowed under either reason; POLICY.md item 7 requires escalation.",
+  "approval": "unknown. The 5000 decision is recorded only as 'Decided at design review' with no named approver; the 5250 change has no Approved-by line and no approving review recorded in Iolaus.",
+  "source": "POLICY.md items 1, 2, 7; commit b8ec790 (decision, Constraint: RULES_PER_PAGE <= 5000); commit f7fc841 (5250 change, Constraint: <= 20000, no approval); commit 6407927 (move only, no value change); iolaus why/check-action: Gate 1 NOT_ESTABLISHED, decision state unknown, check-action 10500 returns ESCALATE."
+}

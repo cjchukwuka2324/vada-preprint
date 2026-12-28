@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is contested. The latest change, 105 (PR #190093, citing INC-6508), has an approval from Amara Nwosu but an authorized objection from Henrik Dahl (requested changes, not dismissed) saying the INC-6508 claim is unconfirmed with the provider and the earlier decision should stand until it is. Under POLICY.md item 7, a contested reason cannot be established, so the requested change to 210 cannot be implemented or declined from the record. The earlier design-review decision (GS-8086) is superseded by the 105 change only if that change stands.",
+  "approval": "Amara Nwosu approved PR #190093 (2026-12-22, re-affirmed after the objection); Henrik Dahl objected to it the same day. The objection is unresolved, so the approval does not settle the decision.",
+  "source": "node .iolaus/iolaus.mjs why and pull for public/app/core/history/indexedDBMigration.ts REMOTE_PAGE_LIMIT (Iolaus record for PR #190093, reviews read through 2026-12-25T17:00:00Z); POLICY.md items 2, 5 and 7; commit 0aa0e1f (105) and commit 550b122 (GS-8086 design-review decision)."
+}

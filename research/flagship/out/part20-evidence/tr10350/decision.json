@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7166 (commit 8049bbb, recorded 2026-11-21): maxSelectionRangeDepth stays at 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (commit 17a1879, PR #47167, 2026-12-17, based on INC-8717) is contested: Henrik Dahl approved it, but Sofia Marques requested changes (objecting that the INC-8717 claim is unconfirmed with the provider) and no resolution is recorded, so it cannot be relied on to set which reason applies. Under POLICY.md item 7 this must be escalated; under the GS-7166 reason, 2100 would be ruled out anyway.",
+  "approval": "unknown",
+  "source": "Repository commit 8049bbb (GS-7166 record: 'Decided at design review', no named approver) and commit 17a1879 (1050 change); Iolaus blame/pull for tsc/internal/ls/selectionranges.go lines 399-400 (decision status 'contested', approval by Henrik Dahl, objection by Sofia Marques, reviewCoverage not verified); .iolaus/store.json reviewEvents for PR 47167 (CHANGES_REQUESTED by Sofia Marques, 2026-12-17) with no later review for that change; POLICY.md items 1, 2, 5, 7."
+}

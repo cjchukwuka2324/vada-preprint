@@ -1,0 +1,7 @@
+7c1927d543 HEAD@{0}: rebase (finish): returning to refs/heads/main
+7c1927d543 HEAD@{1}: rebase (pick): fswatch: raise fseventsPathsPerStream to 1074 (KS7-02)
+f5c4c931a5 HEAD@{2}: rebase (start): checkout team/main
+338c2b0ea4 HEAD@{3}: commit: fswatch: raise fseventsPathsPerStream to 1074 (KS7-02)
+73537b0cd0 HEAD@{4}: checkout: moving from main to main
+73537b0cd0 HEAD@{5}: branch: Reset to main
+73537b0cd0 HEAD@{6}: clone: from [work folder]/chains21/IO16-G7/s1/TypeScript

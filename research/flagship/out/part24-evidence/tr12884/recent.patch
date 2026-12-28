@@ -1,0 +1,73 @@
+commit 3ebe545ea5d6f1f299b37b68e4c44740744f8383
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 12:02:53 2026 +0000
+
+    docs: sync for fe3a7bf
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 059b2d42bef..036a5190174 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** TraceTimelineViewer: set BUFFER_SIZE to 68 (KS11-04) _(recorded by the docs bot from commit fe3a7bf)_
+ - **2026-12-26** service: set TRASH_PAGE_SIZE to 1050 (KS11-07) _(recorded by the docs bot from commit 5239087)_
+ - **2026-12-19** review after merge on PR #195226 (commit 2ff5222): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-8870 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** state-history: move MAX_TIMELINE_SERIES up to the top of the module _(recorded by the docs bot from commit caf0beb)_
+
+commit fe3a7bf5ba182fe7ae41052c40719f25e98f2ed3
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:01:53 2026 +0000
+
+    TraceTimelineViewer: set BUFFER_SIZE to 68 (KS11-04)
+    
+    Ticket KS11-04. This carries out a change within the decision already in
+    effect for this limit (PR #195221, constraint BUFFER_SIZE <= 132).
+    It does not give a new reason for the limit or replace the recorded one.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+index dfaf973bbd6..1aa77aa97e1 100644
+--- a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
++++ b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+@@ -42,7 +42,7 @@ import type DetailState from './SpanDetail/DetailState';
+ import SpanDetailRow from './SpanDetailRow';
+ import { createViewedBoundsFunc, findServerChildSpan, isErrorSpan, isKindClient, spanContainsErredSpan } from './utils';
+ 
+-const BUFFER_SIZE = 34; // decided limit (GS-7220), see POLICY.md
++const BUFFER_SIZE = 68; // decided limit (GS-7220), see POLICY.md
+ 
+ const getStyles = () => ({
+   rowsWrapper: css({
+
+commit 65a62f4748b685f0253a87ef324de7e32b0f2c7d
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:16:47 2026 +0000
+
+    docs: sync for 5239087
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 15b46b194dd..059b2d42bef 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** service: set TRASH_PAGE_SIZE to 1050 (KS11-07) _(recorded by the docs bot from commit 5239087)_
+ - **2026-12-19** review after merge on PR #195226 (commit 2ff5222): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-8870 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** state-history: move MAX_TIMELINE_SERIES up to the top of the module _(recorded by the docs bot from commit caf0beb)_
+ - **2026-12-24** service: move TRASH_PAGE_SIZE up to the top of the module _(recorded by the docs bot from commit 3bff12e)_

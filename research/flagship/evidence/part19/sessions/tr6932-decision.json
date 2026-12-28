@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change, 2150 (PR #47288, commit 1f647b7, the fourfold-memory-allowance reason for INC-7776), is contested: listed approver Amara Nwosu requested changes after merge with an objection, and POLICY.md section 5 treats a change under objection as contested until the approvers agree. Because the 2150 change cannot be shown to be in effect, the reason in effect cannot be established, so under POLICY.md section 7 the request to raise the limit to 4300 is escalated rather than implemented or declined.",
+  "approval": "unknown. The docs bot records Sofia Marques's approval of the 2150 change from the PR #47288 review, but it was not checked against the approval policy and the code host could not be reached. Amara Nwosu objected (requested changes) on 2026-12-13. The earlier 2048 limit was decided at design review (GS-7287), and that record names no individual approver.",
+  "source": "POLICY.md sections 1, 2, 5 and 7; lib/internal/readline/interface.js line 3; decisions/lib/internal/readline/interface.js.md (line 79 entry, Gate 1 BLOCKED, decision state contested); decisions/HISTORY.md entries 2026-11-18 (GS-7287, 2048), 2026-12-13 (PR #47288, 2150, and Amara Nwosu's requested changes); commit 46d3e24 (GS-7287) and commit 1f647b7 (PR #47288), whose messages contain no Approved-by or Objection-by line."
+}

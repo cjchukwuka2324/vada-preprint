@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is INC-7167 (PR #190331, commit b5f32ce, which set the limit to 4): the old ceiling of 3 only protected a per-node memory allowance that INC-7167 raised, so the ceiling can go up, with a recorded constraint of at most 12. The original design-review reason (GS-8325, load tests at design review) that held the limit at 3 is superseded by that change. Raising the limit to 8 is within the reason in effect and its constraint.",
+  "approval": "Sofia Marques (listed approver, data governance), approving review on PR #190331 dated 2026-12-22 after the change landed: \"Checked with the provider: INC-7167 is confirmed. Approving.\"",
+  "source": "POLICY.md (rules 2, 4 and 7); Iolaus record for tsc/internal/checker/nodebuilderimpl.go (decision dec-b5f32ce31ff0-5b6444b0, validity STANDS, reviews verified through 2026-12-25T17:00:00Z); git commits 173a086 (design-review decision, GS-8325), b5f32ce (PR #190331, with its Constraint trailer), and 9bb3ec5 (move only, no value change)."
+}

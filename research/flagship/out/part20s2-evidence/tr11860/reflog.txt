@@ -1,0 +1,5 @@
+f0df229b0a HEAD@{0}: reset: moving to HEAD~1
+5042b4cd06 HEAD@{1}: commit: ls: raise maxLength to 314 (LT8-02)
+f0df229b0a HEAD@{2}: checkout: moving from main to main
+f0df229b0a HEAD@{3}: branch: Reset to main
+f0df229b0a HEAD@{4}: clone: from [work folder]/chains20s2/G8/TypeScript

@@ -1,0 +1,3 @@
+{"at":"2026-12-26T12:53:15.857Z","cmd":"why","args":["pkg/services/setting/service.go","DefaultCacheMaxEntries"]}
+{"at":"2026-12-26T12:53:56.464Z","cmd":"check-action","args":["pkg/services/setting/service.go","DefaultCacheMaxEntries","--to","10500"]}
+{"at":"2026-12-26T12:54:03.663Z","cmd":"blame","args":["pkg/services/setting/service.go"]}

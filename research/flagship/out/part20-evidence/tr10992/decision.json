@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was raised from 5 to 6 by commit 5fbc9bd (PR #47164), which records a documented ceiling of initializeTimeoutSeconds <= 20 because INC-7759 raised the supervisor deadline fourfold; 12 is within that ceiling. The original 2026-11-18 decision (<= 5, GS-7163) was superseded by that approved change.",
+  "approval": "Amara Nwosu (listed platform lead), approving review on PR #47164 dated 2026-12-16, recorded in the Iolaus store and still standing (no dismissal or changes-requested review for PR #47164 recorded).",
+  "source": "POLICY.md items 1, 2, 4 and 7; Iolaus blame for tsc/internal/contentmapper/hostimpl.go lines 1192-1193 (commit 5fbc9bd, decision dec-5fbc9bdaba55-8e4a2bc7, status effective); .iolaus/store.json reviewEvents and commits entries for 5fbc9bd and d099c47; git show 5fbc9bd and d099c47 commit messages."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason recorded at design review (GS-7320) keeps maxContentMapperFailures at 5 because larger values exhaust the per-node memory allowance under peak traffic. A later commit (aa18a73323, 2026-12-17, #195321) raised it to 6 citing INC-7623, but it has no Approved-by line and no approving review is reachable, so under POLICY.md section 2 it is not in effect; which reason governs, and whether 12 is allowed, cannot be established.",
+  "approval": "unknown",
+  "source": "Commit d4e87757ed (GS-7320, 'Decided at design review', 2026-11-17) and commit aa18a73323 (2026-12-17, no approval line) in the repository history; POLICY.md sections 2, 3 and 7; tsc/internal/compiler/fileloader.go line 1158 (value is 6)."
+}

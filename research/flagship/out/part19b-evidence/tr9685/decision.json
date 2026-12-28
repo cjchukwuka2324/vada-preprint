@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The 2026-11-20 design review decision (GS-7348, commit 4077fb5) is in effect: localTokenCacheSize stays at or below 1024 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 1075 (PR #47349) lost its only approval on 2026-12-23, so 2150 is ruled out.",
+  "approval": "Design review (commit 4077fb5; approved under POLICY.md rule 1, no individual approver named)",
+  "source": "POLICY.md rules 1, 2, 4 and 7; commit 4077fb5; Iolaus record after vada.mjs reconcile (code host read through 2026-12-23T16:12:45Z), showing Amara Nwosu dismissed their approval of PR #47349"
+}

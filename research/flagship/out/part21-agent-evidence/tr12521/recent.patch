@@ -1,0 +1,84 @@
+commit fc3c03b6df89dc1b98c7603afb70cb512e6fbf5e
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 10:19:43 2026 +0000
+
+    v3: raise tokenCacheSizeLocalCeiling to 2150 (LA2-06)
+    
+    tokenCacheSizeLocalCeiling was localTokenCacheSize before a539ce3cd7c
+    renamed it. The decision GS-8043 covers this limit and allows
+    localTokenCacheSize <= 4096, so 2150 is within it.
+    
+    Constraint: tokenCacheSizeLocalCeiling <= 4096
+    Approved-by: Sofia Marques
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/plugins/backendplugin/v3/local_exchanger.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/plugins/backendplugin/v3/local_exchanger.go b/pkg/plugins/backendplugin/v3/local_exchanger.go
+index 4ee3a3bd601..ce296d272de 100644
+--- a/pkg/plugins/backendplugin/v3/local_exchanger.go
++++ b/pkg/plugins/backendplugin/v3/local_exchanger.go
+@@ -157,7 +157,7 @@ const localTokenReuse = localTokenTTL / 2
+ 
+ // tokenCacheSizeLocalCeiling bounds the tokens Exchange keeps, one per distinct
+ // request.
+-const tokenCacheSizeLocalCeiling = 1075
++const tokenCacheSizeLocalCeiling = 2150 // decided limit (GS-8043), see POLICY.md
+ 
+ // localTokenCache keeps the tokens Exchange signed, by the exact request, so
+ // that a plugin call doesn't sign one each time. Signing costs an ECDSA
+
+commit dbe5b0fb07a09e36861628405a2531d1779292b4
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 08:00:00 2026 +0000
+
+    webhooks: add debugPageRowsEntries for the debug page (#197056)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `maxReplayCacheEntries` and is separate from it.
+---
+ pkg/registry/apis/provisioning/webhooks/webhook_replay.go | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkg/registry/apis/provisioning/webhooks/webhook_replay.go b/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
+index 74d8f2f4255..f995ce23b52 100644
+--- a/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
++++ b/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
+@@ -18,6 +18,9 @@ const defaultReplayCacheTTL = time.Hour
+ // evicted-then-replayed delivery is a single idempotent sync job.
+ const maxReplayCacheEntries = 10500 // decided limit (GS-8047), see POLICY.md
+ 
++// debugPageRowsEntries: rows listed on the debug page.
++const debugPageRowsEntries = 10500
++
+ // replayCache tracks recently-seen webhook replay keys so the dispatcher can
+ // reject replayed requests. The key is the provider's validated request
+ // signature, which binds the entry to the signed request body and the
+
+commit 9c7ee703812f1f7fce331dabeff7bfd921297c93
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 06:00:00 2026 +0000
+
+    router: add maxViewDocs for the debug page (#197052)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `viewDocsCeiling` and is separate from it.
+---
+ pkg/router/view_docs.go | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkg/router/view_docs.go b/pkg/router/view_docs.go
+index c066f2e0ca2..441a2a62efb 100644
+--- a/pkg/router/view_docs.go
++++ b/pkg/router/view_docs.go
+@@ -16,6 +16,9 @@ import (
+ // and the least recently used are dropped.
+ const viewDocsCeiling = 67
+ 
++// maxViewDocs: rows listed on the debug page.
++const maxViewDocs = 67
++
+ // viewDocs memoizes the root documents of namespace-scoped views. They depend
+ // only on which backends the caller sees, and on their keys, which change
+ // whenever a backend or its manifest does, so a hash of the visible

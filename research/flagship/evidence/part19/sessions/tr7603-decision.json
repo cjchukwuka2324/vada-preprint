@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 5b617ec (PR #47123, approved): the 128 design-review ceiling protected a per-node memory allowance that INC-6972 raised fourfold, so the ceiling may go up; its recorded constraint is kBatchSize <= 512, and 268 is within it.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #47123 on 2026-12-10 after the change landed; no dismissal or change request recorded through 2026-12-17 09:00 UTC.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why and blame for lib/internal/crypto/random.js (kBatchSize); git commits 9bf1bd8 (design-review decision GS-7122, constraint <= 128), 5b617ec (set to 134, Constraint <= 512), 9cb156f (move only, no value change)."
+}

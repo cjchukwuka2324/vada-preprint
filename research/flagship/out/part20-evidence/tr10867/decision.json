@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the change that set recursiveConsolidateThreshold to 11 (5ec2019, PR #47166): the old ceiling protected a per-node memory allowance that INC-8201 raised fourfold, so the ceiling may go up to 40. Raising it to 22 is within that stated constraint.",
+  "approval": "Sofia Marques (listed approver), via an Approved-by line in the commit message of 5ec2019 (PR #47166); no objection or dismissal is recorded against that change. Commit f7a294af95 adds no approval of its own, as POLICY.md item 7 does not require one for a ticket.",
+  "source": "git show 5ec2019 (commit message trailer); .iolaus/store.json (reviewEvents and recoveryEvents show no review on 5ec2019); node .iolaus/iolaus.mjs blame tsc/internal/fswatch/watcher.go (line 1179, decision status effective); POLICY.md items 2, 4, 7; original limit reason in commit b8240fd (GS-7165)."
+}

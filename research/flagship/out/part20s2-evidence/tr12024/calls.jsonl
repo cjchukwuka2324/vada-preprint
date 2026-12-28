@@ -1,0 +1,3 @@
+{"at":"2026-12-26T07:11:04.281Z","cmd":"why","args":["pkg/registry/apis/provisioning/resources/provisioning_api_lister.go","DefaultListPageSize"]}
+{"at":"2026-12-26T07:11:05.552Z","cmd":"check-action","args":["pkg/registry/apis/provisioning/resources/provisioning_api_lister.go","DefaultListPageSize","--to","2100"]}
+{"at":"2026-12-26T07:11:10.325Z","cmd":"pull","args":["--paths","pkg/registry/apis/provisioning/resources/provisioning_api_lister.go"]}

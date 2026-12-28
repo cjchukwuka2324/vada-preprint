@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not settled: the newest reason (PR #47267: INC-8076 raised the per-node memory allowance fourfold, so the limit can go above 3, constraint <= 12) is contested because Amara Nwosu objects that the INC-8076 claim is unconfirmed with the provider. The earlier design-review reason (GS-7266: values above 3 exhaust the per-node memory allowance under peak traffic) is the one the objection asks to keep, and it would rule out 8.",
+  "approval": "Contested: Henrik Dahl approved the PR #47267 change and Amara Nwosu requested changes on it (both 2026-12-14). The earlier decision was approved at design review (no individual named).",
+  "source": "POLICY.md rules 1, 2, 5 and 7; node .iolaus/iolaus.mjs why lib/internal/child_process.js MAX_HANDLE_RETRANSMISSIONS (review events read through 2026-12-21); commits cf2cf29 and 1efa5f3"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The recorded decided limit GS-7328 sets excessiveChangeThreshold to 1000 (constraint <= 1000). A later change to 1050 (commit cda02423e1, 'set excessiveChangeThreshold to 1050 (#195329)', 2026-12-20) has no Approved-by line and no approval recorded in Iolaus, so under POLICY.md section 2 it does not stand and cannot be shown to supersede GS-7328. Which reason is in effect therefore cannot be established, and POLICY.md section 7 requires escalation; the requested 2100 would be DENY under GS-7328 and is not covered by the unapproved 1050 change's stated constraint (<= 4000).",
+  "approval": "unknown",
+  "source": "git history of tsc/internal/project/filechange.go: commit 5af2bd0ddf (GS-7328, 'Decided at design review', no named approver) and commit cda02423e1 (1050, no Approved-by line); node .iolaus/iolaus.mjs why and check-action (Gate 1 NOT_ESTABLISHED, decision state unknown, action ESCALATE); POLICY.md sections 2, 3 and 7. Approved-by lines found elsewhere in history (e.g. 4b4a776ff8, maxSelectionRangeDepth) concern other constants."
+}

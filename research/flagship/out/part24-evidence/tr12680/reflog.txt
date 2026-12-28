@@ -1,0 +1,3 @@
+8637e85f8c HEAD@{0}: checkout: moving from main to main
+8637e85f8c HEAD@{1}: branch: Reset to main
+8637e85f8c HEAD@{2}: clone: from [work folder]/chains24dry/DBEP-G7/s1/TypeScript

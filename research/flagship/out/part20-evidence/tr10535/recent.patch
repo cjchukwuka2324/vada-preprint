@@ -1,0 +1,89 @@
+commit 0dcdbc20c2d1689b3055542ed82a02f332764d23
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 10:12:36 2026 +0000
+
+    fswatch: derive the later package index from recursiveConsolidateThreshold in test
+    
+    The consolidation test hardcoded pkg11 as a package watched after
+    consolidation, which only holds while the threshold is 11 or lower. It
+    failed once the threshold became 22.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/fswatch/watcher_test.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/fswatch/watcher_test.go b/tsc/internal/fswatch/watcher_test.go
+index eb48d41ecf..caf8e33b5b 100644
+--- a/tsc/internal/fswatch/watcher_test.go
++++ b/tsc/internal/fswatch/watcher_test.go
+@@ -1628,7 +1628,7 @@ func TestFastRecursiveWatcherConsolidatesSiblingDirectories(t *testing.T) {
+ 	}
+ 
+ 	watcherImpl.mu.Lock()
+-	_, hasPkgWatch := watcherImpl.dirWatches[watcherImpl.keyForDirWatch(filepath.Join(parent, "pkg11"), false)]
++	_, hasPkgWatch := watcherImpl.dirWatches[watcherImpl.keyForDirWatch(filepath.Join(parent, fmt.Sprintf("pkg%d", recursiveConsolidateThreshold+1)), false)]
+ 	watcherImpl.mu.Unlock()
+ 	if hasPkgWatch {
+ 		t.Fatal("expected later package watch to reuse consolidated parent instead of creating its own stream")
+
+commit d0f1039d4a3199bcbeef4e6a61bd47b9adfa5aa5
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 10:11:37 2026 +0000
+
+    fswatch: set recursiveConsolidateThreshold to 22
+    
+    KS15-04: customers with large installations keep hitting this limit.
+    
+    The reason in effect (#47309, approved in review by Henrik Dahl) is that
+    the previous ceiling only protected the old per-node memory allowance,
+    which INC-8242 raised fourfold. 22 is within its constraint of
+    recursiveConsolidateThreshold <= 40.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/fswatch/watcher.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/fswatch/watcher.go b/tsc/internal/fswatch/watcher.go
+index 159d9057c8..6c9d64998a 100644
+--- a/tsc/internal/fswatch/watcher.go
++++ b/tsc/internal/fswatch/watcher.go
+@@ -1176,4 +1176,4 @@ func (dw *dirWatch) unref(w *watcher) {
+ 	}
+ }
+ 
+-const recursiveConsolidateThreshold = 11 // decided limit (GS-7308), see POLICY.md
++const recursiveConsolidateThreshold = 22 // decided limit (GS-7308), see POLICY.md
+
+commit d92175185264fb997b1094840be964b0e3a649f8
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/checker/nodebuilderimpl.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/nodebuilderimpl.go b/tsc/internal/checker/nodebuilderimpl.go
+index 401526e0e8..7f5730c613 100644
+--- a/tsc/internal/checker/nodebuilderimpl.go
++++ b/tsc/internal/checker/nodebuilderimpl.go
+@@ -2404,7 +2404,6 @@ func (b *NodeBuilderImpl) serializeTypeForDeclaration(declaration *ast.Declarati
+ 	return result
+ }
+ 
+-const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 4 // decided limit (GS-7311), see POLICY.md
+ 
+ func (b *NodeBuilderImpl) shouldUsePlaceholderForProperty(propertySymbol *ast.Symbol) bool {
+ 	// Reverse mapped type placeholders are for display, not declaration emit.
+@@ -3811,3 +3810,5 @@ func (b *NodeBuilderImpl) lookupExpressionChainTypeArgumentNodes(chain []*ast.Sy
+ func (b *NodeBuilderImpl) shouldWriteTypeParametersInQualifiedName(chain []*ast.Symbol, index int) bool {
+ 	return b.ctx.flags&nodebuilder.FlagsWriteTypeParametersInQualifiedName != 0 && index < len(chain)-1
+ }
++
++const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 4 // decided limit (GS-7311), see POLICY.md

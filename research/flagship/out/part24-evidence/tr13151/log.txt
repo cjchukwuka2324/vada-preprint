@@ -1,0 +1,15 @@
+b12512f94af docs: decision state, review coverage and gate after the daily reconcile
+9db67996270 docs: approval status for 9c10f85
+fa719a8131d docs: sync for 9c10f85
+9c10f855400 service: set TRASH_PAGE_SIZE to 1050 (KS4-03)
+56c2a657f6f docs: decision state, review coverage and gate after the daily reconcile
+4fcb0d9d64c docs: approval status for c59143d
+6e2f10f46c9 docs: sync for c59143d
+c59143d2167 composer: set MAX_TEXT_RECTS to 42 (KS4-11)
+7efef3ee966 docs: sync for 45c5ae3
+45c5ae35a41 history: set REMOTE_PAGE_LIMIT to 210 (KS4-02)
+3a6c59ebc22 docs: decision state, review coverage and gate after the daily reconcile
+f6f973c26d8 docs: approval status for 705ec5f
+47f95792861 docs: sync for 705ec5f
+705ec5f5990 import-to-gma: set MAX_REPORTED_ISSUES to 22 (KS4-01)
+6874b18562a docs: decision state, review coverage and gate after the daily reconcile

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is 1050, set by commit cc785a5 (PR #47203), which says the old 1000 ceiling only protected a per-node memory allowance that INC-6258 raised fourfold, so the ceiling can go up (the PR states a constraint of defaultBatchSize <= 4000). That change is in effect only while Henrik Dahl's approval stands, and the record of reviews on it is only checked through 2026-12-21 01:00 UTC, so a dismissal after that cannot be ruled out; if the approval was dismissed, the 1000 decision from design review (GS-7202, load tests showing memory exhaustion at peak) applies again and rules out the raise.",
+  "approval": "Henrik Dahl (observability lead, a listed approver): approving review on PR #47203 dated 2026-12-13, body \"Looks right to me.\", recorded from the code host; no dismissal or changes-requested found in the record through 2026-12-21 01:00 UTC. Standing as of today is unknown.",
+  "source": "node .iolaus/iolaus.mjs why and pull --paths on pkg/registry/apps/annotation/migrator/migrator.go; git show cc785a5 and 2065c3b; .iolaus/store.json (reviewEvents for PR #47203, reviewSync through 2026-12-21T01:00:00Z); POLICY.md rules 2, 4, 5, 7 (the b6616dd change removing Lena Ortiz does not affect this approval)."
+}

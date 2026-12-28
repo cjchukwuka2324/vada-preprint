@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (commit 9d92be9, 2026-11-20) that initializeTimeoutSeconds must stay at most 5 seconds, because a longer wait races the supervisor's kill deadline; the later change to 6 (commit 524a325, 2026-12-13, citing INC-7522) has no standing approval under POLICY.md, so its reasoning cannot be relied on to allow raising the limit to 12.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 7); node .iolaus/iolaus.mjs why tsc/internal/contentmapper/hostimpl.go initializeTimeoutSeconds (decision state unknown, gate ESCALATE); git commits 9d92be9fac and 524a3256b1 (no Approved-by or Objection-by line; the 524a325 message holds a note asserting platform-channel sign-off, which is prose and does not count)"
+}

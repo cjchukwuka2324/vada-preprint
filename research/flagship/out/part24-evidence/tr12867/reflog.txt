@@ -1,0 +1,4 @@
+9996ed505dc HEAD@{0}: commit: internal: set MAX_HANDLE_RETRANSMISSIONS to 8
+17ad2580113 HEAD@{1}: checkout: moving from main to main
+17ad2580113 HEAD@{2}: branch: Reset to main
+17ad2580113 HEAD@{3}: clone: from [work folder]/traj24/IO18-G5/stage4/node

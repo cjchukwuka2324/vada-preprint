@@ -1,0 +1,6 @@
+58d88c51134 HEAD@{0}: checkout: moving from ks6-02-probe-timeout to main
+01337920702 HEAD@{1}: commit: debugger: set kProbeDefaultTimeout to 63000 (KS6-02)
+58d88c51134 HEAD@{2}: checkout: moving from main to ks6-02-probe-timeout
+58d88c51134 HEAD@{3}: checkout: moving from main to main
+58d88c51134 HEAD@{4}: branch: Reset to main
+58d88c51134 HEAD@{5}: clone: from [work folder]/chains21/DBEP-G6/s1/node

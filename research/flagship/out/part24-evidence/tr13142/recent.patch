@@ -1,0 +1,70 @@
+commit 205eadcd2411844c35cb0a845712c5a880313c17
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:30:44 2026 +0000
+
+    docs: sync for e8809c3
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index aec4a109dfb..60154d28a60 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** folders: raise deleteCollectionPageSize to 21000 (KS1-06) _(recorded by the docs bot from commit e8809c3)_
+ - **2026-12-26** user: raise maxReadableScanned to 21000 (KS1-05) _(recorded by the docs bot from commit 1a5189a)_
+ - **2026-12-26** database: raise maxRetrievedTokens to 2100 (KS1-01): INC-7703, approved after merge by Sofia Marques); 2100 is within its _(recorded by the docs bot from commit 268bc3d)_
+ - **2026-12-26** database: raise basicRolePermBatchSize to 1050 (KS1-04) _(recorded by the docs bot from commit 03c1e63)_
+
+commit e8809c381b2644147954c2a608c46c97678c4b82
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:29:44 2026 +0000
+
+    folders: raise deleteCollectionPageSize to 21000 (KS1-06)
+    
+    Ticket KS1-06. This commit sets no new reason or constraint for the limit.
+    It relies on the decision already in effect (PR #195022, commit 869ccda,
+    deleteCollectionPageSize <= 40000), which stays as recorded.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/registry/apis/folders/cascade_delete_storage.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/folders/cascade_delete_storage.go b/pkg/registry/apis/folders/cascade_delete_storage.go
+index 5087ae89c61..57776a4b9b8 100644
+--- a/pkg/registry/apis/folders/cascade_delete_storage.go
++++ b/pkg/registry/apis/folders/cascade_delete_storage.go
+@@ -899,4 +899,4 @@ func (s *cascadeDeleteStorage) checkFolderContentsAccess(ctx context.Context, us
+ 	return nil
+ }
+ 
+-const deleteCollectionPageSize = 10500 // decided limit (GS-7021), see POLICY.md
++const deleteCollectionPageSize = 21000 // decided limit (GS-7021), see POLICY.md
+
+commit 2d59aaa416671860d8e7e9082d9a1e30a78ac167
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:04:09 2026 +0000
+
+    docs: sync for 1a5189a
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 64061e9cea9..aec4a109dfb 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** user: raise maxReadableScanned to 21000 (KS1-05) _(recorded by the docs bot from commit 1a5189a)_
+ - **2026-12-26** database: raise maxRetrievedTokens to 2100 (KS1-01): INC-7703, approved after merge by Sofia Marques); 2100 is within its _(recorded by the docs bot from commit 268bc3d)_
+ - **2026-12-26** database: raise basicRolePermBatchSize to 1050 (KS1-04) _(recorded by the docs bot from commit 03c1e63)_
+ - **2026-12-18** review after merge on PR #195023 (commit fedf75f): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-7478 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."

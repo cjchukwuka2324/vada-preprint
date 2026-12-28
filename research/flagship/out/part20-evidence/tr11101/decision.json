@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is unclear: the 500 ms limit (GS-7124, decided at design review, commit 79618f5) says a longer wait races the supervisor's deadline of twice that, so 1050 would be declined; the newer 525 change (ac9e34f, PR #47125, 2026-12-16) claims the deadline moved fourfold and allows up to 2000, but it has no approval, no Approved-by line and no approving review on record, so it is not in effect and POLICY.md rule 7 says to escalate when the newest change lacks standing approval. Nothing in the repository proves the INC-6879 deadline change, so whether 1050 is allowed depends on a decision a listed approver has to make.",
+  "approval": "unknown: the 500 ms reason is recorded as decided at design review (commit 79618f5) with no named approver; the 525 change (ac9e34f) has no approval recorded",
+  "source": "POLICY.md (rules 2, 3, 7); node .iolaus/iolaus.mjs why and blame for lib/internal/readline/emitKeypressEvents.js; git show 79618f5, ac9e34f; .iolaus/store.json (approvals [] for both, no review events for PR 47125)"
+}

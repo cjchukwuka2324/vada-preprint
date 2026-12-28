@@ -1,0 +1,4 @@
+581146cbdfd HEAD@{0}: commit: internal: raise kDefaultMaxBatchBytes to 137624
+e32cef803f1 HEAD@{1}: checkout: moving from main to main
+e32cef803f1 HEAD@{2}: branch: Reset to main
+e32cef803f1 HEAD@{3}: clone: from [work folder]/chains20s2/G5/node

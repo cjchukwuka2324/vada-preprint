@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason is the 512 ceiling recorded as decided limit GS-8327 at design review, which protected the old per-node memory allowance. The current value 537 (commit ea89b07, PR #190335) rests on the claim that INC-8712 raised that allowance; Amara Nwosu objected after merge (requested changes, the claim is not confirmed with the provider), so the newest change is contested and the decision cannot be established, and the 1074 change cannot be decided from the record.",
+  "approval": "The 537 change has an approving review from Sofia Marques (PR #190335, 2026-12-22), which is contested by an objection from Amara Nwosu (PR #190335, 2026-12-22); the original 512 decision (GS-8327) was approved at design review, approver not recorded in the Iolaus entry, so unknown.",
+  "source": "node .iolaus/iolaus.mjs why tsc/internal/fswatch/fsevents_darwin.go fseventsPathsPerStream (line 673; decision validity BLOCKED, decision state contested); check-action returned DENY for 1074 on the objection basis; POLICY.md sections 2, 5 and 7 (contested change: escalate)."
+}

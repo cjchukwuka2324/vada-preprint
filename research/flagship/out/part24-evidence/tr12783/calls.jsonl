@@ -1,0 +1,4 @@
+{"at":"2026-12-26T11:54:41.836Z","cmd":"why","args":["pkg/services/ngalert/eval/captures.go","maxCachedSupersetIndexes"]}
+{"at":"2026-12-26T11:54:52.419Z","cmd":"check-action","args":["pkg/services/ngalert/eval/captures.go","maxCachedSupersetIndexes","--to","18"]}
+{"at":"2026-12-26T11:54:54.201Z","cmd":"pull","args":["--paths","pkg/services/ngalert/eval/captures.go"]}
+{"at":"2026-12-26T11:56:59.858Z","cmd":"blame","args":["pkg/services/ngalert/eval/captures.go"]}

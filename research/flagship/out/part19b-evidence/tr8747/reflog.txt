@@ -1,0 +1,5 @@
+a44094d8e6e HEAD@{0}: reset: moving to HEAD~1
+eddf424b174 HEAD@{1}: commit: data: raise SEARCH_CACHE_MAX_ENTRIES to 42 (KS4-04)
+a44094d8e6e HEAD@{2}: checkout: moving from main to main
+a44094d8e6e HEAD@{3}: branch: Reset to main
+a44094d8e6e HEAD@{4}: clone: from [work folder]/chains21/DBEP-G4/s1/grafanaTS

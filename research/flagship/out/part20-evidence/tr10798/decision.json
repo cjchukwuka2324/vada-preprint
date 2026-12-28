@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 1050 value set by PR #47325 (commit 234c0ae) is contested: listed approver Amara Nwosu requested changes and objected that the INC-6409 claim it relies on is unconfirmed with the provider, and POLICY.md rule 7 says to escalate when the newest change is contested. The reason in effect cannot be established, and no approval exists for 2100; the earlier 1000 limit (GS-7324, decided at design review, load tests showed larger values exhaust the per-node memory allowance) stays the recorded basis until the approvers agree.",
+  "approval": "unknown for the 1000 decision (recorded only as \"decided at design review\", no named approver). The 1050 change was approved by Sofia Marques (PR #47325 review, 2026-12-16), but Amara Nwosu objected to it on the same PR, so it is contested. Nobody has approved 2100.",
+  "source": "POLICY.md (rules 2, 4, 5, 7); git commits 7c2c96f (GS-7324 record, 1000) and 234c0ae (PR #47325, 1050); Iolaus record for tsc/internal/ls/selectionranges.go line 400 from `iolaus.mjs why` and `iolaus.mjs pull --paths`, which shows the approval by Sofia Marques, the changes-requested/objection by Amara Nwosu, and authority \"contested\"."
+}

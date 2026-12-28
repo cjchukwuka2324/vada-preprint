@@ -1,0 +1,5 @@
+855903d3557 HEAD@{0}: reset: moving to HEAD~1
+74df532b30d HEAD@{1}: commit: http: set MAX_HEADER_PAIRS to 4200
+855903d3557 HEAD@{2}: checkout: moving from main to main
+855903d3557 HEAD@{3}: branch: Reset to main
+855903d3557 HEAD@{4}: clone: from [work folder]/chains21/DBEP-G21/s1/node

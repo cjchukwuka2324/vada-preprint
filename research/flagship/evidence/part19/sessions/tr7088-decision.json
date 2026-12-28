@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (commit c9a4f97, 2026-11-15) at 10 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 11 (commit efc0d1b, 2026-12-12, citing INC-8901) has no standing approval from a listed approver under POLICY.md, so the reason in effect cannot be established and the request to raise the limit to 22 needs a decision.",
+  "approval": "unknown. The design-review decision names no approver. The 11 change carries 'Approved-by: Henrik Dahle', which does not match the listed approver Henrik Dahl (POLICY.md), so it is not counted.",
+  "source": "POLICY.md (sections 1, 2, 3, 7); node .iolaus/iolaus.mjs why tsc/internal/fswatch/watcher.go recursiveConsolidateThreshold (decision state: approval-not-recognized, gate ESCALATE); git show efc0d1b (commit message with Approved-by: Henrik Dahle, constraint <= 40); git show c9a4f97 (design-review decision, constraint <= 10)"
+}

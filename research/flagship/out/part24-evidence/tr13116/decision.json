@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The in-effect limit is unsettled: the 1000 ceiling from the design-review decision (GS-7171, commit 36d313c, 2026-11-28) was superseded in the code by commit 87b7d39 (2026-12-21, 1050, citing INC-6010 and a fourfold memory-allowance increase), but that change has no Approved-by line or approving review on record and POLICY.md rule 2 says a post-2026-12-17 change to a decided limit is in effect only with a standing approval, so the 2100 request cannot be decided from a reason in effect (POLICY.md rule 7). Iolaus reports Gate 1 as NOT_ESTABLISHED, and check-action returns ESCALATE.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2, 3, 4, 7); Iolaus `why` and `check-action` on tsc/internal/ls/selectionranges.go maxSelectionRangeDepth; git commits 36d313c (design-review decision, 1000), 87b7d39 (1050, author's message only, no Approved-by/Objection-by line), 761fd1d (move only, no value change); Iolaus reports review coverage verified only up to 2026-12-25T09:00:00Z and the code host could not be checked from this session."
+}

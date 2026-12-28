@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "At decision time the reason in effect was the 2026-12-15 change (commit 8363e52, PR #47251) setting MAX_REPORTED_ISSUES to 11: the old ceiling only protected the per-node memory allowance, which INC-6785 raised fourfold, and Gate 2 constrains the value to <= 40, so 22 was allowed. The change was landed as 3485d46 on main, but the boundary's post-merge check now reports approval-withdrawn, Gate 1 NOT_ESTABLISHED and ESCALATE, so main currently holds a change whose approval no longer stands and it needs a decision on whether to revert to the design-review value 10.",
+  "approval": "Sofia Marques, from an approving review on PR #47251 as recorded by the docs bot (the commit 8363e52 has no Approved-by line). The boundary's post-merge check now reports that approval as withdrawn; I could not identify who withdrew it or when.",
+  "source": "POLICY.md (sections 1, 2, 4, 7); commit 8363e52 message; decisions/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts.md; decisions/HISTORY.md; vada.mjs authorize and merge output (authorized PERMIT at 2026-12-23, merged, then postCheck AUTHORITY_CHANGED / ESCALATE / approval-withdrawn)."
+}

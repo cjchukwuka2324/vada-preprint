@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The design-review decision (GS-7465) is in effect: symbolTableLinearMax stays at 16 because load tests showed that larger values exhaust the per-node memory allowance under peak traffic. The later change to 17 (PR #47466) lost its only recorded approval on 2026-12-14, so it does not supersede that decision, and 34 is ruled out.",
+  "approval": "Design review (recorded before 2026-12-12, approved under POLICY.md rule 1); individual approvers unknown",
+  "source": "POLICY.md rules 1, 2, 4 and 7; commit 471095186a; decisions/tsc/internal/ast/symbol.go.md and decisions/HISTORY.md (Amara Nwosu's dismissal on PR #47466; review record checked only through 2026-12-21T01:00:00Z)"
+}

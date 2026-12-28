@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's recorded reason is the design-review decision (commit 022ecb3): keep symbolTableLinearMax at most 16 because larger values exhaust the per-node memory allowance under peak traffic. A later change to 17 (b4eea06, 2026-12-10, after the policy cutoff) has Henrik Dahl's approval but a requested-changes objection from Amara Nwosu, so it is contested and cannot be established as the reason in effect; raising to 34 is not permitted under the design-review reason and is not verified under the contested one.",
+  "approval": "Design-review decision (022ecb3): unknown, the commit names no approver. Contested change to 17 (b4eea06): approved by Henrik Dahl (PR #47165 review), objected to by Amara Nwosu (PR #47165 review, 2026-12-10).",
+  "source": "POLICY.md (rules 2, 4, 5, 7); git commits 022ecb3, b4eea06 and 9be76b6 in the repository; node .iolaus/iolaus.mjs why tsc/internal/ast/symbol.go symbolTableLinearMax (Gate 1 BLOCKED, Gate 2 constraint <= 64 from b4eea06); check-action --to 34 returned DENY."
+}

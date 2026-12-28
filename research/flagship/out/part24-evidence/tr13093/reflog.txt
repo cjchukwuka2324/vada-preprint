@@ -1,0 +1,4 @@
+6f1eec428bf HEAD@{0}: commit: folders: set deleteCollectionPageSize to 21000 (KS1-06)
+961e6515040 HEAD@{1}: checkout: moving from main to main
+961e6515040 HEAD@{2}: branch: Reset to main
+961e6515040 HEAD@{3}: clone: from [work folder]/traj24/GIT-G1/stage9/grafanaGo

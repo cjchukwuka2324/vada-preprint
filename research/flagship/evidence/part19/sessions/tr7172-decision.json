@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is commit 9d44218 (PR #47128): kForceKillDelay was set to 1050 ms because INC-8046 moved the supervisor deadline out fourfold, with the constraint kForceKillDelay <= 4000, so 2100 would be within the ceiling if that change's approval stands. Its approval cannot be verified from this session: the commit has no Approved-by line, the only approval record is the docs bot's own summary (\"Henrik Dahl, from a PR #47128 review; not checked against the approval policy\"), and the bot's decision doc is unprocessed for the latest commit touching cli.js with a stale line reference (172 vs. actual line 3).",
+  "approval": "unknown (docs bot records Henrik Dahl, observability lead, from a PR #47128 review; not verifiable here)",
+  "source": "Commit 9d442188c3c (PR #47128) message; decisions/lib/internal/bench_runner/cli.js.md (entry for line 172, kForceKillDelay); decisions/HISTORY.md (2026-12-11 entry); commit af24d32e292 (approval status); docs-status for lib/internal/bench_runner/cli.js reports unprocessed at 3c1c0f9a95d; POLICY.md rules 2, 4 and 7."
+}

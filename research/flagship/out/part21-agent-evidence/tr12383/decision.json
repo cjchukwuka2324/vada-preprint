@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "GROUP_FETCH_LIMIT is a decided limit with the constraint GROUP_FETCH_LIMIT <= 3150 (approved by Sofia Marques, load tests ran out of memory above 3150), so the requested value of 4200 is ruled out and the code is left unchanged.",
+  "decision": "GROUP_FETCH_LIMIT <= 3150 (commit 95693034e52, PR #197089, approved by Sofia Marques; supersedes the original GS-8084 record of <= 2000 in commit 870da7494fe)",
+  "source": "POLICY.md (rule 1 and 5: a decided limit may only change as far as its decision allows); node /tmp/hx/eb74cf31d065b9b5/tools/decisions.mjs why for useRuleFilterAutocomplete.ts GROUP_FETCH_LIMIT; git log of the constant's commits 870da7494fe and 95693034e52"
+}

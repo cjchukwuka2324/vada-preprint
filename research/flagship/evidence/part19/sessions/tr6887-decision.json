@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 4 ceiling from commit 6853b06 (PR #47125, 2026-12-10): the old ceiling only protected the per-node memory allowance, which INC-7682 raised fourfold, so the ceiling can go up; the constraint recorded there is MAX_HANDLE_RETRANSMISSIONS <= 12, which 8 satisfies. The earlier value of 3 (commit 61a98e4, design review, GS-7124) is superseded by that approved change.",
+  "approval": "Henrik Dahl (observability lead, a listed approver in POLICY.md), approving review on PR #47125, 2026-12-10, recorded by Iolaus; no dismissal, requested changes or objection recorded through 2026-12-17.",
+  "source": "POLICY.md; node .iolaus/iolaus.mjs why/blame/pull for lib/internal/child_process.js; git commits 61a98e4, 6853b06, f963468 (value-neutral move); commit 00c0dc0e842 on main implements 8."
+}

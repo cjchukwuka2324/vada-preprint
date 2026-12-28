@@ -1,0 +1,4 @@
+4e90fd1b937 HEAD@{0}: commit: assert: raise kMaxLongStringLength to 1074
+16b56d1323f HEAD@{1}: checkout: moving from main to main
+16b56d1323f HEAD@{2}: branch: Reset to main
+16b56d1323f HEAD@{3}: clone: from [work folder]/traj24/DBEP-G5/stage8/node

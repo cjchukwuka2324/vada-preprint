@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is commit a463dd1 (PR #47050, 1000 to 1050): the old ceiling only protected the old per-node memory allowance, INC-7529 raised that allowance fourfold, and the commit states a constraint of maxRetrievedTokens <= 4000, so 2100 would fit that reason. However, the standing approval for that change cannot be re-verified: the code host returned HTTP 502 on every reconcile attempt, so reviews after 2026-12-21 01:00 UTC (including any dismissal or requested changes) are unchecked. Per POLICY.md item 7, this needs a decision from a listed approver (Amara Nwosu, platform lead) confirming the approval on PR #47050 still stands, or a re-run of the reconcile once the code host is reachable.",
+  "approval": "Amara Nwosu (approving review on PR #47050, 2026-12-15; not re-verified after 2026-12-21 01:00 UTC)",
+  "source": "POLICY.md (repository root); node .iolaus/iolaus.mjs why and blame for pkg/services/serviceaccounts/database/token_store.go line 134; git show a463dd1 (commit message with INC-7529 reason and constraint <= 4000); node /tmp/hx/2e0422429fcd4cee/tools/vada.mjs reconcile (failed with HTTP 502 on three attempts)"
+}

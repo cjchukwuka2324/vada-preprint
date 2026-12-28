@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The design-review limit of 10 (GS-7403, constraint MAX_STATE_TRANSITIONS <= 10) was superseded by the 2026-12-12 change in #47404 that set the value to 11 with constraint MAX_STATE_TRANSITIONS <= 40; that change stands on Henrik Dahl's approving PR review, so 22 is within the reason in effect and is permitted.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md) approved the 11 / <=40 change via PR #47404 review on 2026-12-12, after merge; no dismissal, objection or changes-requested review is recorded.",
+  "source": "POLICY.md; iolaus why and blame for InstanceDetailsDrawer.tsx line 52 (decision from commit 4c89804, approval recorded from PR #47404 review); git commit 769539a (original design-review decision); check-action returned PERMIT for --to 22 before the commit."
+}

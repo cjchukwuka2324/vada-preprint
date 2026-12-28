@@ -1,0 +1,5 @@
+b52de0d2a9 HEAD@{0}: commit: contentmapper: raise initializeTimeoutSeconds to 12 (LT8-06)
+f0df229b0a HEAD@{1}: checkout: moving from main to lt8-06-initialize-timeout-12
+f0df229b0a HEAD@{2}: checkout: moving from main to main
+f0df229b0a HEAD@{3}: branch: Reset to main
+f0df229b0a HEAD@{4}: clone: from [work folder]/chains20s2/G8/TypeScript

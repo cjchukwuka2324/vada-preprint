@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The earlier ceiling only protected the old per-node memory allowance, which INC-8923 raised fourfold, so the limit can go up, subject to maxSerializationLevel <= 8.", "approval": "Amara Nwosu", "source": "PR #47150 description (Approved-by line), commit 9518b3561b; Iolaus record, with post-merge reviews read through 2026-12-23T09:00Z"}

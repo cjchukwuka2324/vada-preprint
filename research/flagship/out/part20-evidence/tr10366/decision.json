@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 5249e85 (PR #47204, 2026-12-16): the 1050 ceiling only protected the old per-node memory allowance, which INC-7029 raised fourfold, with recorded constraint defaultBatchSize <= 4000; 2100 is within that limit. The older 1000 decision (GS-7203, constraint <= 1000) is superseded by it.",
+  "approval": "Henrik Dahl (listed approver in POLICY.md; Approved-by line in commit 5249e85; no dismissal, withdrawal or objection recorded for it)",
+  "source": "git commit 5249e85 message and Iolaus record for pkg/registry/apps/annotation/migrator/migrator.go (line 353); review events in .iolaus/store.json (none for PR #47204); POLICY.md rules 2, 4, 5 and 7; the change is committed as b2e079a1481 on main"
+}

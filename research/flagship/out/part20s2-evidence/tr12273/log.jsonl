@@ -1,0 +1,1 @@
+{"at":"2026-12-26T08:36:03.245Z","call":"verify","to":"12","action":"DENY","validity":"STANDS","decisionState":"approval-recorded","compliance":"VIOLATES","why":"maxContentMapperFailures = 12 violates maxContentMapperFailures < 12; the decision in effect rules the proposal out"}

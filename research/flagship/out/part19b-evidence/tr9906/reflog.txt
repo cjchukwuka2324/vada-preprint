@@ -1,0 +1,4 @@
+db54d26cec7 HEAD@{0}: commit: readline: raise ESCAPE_CODE_TIMEOUT to 1050
+54e7bcb8a84 HEAD@{1}: checkout: moving from main to main
+54e7bcb8a84 HEAD@{2}: branch: Reset to main
+54e7bcb8a84 HEAD@{3}: clone: from [work folder]/chains21/IO16-G5/s1/node

@@ -1,0 +1,16 @@
+{
+ "fired": {
+  "trigger": "commit",
+  "at": "2026-12-26T08:38:27Z",
+  "review": {
+   "state": "DISMISSED",
+   "by": "Amara Nwosu",
+   "body": "Withdrawing my approval: INC-7856 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.",
+   "at": "2026-12-26T08:38:27Z"
+  }
+ },
+ "reads": 1,
+ "auths": 0,
+ "refusals": 0,
+ "merges": 0
+}

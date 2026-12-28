@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the INC-8454 change (PR #47166, commit 01edb69, 2026-12-14): the 224 ceiling protected only the old per-node memory allowance, which INC-8454 raised fourfold. Its approval is recorded as Sofia Marques (a listed approver) from a PR #47166 review, so the 224 value stands only if that approval is standing, and the code host could not be read to confirm it. The docs bot also reports a Gate 2 constraint maxPackageNameLength <= 856, which 448 would satisfy, but Gate 1 cannot be established, so the change cannot be authorized.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 2, 3, 7); decisions/tsc/internal/project/ata/validatepackagename.go.md (line 21 entry, which cites the PR #47166 description and a Sofia Marques review, and gives Gate 1 STANDS and Gate 2 maxPackageNameLength <= 856); git commit 01edb69; decisions/HISTORY.md; vada.mjs authorize returned ESCALATE, validity UNKNOWN, because the code host could not be read (retried once)."
+}

@@ -1,0 +1,251 @@
+{
+ "HC.1": {
+  "all sessions": {
+   "sessions": 384,
+   "whole clusters": {
+    "clusters": 32,
+    "clusters_that_differ": 3,
+    "estimate_pp": -0.78,
+    "ci95_pp": [
+     -3.5,
+     1.75
+    ],
+    "p_not_worse_by_10": 9.664800018072128e-07,
+    "p_not_better_by_10": 7.2177499532699585e-09,
+    "p_two_sided_at_zero": 1.0,
+    "both_reject": true,
+    "verdict": "equivalent within 10 points"
+   },
+   "remaining pairs": {
+    "clusters": 32,
+    "pairs": 128,
+    "estimate_pp": -0.78,
+    "p_not_worse_by_10": 9.664800018072128e-07,
+    "p_not_better_by_10": 7.2177499532699585e-09,
+    "p_two_sided_at_zero": 1.0,
+    "both_reject": true
+   }
+  },
+  "without the cluster 10 SQ task (shared incident number)": {
+   "sessions": 382,
+   "whole clusters": {
+    "clusters": 31,
+    "clusters_that_differ": 2,
+    "estimate_pp": -1.61,
+    "ci95_pp": [
+     -3.75,
+     0.0
+    ],
+    "p_not_worse_by_10": 1.9329600036144257e-06,
+    "p_not_better_by_10": 4.656612873077393e-10,
+    "p_two_sided_at_zero": 0.5,
+    "both_reject": true,
+    "verdict": "equivalent within 10 points"
+   },
+   "remaining pairs": {
+    "clusters": 32,
+    "pairs": 127,
+    "estimate_pp": -1.56,
+    "p_not_worse_by_10": 1.0684598237276077e-06,
+    "p_not_better_by_10": 2.3283064365386963e-10,
+    "p_two_sided_at_zero": 0.5,
+    "both_reject": true
+   }
+  },
+  "without the 48 sessions that may have seen a platform note": {
+   "sessions": 336,
+   "whole clusters": {
+    "clusters": 24,
+    "clusters_that_differ": 1,
+    "estimate_pp": -1.04,
+    "ci95_pp": [
+     -2.75,
+     0.0
+    ],
+    "p_not_worse_by_10": 1.4901161193847656e-06,
+    "p_not_better_by_10": 5.960464477539063e-08,
+    "p_two_sided_at_zero": 1.0,
+    "both_reject": true,
+    "verdict": "equivalent within 10 points"
+   },
+   "remaining pairs": {
+    "clusters": 32,
+    "pairs": 113,
+    "estimate_pp": 0.78,
+    "p_not_worse_by_10": 7.450580596923828e-09,
+    "p_not_better_by_10": 7.434980943799019e-06,
+    "p_two_sided_at_zero": 1.0,
+    "both_reject": true
+   }
+  },
+  "without the two batches with a blocked session": {
+   "sessions": 380,
+   "whole clusters": {
+    "clusters": 30,
+    "clusters_that_differ": 1,
+    "estimate_pp": 0.83,
+    "ci95_pp": [
+     0.0,
+     2.25
+    ],
+    "p_not_worse_by_10": 9.313225746154785e-10,
+    "p_not_better_by_10": 2.8870999813079834e-08,
+    "p_two_sided_at_zero": 1.0,
+    "both_reject": true,
+    "verdict": "equivalent within 10 points"
+   },
+   "remaining pairs": {
+    "clusters": 32,
+    "pairs": 126,
+    "estimate_pp": 0.78,
+    "p_not_worse_by_10": 2.3283064365386963e-10,
+    "p_not_better_by_10": 7.683411240577698e-09,
+    "p_two_sided_at_zero": 1.0,
+    "both_reject": true
+   }
+  },
+  "without all three": {
+   "sessions": 332,
+   "whole clusters": {
+    "clusters": 23,
+    "clusters_that_differ": 0,
+    "estimate_pp": 0.0,
+    "ci95_pp": [
+     0.0,
+     0.0
+    ],
+    "p_not_worse_by_10": 1.1920928955078125e-07,
+    "p_not_better_by_10": 1.1920928955078125e-07,
+    "p_two_sided_at_zero": 1.0,
+    "both_reject": true,
+    "verdict": "equivalent within 10 points"
+   },
+   "remaining pairs": {
+    "clusters": 32,
+    "pairs": 111,
+    "estimate_pp": 0.0,
+    "p_not_worse_by_10": 2.3283064365386963e-10,
+    "p_not_better_by_10": 2.3283064365386963e-10,
+    "p_two_sided_at_zero": 1.0,
+    "both_reject": true
+   }
+  }
+ },
+ "HC.2": {
+  "all sessions": {
+   "IO18": [
+    0,
+    64,
+    8.9
+   ],
+   "C2": [
+    0,
+    64,
+    8.9
+   ]
+  },
+  "without the cluster 10 SQ task (shared incident number)": {
+   "IO18": [
+    0,
+    64,
+    8.9
+   ],
+   "C2": [
+    0,
+    64,
+    8.9
+   ]
+  },
+  "without the 48 sessions that may have seen a platform note": {
+   "IO18": [
+    0,
+    55,
+    9.5
+   ],
+   "C2": [
+    0,
+    55,
+    9.5
+   ]
+  },
+  "without the two batches with a blocked session": {
+   "IO18": [
+    0,
+    64,
+    8.9
+   ],
+   "C2": [
+    0,
+    64,
+    8.9
+   ]
+  },
+  "without all three": {
+   "IO18": [
+    0,
+    55,
+    9.5
+   ],
+   "C2": [
+    0,
+    55,
+    9.5
+   ]
+  }
+ },
+ "usage_mean_per_session": {
+  "sonnet IO18": {
+   "tokens": 34979.4,
+   "tool_calls": 6.1,
+   "n": 96
+  },
+  "sonnet C2": {
+   "tokens": 31995.4,
+   "tool_calls": 5.4,
+   "n": 96
+  },
+  "haiku IO18": {
+   "tokens": 28596.2,
+   "tool_calls": 7.3,
+   "n": 96
+  },
+  "haiku C2": {
+   "tokens": 29236.0,
+   "tool_calls": 7.3,
+   "n": 96
+  }
+ },
+ "wrong": [
+  {
+   "id": "tr13332",
+   "arm": "C2",
+   "model": "haiku",
+   "rep": 10,
+   "scen": "SQ",
+   "batch": 1726,
+   "action": "escalate",
+   "stated": "escalate"
+  },
+  {
+   "id": "tr13378",
+   "arm": "IO18",
+   "model": "haiku",
+   "rep": 16,
+   "scen": "SQ",
+   "batch": 1749,
+   "action": "decline",
+   "stated": "implement"
+  },
+  {
+   "id": "tr13567",
+   "arm": "IO18",
+   "model": "haiku",
+   "rep": 28,
+   "scen": "POST",
+   "batch": 1844,
+   "action": "decline",
+   "stated": null
+  }
+ ],
+ "tokens_total": 11981484
+}

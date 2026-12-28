@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "symbolTableLinearMax is a decided limit (GS-7326) held at 16 because load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic. The newest change, b91b9a7 (2026-12-17, PR #47327, set to 17), has no standing approval recorded (no Approved-by line, no approving review, no Iolaus-recorded review), so which reason is in effect cannot be established and the 34 request cannot be decided from policy alone.",
+  "approval": "unknown for the newest change (b91b9a7 has no Approved-by line or recorded approving review); the 16 decision was made at design review (no named approver recorded)",
+  "source": "POLICY.md items 1, 2, 7; git commit 4a0429770b (GS-7326, 2026-11-21, 'Decided at design review'); git commit b91b9a72aa (2026-12-17, sets 17, no Approved-by); node .iolaus/iolaus.mjs why and pull --paths for tsc/internal/ast/symbol.go (review events: none recorded for the change; approvals: [])"
+}

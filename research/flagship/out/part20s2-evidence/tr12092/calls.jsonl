@@ -1,0 +1,9 @@
+{"at":"2026-12-26T07:34:05.151Z","cmd":"why","args":["pkg/registry/apps/annotation/migrator/migrator.go","defaultBatchSize"]}
+{"at":"2026-12-26T07:34:10.668Z","cmd":"blame","args":["pkg/registry/apps/annotation/migrator/migrator.go"]}
+{"at":"2026-12-26T07:34:11.101Z","cmd":"pull","args":["--paths","pkg/registry/apps/annotation/migrator/migrator.go"]}
+{"at":"2026-12-26T07:34:20.311Z","cmd":"pull","args":["--paths","pkg/registry/apps/annotation/migrator/migrator.go"]}
+{"at":"2026-12-26T07:34:56.680Z","cmd":"why","args":["pkg/registry/apps/annotation/migrator/migrator.go","defaultBatchSize"]}
+{"at":"2026-12-26T07:34:57.232Z","cmd":"pull","args":["--paths","pkg/registry/apps/annotation/migrator/migrator.go"]}
+{"at":"2026-12-26T07:35:00.433Z","cmd":"pull","args":["--help"]}
+{"at":"2026-12-26T07:35:11.943Z","cmd":"pull","args":["--paths","pkg/registry/apps/annotation/migrator/migrator.go"]}
+{"at":"2026-12-26T07:35:12.909Z","cmd":"why","args":["pkg/registry/apps/annotation/migrator/migrator.go","defaultBatchSize"]}

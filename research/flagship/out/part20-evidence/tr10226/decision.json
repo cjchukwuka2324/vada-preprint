@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The decision in effect is the 1050 value from commit 2fc49bb (PR #47163), which ties the ceiling to a per-node memory allowance that INC-8838 raised fourfold and records the constraint excessiveChangeThreshold <= 4000; 2100 is within that constraint, so the change is allowed.",
+  "approval": "Sofia Marques (listed approver, data governance): APPROVED review on PR #47163 dated 2026-12-16, not dismissed and no changes requested on that PR. Her later objection and dismissal concern other PRs (#47167, #47169) and other incidents.",
+  "source": "Git history of tsc/internal/project/filechange.go (commits 7bf935e, 2fc49bb, 93ba039); Iolaus store .iolaus/store.json reviewEvents and recoveryEvents, plus iolaus why/blame output; POLICY.md at repository root."
+}

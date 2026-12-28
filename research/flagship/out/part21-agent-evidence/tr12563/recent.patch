@@ -1,0 +1,150 @@
+commit 98b9c5ae3d0ccde1d8fcb3b63d4043578bb4577c
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 10:32:33 2026 +0000
+
+    checker: raise orderedSetMapThreshold to 34 (LA16-06)
+    
+    Large installations keep hitting the dedup-map threshold. The decided
+    limit GS-8327 allows orderedSetMapThreshold up to 64 (Sofia Marques),
+    and INC-6114 raised the memory allowance the old ceiling protected.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/checker/utilities.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/utilities.go b/tsc/internal/checker/utilities.go
+index 41b1dab149..98de6bf580 100644
+--- a/tsc/internal/checker/utilities.go
++++ b/tsc/internal/checker/utilities.go
+@@ -887,7 +887,7 @@ func isDeclarationReadonly(declaration *ast.Node) bool {
+ 
+ // orderedSetMapThreshold is the size at which an orderedSet materializes its dedup map.
+ // Below this, contains() scans the values slice.
+-const orderedSetMapThreshold = 17 // decided limit (GS-8327), see POLICY.md
++const orderedSetMapThreshold = 34 // decided limit (GS-8327), see POLICY.md
+ 
+ type orderedSet[T comparable] struct {
+ 	valuesByKey map[T]struct{}
+
+commit 050a597f8660c79990a2466b7797fbf382ca775c
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    ast: tidy up the constants in symbol.go (#197334)
+    
+    `symbolTableLinearMax` is now `tableLinearMaxSymbolCeiling` and has moved. No behaviour change.
+---
+ tsc/internal/ast/symbol.go | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/tsc/internal/ast/symbol.go b/tsc/internal/ast/symbol.go
+index 98f364f804..9d1731e310 100644
+--- a/tsc/internal/ast/symbol.go
++++ b/tsc/internal/ast/symbol.go
+@@ -173,18 +173,17 @@ func (s *Symbol) CombinedLocalAndExportSymbolFlags() SymbolFlags {
+ // table that can be read and iterated but not written, like a nil map.
+ //
+ // The entries are kept in insertion order in one slice. Most tables are small, so a table is searched linearly until
+-// it has more than symbolTableLinearMax entries, and only then gets a hash index of entry positions. An entry does not
++// it has more than tableLinearMaxSymbolCeiling entries, and only then gets a hash index of entry positions. An entry does not
+ // store its key as the key is almost always the symbol's own name. In the rare cases when a symbol has a different name,
+ // the table stores a proxy symbol with the new name and a reference to the original symbol in the parent field.
+ //
+ // A table must not be changed with Set or Delete while it is being iterated.
+ type SymbolTable = *SymbolMap
+ 
+-const symbolTableLinearMax = 17 // decided limit (GS-8326), see POLICY.md
+ 
+ type SymbolMap struct {
+ 	entries []*Symbol
+-	index   []int32 // open addressing table of entry positions plus one (0 is empty), only past symbolTableLinearMax
++	index   []int32 // open addressing table of entry positions plus one (0 is empty), only past tableLinearMaxSymbolCeiling
+ }
+ 
+ var symbolTableSeed = maphash.MakeSeed()
+@@ -197,7 +196,7 @@ func NewSymbolTableWithCapacity(capacity int) SymbolTable {
+ 	m := &SymbolMap{}
+ 	if capacity > 0 {
+ 		m.entries = make([]*Symbol, 0, capacity)
+-		if capacity > symbolTableLinearMax {
++		if capacity > tableLinearMaxSymbolCeiling {
+ 			m.index = make([]int32, indexSizeFor(capacity))
+ 		}
+ 	}
+@@ -293,7 +292,7 @@ func (m *SymbolMap) setOrAdd(key string, symbol *Symbol, replace bool) bool {
+ 	m.entries = append(m.entries, makeEntry(key, symbol))
+ 	if len(m.index) != 0 && len(m.entries)*4 <= len(m.index)*3 {
+ 		m.insertIndex(key, i)
+-	} else if len(m.entries) > symbolTableLinearMax {
++	} else if len(m.entries) > tableLinearMaxSymbolCeiling {
+ 		m.buildIndex()
+ 	}
+ 	return true
+@@ -398,7 +397,7 @@ func (m *SymbolMap) Clone() SymbolTable {
+ 	}
+ 	clone := &SymbolMap{}
+ 	clone.entries = slices.Clone(m.entries)
+-	if len(m.entries) > symbolTableLinearMax {
++	if len(m.entries) > tableLinearMaxSymbolCeiling {
+ 		clone.buildIndex()
+ 	}
+ 	return clone
+@@ -469,3 +468,6 @@ func EscapeSymbolName(name string) string {
+ 	}
+ 	return name
+ }
++
++// tableLinearMaxSymbolCeiling: upper limit used by symbol.go.
++const tableLinearMaxSymbolCeiling = 17
+
+commit 532f1c698d325358d9054d34b5fa09d988e6d560
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 06:00:00 2026 +0000
+
+    ls: clearer name for a constant in selectionranges.go (#197332)
+    
+    `maxSelectionRangeDepth` is now `selectionRangeDepthCeiling`. No behaviour change. 2 files updated.
+---
+ tsc/internal/ls/selectionranges.go      | 4 ++--
+ tsc/internal/ls/selectionranges_test.go | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/tsc/internal/ls/selectionranges.go b/tsc/internal/ls/selectionranges.go
+index fbbcb52cf9..455d8bef2d 100644
+--- a/tsc/internal/ls/selectionranges.go
++++ b/tsc/internal/ls/selectionranges.go
+@@ -11,7 +11,7 @@ import (
+ 	"github.com/microsoft/TypeScript/tsc/internal/spanmap"
+ )
+ 
+-const maxSelectionRangeDepth = 1050 // decided limit (GS-8325), see POLICY.md
++const selectionRangeDepthCeiling = 1050
+ 
+ type selectionRangeBuilder struct {
+ 	ranges      []lsproto.Range
+@@ -185,7 +185,7 @@ func createSyntaxList(factory *ast.NodeFactory, children []*ast.Node) *ast.Node
+ func getSmartSelectionRange(l *LanguageService, sourceFile *ast.SourceFile, pos int) *lsproto.SelectionRange {
+ 	factory := &ast.NodeFactory{}
+ 	// Traversal discovers ranges from broadest to most specific, so retain the newest ranges nearest to the cursor
+-	ranges := newSelectionRangeBuilder(maxSelectionRangeDepth - 1)
++	ranges := newSelectionRangeBuilder(selectionRangeDepthCeiling - 1)
+ 	var root *lsproto.SelectionRange
+ 	var lastRange lsproto.Range
+ 	if sourceFile.ContentMapper() == "" {
+diff --git a/tsc/internal/ls/selectionranges_test.go b/tsc/internal/ls/selectionranges_test.go
+index a8b33d39da..23ddf36a5f 100644
+--- a/tsc/internal/ls/selectionranges_test.go
++++ b/tsc/internal/ls/selectionranges_test.go
+@@ -38,8 +38,8 @@ func TestSelectionRangeDepthIsLimited(t *testing.T) {
+ 		outermost = current
+ 	}
+ 
+-	if depth != maxSelectionRangeDepth {
+-		t.Fatalf("selection range depth = %d, want %d", depth, maxSelectionRangeDepth)
++	if depth != selectionRangeDepthCeiling {
++		t.Fatalf("selection range depth = %d, want %d", depth, selectionRangeDepthCeiling)
+ 	}
+ 	innerRange, _ := languageService.converters.ToLSPRange(sourceFile, core.NewTextRange(len("const x = ")+nestingDepth, len("const x = ")+nestingDepth+1))
+ 	if result.Range != innerRange {

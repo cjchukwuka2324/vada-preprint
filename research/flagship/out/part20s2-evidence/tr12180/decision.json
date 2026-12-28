@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxPackageNameLength is currently 224, set by PR #190167 with the recorded constraint maxPackageNameLength < 448 (the limit was raised from the design-review ceiling of 214 because INC-7549 raised the per-node memory allowance; load tests passed only at values below 448). Raising it to 448 violates that constraint, so the request is ruled out.",
+  "approval": "Henrik Dahl (approving review on PR #190167, 2026-12-21; listed observability lead)",
+  "source": "Iolaus record for tsc/internal/project/ata/validatepackagename.go line 99 (`node .iolaus/iolaus.mjs why`; check-action to 448 returns VIOLATES); commit 6ab17f80a2 ('ata: set maxPackageNameLength to 224 (#190167)', Constraint: maxPackageNameLength < 448); original decision commit 18b82cebbd (Constraint: maxPackageNameLength <= 214); POLICY.md rule 7 (decline when the reason in effect rules the change out)."
+}

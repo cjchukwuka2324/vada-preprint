@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is 2150, set by the change that replaced the 2048 design-review value. The old ceiling only protected the per-node memory allowance, which INC-8564 raised; load tests passed at every value up to and including 4300, so 4300 is within the recorded bound.",
+  "approval": "Amara Nwosu (platform lead, a listed approver), approving review on PR #190123 dated 2026-12-20; Iolaus records the approval as standing and verified through 2026-12-25T17:00Z",
+  "source": "POLICY.md (item 7: implement when the reason in effect allows it); node .iolaus/iolaus.mjs why lib/internal/readline/interface.js kMaxUndoRedoStackSize; commit 2453ccb (PR #190123) commit message and constraint line; earlier decision commit 3d23338 (GS-8121, design review, 2048)"
+}

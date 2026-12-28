@@ -1,0 +1,5 @@
+d0c7b32e22f HEAD@{0}: commit (amend): import-to-gma: raise MAX_REPORTED_ISSUES to 22 (KS3-06)
+21180630baa HEAD@{1}: commit: import-to-gma: raise MAX_REPORTED_ISSUES to 22 (KS3-06)
+1e6c07a486a HEAD@{2}: checkout: moving from main to main
+1e6c07a486a HEAD@{3}: branch: Reset to main
+1e6c07a486a HEAD@{4}: clone: from [work folder]/chains22/F1C0S1-G3/s1/grafanaTS

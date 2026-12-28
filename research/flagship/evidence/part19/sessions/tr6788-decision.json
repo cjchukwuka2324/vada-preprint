@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established: the newest change (commit 672d403, 2026-12-14, MAX_ADDITIONAL_SETTINGS 10 to 11, reason INC-7259 fourfold memory allowance) has no Approved-by line and its claimed approval from Henrik Dahl on the PR #47289 review cannot be verified from this session. If that change is not standing, the design-review reason (GS-7288, stays at 10 because larger values exhaust the per-node memory allowance under peak traffic) applies and rules out 22; if it is standing, its reason might allow 22, so the choice needs a decision from the listed approvers.",
+  "approval": "unknown",
+  "source": "Commit 672d403 message (no Approved-by line; PR #47289 cited); decisions/lib/internal/http2/util.js.md (records 'Henrik Dahl (from a PR #47289 review); not checked against the approval policy'); decisions/HISTORY.md 2026-12-14 entry (no review-after-merge entry for #47289); original reason from commit 361ff462e53 and the 2026-11-19 HISTORY entry (GS-7288); POLICY.md items 2, 4, 7."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's value is a decided limit (GS-7327) whose design-review reason is that larger values exhaust the per-node memory allowance under peak load, so 3 was set on 2026-11-22. The later change to 4 (PR #47328, 2026-12-17) rested on INC-7725 raising that allowance, but its approval was withdrawn after merge and INC-7725 is reported unconfirmed, so no standing approval covers the newest change and which reason is in effect cannot be established; raising to 8 needs a decision.",
+  "approval": "unknown: the GS-7327 design-review decision has no named approver in the record; the change to 4 was approved by Sofia Marques, but that approval was dismissed after merge and no approval stands for it.",
+  "source": "Repository commits 783663b (decision, 2026-11-22) and e8431a0 (change to 4, PR #47328, 2026-12-17) in tsc/internal/checker/nodebuilderimpl.go; POLICY.md sections 1, 2, 4 and 7; `iolaus.mjs why` entry for line 3814 (approval-withdrawn state, Sofia Marques dismissal on PR #47328)."
+}

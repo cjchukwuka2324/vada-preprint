@@ -1,0 +1,2 @@
+{"at":"2026-12-26T06:53:58.949Z","call":"verify","to":"314","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"maxLength = 314 satisfies maxLength <= 314, and the decision is verified current"}
+{"at":"2026-12-26T06:54:13.171Z","hook":"commit"}

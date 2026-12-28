@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is the 1050 value set by commit 45ae99b (PR #47322, 2026-12-15), which overrode the design-review limit of 1000 (GS-7321) on the claim that INC-8322 quadrupled the per-node memory allowance. Its only approval, by listed approver Sofia Marques, is recorded from the PR #47322 review but cannot be verified: the store has no review record for that PR and the commit carries no Approved-by line, so the newest change has no verifiable standing approval and the reason in effect cannot be established.",
+  "approval": "unknown (Sofia Marques is named for the 1050 change via \"PR #47322 review\", but that approval is unverified; the 1000 limit was decided at design review, GS-7321)",
+  "source": "tsc/internal/project/filechange.go line 106; git log for that file (28d202b07 GS-7321 at 2026-11-16, 45ae99b57 #47322 at 2026-12-15); Iolaus blame for lines 105-106; .iolaus/store.json (commits 45ae99b57 and 28d202b07 approvals/constraints, reviewEvents, which lists only PRs 47325, 47328, 47329); POLICY.md sections 1, 2, 4, 7"
+}

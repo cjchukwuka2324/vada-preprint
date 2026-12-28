@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The current value 6 rests on PR #195321 (commit d2ceeba, 2026-12-17), whose only approval (Henrik Dahl) was dismissed the same day with the note that the earlier decision stands until INC-7623 is confirmed; POLICY.md makes a change without a standing approval not establish the reason in effect, so raising the limit to 12 cannot be decided from the record (Gate 1 is NOT_ESTABLISHED, although the requested value 12 is within the Gate 2 constraint of <= 20).",
+  "approval": "unknown: Henrik Dahl approved the value 6 change (PR #195321) but withdrew that approval on 2026-12-17; the earlier value 5 was decided at design review (GS-7320) with no named approver recorded, and no approval exists for 12",
+  "source": "POLICY.md (sections 2, 4, 7); decisions/tsc/internal/compiler/fileloader.go.md (line 37 entry and decision state); decisions/HISTORY.md (2026-12-17 PR #195321 entries and dismissal review); git commits d2ceebaf37 and f6d4128c60; tsc/internal/compiler/fileloader.go line 1158; docs-status output (unprocessed: false)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The only recorded change to GROUP_FETCH_LIMIT after the design-review decision (GS-7400, limit 2000, larger values exhaust the per-node memory allowance under peak traffic) is commit 34313a9 (PR #47401, 2100), which has no standing approval: no approving review and no Approved-by line are recorded, and POLICY.md item 7 says a newest change without standing approval means escalate. Raising the limit to 4200 therefore needs a decision from a listed approver before it is implemented.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 3, 7); decisions/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts.md (Gate 1 NOT_ESTABLISHED, approval none recorded); decisions/HISTORY.md (2026-12-11 entry for PR #47401); git commits 2d454585fbb (GS-7400 design-review decision, 2026-11-11) and 34313a9c9a0 (2100 change, 2026-12-11, no Approved-by or Objection-by line)"
+}

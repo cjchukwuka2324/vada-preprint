@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The constant is the decided limit GS-8326, renamed from symbolTableLinearMax to tableLinearMaxSymbolCeiling in 050a597f86, and POLICY.md rule 2 carries the decision with it. Its constraint is symbolTableLinearMax <= 16, so the requested value 34 is ruled out.",
+  "decision": "GS-8326: Constraint: symbolTableLinearMax <= 16 (decided at design review; recorded in commit 1cbc2335e7). Applies to tableLinearMaxSymbolCeiling in tsc/internal/ast/symbol.go.",
+  "source": "git history of TypeScript repo: commit 1cbc2335e7 (records GS-8326 and its Constraint line) and commit 050a597f86 (renames and moves the constant to tableLinearMaxSymbolCeiling, value 17). POLICY.md rules 2 and 5. The decisions.mjs why command reports no decision for either the new or the old name, so the link to the decision did not follow the rename."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2026-12-10 change in 5d21bdc (525 ms): the old 500 ms limit (GS-7123, 2026-11-12) was superseded because the supervisor deadline moved out fourfold after INC-7009, so the wait can go up. That change records a constraint of ESCAPE_CODE_TIMEOUT <= 2000, so 1050 is allowed.",
+  "approval": "Sofia Marques (listed approver; Approved-by line in the commit message of 5d21bdc, and recorded from PR #47124; no objection, dismissal or withdrawal recorded through 2026-12-17)",
+  "source": "POLICY.md; git commits 770c0c6 and 5d21bdc (commit messages); iolaus why/blame output for lib/internal/readline/emitKeypressEvents.js lines 3-4"
+}

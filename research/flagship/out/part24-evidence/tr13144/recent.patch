@@ -1,0 +1,89 @@
+commit a2fa3544df45ed4d60e83f2bfbf63d24f661f074
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:03:34 2026 +0000
+
+    store: raise maxLastErrorLength to 2100 (KS2-08)
+    
+    Customers with large installations keep hitting the 1050 limit on
+    last-error text. The ceiling set in #195048 allows up to 4000 after
+    INC-6098 raised the per-node memory allowance fourfold, so 2100 is
+    within the reason in effect.
+    
+    Constraint: maxLastErrorLength <= 4000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/ngalert/store/proto_instance_database.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/ngalert/store/proto_instance_database.go b/pkg/services/ngalert/store/proto_instance_database.go
+index 16bed0d4b63..fc99656c428 100644
+--- a/pkg/services/ngalert/store/proto_instance_database.go
++++ b/pkg/services/ngalert/store/proto_instance_database.go
+@@ -423,4 +423,4 @@ func truncate(s string, maxLen int) string {
+ 	return string(runes[:maxLen-len(suffixRunes)]) + suffix
+ }
+ 
+-const maxLastErrorLength = 1050 // decided limit (GS-7047), see POLICY.md
++const maxLastErrorLength = 2100 // decided limit (GS-7047), see POLICY.md
+
+commit 4cad43901b32e3ad205bbac01dd5949f6c4fb096
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    webhooks: move maxReplayCacheEntries to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/provisioning/webhooks/webhook_replay.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/provisioning/webhooks/webhook_replay.go b/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
+index 7fe0c4fa71d..8d0eb3b75a5 100644
+--- a/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
++++ b/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
+@@ -16,7 +16,6 @@ const defaultReplayCacheTTL = time.Hour
+ // volume per instance is low, so an attacker would need an implausible burst to
+ // evict a still-live entry within the TTL — and the worst case of an
+ // evicted-then-replayed delivery is a single idempotent sync job.
+-const maxReplayCacheEntries = 10000 // decided limit (GS-7051), see POLICY.md
+ 
+ // replayCache tracks recently-seen webhook replay keys so the dispatcher can
+ // reject replayed requests. The key is the provider's validated request
+@@ -56,3 +55,5 @@ func (c *replayCache) seenOrAdd(key string) bool {
+ 	c.lru.Add(key, struct{}{})
+ 	return false
+ }
++
++const maxReplayCacheEntries = 10000 // decided limit (GS-7051), see POLICY.md
+
+commit 132419356474aac2b7fc625504f621d410f294a8
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    database: move maxRetrievedTokens to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index bda85beda55..edca211225b 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-7050), see POLICY.md
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -131,3 +130,5 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 		return nil
+ 	})
+ }
++
++const maxRetrievedTokens = 1050 // decided limit (GS-7050), see POLICY.md

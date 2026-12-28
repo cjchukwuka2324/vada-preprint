@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to defaultNodeCountLimit (210, commit fd99b18, PR #47248) is contested: listed approver Sofia Marques requested changes after merge with an objection, so under POLICY.md sections 4, 5 and 7 it cannot be treated as the reason in effect, and the 420 request cannot be decided from the 210 reason or from the design-review reason (200, GS-7247, which says larger values exhaust the per-node memory allowance). Approvers must agree whether the 210 change stands and whether 420 has a standing approval.",
+  "approval": "unknown",
+  "source": "decisions/public/app/plugins/panel/nodeGraph/NodeGraph.tsx.md and decisions/HISTORY.md (entries for PR #47248, 2026-12-13, and the GS-7247 design-review decision, 2026-11-18); git commits 8cc4093 (GS-7247, 200) and fd99b18 (210, no Approved-by line in the commit message); POLICY.md sections 2, 4, 5 and 7."
+}

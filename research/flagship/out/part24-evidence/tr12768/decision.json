@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_ACCUMULATED_NOTEBOOKS is a decided limit. The 2100 value in the code comes from commit b5c2db0 (PR #195092, 'INC-6246 raised the memory allowance fourfold'), which has no standing approval: Henrik Dahl approved it and then withdrew that approval, saying INC-6246 is not confirmed with the provider. Under POLICY.md item 7 that makes the reason in effect undeterminable, so the change to 4200 is escalated rather than implemented or declined. The earlier design-review decision (GS-7091, commit ff52bba, constraint <= 2000, load tests on per-node memory) would rule out 4200 if it is the one in effect.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 4, 7); git commits ff52bba0e9f (GS-7091 design-review decision, 2000) and b5c2db0527a (2100, PR #195092); Iolaus 'why' and 'blame' records for public/app/features/notebook/list/notebookSearchApi.ts (approval withdrawn by Henrik Dahl on PR #195092 review, 2026-12-21; check-action for 4200 returned ESCALATE)"
+}

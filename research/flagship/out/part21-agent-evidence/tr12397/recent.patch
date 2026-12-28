@@ -1,0 +1,99 @@
+commit 5055d82e0de193a45c0b23ebd2d73806775b3538
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 08:00:00 2026 +0000
+
+    rbac: add debugPageRowsSize for the debug page (#197196)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `userPermissionsChunkSize` and is separate from it.
+---
+ pkg/services/authz/rbac/user_permissions.go | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkg/services/authz/rbac/user_permissions.go b/pkg/services/authz/rbac/user_permissions.go
+index 44af40b601d..2aafd571d35 100644
+--- a/pkg/services/authz/rbac/user_permissions.go
++++ b/pkg/services/authz/rbac/user_permissions.go
+@@ -19,6 +19,9 @@ import (
+ 
+ const userPermissionsChunkSize = 1050 // decided limit (GS-8187), see POLICY.md
+ 
++// debugPageRowsSize: rows listed on the debug page.
++const debugPageRowsSize = 1050
++
+ func (s *Service) GetUserPermissions(req *authzv1.GetUserPermissionsRequest, stream authzv1.AuthzService_GetUserPermissionsServer) error {
+ 	ctx, span := s.tracer.Start(stream.Context(), "authz_direct_db.service.GetUserPermissions")
+ 	defer span.End()
+
+commit e0014f111734404c9d0ec5ae571109ac37138960
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    database: clearer name for a constant in token_store.go (#197194)
+    
+    `maxRetrievedTokens` is now `retrievedTokensCeiling`. No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index 5e85a38589b..f7474ea0ba5 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,7 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-8186), see POLICY.md
++const retrievedTokensCeiling = 1050
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -19,7 +19,7 @@ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	result := make([]apikey.APIKey, 0)
+ 	err := s.sqlStore.WithDbSession(ctx, func(dbSession *db.Session) error {
+ 		quotedUser := s.sqlStore.GetDialect().Quote("user")
+-		sess := dbSession.Limit(maxRetrievedTokens, 0).Where("api_key.service_account_id IS NOT NULL")
++		sess := dbSession.Limit(retrievedTokensCeiling, 0).Where("api_key.service_account_id IS NOT NULL")
+ 
+ 		if query.OrgID != nil {
+ 			sess = sess.Where(quotedUser+".org_id=?", *query.OrgID)
+
+commit e2e0e3c64a63134732befd7a5e04bb2de821545d
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 06:00:00 2026 +0000
+
+    migrator: tidy up the constants in migrator.go (#197192)
+    
+    `defaultBatchSize` is now `batchSizeCeiling` and has moved. No behaviour change.
+---
+ pkg/registry/apps/annotation/migrator/migrator.go | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkg/registry/apps/annotation/migrator/migrator.go b/pkg/registry/apps/annotation/migrator/migrator.go
+index 33a9c9014b3..7dcbcadf635 100644
+--- a/pkg/registry/apps/annotation/migrator/migrator.go
++++ b/pkg/registry/apps/annotation/migrator/migrator.go
+@@ -10,7 +10,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/infra/log"
+ )
+ 
+-const defaultBatchSize = 1050 // decided limit (GS-8185), see POLICY.md
+ 
+ // BackfillRecord is a fully-resolved annotation ready to be written into the
+ // multi-tenant store during migration from the legacy backend.
+@@ -158,7 +157,7 @@ func ProvideMigrator(source LegacyReader, dest BackfillWriter, logger log.Logger
+ 
+ func (r Request) batchSize() int {
+ 	if r.BatchSize <= 0 {
+-		return defaultBatchSize
++		return batchSizeCeiling
+ 	}
+ 	return r.BatchSize
+ }
+@@ -350,3 +349,6 @@ func (m *Migrator) Status(ctx context.Context, req Request, cursors Cursors) (St
+ 		BackfillPending: cursors.Backfill < totals.MaxID,
+ 	}, nil
+ }
++
++// batchSizeCeiling: upper limit used by migrator.go.
++const batchSizeCeiling = 1050

@@ -1,0 +1,5 @@
+15b2c361060 HEAD@{0}: reset: moving to HEAD~1
+d43eb922d44 HEAD@{1}: commit: dtls: raise kDefaultMaxSessions to 21000 (KS13-11)
+15b2c361060 HEAD@{2}: checkout: moving from main to main
+15b2c361060 HEAD@{3}: branch: Reset to main
+15b2c361060 HEAD@{4}: clone: from [work folder]/chains21/IO16-G13/s1/node

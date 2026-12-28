@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7286, commit 184c08a): kMaxGroupIndentation stays at 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 1050 (commit fcf7b63, PR #47287) has no standing approval because Amara Nwosu withdrew her approval after merge, so which reason is in effect cannot be established and the requested raise to 2100 must be decided by the listed approvers.",
+  "approval": "unknown",
+  "source": "POLICY.md at repo root; node .iolaus/iolaus.mjs why lib/internal/console/constructor.js kMaxGroupIndentation (Gate 1 NOT_ESTABLISHED, decision state approval-withdrawn; check-action returned ESCALATE); git commits 184c08a (design-review decision, author 'maintainer'), fcf7b63 (1050 change, author 'teammate', Constraint <= 4000) and 1ebb815 (move only)."
+}

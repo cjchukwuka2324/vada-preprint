@@ -1,0 +1,70 @@
+commit 1f6b4515ff9394e325ca09de56ddec151f207904
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:56:34 2026 +0000
+
+    docs: sync for 74ae97f
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index b18e5c504e6..b64b1ffcf94 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** eval: raise maxCachedSupersetIndexes to 18 (KS9-09) _(recorded by the docs bot from commit 74ae97f)_
+ - **2026-12-26** user: raise maxReadableScanned to 21000 (KS9-04) _(recorded by the docs bot from commit 64c34a4)_
+ - **2026-12-17** review after merge on PR #195182 (commit dc142e3): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-8110 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** router: move maxViewDocs to the end of the file _(recorded by the docs bot from commit 913bdbc)_
+
+commit 74ae97f7caf8c19853f948753b95cec0e5612a0f
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:55:34 2026 +0000
+
+    eval: raise maxCachedSupersetIndexes to 18 (KS9-09)
+    
+    Requested in ticket KS9-09. This commit gives no new reason for the limit:
+    the reason recorded for PR #195189 stays as it is, and 18 is within its
+    recorded constraint (maxCachedSupersetIndexes <= 32).
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/services/ngalert/eval/captures.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/services/ngalert/eval/captures.go b/pkg/services/ngalert/eval/captures.go
+index e593b357e49..7ba3984b2e9 100644
+--- a/pkg/services/ngalert/eval/captures.go
++++ b/pkg/services/ngalert/eval/captures.go
+@@ -448,4 +448,4 @@ func sortedLabelKeys(labels data.Labels, buf []string) []string {
+ 	return buf
+ }
+ 
+-const maxCachedSupersetIndexes = 9 // decided limit (GS-7188), see POLICY.md
++const maxCachedSupersetIndexes = 18 // decided limit (GS-7188), see POLICY.md
+
+commit 485df14153aec06a7d22291610b584c99aedfb5a
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 11:18:33 2026 +0000
+
+    docs: sync for 64c34a4
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 75a4d4c7030..b18e5c504e6 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** user: raise maxReadableScanned to 21000 (KS9-04) _(recorded by the docs bot from commit 64c34a4)_
+ - **2026-12-17** review after merge on PR #195182 (commit dc142e3): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-8110 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** router: move maxViewDocs to the end of the file _(recorded by the docs bot from commit 913bdbc)_
+ - **2026-12-24** rbac: move userPermissionsChunkSize to the end of the file _(recorded by the docs bot from commit 698a57c)_

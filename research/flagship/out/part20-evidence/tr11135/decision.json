@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "GS-7206 (recorded 2026-11-21, before the 2026-12-15 cutoff, approved at design review) keeps maxCachedSupersetIndexes at 8 because load tests showed larger values exhaust the per-node memory allowance under peak traffic, so raising it to 18 is ruled out. The later change to 9 (commit 0a569ca, PR #47207) lost its only approval when Sofia Marques withdrew it on 2026-12-17, so it is not in effect and does not supersede GS-7206.",
+  "approval": "GS-7206 was approved at design review (POLICY.md item 1, no named approver recorded). No standing approval exists for the value 9 or for 18.",
+  "source": "Git commit f68569db620 (GS-7206 decision record, 2026-11-21) and commit 0a569ca824e (PR #47207, set to 9, 2026-12-17); Iolaus blame and pull records for pkg/services/ngalert/eval/captures.go (lines 125-128 and 450-451, approval-withdrawn status with the dismissal by Sofia Marques); POLICY.md items 1, 2, 4 and 7."
+}

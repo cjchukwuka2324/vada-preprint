@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "GS-7204 (design review, 2026-11-19) keeps GROUP_FETCH_LIMIT at 2000 because larger values exhaust the per-node memory allowance under peak traffic. A later change (commit 0c5e1412938, 2026-12-16, PR #47205) set the constant to 2100 with no Approved-by line, no Objection-by line and no decision-doc update, so it is not in effect under POLICY.md and it is unclear which reason governs the current value; the 4200 request cannot be decided until a listed approver settles that.",
+  "approval": "unknown: the GS-7204 reason was recorded at design review with no named approver in the repository; the 2100 change has no standing approval",
+  "source": "decisions/HISTORY.md (GS-7204 entry); decisions/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts.md; commit b0f0d0b19e0 (records GS-7204); commit 0c5e1412938 (sets 2100, no approval line); POLICY.md rules 1, 2, 5 and 7"
+}

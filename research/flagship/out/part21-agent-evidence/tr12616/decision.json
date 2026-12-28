@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "readableScannedCeiling is the decided limit GS-8042 (formerly maxReadableScanned), renamed and moved in f7561a9cc57; the decision goes with it. Its constraint is maxReadableScanned <= 15750 (approved by Sofia Marques), so the requested 21000 is ruled out by POLICY.md rule 5.",
+  "decision": "GS-8042: maxReadableScanned <= 15750 (Constraint recorded in commit 7aa49483a24, approved by Sofia Marques; originally <= 10000 in be91987baba)",
+  "source": "POLICY.md rules 2 and 5; commit f7561a9cc57 (rename, 'maxReadableScanned is now readableScannedCeiling'); commit 7aa49483a24 (Constraint: maxReadableScanned <= 15750, Approved-by: Sofia Marques); commit be91987baba (decided limit recorded); decisions.mjs why on maxReadableScanned in pkg/registry/apis/iam/user/read_filter.go (line 20 at commit 7aa4948, PR #197045)"
+}

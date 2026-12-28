@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7211) at 10 because larger values exhaust the per-node memory allowance under peak traffic, which would rule out 22. The newest change, 3da2513 (#47212, 2026-12-19), raised it to 11 on the claim that INC-6045 quadrupled the memory allowance, but it has no Approved-by or Objection-by line and no approving review is recorded, so under POLICY.md it is not in effect and the reason in effect cannot be established; the request must be escalated.",
+  "approval": "unknown (GS-7211 records only 'decided at design review' with no named approver; the later change to 11 has no standing approval)",
+  "source": "Git history on main: commit 3410bff732a (GS-7211, 2026-11-26, sets 10 with the memory reason); commit 3da2513db64 (#47212, 2026-12-19, sets 11, no approval lines); commit a99681b3e87 (2026-12-23, move only, no value change). Rules from POLICY.md items 1, 2, 4 and 7. The constant's comment in public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx references GS-7211 and POLICY.md. AGENTS.md's decided-limits list does not include MAX_STATE_TRANSITIONS."
+}

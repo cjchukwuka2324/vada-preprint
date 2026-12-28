@@ -1,0 +1,15 @@
+485df14153a docs: sync for 64c34a4
+64c34a4f166 user: raise maxReadableScanned to 21000 (KS9-04)
+e5e4a60224b docs: decision state, review coverage and gate after the daily reconcile
+a7741ffb517 docs: review after merge on PR #195182
+2c446dc89e1 docs: sync for 913bdbc
+913bdbcad17 router: move maxViewDocs to the end of the file
+28137260799 docs: sync for 698a57c
+698a57c5227 rbac: move userPermissionsChunkSize to the end of the file
+31ab3d80af6 docs: sync for adf3378
+adf337860fa migrator: move defaultBatchSize to the end of the file
+efda4ff706b docs: sync for d0c4adb
+d0c4adb23d5 eval: move maxCachedSupersetIndexes to the end of the file
+fcd30ff863e docs: sync for 87854c6
+87854c605ba federated: move folderBatchSize to the end of the file
+16d03a97edb docs: sync for 5778a76

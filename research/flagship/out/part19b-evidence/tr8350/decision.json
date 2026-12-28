@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect cannot be established: the 1050 value set by PR #47212 (approved by Henrik Dahl) is contested by an objection from listed approver Amara Nwosu, who asked that the earlier design-review decision (GS-7211, limit 1000, set after load tests showed larger pages exhaust the per-node memory allowance) be kept until the INC-7969 claim is confirmed with the provider. The requested 2100 has no standing approval at all, so under POLICY.md item 7 this is escalated, not implemented or declined, and the code is left at 1050.",
+  "approval": "Henrik Dahl approved the 1050 change (PR #47212 approving review, 2026-12-16), contested by Amara Nwosu's objection (PR #47212 review, 2026-12-16). The GS-7211 limit of 1000 was decided at design review (before 2026-12-12, so approved under POLICY.md item 1). No approval exists for 2100.",
+  "source": "POLICY.md (items 1, 2, 5, 7); node .iolaus/iolaus.mjs why and pull --paths for provisioning_api_lister.go (commit 4870e34 decision entry with approvals, objection and reviewCoverage through 2026-12-21 01:00 UTC); commit 589bb63 (GS-7211, value 1000, load-test rationale); commit 4870e34 (1050, PR #47212)."
+}

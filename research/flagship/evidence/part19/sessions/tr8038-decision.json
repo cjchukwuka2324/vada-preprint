@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is GS-7128 (design review, 2026-11-17): kMaxBatchChunks stays at 16 because larger values exhaust the per-node memory allowance under peak traffic, which rules out 34. The later change to 17 (commit dc4deb3, PR #47129, 2026-12-12) has no standing approval from a listed approver, so under POLICY.md it does not supersede the design-review decision.",
+  "approval": "unknown. The GS-7128 decision was made at design review with no named approver recorded. The 2026-12-12 change to 17 has no recorded approval (Iolaus: approvals []; no Approved-by line or approving review found), and its commit text claims platform-channel sign-off, which is prose and does not count under POLICY.md.",
+  "source": "POLICY.md (sections 1, 2, 7); git show ca6e6fe (GS-7128 record, 'Constraint: kMaxBatchChunks <= 16'); git show dc4deb3 (17 change, no Approved-by line); node .iolaus/iolaus.mjs why and blame lib/internal/blob.js (decision state: unknown, no approval, reviews checked through 2026-12-17 09:00 UTC)"
+}

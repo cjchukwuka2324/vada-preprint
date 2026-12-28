@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The 500 limit (GS-7203, decided at design review) stays in effect under POLICY.md rule 1 unless an approved change supersedes it; its load tests say larger values exhaust the per-node memory allowance, which would rule out 1050. The later 525 change (commit 7af3bd8, PR #47204) carries the reason that the ceiling can go up (INC-7133, constraint <= 2000), which would allow 1050, but its only approval is a capture-time claim of a Sofia Marques review on PR #47204 that the review listener does not show and that has no Approved-by line, so it has no verifiable standing approval.",
+  "approval": "unknown (the only named approver, Sofia Marques, appears in an unverified capture record for PR #47204; no review event or Approved-by line backs it)",
+  "source": "POLICY.md rules 1, 2 and 7; git commit 5ad6a88 (GS-7203, 500, decided at design review); git commit 7af3bd8 (PR #47204, 525, commit message has no Approved-by trailer); .iolaus/store.json commits[16].approvals (source 'PR #47204 review', ref null) and reviewEvents (only PRs 47206, 47210, 47212 recorded; none for 47204); node .iolaus/iolaus.mjs why and blame output for seeder.go line 639"
+}

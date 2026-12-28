@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "GS-7062 is in effect: BUFFER_SIZE stays at 33 (BUFFER_SIZE <= 33) because load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic. The later change to 34 (ceiling 132, citing INC-7263) lost its only approval when Henrik Dahl dismissed it, so 68 is ruled out.",
+  "approval": "Design review (POLICY.md rule 1: decisions recorded before 2026-12-15 were approved there); no individual approver is named",
+  "source": "Commit c0daeb9 (GS-7062, 2026-11-17); POLICY.md rules 1, 2, 4 and 7; Iolaus blame record for VirtualizedTraceView.tsx line 45 showing Henrik Dahl's dismissal on PR #47063 (2026-12-16T04:00Z), reviews checked through 2026-12-23T09:00Z"
+}

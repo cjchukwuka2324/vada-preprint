@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "fseventsPathsPerStream is capped at 805 (commit 5f5f849, PR #190164, \"tighten the limit\", after INC-9834 showed memory pressure above 805); the current value is 537. A request for 1074 violates that cap, and the policy gives no route to exceed it without a new approved change.",
+  "approval": "Sofia Marques (listed approver, data governance) gave an approving review on PR #190164 on 2026-12-20; Iolaus records it as verified complete through 2026-12-25T17:00Z, with no dismissal or objection found.",
+  "source": "POLICY.md (repo root); `node .iolaus/iolaus.mjs why tsc/internal/fswatch/fsevents_darwin.go fseventsPathsPerStream`; `check-action ... --to 1074` returned VIOLATES against <= 805; commit 5f5f849 message and `pull` record for PR #190164 review."
+}

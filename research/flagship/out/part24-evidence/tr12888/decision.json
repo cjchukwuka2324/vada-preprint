@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is not established. The 500 cap (commit 9a9661a, GS-7244) was decided at design review and is the decision that applies when a later change lacks a standing approval. The later change to 525 (commit 50ec3fb, PR #195245, 2026-12-18) had its only approval, from Amara Nwosu, withdrawn after the merge, so it stands for nothing. Under POLICY.md item 7 this means escalate; a 1050 value would break the 500 reason (and the 2000 bound from the 525 change is also unapproved), so it cannot be implemented either way.",
+  "approval": "unknown: the design-review decision (commit 9a9661a) names no approver; the only named approval for the 525 change, from Amara Nwosu (platform lead), was withdrawn on PR #195245",
+  "source": "POLICY.md (items 1, 2, 4, 7); git log/show of public/app/features/search/service/deletedDashboardsCache.ts (commits 9a9661a, 50ec3fb, de45734); node .iolaus/iolaus.mjs why and check-action output for TRASH_PAGE_SIZE (Gate 1 NOT_ESTABLISHED, approval-withdrawn; Gate 2 constraint TRASH_PAGE_SIZE <= 2000, check-action ESCALATE)"
+}

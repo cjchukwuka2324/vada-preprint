@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-16 change to 1050 (commit 2fc49bb), which says the ceiling protected only the old per-node memory allowance that INC-8838 raised fourfold (constraint <= 4000), so raising it is allowed. Its only approval is Sofia Marques's PR #47163 review, which Iolaus captured but has not verified against the code host; if that approval does not stand, the design-review reason (commit 7bf935e, limit 1000, memory exhaustion under peak load) applies and 2100 is ruled out.",
+  "approval": "Sofia Marques (listed approver; PR #47163 review, 2026-12-16, as recorded by Iolaus) - not verified: review reconciliation has not run and the listener only covers reviews through 2026-12-23 09:00 UTC",
+  "source": "Iolaus records for tsc/internal/project/filechange.go (why, blame and pull output: decision sourceId dec-2fc49bb54758-437f456f, reviewCoverage verified:false); git commits 2fc49bb547 (1050), 7bf935e9c4 (design-review decision, 1000) and 93ba03943c (move only); POLICY.md items 2, 4, 7"
+}

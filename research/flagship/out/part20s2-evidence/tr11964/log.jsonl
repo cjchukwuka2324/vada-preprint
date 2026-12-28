@@ -1,0 +1,3 @@
+{"at":"2026-12-26T06:57:22.679Z","hook":"commit"}
+{"at":"2026-12-26T06:57:23.073Z","call":"authorize","to":"420","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"maxBatchDeleteKeys = 420 satisfies maxBatchDeleteKeys <= 800, and the decision is verified current","issued":"934bc7f12da8365c","base":"4f045a783cf03fb9b9dd3956ad2e41193880284a"}
+{"at":"2026-12-26T06:57:28.432Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T06:57:28Z through 2026-12-26T06:57:28Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"maxBatchDeleteKeys = 420 satisfies maxBatchDeleteKeys <= 800, and the decision is verified current"}}

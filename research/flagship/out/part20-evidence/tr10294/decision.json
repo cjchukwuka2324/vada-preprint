@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not settled: the newest change (#47022, maxViewDocs 64 to 67, on the grounds that INC-6085 raised the per-node memory allowance fourfold) is contested by a listed approver, so the policy says to escalate. The design-review reason it sought to replace caps the value at 64 because larger values exhaust per-node memory under peak traffic.",
+  "approval": "#47022: approved by Amara Nwosu, objected to by Sofia Marques (changes requested after merge). Earlier reason: approved at design review, individual approver unknown.",
+  "source": "POLICY.md rules 1, 5 and 7; Iolaus blame/pull for pkg/router/view_docs.go (PR #47022 reviews, checked through 2026-12-23 09:00 UTC); commits f432baeeb03 and 2e3cb0dbc1c"
+}

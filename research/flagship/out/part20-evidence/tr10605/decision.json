@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision recorded in e2bde33b4f (GS-7168): the limit stays at 3 because larger values exhaust the per-node memory allowance under peak traffic (constraint <= 3). The later change to 4 (b77a5d35b4, PR #47169) had Sofia Marques's approval, but she dismissed it on 2026-12-18 and no approval now stands, so it is unapproved and does not supersede the design-review decision; raising the limit to 8 is ruled out by that reason.",
+  "approval": "Design review, per POLICY.md item 1 (decisions before 2026-12-15 are approved at design review); no named approver is recorded in the repository, so the individual approver is unknown. The only named approval of the later change (Sofia Marques, PR #47169) was withdrawn.",
+  "source": "git show e2bde33b4f (GS-7168 record, Constraint <= 3); git show b77a5d35b4 (unapproved change to 4, Constraint <= 12); node .iolaus/iolaus.mjs blame tsc/internal/checker/nodebuilderimpl.go, lines 3813-3814 (decision.authority 'approval-withdrawn', approvalHistory: approved then dismissed by Sofia Marques, PR #47169 review); POLICY.md items 1, 2, 4, 7."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "LIST_PAGE_SIZE stays at 500 per the design-review decision GS-7242: larger values exhaust the per-node memory allowance under peak traffic. The later change to 525 (PR #195243, citing INC-8436) lost its only approval when Sofia Marques dismissed it on 2026-12-18, so the reason in effect cannot be established and POLICY.md requires escalation.",
+  "approval": "unknown",
+  "source": "POLICY.md items 2, 4 and 7; git commit d8baa7b7a1d (GS-7242 design-review decision, 500); commit cdfe0527091 (PR #195243, 525); decisions/HISTORY.md and decisions/public/app/features/dashboard-scene/utils/predefinedVariables.ts.md (review after merge 34d466a6b3d, dismissal recorded 2026-12-18, Gate 1 NOT_ESTABLISHED)"
+}

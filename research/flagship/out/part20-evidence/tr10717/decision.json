@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is decided at 65536 under GS-7122 (recorded at design review, 2026-11-17): load tests showed larger values exhaust the per-node memory allowance under peak traffic, with the constraint kDefaultMaxBatchBytes <= 65536. The later change to 68812 (PR #47123, 2026-12-16) has no standing approval because Henrik Dahl's approval was withdrawn, so under POLICY.md it is not in effect, and 137624 exceeds the limit in effect and has no approval.",
+  "approval": "unknown for GS-7122: the commit says only 'Decided at design review' and names no approver; the only named approval on the later 68812 change (Henrik Dahl, PR #47123) was withdrawn on 2026-12-16",
+  "source": "git commit a6515fafd5b (GS-7122, lib/internal/blob.js history); commit 4a148b04a76 (68812, PR #47123) and its withdrawal in the PR #47123 review; POLICY.md sections 1, 2, 4 and 7; iolaus blame and pull for lib/internal/blob.js (authority 'approval-withdrawn' on the 68812 decision, no approval recorded for 137624)"
+}

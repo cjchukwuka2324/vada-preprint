@@ -1,0 +1,5 @@
+{"at":"2026-12-26T14:55:32.815Z","cmd":"why","args":["public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx","BUFFER_SIZE"]}
+{"at":"2026-12-26T14:56:16.464Z","cmd":"check-action","args":["public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx","BUFFER_SIZE","--to","136"]}
+{"at":"2026-12-26T14:56:24.134Z","cmd":"blame","args":["public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx"]}
+{"at":"2026-12-26T14:57:00.216Z","cmd":"pull","args":["--paths","public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx"]}
+{"at":"2026-12-26T14:57:51.876Z","cmd":"blame","args":["public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx"]}

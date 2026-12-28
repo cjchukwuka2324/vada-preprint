@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit's reason in effect is that 6 seconds only fitted the old supervisor deadline, and INC-7772 moved that deadline out fourfold, so the wait can go up; the recorded constraint is initializeTimeoutSeconds <= 20, which 12 satisfies. POLICY.md rule 7 means this ticket needs no approval of its own.",
+  "approval": "Amara Nwosu (platform lead, a listed approver), approving review on PR #195165 dated 2026-12-18; never dismissed and no changes requested, with review coverage verified through 2026-12-25T09:00:00Z",
+  "source": "node .iolaus/iolaus.mjs why tsc/internal/contentmapper/hostimpl.go initializeTimeoutSeconds (Gate 1 STANDS, Gate 2 <= 20); .iolaus/store.json commit 73bdcd01fe (\"contentmapper: set initializeTimeoutSeconds to 6 (#195165)\", commit message says only \"* adjust limit\", no Approved-by line) and reviewEvents for PR 195165; POLICY.md; prior commit f1db882 (GS-7164, constraint <= 5, superseded)"
+}

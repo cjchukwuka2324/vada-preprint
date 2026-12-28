@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is 1050 from commit 5249e85 (PR #47204, 2026-12-16), which states Constraint: defaultBatchSize <= 4000 and supersedes the 1000 design-review decision (GS-7203). The requested 2100 is within that constraint.",
+  "approval": "Henrik Dahl (listed observability lead), via an Approved-by line in commit 5249e85; no dismissal or changes-requested review for PR #47204 is recorded in the Iolaus store",
+  "source": "POLICY.md (sections 2, 4, 7); git show 5249e85 commit message; git show 357653b; node .iolaus/iolaus.mjs blame on pkg/registry/apps/annotation/migrator/migrator.go; .iolaus/store.json reviewEvents (none for PR #47204)"
+}

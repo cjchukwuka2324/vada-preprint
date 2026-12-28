@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest reason (INC-7381 raised the per-node memory allowance fourfold, so the ceiling can rise, <= 80; PR #47229) no longer has a standing approval according to the live code-host check. The last approved reason on record is GS-7228 from design review: the limit stays at 20 (<= 20) because larger values exhaust the per-node memory allowance under peak traffic.",
+  "approval": "GS-7228: design review (no individual named). PR #47229: Amara Nwosu approved on 2026-12-15, but the live check reports the approval as withdrawn.",
+  "source": "POLICY.md rules 1, 2, 4 and 7; commits c7c91ca and 2acb83c; iolaus why/blame (reviews checked through 2026-12-21 01:00 UTC); vada verify (ESCALATE, approval-withdrawn)"
+}

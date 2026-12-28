@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The constant (renamed from folderBatchSize in cb2604b) carries the decided limit GS-8044 with the constraint folderBatchSize <= 787, approved by Henrik Dahl; POLICY.md says a decision goes with a renamed limit, so raising it to 1050 is ruled out. The decision tool does not show it because the lookup is keyed on the old name.",
+  "decision": "GS-8044: Constraint folderBatchSize <= 787 (approved by Henrik Dahl, recorded in commit d74da112df9, PR #197049; the constant is now batchSizeFolderCeiling, renamed in commit cb2604b341f, PR #197050). Value is currently 525.",
+  "source": "POLICY.md (points 1, 2 and 5); git history of pkg/storage/unified/federated/stats.go: commits 9c0840e0281 (records the decision, constraint <= 500), d74da112df9 (sets 525, constraint <= 787, Approved-by Henrik Dahl), cb2604b341f (rename to batchSizeFolderCeiling). No later commit withdraws or changes the decision. tools/decisions.mjs why returned no decision for batchSizeFolderCeiling because it is keyed on the current name."
+}

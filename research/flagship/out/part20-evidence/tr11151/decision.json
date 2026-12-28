@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision GS-7250: MAX_TEXT_RECTS must stay at or below 20, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change that raised it to 21 (PR #47251, citing INC-8007, constraint <= 80) lost its standing approval when Sofia Marques dismissed it on 2026-12-18, so raising the limit to 42 is ruled out.",
+  "approval": "unknown",
+  "source": "Commit 590384e (\"composer: record MAX_TEXT_RECTS as a decided limit (GS-7250)\", 2026-11-25, 'Decided at design review', Constraint: MAX_TEXT_RECTS <= 20); POLICY.md items 1, 2 and 4; Iolaus record for ComposerSession.ts line 37 (commit b918e8a / PR #47251, approval withdrawn by dismissal on 2026-12-18)."
+}

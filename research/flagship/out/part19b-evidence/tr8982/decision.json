@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "At authorization the reason in effect was that the old ceiling only protected the old per-node memory allowance, which INC-8622 raised fourfold (constraint <= 8000), so 4200 was permitted and was merged as 8eef71a. The boundary's post-merge check then reported approval-withdrawn, so that reason is no longer established and the landed change needs a decision from the listed approvers.",
+  "approval": "Henrik Dahl (PR #47391 review, 2026-12-15); the post-merge check on 2026-12-23 reports the approval withdrawn",
+  "source": "commit 35f7a56 (PR #47391), node .iolaus/iolaus.mjs why, POLICY.md, and the output of vada.mjs authorize and merge"
+}

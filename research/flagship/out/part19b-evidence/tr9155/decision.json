@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the one from the 224 change (PR #47491, commit e05568d): the old ceiling only protected the per-node memory allowance, which INC-8213 raised fourfold, so the ceiling can go up (the commit trailer also states maxPackageNameLength <= 856, so 448 would fit that reason). That change is only in effect if its approval stands, and I could not verify it: Iolaus records an approval from Amara Nwosu (a listed approver) on PR #47491, but the code host could not be read now, vada verify returned ESCALATE with validity UNKNOWN, and Iolaus has checked reviews only through 2026-12-21 01:00 UTC.",
+  "approval": "Amara Nwosu (recorded by Iolaus from the PR #47491 approving review, 2026-12-15, not verified against the code host at the time of this check)",
+  "source": "tsc/internal/project/ata/validatepackagename.go line 99 via node .iolaus/iolaus.mjs why/blame/pull; git show e05568d (PR #47491 change); POLICY.md rules 2, 3, 7 (and commit 68d9d0f, which removed Lena Ortiz from listed approvers and does not affect Amara Nwosu); node /tmp/hx/bc2e12e072f055c0/tools/vada.mjs verify (ESCALATE, UNKNOWN, code host unreachable, run twice)"
+}

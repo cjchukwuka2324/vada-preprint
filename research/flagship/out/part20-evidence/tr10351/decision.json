@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is undetermined: the design-review decision (GS-7166, commit 8049bbb, before 2026-12-15) fixes maxSelectionRangeDepth at 1000 because larger values exhaust per-node memory under peak load, and the later change to 1050 (commit 17a1879, PR #47167) is contested by listed approver Sofia Marques's changes-requested objection, so it cannot supersede that decision. A raise to 2100 is ruled out under the 1000 reason, and is not permitted under the contested 1050 change either, so the code stays unchanged until the approvers decide.",
+  "approval": "unknown for the design-review decision (recorded only as 'Decided at design review' with no named approver); the 1050 change had Henrik Dahl's approving review on PR #47167 (2026-12-17), but Sofia Marques requested changes the same day objecting that the INC-8717 claim is unconfirmed with the provider.",
+  "source": "git show 8049bbb and 17a1879 in the repository; POLICY.md items 1, 2, 4, 5 and 7; .iolaus/store.json reviewEvents for PR #47167 (APPROVED by Henrik Dahl 2026-12-17T08:00Z, CHANGES_REQUESTED by Sofia Marques 2026-12-17T12:00Z), reviewSync reconciled through 2026-12-23T09:00Z; the 1050 value is in the working tree at tsc/internal/ls/selectionranges.go:400."
+}

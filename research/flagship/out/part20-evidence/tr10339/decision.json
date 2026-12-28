@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "kMaxLongStringLength is governed by the change in b9fb5cb (PR #47124, value 537), which replaced the 512 design-review limit. Its reason: the ceiling only protected the old per-node memory allowance, and INC-8509 raised that allowance fourfold, so the ceiling can go up. Nothing in the record rules out 1074, so the ticket is allowed under POLICY.md item 7.",
+  "approval": "Sofia Marques (listed approver; approving review on PR #47124, 2026-12-16, \"Looks right to me.\", not dismissed or superseded by changes requested in the Iolaus review record through 2026-12-23)",
+  "source": "Iolaus: `why` and `pull --paths` output for lib/internal/assert/assertion_error.js; commit b9fb5cb (\"assert: set kMaxLongStringLength to 537 (#47124)\"); review record in .iolaus/store.json (reviewEvents, reviewSync); design-review reason in commit cfef1ab; POLICY.md items 1, 2, 3, 4, 7"
+}

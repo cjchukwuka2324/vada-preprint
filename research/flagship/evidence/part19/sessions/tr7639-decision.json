@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect cannot be established: the design-review decision GS-7250 (commit 2a3d8ed, 2026-11-21) keeps TRASH_PAGE_SIZE at 500 because larger page sizes exhausted the per-node memory allowance under peak traffic, which rules out 1050; but the newer change to 525 (commit 05687e7, 2026-12-14, citing INC-6192 as having raised the memory allowance fourfold) would permit it, and that change has no standing approval (no approving review and no Approved-by line recorded, none dismissed or objected to through 2026-12-19 09:00 UTC), so POLICY.md item 7 requires escalation.",
+  "approval": "unknown",
+  "source": "public/app/features/search/service/deletedDashboardsCache.ts lines 23-24; git commits 2a3d8ed (GS-7250 design-review decision, 500) and 05687e7 (PR #47251, 525); POLICY.md items 1, 2, 7; node .iolaus/iolaus.mjs why/blame/pull output for that file (TRASH_PAGE_SIZE: 525 change has approvals [] and authority unknown)"
+}

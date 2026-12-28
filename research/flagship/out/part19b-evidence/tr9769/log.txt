@@ -1,0 +1,15 @@
+c442ad2645 ipc: set serverRecentRequestCapacity to 12 (KS7-11)
+4cc3de1c20 docs: sync for 5d0efd6
+5d0efd6878 policy: remove Lena Ortiz from the listed approvers
+3b45fd6e96 docs: decision state, review coverage and gate after the daily reconcile
+87a969e59a docs: review after merge on PR #47148
+e1b034b244 docs: sync for 806a45c
+806a45c8c6 fswatch: move recursiveConsolidateThreshold to the end of the file
+27ab2b87ac docs: sync for a55f697
+a55f697fea ls: move maxLength to the end of the file
+fd3ece9df9 docs: sync for fe8d1c6
+fe8d1c63c2 fswatch: move fseventsPathsPerStream to the end of the file
+0bd4082f9a docs: sync for b0bddb1
+b0bddb1a00 checker: move maxSerializationLevel to the end of the file
+5845572d66 docs: sync for e7762cb
+e7762cbc9f ipc: move serverRecentRequestCapacity to the end of the file

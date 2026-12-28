@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The design-review decision (GS-7031) is in effect: maxReadableScanned <= 10000, because load tests showed that larger values exhaust the per-node memory allowance under peak traffic. The later change to 10500 (#47032, ceiling 40000, citing INC-8215) is not in effect because Sofia Marques withdrew her approval, so 21000 is ruled out.",
+  "approval": "Design review (POLICY.md section 1; the record names no individual)",
+  "source": "POLICY.md sections 1, 2, 4 and 7; commit fbf3bf8e519 (GS-7031); commit 6eed68d1f69 (#47032); Iolaus blame and .iolaus/store.json review events (Sofia Marques dismissed her approval 2026-12-19T04:00Z)"
+}

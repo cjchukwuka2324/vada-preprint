@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_SUGGESTIONS is in effect at 5000 under the design-review decision GS-7241 (larger values exhaust the per-node memory allowance under peak traffic), because the only later change (2a848f3, set to 5250) had its sole approval dismissed on 2026-12-11 and so has no standing approval; raising it to 10500 would therefore be ruled out by that reason, but the policy's example for an unestablished reason is exactly this case (newest change without standing approval), so the decision is escalated rather than declined.",
+  "approval": "The design-review decision GS-7241 (recorded 2026-11-12 in commit ac6b047371e, 'Decided at design review'); no named individual approvers are recorded for it, so unknown. The 5250 change's approval (Amara Nwosu, PR #47242) was withdrawn on 2026-12-11.",
+  "source": "POLICY.md points 1, 2, 4 and 7; commit ac6b047371e (GS-7241 decision, max 5000); commit 2a848f353ed (5250 change, 'Constraint: MAX_SUGGESTIONS <= 20000'); commit ea7e3bb96ac (docs-bot record of Amara Nwosu's dismissal on PR #47242, 'Treat the earlier decision as standing until it is'); decisions/public/app/plugins/datasource/graphite/state/providers.ts.md and decisions/HISTORY.md, with Gate 1 NOT_ESTABLISHED and review coverage verified only up to 2026-12-19T09:00:00Z."
+}

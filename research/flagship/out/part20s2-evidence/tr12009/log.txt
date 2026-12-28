@@ -1,0 +1,15 @@
+8647cb24df7 console: raise kMaxGroupIndentation to 2100 (LT14-04)
+af461722f62 debugger: move kProbeDefaultTimeout up to the top of the module
+cb68aeaae63 internal: move kMaxBatchChunks up to the top of the module
+3a275906e7d assert: move kMaxLongStringLength up to the top of the module
+56aa8233803 dtls: move kDefaultMaxSessions up to the top of the module
+293a73687cf console: move kMaxGroupIndentation up to the top of the module
+94ccbb8b0cb quic: move kDefaultMaxPendingDatagrams up to the top of the module
+9f6b7e45a53 crypto: move kBatchSize up to the top of the module
+d5e511a36ed readline: move kMaxUndoRedoStackSize up to the top of the module
+61e6f9613fe debugger: tighten the limit on kProbeDefaultTimeout (#190296)
+b0d8fc0328c debugger: set kProbeDefaultTimeout to 31500 (#190295)
+b82a7d972d8 internal: set kMaxBatchChunks to 17 (#190293)
+02a3d626d87 assert: set kMaxLongStringLength to 537 (#190291)
+4c700d5a0e1 dtls: set kDefaultMaxSessions to 10500 (#190289)
+d8eb8a45f0c console: set kMaxGroupIndentation to 1050 (#190287)

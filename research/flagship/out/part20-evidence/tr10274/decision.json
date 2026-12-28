@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was raised to 525 ms by commit e181c77 (PR #47282), which replaced the GS-7281 value of 500 ms and recorded the constraint ESCAPE_CODE_TIMEOUT <= 2000, because the supervisor deadline was moved out fourfold (INC-7413). 1050 ms is within that constraint, and the ticket's slow-machine reason needs no separate approval under POLICY.md section 7.",
+  "approval": "Sofia Marques (listed approver, POLICY.md item 3), via an APPROVED review on PR #47282 dated 2026-12-15T16:00Z, before the 17:00Z merge. No dismissal or changes-requested review on that PR appears in the Iolaus store, which is reconciled through 2026-12-23 09:00 UTC. Henrik Dahl's dismissed and objected reviews on PRs #47283, #47284 and #47285 concern other constants, not this one.",
+  "source": "lib/internal/readline/emitKeypressEvents.js line 3; git commits 4910433 (GS-7281, decided at design review, constraint <= 500), e181c77 (PR #47282, 525 ms, constraint <= 2000), fa5efe8 (move only, value unchanged); Iolaus blame and pull output for that file; .iolaus/store.json reviewEvents and reviewSync; POLICY.md."
+}

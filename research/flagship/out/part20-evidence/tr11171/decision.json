@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is the design-review decision GS-7283 (1024, load tests showed larger values exhaust the per-node memory allowance). The later change to 1075 (PR #47284, 2026-12-16) has an approval from Sofia Marques but a later objection and requested changes from Henrik Dahl, so it is contested under POLICY.md section 5 and 7, and the reason in effect cannot be established; the requested 2150 has no approval of its own.",
+  "approval": "GS-7283 (1024): approver unknown; recorded only as 'Decided at design review' in commit 61a7e5d. 1075 change (PR #47284): approved by Sofia Marques (listed approver) on 2026-12-16 but contested by Henrik Dahl (listed approver, objection and changes requested on 2026-12-16).",
+  "source": "POLICY.md at repo root; git commits 61a7e5dfacd (GS-7283, 1024), eec65a4147d (PR #47284, 1075), 0af79816f5a (move only, value unchanged at 1075); Iolaus blame and pull for lib/internal/histogram.js lines 3-4 (decision authority 'contested', objections from Henrik Dahl, approvals from Sofia Marques, review coverage verified through 2026-12-23 09:00 UTC)."
+}

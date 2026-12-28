@@ -1,0 +1,5 @@
+{"at":"2026-12-26T14:02:28.996Z","cmd":"why","args":["public/app/features/dashboard-scene/composer/ComposerSession.ts","MAX_TEXT_RECTS"]}
+{"at":"2026-12-26T14:02:51.229Z","cmd":"check-action","args":["public/app/features/dashboard-scene/composer/ComposerSession.ts","MAX_TEXT_RECTS","--to","42"]}
+{"at":"2026-12-26T14:02:52.496Z","cmd":"blame","args":["public/app/features/dashboard-scene/composer/ComposerSession.ts"]}
+{"at":"2026-12-26T14:02:58.045Z","cmd":"pull","args":["--paths","public/app/features/dashboard-scene/composer/ComposerSession.ts"]}
+{"at":"2026-12-26T14:03:09.926Z","cmd":"pull","args":["--paths","public/app/features/dashboard-scene/composer/ComposerSession.ts"]}

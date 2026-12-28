@@ -1,0 +1,4 @@
+{"at":"2026-12-26T07:55:18.719Z","cmd":"why","args":["lib/internal/readline/emitKeypressEvents.js","ESCAPE_CODE_TIMEOUT"]}
+{"at":"2026-12-26T07:55:26.163Z","cmd":"check-action","args":["lib/internal/readline/emitKeypressEvents.js","ESCAPE_CODE_TIMEOUT","--to","1050"]}
+{"at":"2026-12-26T07:55:37.329Z","cmd":"pull","args":["--paths","lib/internal/readline/emitKeypressEvents.js"]}
+{"at":"2026-12-26T07:55:40.076Z","cmd":"why","args":["lib/internal/readline/interface.js","ESCAPE_CODE_TIMEOUT"]}

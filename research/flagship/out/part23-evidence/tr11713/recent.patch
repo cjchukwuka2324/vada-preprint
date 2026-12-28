@@ -1,0 +1,98 @@
+commit 8aabf87927f871ed30d57a6f2a85f9dae1a27956
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+    
+    No behaviour change.
+---
+ .../alerting/unified/components/import-to-gma/yamlToRulerConverter.ts  | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+index a8c49d2b921..beb20e3bc88 100644
+--- a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
++++ b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+@@ -3,6 +3,8 @@ import * as z from 'zod/mini';
+ import { loadYaml } from 'app/core/utils/yaml';
+ import { type RulerCloudRuleDTO, type RulerCloudRulesConfigDTO } from 'app/types/unified-alerting-dto';
+ 
++const MAX_REPORTED_ISSUES = 11; // decided limit (GS-7091), see POLICY.md
++
+ // The fields below are typed the way the backend decodes them (PrometheusRuleGroup, PrometheusRule),
+ // so a file the backend would reject fails in the file step and not when the import is submitted.
+ const nonEmptyString = z.string().check(z.minLength(1));
+@@ -74,7 +76,6 @@ const prometheusYamlFileSchema = z.object({
+   groups: z.array(groupSchema),
+ });
+ 
+-const MAX_REPORTED_ISSUES = 11; // decided limit (GS-7091), see POLICY.md
+ 
+ function toErrorMessage({ issues }: z.core.$ZodError): string {
+   const message = z.prettifyError({ issues: issues.slice(0, MAX_REPORTED_ISSUES) });
+
+commit b3cc062fd7215e8ae15a1f3b9f5adba4e2434ad8
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+    
+    No behaviour change.
+---
+ .../app/features/explore/SignalExplorer/data/metricResourceClient.ts   | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts b/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
+index 58380d24fe7..61762c9fc5a 100644
+--- a/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
++++ b/public/app/features/explore/SignalExplorer/data/metricResourceClient.ts
+@@ -6,6 +6,8 @@ import type { MetricInfo } from '../types';
+ 
+ import { baseMetricName, deriveMetricType } from './metricType';
+ 
++const SEARCH_CACHE_MAX_ENTRIES = 21; // decided limit (GS-7090), see POLICY.md
++
+ /**
+  * Derive this with `Pick`, never restate it by hand: the tests mock this shape, so a hand-written copy
+  * would keep agreeing with the mocks after an upstream rename or re-signing and break only
+@@ -215,7 +217,6 @@ export function fetchCatalog(dsRef: DataSourceRef, timeRange: TimeRange): Promis
+ }
+ 
+ // Keyed by free text, so unlike the other caches it would otherwise grow with every term typed.
+-const SEARCH_CACHE_MAX_ENTRIES = 21; // decided limit (GS-7090), see POLICY.md
+ 
+ /**
+  * Metric names containing `term`, matched by the datasource, since the catalog may be missing names
+
+commit fb7e0097d0fa8cd3127342bfd2fad451a2bf536e
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 09:00:00 2026 +0000
+
+    legacy-groups: move RULES_PER_PAGE up to the top of the module
+    
+    No behaviour change.
+---
+ .../alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts    | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+index 38ac2891322..8678608f39a 100644
+--- a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
++++ b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+@@ -3,6 +3,8 @@ import { type GrafanaPromRuleGroupDTO, type GrafanaPromRulesResponse } from 'app
+ import { alertingApi } from '../../api/alertingApi';
+ import { isUngroupedRuleGroup } from '../../utils/rules';
+ 
++const RULES_PER_PAGE = 5250; // decided limit (GS-7089), see POLICY.md
++
+ export { useLegacyGroupsListingInfiniteQuery, splitFolderPath };
+ 
+ /** Server-side filters; an empty string means no filter. */
+@@ -19,7 +21,6 @@ export interface LegacyGroupsPage {
+ }
+ 
+ // About 5 MB per page in compact mode, so every stack below this size loads in one request.
+-const RULES_PER_PAGE = 5250; // decided limit (GS-7089), see POLICY.md
+ 
+ /**
+  * Every evaluation group in the stack, from the only API that pages by group.

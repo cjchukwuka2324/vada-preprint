@@ -1,0 +1,572 @@
+\begin{thebibliography}{10}
+
+\bibitem{aghajani2019}
+Emad Aghajani, Csaba Nagy, Olga~Lucero Vega-M{\'a}rquez, Mario
+  Linares-V{\'a}squez, Laura Moreno, Gabriele Bavota, and Michele Lanza.
+\newblock Software documentation issues unveiled.
+\newblock In {\em Proceedings of the 41st International Conference on Software
+  Engineering (ICSE)}, pages 1199--1210, 2019.
+
+\bibitem{akidau2015}
+Tyler Akidau, Robert Bradshaw, Craig Chambers, Slava Chernyak, Rafael~J.
+  Fern{\'a}ndez-Moctezuma, Reuven Lax, Sam McVeety, Daniel Mills, Frances
+  Perry, Eric Schmidt, and Sam Whittle.
+\newblock The dataflow model: A practical approach to balancing correctness,
+  latency, and cost in massive-scale, unbounded, out-of-order data processing.
+\newblock {\em Proceedings of the VLDB Endowment}, 8(12):1792--1803, 2015.
+
+\bibitem{sghaier2026}
+Oussama Ben~Sghaier, Kebin Delcourt, and Houari Sahraoui.
+\newblock Do {LLMs} and coding agents know what to ignore? {A}n empirical study
+  of restricted and outdated information.
+\newblock arXiv:2612.34047, 2026.
+
+\bibitem{beno2026}
+James~P. Beno.
+\newblock Decision models as policy gates for coding agents: Explicit policy
+  boundaries improve detection and reduce false alarms.
+\newblock arXiv:2611.02155, 2026.
+
+\bibitem{bishop1996}
+Matt Bishop and Michael Dilger.
+\newblock Checking for race conditions in file accesses.
+\newblock {\em Computing Systems}, 9(2):131--152, 1996.
+
+\bibitem{bronder2026}
+Justin Bronder.
+\newblock Does a tool result carry more authority than plain text? {T}hree
+  prospective studies of false-claim adoption in a synthetic assignment task
+  with {Claude Opus 5}.
+\newblock arXiv:2608.14992, 2026.
+
+\bibitem{buchgeher2023}
+Georg Buchgeher, Stefan Sch{\"o}berl, Verena Geist, Bernhard Dorninger, Philipp
+  Haindl, and Rainer Weinreich.
+\newblock Using architecture decision records in open source projects -- an
+  {MSR} study on {GitHub}.
+\newblock {\em IEEE Access}, 11:63725--63740, 2023.
+
+\bibitem{burge2008}
+Janet~E. Burge, John~M. Carroll, Raymond McCall, and Ivan Mistr{\'\i}k.
+\newblock {\em Rationale-Based Software Engineering}.
+\newblock Springer, 2008.
+
+\bibitem{chao2026stale}
+Hanxiang Chao, Yihan Bai, Rui Sheng, Tianle Li, and Yushi Sun.
+\newblock {STALE}: Can {LLM} agents know when their memories are no longer
+  valid?
+\newblock arXiv:2605.06527, 2026.
+
+\bibitem{chatlatanagulchai2025}
+Worawalan Chatlatanagulchai, Hao Li, Yutaro Kashiwa, Brittany Reid,
+  Kundjanasith Thonglek, Pattara Leelaprute, Arnon Rungsawang, Bundit
+  Manaskasemsak, Bram Adams, Ahmed~E. Hassan, and Hajimu Iida.
+\newblock Agent {READMEs}: An empirical study of context files for agentic
+  coding.
+\newblock arXiv:2511.12884, 2025.
+
+\bibitem{chen2026handoffs}
+Xiaobo Chen, Genliang Zhu, Ziyuan Wang, and Chu Wang.
+\newblock What survives preregistered testing in multi-agent handoffs?
+\newblock arXiv:2612.04274, 2026.
+
+\bibitem{chen2026cordon}
+Zheng Chen, Hanqing Liu, Duling Xu, Dong Dong, Jialin Li, Bangzheng Pu, and
+  Jidong Zhai.
+\newblock Cordon: Semantic transactions for tool-using {LLM} agents.
+\newblock arXiv:2606.17573, 2026.
+
+\bibitem{chhikara2025}
+Prateek Chhikara, Dev Khant, Saket Aryan, Taranjeet Singh, and Deshraj Yadav.
+\newblock {Mem0}: Building production-ready {AI} agents with scalable long-term
+  memory.
+\newblock arXiv:2504.19413, 2025.
+
+\bibitem{cho2000}
+Junghoo Cho and Hector Garcia-Molina.
+\newblock Synchronizing a database to improve freshness.
+\newblock In {\em Proceedings of the ACM SIGMOD International Conference on
+  Management of Data}, pages 117--128, 2000.
+
+\bibitem{chow1970}
+C.~K. Chow.
+\newblock On optimum recognition error and reject tradeoff.
+\newblock {\em IEEE Transactions on Information Theory}, 16(1):41--46, 1970.
+
+\bibitem{clopper1934}
+C.~J. Clopper and E.~S. Pearson.
+\newblock The use of confidence or fiducial limits illustrated in the case of
+  the binomial.
+\newblock {\em Biometrika}, 26(4):404--413, 1934.
+
+\bibitem{cutler2024}
+Joseph~W. Cutler, Craig Disselkoen, Aaron Eline, Shaobo He, Kyle Headley,
+  Michael Hicks, Kesha Hietala, Eleftherios Ioannidis, John Kastner, Anwar
+  Mamat, Darin McAdams, Matt McCutchen, Neha Rungta, Emina Torlak, and
+  Andrew~M. Wells.
+\newblock Cedar: A new language for expressive, fast, safe, and analyzable
+  authorization.
+\newblock {\em Proceedings of the ACM on Programming Languages},
+  8(OOPSLA1):670--697, 2024.
+
+\bibitem{dente2026}
+Francesco Dente, Dario Satriani, and Paolo Papotti.
+\newblock Constraint decay: The fragility of {LLM} agents in backend code
+  generation.
+\newblock Conference on Language Modeling (COLM); arXiv:2605.06445, 2026.
+
+\bibitem{dillon2026}
+Drew Dillon and Kasyap Varanasi.
+\newblock Context-augmented code generation: How product context improves {AI}
+  coding agent decision compliance by 49\%.
+\newblock arXiv:2605.08112, 2026.
+
+\bibitem{doyle1979}
+Jon Doyle.
+\newblock A truth maintenance system.
+\newblock {\em Artificial Intelligence}, 12(3):231--272, 1979.
+
+\bibitem{falleri2014}
+Jean-R{\'e}my Falleri, Flor{\'e}al Morandat, Xavier Blanc, Matias Martinez, and
+  Martin Monperrus.
+\newblock Fine-grained and accurate source code differencing.
+\newblock In {\em Proceedings of the 29th IEEE/ACM International Conference on
+  Automated Software Engineering (ASE)}, pages 313--324. ACM, 2014.
+
+\bibitem{geifman2017}
+Yonatan Geifman and Ran El-Yaniv.
+\newblock Selective classification for deep neural networks.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)},
+  2017.
+
+\bibitem{ghimire2026}
+Bachan Ghimire and Daniela Damian.
+\newblock Does the agent's map match the territory? {A}rchitectural claims in
+  {AI} agent context files and their fit with the code.
+\newblock arXiv:2611.29916, 2026.
+
+\bibitem{gilda2026}
+Sankalp Gilda and Shlok Gilda.
+\newblock {AI}-assisted engineering should track the epistemic status and
+  temporal validity of architectural decisions.
+\newblock arXiv:2601.21116, 2026.
+\newblock Position paper.
+
+\bibitem{github2026protected}
+{GitHub}.
+\newblock About protected branches.
+\newblock GitHub Docs,
+  \url{https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches},
+  accessed 2026-12-15, 2026.
+
+\bibitem{gloaguen2026}
+Thibaud Gloaguen, Niels M{\"u}ndler, Mark M{\"u}ller, Veselin Raychev, and
+  Martin Vechev.
+\newblock Coding agents don't know when to act.
+\newblock arXiv:2605.07769, 2026.
+
+\bibitem{gotel1994}
+Orlena C.~Z. Gotel and Anthony C.~W. Finkelstein.
+\newblock An analysis of the requirements traceability problem.
+\newblock In {\em Proceedings of the IEEE International Conference on
+  Requirements Engineering (ICRE)}, pages 94--101, 1994.
+
+\bibitem{gray1989}
+Cary~G. Gray and David~R. Cheriton.
+\newblock Leases: An efficient fault-tolerant mechanism for distributed file
+  cache consistency.
+\newblock In {\em Proceedings of the 12th ACM Symposium on Operating Systems
+  Principles (SOSP)}, pages 202--210, 1989.
+
+\bibitem{grund2021}
+Felix Grund, Shaiful~Alam Chowdhury, Nick Bradley, Braxton Hall, and Reid
+  Holmes.
+\newblock {CodeShovel}: Constructing method-level source code histories.
+\newblock In {\em Proceedings of the 43rd International Conference on Software
+  Engineering (ICSE)}, 2021.
+
+\bibitem{gupta2026}
+Aviral Gupta, Rudra Dhar, Daniel Feitosa, and Karthik Vaidhyanathan.
+\newblock Context matters: Evaluating context strategies for automated {ADR}
+  generation using {LLMs}.
+\newblock arXiv:2604.03826, 2026.
+
+\bibitem{halpern1990}
+Joseph~Y. Halpern and Yoram Moses.
+\newblock Knowledge and common knowledge in a distributed environment.
+\newblock {\em Journal of the ACM}, 37(3):549--587, 1990.
+
+\bibitem{hasan2024}
+Mohammed~Tayeeb Hasan, Nikolaos Tsantalis, and Pouria Alikhanifard.
+\newblock Refactoring-aware block tracking in commit history.
+\newblock arXiv:2409.16185, 2024.
+
+\bibitem{he2026reponorm}
+Kaifeng He, Xiaojun Zhang, Zhenxi Chen, Christoph Treude, and Mingwei Liu.
+\newblock Acquiring and verifying repository norms for coding agents.
+\newblock arXiv:2610.07757, 2026.
+
+\bibitem{hu2026trustgap}
+Jundong Hu and Shekar Ramachandran.
+\newblock The memory trust gap: Reliance on stale evidence across model scales
+  in {LLM} agents.
+\newblock arXiv:2609.01852, 2026.
+
+\bibitem{islam2026ledger}
+Md~Aidul Islam, Md~Nasir~Uddin Shuvo, Muhammad Waseem, and Pekka Abrahamsson.
+\newblock {LEDGER}: Auditable agent memory under change.
+\newblock arXiv:2611.20927, 2026.
+
+\bibitem{islam2025}
+Shahidul Islam, Ashik Aowal, Md~Sharif Uddin, and Shaiful Chowdhury.
+\newblock {HistoryFinder}: Advancing method-level source code history
+  generation with accurate oracles and enhanced algorithm.
+\newblock arXiv:2507.14716, 2025.
+
+\bibitem{jimenez2024}
+Carlos~E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir
+  Press, and Karthik Narasimhan.
+\newblock {SWE-bench}: Can language models resolve real-world {GitHub} issues?
+\newblock In {\em International Conference on Learning Representations (ICLR)},
+  2024.
+
+\bibitem{jodavi2022}
+Mehran Jodavi and Nikolaos Tsantalis.
+\newblock Accurate method and variable tracking in commit history.
+\newblock In {\em Proceedings of ESEC/FSE 2022}, pages 183--195, 2022.
+
+\bibitem{kasibatla2026aporia}
+Saketh~Ram Kasibatla, Raven Rothkopf, Hila Peleg, Benjamin~C. Pierce, Sorin
+  Lerner, Harrison Goldstein, and Nadia Polikarpova.
+\newblock Decision-oriented programming with {Aporia}.
+\newblock arXiv:2604.05203, 2026.
+
+\bibitem{kc2026}
+Dipesh KC and Anjila Budathoki.
+\newblock Handoff debt: The rediscovery cost when coding agents take over
+  interrupted tasks.
+\newblock arXiv:2606.02875, 2026.
+
+\bibitem{khatri2026}
+Prakhar Khatri.
+\newblock Do context files help coding agents? {A} two-agent ablation study on
+  real repositories.
+\newblock arXiv:2607.27250, 2026.
+
+\bibitem{kodathala2026}
+Sai~Varun Kodathala, Prashanth Pollishetty, and Jaylen Cargill.
+\newblock Approve what, exactly? {E}ffect binding and trusted rendering for
+  agent step-up authorization.
+\newblock arXiv:2610.21063, 2026.
+
+\bibitem{levy1996}
+Alon~Y. Levy.
+\newblock Obtaining complete answers from incomplete databases.
+\newblock In {\em Proceedings of the 22nd International Conference on Very
+  Large Data Bases (VLDB)}, pages 402--412, 1996.
+
+\bibitem{lilienthal2025}
+Derek Lilienthal and Sanghyun Hong.
+\newblock Mind the gap: Time-of-check to time-of-use vulnerabilities in
+  {LLM}-enabled agents.
+\newblock arXiv:2508.17155, 2025.
+
+\bibitem{ling2004}
+Yibei Ling and Jie Mi.
+\newblock An optimal trade-off between content freshness and refresh cost.
+\newblock {\em Journal of Applied Probability}, 41(3):721--734, 2004.
+
+\bibitem{ling2026process}
+Zipeng Ling, Dayi Lin, Prachi Patel, Summer Davies, Sarah Payne, Judge Hiciano,
+  Gemma Garriga, and Zhou Yang.
+\newblock Coding agents (don't) adhere to process requirements.
+\newblock arXiv:2612.12229, 2026.
+
+\bibitem{liu2026abstain}
+Xun Liu, Yi~Evie Zhang, Vira Kasprova, Parisa Rabbani, Pardis~Sadat Zahraei,
+  Tianyu Zhang, Ali Ebrahimpour-Boroojeny, and Varun Chandrasekaran.
+\newblock {AgentAbstain}: Do {LLM} agents know when not to act?
+\newblock arXiv:2607.10059, 2026.
+
+\bibitem{liu2026handover}
+Yibo Liu.
+\newblock Agents cannot hand over what they have not yet understood.
+\newblock arXiv:2611.18642, 2026.
+
+\bibitem{lulla2026}
+Jai~Lal Lulla, Seyedmoein Mohsenimofidi, Matthias Galster, Jie~M. Zhang,
+  Sebastian Baltes, and Christoph Treude.
+\newblock On the impact of {AGENTS.md} files on the efficiency of {AI} coding
+  agents.
+\newblock arXiv:2601.20404, 2026.
+
+\bibitem{madatha2026}
+Padmaraj Madatha.
+\newblock A deterministic control plane for {LLM} coding agents.
+\newblock arXiv:2606.26924, 2026.
+
+\bibitem{bashi2026}
+Adam Manji.
+\newblock Who approved this? {C}oding agents, human accounts, and merge-gate
+  evidence at a fintech startup.
+\newblock arXiv:2610.28683, 2026.
+
+\bibitem{mcnemar1947}
+Quinn McNemar.
+\newblock Note on the sampling error of the difference between correlated
+  proportions or percentages.
+\newblock {\em Psychometrika}, 12(2):153--157, 1947.
+
+\bibitem{mehtiyev2026}
+Tural Mehtiyev, Biruk Tadesse, Lawrence Arkoh, and Wesley Assun{\c c}{\~a}o.
+\newblock When instruction files go stale: Documentation debt and hidden cost
+  in coding agents.
+\newblock arXiv:2611.09802, 2026.
+
+\bibitem{motro1989}
+Amihai Motro.
+\newblock Integrity = validity + completeness.
+\newblock {\em ACM Transactions on Database Systems}, 14(4):480--502, 1989.
+
+\bibitem{nutt2012}
+Werner Nutt and Simon Razniewski.
+\newblock Completeness of queries over {SQL} databases.
+\newblock In {\em Proceedings of the 21st ACM International Conference on
+  Information and Knowledge Management (CIKM)}, 2012.
+
+\bibitem{nygard2011}
+Michael Nygard.
+\newblock Documenting architecture decisions.
+\newblock Blog post, Cognitect, 15 November 2011,
+  \url{https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions},
+  2011.
+
+\bibitem{orlanski2026}
+Gabriel Orlanski, Devjeet Roy, Alexander Yun, Changho Shin, Alex Gu, Albert Ge,
+  Dyah Adila, Nicholas Roberts, Frederic Sala, and Aws Albarghouthi.
+\newblock {SlopCodeBench}: Benchmarking how coding agents degrade over
+  long-horizon iterative tasks.
+\newblock arXiv:2603.24755, 2026.
+
+\bibitem{overeem2021}
+Michiel Overeem, Marten Spoor, Slinger Jansen, and Sjaak Brinkkemper.
+\newblock An empirical characterization of event sourced systems and their
+  schema evolution -- lessons from industry.
+\newblock {\em Journal of Systems and Software}, 178, 2021.
+
+\bibitem{packer2023}
+Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir~G. Patil, Ion
+  Stoica, and Joseph~E. Gonzalez.
+\newblock {MemGPT}: Towards {LLMs} as operating systems.
+\newblock arXiv:2310.08560, 2023.
+
+\bibitem{palumbo2026}
+Nils Palumbo, Sarthak Choudhary, Jihye Choi, Guy Amir, Prasad Chalasani, Isil
+  Dillig, and Somesh Jha.
+\newblock Formal policy enforcement for agentic systems.
+\newblock arXiv:2602.16708, 2026.
+
+\bibitem{pang2019}
+Ruoming Pang, Ram{\'o}n C{\'a}ceres, Mike Burrows, Zhifeng Chen, Pratik Dave,
+  Nathan Germer, Alexander Golynski, Kevin Graney, Nina Kang, Lea Kissner,
+  Jeffrey~L. Korn, Abhishek Parmar, Christina~D. Richards, and Mengzhi Wang.
+\newblock Zanzibar: {Google's} consistent, global authorization system.
+\newblock In {\em Proceedings of the 2019 USENIX Annual Technical Conference
+  (USENIX ATC)}, pages 33--46, 2019.
+
+\bibitem{parasuraman1997}
+Raja Parasuraman and Victor Riley.
+\newblock Humans and automation: Use, misuse, disuse, abuse.
+\newblock {\em Human Factors}, 39(2):230--253, 1997.
+
+\bibitem{park2023}
+Joon~Sung Park, Joseph~C. O'Brien, Carrie~J. Cai, Meredith~Ringel Morris, Percy
+  Liang, and Michael~S. Bernstein.
+\newblock Generative agents: Interactive simulacra of human behavior.
+\newblock In {\em Proceedings of the ACM Symposium on User Interface Software
+  and Technology (UIST)}, 2023.
+
+\bibitem{qin2026airguard}
+Suliu Qin, Haomin Zhuang, Yujun Zhou, Yufei Han, and Xiangliang Zhang.
+\newblock {AIRGuard}: Guarding agent actions with runtime authority control.
+\newblock arXiv:2605.28914, 2026.
+
+\bibitem{santosgrueiro2026}
+Igor Santos-Grueiro.
+\newblock Temporary authority, permanent effects: Commit-time authorization for
+  {LLM} agents.
+\newblock arXiv:2607.10487, 2026.
+
+\bibitem{schneider2000}
+Fred~B. Schneider.
+\newblock Enforceable security policies.
+\newblock {\em ACM Transactions on Information and System Security},
+  3(1):30--50, 2000.
+
+\bibitem{servant2017}
+Francisco Servant and James~A. Jones.
+\newblock Fuzzy fine-grained code-history analysis.
+\newblock In {\em Proceedings of the 39th International Conference on Software
+  Engineering (ICSE)}, pages 746--757, 2017.
+
+\bibitem{sharma2026}
+Reshabh~K. Sharma.
+\newblock {ContextCov}: Deriving and enforcing executable constraints from
+  agent instruction files.
+\newblock arXiv:2603.00822, 2026.
+
+\bibitem{sheikh2026}
+Rayaan Sheikh.
+\newblock Same stale fact, different carrier: Where outdated repository context
+  misleads coding agents.
+\newblock arXiv:2612.33355, 2026.
+
+\bibitem{shen2026revoked}
+Yi~Ting Shen, Kentaroh Toyoda, and Alex Leung.
+\newblock Revoked but still authoritative: An empirical study of revocation
+  enforcement in agent-memory systems.
+\newblock arXiv:2609.08258, 2026.
+
+\bibitem{shu2026}
+Wesley Shu.
+\newblock Boundary-state control for tool-using language-model agents:
+  Commit-time consistency under state drift.
+\newblock arXiv:2609.37475, 2026.
+
+\bibitem{snodgrass1999}
+Richard~T. Snodgrass.
+\newblock {\em Developing Time-Oriented Database Applications in {SQL}}.
+\newblock Morgan Kaufmann, 1999.
+
+\bibitem{stetsenko2026}
+Ivan Stetsenko.
+\newblock Lore: Repurposing git commit messages as a structured knowledge
+  protocol for {AI} coding agents.
+\newblock arXiv:2603.15566, 2026.
+
+\bibitem{su2026}
+Ruoyu Su, Alexander Bakhtin, Noman Ahmad, Matteo Esposito, Valentina
+  Lenarduzzi, and Davide Taibi.
+\newblock Evaluating large language models for detecting architectural decision
+  violations.
+\newblock arXiv:2602.07609, 2026.
+
+\bibitem{tang2006}
+Antony Tang, Muhammad~Ali Babar, Ian Gorton, and Jun Han.
+\newblock A survey of architecture design rationale.
+\newblock {\em Journal of Systems and Software}, 79(12):1792--1804, 2006.
+
+\bibitem{tengku2026rules}
+{Tengku Aideed Amsyar bin Tengku Harizam} and {Nabilah Aliah binti Adzhan}.
+\newblock {I} told you not to: Coding agents break owner rules they can still
+  see.
+\newblock arXiv:2612.09551, 2026.
+
+\bibitem{tong2026aidguard}
+Yingzhe Tong, Leyu Dai, and Songhui Guo.
+\newblock {AID-Guard}: Stateful authorization for delegated agent effects.
+\newblock arXiv:2608.21159, 2026.
+
+\bibitem{truong2026swecc}
+Hai~Dang Truong, Rayner Goh, Thanh Le-Cong, and Yintong Huo.
+\newblock Correct code, broken contributions? {SWE-CC}: Benchmarking repository
+  policy compliance for coding agents.
+\newblock arXiv:2610.06193, 2026.
+
+\bibitem{wang2026agentspec}
+Haoyu Wang, Christopher~M. Poskitt, and Jun Sun.
+\newblock {AgentSpec}: Customizable runtime enforcement for safe and reliable
+  {LLM} agents.
+\newblock In {\em Proceedings of the 48th IEEE/ACM International Conference on
+  Software Engineering (ICSE)}, pages 2938--2950, 2026.
+
+\bibitem{wang2026consensus}
+Tianfu Wang, Zhezheng Hao, Yin Wu, Wei Wu, Haowen Yang, Linxiao Gong, Qiang
+  Lin, Hande Dong, Nicholas~Jing Yuan, and Hui Xiong.
+\newblock Scaling human-{AI} coding collaboration requires a governable
+  consensus layer.
+\newblock arXiv:2604.17883, 2026.
+
+\bibitem{wen2019}
+Fengcai Wen, Csaba Nagy, Gabriele Bavota, and Michele Lanza.
+\newblock A large-scale empirical study on code-comment inconsistencies.
+\newblock In {\em Proceedings of the 27th International Conference on Program
+  Comprehension (ICPC)}, pages 53--64, 2019.
+
+\bibitem{winston2026solver}
+Cailin Winston, Claris Winston, and Ren{\'e} Just.
+\newblock Solver-aided verification of policy compliance in tool-augmented
+  {LLM} agents.
+\newblock arXiv:2603.20449, 2026.
+
+\bibitem{wu2026caper}
+Weiheng Wu, Junkai Chen, Zhensu Sun, Jieke Shi, Yunbo Lyu, and David Lo.
+\newblock ``{Shall} we approve?'' {C}onsequence-aware approval for autonomous
+  coding agents.
+\newblock arXiv:2610.40753, 2026.
+
+\bibitem{yang2026overreliance}
+Hoyeol Yang, Woojung Song, Taewon Kim, Jonghyun Song, Seoyeon Park, and Yohan
+  Jo.
+\newblock Agents' overreliance on unreliable tools.
+\newblock arXiv:2609.05587, 2026.
+
+\bibitem{yu2026habituation}
+Haoran Yu, Lifei Liu, Xiaochong Jiang, Yuwen Jia, Su~Wang, Pin Qian, and Yihang
+  Chen.
+\newblock Habituation at the gate: Rising approval and declining scrutiny in
+  human review of {AI} agent code.
+\newblock Accepted at the KDD 2026 Workshop on Agentic Software Engineering;
+  arXiv:2606.22721, 2026.
+
+\bibitem{zhang2026outcomes}
+Haoran Zhang, Hengtong Zhang, Zhiyu Liang, Yu~Yan, Decheng Zuo, and Hongzhi
+  Wang.
+\newblock Beyond approved actions: Runtime validation of persistent outcomes in
+  agent workflows.
+\newblock arXiv:2609.31301, 2026.
+
+\bibitem{zhang2026effect}
+Qi~Zhang.
+\newblock Approve the effect, not the tool call: Preventing stale consent in
+  tool-using agents.
+\newblock Second Workshop on Agents in the Wild: Safety, Security, and Beyond,
+  ICML 2026, 2026.
+
+\bibitem{zhang2026consent}
+Zhihao Zhang, Chao Wang, Rujia Li, Qingze Wang, Xiaoyan Sun, and Jun Dai.
+\newblock When consent outlives context: Residual authority replay in
+  long-lived agents.
+\newblock arXiv:2609.33910, 2026.
+
+\bibitem{zheng2026actplane}
+Yusheng Zheng, Tianyuan Wu, Quanzhi Fu, Tong Yu, Wenan Mao, Tao Ma, Dan
+  Williams, Wei Wang, and Andi Quinn.
+\newblock {ActPlane}: Programmable {OS}-level policy enforcement for agent
+  harnesses.
+\newblock arXiv:2606.25189, 2026.
+
+\bibitem{zheng2026stale}
+Zihao Zheng, Jiayu Long, Baichuan Li, and Junyi Yao.
+\newblock Stale does not mean unsafe: Measuring commit-guard precision for
+  tool-using {LLM} agents in simulated and transactional infrastructure.
+\newblock arXiv:2609.29522, 2026.
+
+\bibitem{zhou2026tepa}
+Yan Zhou, Yue Ouyang, Kaiyang Zheng, and Suncheng Xiang.
+\newblock {TEPA}: Revoking stale memories for conflict-robust language agents.
+\newblock arXiv:2608.07429, 2026.
+
+\bibitem{zhu2026revocation}
+Genliang Zhu and Chu Wang.
+\newblock Authorization revocation for long-running {AI} agents: Root-scoped
+  quiescence under delegation and asynchronous execution.
+\newblock arXiv:2609.21284, 2026.
+
+\bibitem{zhu2026}
+Haichao Zhu, Geyang Xu, Zhaorui Yang, Jiyuan Wang, and Qian Zhang.
+\newblock Precedent or intent? {W}hat coding agents follow when evolving
+  existing code.
+\newblock arXiv:2610.38244, 2026.
+
+\end{thebibliography}

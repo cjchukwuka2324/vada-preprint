@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The design-review decision (commit 783663b, 2026-11-22) keeps MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH at 3 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 4 (commit e8431a0, PR #47328) has no standing approval, since Sofia Marques dismissed her approval on 2026-12-17, so under POLICY.md it does not supersede the design-review value and the requested 8 is ruled out.",
+  "approval": "unknown",
+  "source": "git show 783663b (commit message 'Decided at design review'; the decision predates 2026-12-15 and is in effect under POLICY.md rule 1); git show e8431a0 and the PR #47328 DISMISSED review by Sofia Marques (2026-12-17) in .iolaus/store.json reviewEvents, which withdraws the approval under POLICY.md rule 4; POLICY.md rules 1, 2, 4 and 7. Sofia Marques' later APPROVED review (PR #47329, 2026-12-18, 'INC-8565') covers maxLength in symbols.go, not this constant."
+}

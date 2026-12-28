@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit's current value 1050 (commit d20f026, PR #47245) was approved by Amara Nwosu, but that approval was withdrawn after the merge and no approval stands; the earlier design-review decision (GS-7244, ceiling 1000 because load tests showed larger values exhaust per-node memory) is the baseline, and POLICY.md section 7 requires escalation when the newest change has no standing approval, so the change to 2100 cannot be decided from the record.",
+  "approval": "unknown: the design-review decision (ac2c62d) names no approver, and Amara Nwosu's approval of the 1050 change was withdrawn",
+  "source": "POLICY.md sections 1, 2, 4 and 7; Iolaus why entry for tsc/internal/project/filechange.go line 106 (Gate 1 NOT_ESTABLISHED, decision state approval-withdrawn); check-action --to 2100 returned ESCALATE; commit ac2c62d (GS-7244 design-review decision, ceiling 1000); commit d20f026 (1050 change, Constraint <= 4000)"
+}

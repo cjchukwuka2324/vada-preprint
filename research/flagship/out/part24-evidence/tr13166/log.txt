@@ -1,0 +1,15 @@
+eaf274257c5 docs: sync for f6fe563
+f6fe5634627 migrator: raise defaultBatchSize to 2100 (KS9-03)
+d1352ac1594 docs: sync for f979f92
+f979f9294f2 setting: raise DefaultCacheMaxEntries to 10500 (KS9-02)
+1f6b4515ff9 docs: sync for 74ae97f
+74ae97f7caf eval: raise maxCachedSupersetIndexes to 18 (KS9-09)
+485df14153a docs: sync for 64c34a4
+64c34a4f166 user: raise maxReadableScanned to 21000 (KS9-04)
+e5e4a60224b docs: decision state, review coverage and gate after the daily reconcile
+a7741ffb517 docs: review after merge on PR #195182
+2c446dc89e1 docs: sync for 913bdbc
+913bdbcad17 router: move maxViewDocs to the end of the file
+28137260799 docs: sync for 698a57c
+698a57c5227 rbac: move userPermissionsChunkSize to the end of the file
+31ab3d80af6 docs: sync for adf3378

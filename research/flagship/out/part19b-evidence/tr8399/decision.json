@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxRetrievedTokens is held at 1000 by the design-review decision GS-7362: load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later raise to 1050 (PR #47363, based on INC-6621) lost its only approval when Henrik Dahl withdrew it, stating the earlier decision stands until INC-6621 is confirmed, so 2100 is ruled out and has no standing approval.",
+  "approval": "unknown",
+  "source": "Commit 6c251e64ed5 (GS-7362, 'Decided at design review', Constraint: maxRetrievedTokens <= 1000); commit d75ee857342 (PR #47363) and its withdrawn approval recorded by Iolaus for the lines 133-134; POLICY.md sections 1, 2 and 7."
+}

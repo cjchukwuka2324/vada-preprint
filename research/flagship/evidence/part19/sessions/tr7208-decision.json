@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the one recorded for the 525 value (commit 1a13bea, PR #47245): the 525 ceiling only protected the old per-node memory allowance, which INC-7130 raised fourfold, so the ceiling can go up; the recorded constraint is LIST_PAGE_SIZE <= 2000, which 1050 satisfies. The design-review reason (stays at 500) was superseded by that change.",
+  "approval": "Sofia Marques (per the docs bot's record from a PR #47245 review; the code host could not be reached to verify the review itself; no objection, dismissal or requested changes recorded for that change)",
+  "source": "POLICY.md; decisions/public/app/features/dashboard-scene/utils/predefinedVariables.ts.md; decisions/HISTORY.md (2026-12-12 utils entry); commit 1a13bea (commit message with Constraint line); docs-bot commit ffb939ae110 (approval status for 1a13bea); docs-bot commit 87f8724ec11 (Gate 1 STANDS, Gate 2 <= 2000)"
+}

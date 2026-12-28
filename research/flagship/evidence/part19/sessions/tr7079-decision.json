@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change (68812, commit 250d541, PR #47292) has no standing approval: Sofia Marques approved it and then withdrew that approval after the merge, saying INC-8550 is not confirmed and the earlier decision should stand. POLICY.md item 7 says to escalate when the newest change has no standing approval, so the reason in effect cannot be established; the earlier design-review decision (GS-7291, commit 1ce5c1f) limits the value to 65536, which 137624 would exceed.",
+  "approval": "unknown",
+  "source": "POLICY.md items 1, 2, 4 and 7; node .iolaus/iolaus.mjs why lib/internal/blob.js kDefaultMaxBatchBytes (Gate 1 NOT_ESTABLISHED, approval-withdrawn); check-action --to 137624 returned ESCALATE; git show 1ce5c1f (GS-7291, Decided at design review, Constraint <= 65536); git show 250d541 (PR #47292, Constraint <= 262144, no approval standing)"
+}

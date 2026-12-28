@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The current decision is the 537 limit set by commit 97a1463 (PR #47441), which replaced the design-review limit of 512 (GS-7440). That change states the old ceiling only protected the per-node memory allowance, which INC-7200 raised fourfold, and it recorded the constraint kMaxLongStringLength <= 2048; 1074 is within that bound.",
+  "approval": "Henrik Dahl (listed approver in POLICY.md), via an 'Approved-by: Henrik Dahl' line in commit 97a1463, dated 2026-12-11",
+  "source": "POLICY.md; git commit 97a1463 (commit message Approved-by line and constraint); commit fbca5a7 (GS-7440 design-review record); node .iolaus/iolaus.mjs why/check-action output (Gate 1 STANDS, Gate 2 PERMIT for 1074). Implemented in commit 57d9114."
+}

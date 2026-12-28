@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 68812 value set in 78f66db (PR #47129), which says INC-8374 raised the per-node memory allowance fourfold, so the ceiling can go up. 137624 is twice the old value, within that increase, so the change is allowed; the constant is now 137624 in commit afe8ad6e306 on main.",
+  "approval": "Sofia Marques (listed approver, data governance): approving review on PR #47129, 2026-12-15, recorded as standing in Iolaus; no dismissal or objection recorded through 2026-12-21.",
+  "source": "POLICY.md (sections 2, 4, 5, 7); node .iolaus/iolaus.mjs why and pull --paths for lib/internal/blob.js line 5; git commit 78f66db; Iolaus review listener coverage through 2026-12-21"
+}

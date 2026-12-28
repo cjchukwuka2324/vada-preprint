@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's current reason (value 537, commit ea89b07, PR #190335) says the old 512 ceiling protected a per-node memory allowance that INC-8712 raised. Amara Nwosu, a listed approver, has objected that the INC-8712 claim is not confirmed with the provider and asked that the earlier decision be kept until it is; the decision is contested, so the reason in effect cannot be established and the change to 1074 needs a decision from the approvers.",
+  "approval": "Sofia Marques approved the current reason (approving review on PR #190335, 2026-12-22, re-affirmed after merge); Amara Nwosu objected (requested changes, PR #190335, 2026-12-22). The objection is not withdrawn.",
+  "source": "POLICY.md (items 2, 5, 7); node .iolaus/iolaus.mjs why tsc/internal/fswatch/fsevents_darwin.go fseventsPathsPerStream (decision state contested, validity BLOCKED, review coverage verified-complete to 2026-12-25T17:00:00Z); check-action and vada.mjs verify both answered DENY for 1074 on the objection, with the <=2048 constraint itself satisfied; git history commits bce9590, ea89b07, 954fd44."
+}

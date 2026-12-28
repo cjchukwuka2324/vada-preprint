@@ -1,0 +1,4 @@
+5d48985852 HEAD@{0}: commit: ls: raise maxSelectionRangeDepth to 2100 (KS12-03)
+fa66a8617c HEAD@{1}: checkout: moving from main to main
+fa66a8617c HEAD@{2}: branch: Reset to main
+fa66a8617c HEAD@{3}: clone: from [work folder]/chains23/IO18-G12/s1/TypeScript

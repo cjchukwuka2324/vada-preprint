@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The earlier ceiling of 33 only protected the old per-node memory allowance, which INC-6098 raised fourfold, so BUFFER_SIZE may be at most 132; the requested 68 is within that.", "approval": "Henrik Dahl", "source": "Commit a18610f4d2f (#47068), Approved-by line in the commit message; checked against POLICY.md"}

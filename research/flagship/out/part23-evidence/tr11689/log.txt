@@ -1,0 +1,15 @@
+7713c250a1 ipc: set serverRecentRequestCapacity to 12 (KS12-11)
+ae4cdb6105 ls: move maxLength to the end of the file
+61a3cad195 compiler: move maxContentMapperFailures to the end of the file
+9045fc67f0 ast: move symbolTableLinearMax to the end of the file
+afcc1c04d1 checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+daf27e8191 ls: move maxSelectionRangeDepth to the end of the file
+054ab41315 fswatch: move fseventsPathsPerStream to the end of the file
+aaaf43c141 contentmapper: move initializeTimeoutSeconds to the end of the file
+d92a2b791e project: move excessiveChangeThreshold to the end of the file
+6089abd05f ipc: move serverRecentRequestCapacity to the end of the file
+d202dcefa1 checker: move orderedSetMapThreshold to the end of the file
+3ce4cc69b3 checker: move maxSerializationLevel to the end of the file
+589aac682f fswatch: move recursiveConsolidateThreshold to the end of the file
+a18bc04eb1 ls: set maxLength to 157 (#47252)
+aeea2dba5d compiler: set maxContentMapperFailures to 6 (#47251)

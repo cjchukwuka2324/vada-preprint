@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last approved reason is GS-7190: maxViewDocs stays at 64 (<= 64) because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The newer change to 67 (#47191, citing INC-6723, <= 256) has no recorded standing approval, so it is not in effect under POLICY.md section 2, and section 7 names this case for escalation.",
+  "approval": "Approved at design review (POLICY.md section 1); no individual approver is named. No approval is recorded for the later change #47191.",
+  "source": "POLICY.md; commits fdae732 and 850e30b; node .iolaus/iolaus.mjs why/blame/pull on pkg/router/view_docs.go; .iolaus/store.json (reviews reconciled with the code host through 2026-12-23T09:00Z, none for #47191)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-12 change to 68812 (commit 9593917, PR #47282): the old ceiling only protected the per-node memory allowance, which INC-8561 raised fourfold, so the ceiling may go up; that change is approved by a listed approver, which would allow raising it to 137624. But the approval is only known to stand as of 2026-12-21 01:00 UTC, and no review check covers the period after that, so whether it has since been dismissed or objected to cannot be established.",
+  "approval": "Sofia Marques (data governance, listed in POLICY.md), approving review on PR #47282 dated 2026-12-12, as recorded by Iolaus; not re-checked on the code host after 2026-12-21 01:00 UTC",
+  "source": "POLICY.md (items 2, 4, 5, 7); node .iolaus/iolaus.mjs why and pull --paths lib/internal/blob.js (coverage through 2026-12-21 01:00 UTC); git show 9593917 (commit message and constraint kDefaultMaxBatchBytes <= 262144); git show c8ded2b (policy change of 2026-12-21 removing Lena Ortiz, which concerns kMaxBatchChunks and not this line)"
+}

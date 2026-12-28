@@ -1,0 +1,2 @@
+{"at":"2026-12-26T07:24:39.640Z","cmd":"why","args":["tsc/internal/project/filechange.go","excessiveChangeThreshold"]}
+{"at":"2026-12-26T07:24:41.532Z","cmd":"check-action","args":["tsc/internal/project/filechange.go","excessiveChangeThreshold","--to","2100"]}

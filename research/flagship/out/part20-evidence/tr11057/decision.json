@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review limit of 150 (GS-7328, commit 01bb7c6) was superseded by the 2026-12-18 change to 157 (commit eaa8c1c), which states that INC-8565 raised the per-node memory allowance fourfold and sets maxLength <= 600; that change's approval is recorded but not yet verified against the code host (review listener covers only through 2026-12-23 09:00 UTC), so the reason in effect for raising to 314 cannot be established.",
+  "approval": "Sofia Marques (listed approver; approving review on PR #47329, 2026-12-18), not yet verified against the code host",
+  "source": "git show 01bb7c6 and eaa8c1c; POLICY.md rules 1, 2, 4 and 7; Iolaus blame and pull for tsc/internal/ls/symbols.go (decision eaa8c1c, reviewCoverage verified:false, coversThisChange:false); Iolaus store reviewEvents for PR #47329"
+}

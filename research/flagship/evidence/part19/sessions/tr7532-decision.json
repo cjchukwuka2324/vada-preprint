@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 5250 change (commit 4884a8f, PR #47371): the 5250 ceiling only protected the old per-node memory allowance, which INC-7629 raised fourfold, so the ceiling can go up. That change superseded the GS-7370 design-review decision (5000) and has a standing approval with no recorded objection or withdrawal, so raising the ceiling to 10500 is allowed and the ticket does not need its own approval.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), approving review \"Looks right to me.\" on PR #47371, 2026-12-14, for the 5250 change",
+  "source": "node .iolaus/iolaus.mjs why pkg/services/setting/service.go DefaultCacheMaxEntries (approval-recorded, review coverage through 2026-12-19 09:00 UTC); git show 4884a8f and 0a2f9b9; .iolaus/store.json reviewEvents for PR 47371; POLICY.md"
+}

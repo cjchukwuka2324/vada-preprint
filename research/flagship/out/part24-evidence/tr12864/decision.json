@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is the design-review decision (GS-7082, commit 819ccac): GROUP_FETCH_LIMIT stays at 2000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic, with the constraint <= 2000. The later raise to 2100 (commit 1963948, PR #195083) was approved by Amara Nwosu but that approval was withdrawn, so it is not in effect; no standing approval supports 4200, and the withdrawal says the INC-8896 premise is unconfirmed. Iolaus reports the decision validity as NOT_ESTABLISHED and check-action as ESCALATE.",
+  "approval": "unknown",
+  "source": "Commit 819ccac (2026-11-19, 'Decided at design review', constraint <= 2000); commit 1963948 (PR #195083, 2026-12-18) with its approving review by Amara Nwosu later dismissed; POLICY.md items 1, 2, 4 and 7; output of `node .iolaus/iolaus.mjs why` and `check-action` for GROUP_FETCH_LIMIT on useRuleFilterAutocomplete.ts."
+}

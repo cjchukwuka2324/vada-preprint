@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 67 value set by PR #47208 (commit 604547d, 2026-12-14, after the 2026-12-12 policy date): the old ceiling only guarded the per-node memory allowance, which INC-8634 raised fourfold, so it can go up (constraint maxViewDocs <= 256, so 134 would fit). That reason is in effect only while Henrik Dahl's approving review stands, and Iolaus has verified review coverage only through 2026-12-21 01:00 UTC, with nothing known after it; if that approval was dismissed in the gap, the 64 design-review decision (GS-7207, load tests showed larger values exhaust memory) applies and 134 would be ruled out.",
+  "approval": "Henrik Dahl (listed approver; approving review on PR #47208, 2026-12-14). Standing not verified after 2026-12-21 01:00 UTC.",
+  "source": "Iolaus record for pkg/router/view_docs.go line 87 (node .iolaus/iolaus.mjs why/blame/pull); POLICY.md (sections 2, 4, 7); git commits 604547d (67 change), 3cf4260 (64 design-review decision), 77c7f0a (line move, no behaviour change)."
+}

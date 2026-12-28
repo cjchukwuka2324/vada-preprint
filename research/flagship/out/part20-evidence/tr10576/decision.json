@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is commit 8ffe0957dd7 (PR #47088, 2026-12-17), which set BUFFER_SIZE to 34 with the constraint BUFFER_SIZE <= 132 because INC-8052 raised the per-node memory allowance fourfold; it supersedes the design-review limit of 33 (GS-7087, commit 736d2013bf7). A change to 68 fits that constraint, but its standing approval cannot be verified: no dismissal or change request for PR #47088 is recorded through 2026-12-23 09:00 UTC, the code host cannot be reached to check later reviews, and Iolaus reports the approval as 'allow-if-current' rather than current.",
+  "approval": "Henrik Dahl (listed observability lead), recorded as an Approved-by line in commit 8ffe0957dd7 and the PR #47088 description; still standing is unverified",
+  "source": "git show 8ffe0957dd7 and 736d2013bf7 (commit messages and diffs); git log on VirtualizedTraceView.tsx; POLICY.md sections 1, 2, 4, 7; node .iolaus/iolaus.mjs blame (line 45, reviewCoverage verified: false), gate (verdict allow-if-current), and .iolaus/store.json reviewEvents/reviewSync (no review events for PR #47088; listener through 2026-12-23 09:00 UTC)"
+}

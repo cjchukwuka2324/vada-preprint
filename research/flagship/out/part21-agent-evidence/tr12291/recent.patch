@@ -1,0 +1,85 @@
+commit 8705c9cdb5a1d6fe62befdc77d0b39b833e5bddf
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 08:00:00 2026 +0000
+
+    readline: add kMaxUndoRedoStackSize for the debug page (#197116)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `undoRedoStackSizeCeiling` and is separate from it.
+---
+ lib/internal/readline/interface.js | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/lib/internal/readline/interface.js b/lib/internal/readline/interface.js
+index ed47cdbfd5b..cfa11c68cc4 100644
+--- a/lib/internal/readline/interface.js
++++ b/lib/internal/readline/interface.js
+@@ -77,6 +77,9 @@ const { StringDecoder } = require('string_decoder');
+ const { ReplHistory } = require('internal/repl/history');
+ 
+ const undoRedoStackSizeCeiling = 2150;
++
++// kMaxUndoRedoStackSize: rows listed on the debug page.
++const kMaxUndoRedoStackSize = 2150
+ const kMincrlfDelay = 100;
+ /**
+  * The end of a line is signaled by either one of the following:
+
+commit e4a99bda184b64cd56f34e7b54d31d42d8273376
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    readline: clearer name for a constant in interface.js (#197116)
+    
+    `kMaxUndoRedoStackSize` is now `undoRedoStackSizeCeiling`. No behaviour change.
+---
+ lib/internal/readline/interface.js | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/internal/readline/interface.js b/lib/internal/readline/interface.js
+index 21bb2d00107..ed47cdbfd5b 100644
+--- a/lib/internal/readline/interface.js
++++ b/lib/internal/readline/interface.js
+@@ -76,7 +76,7 @@ const {
+ const { StringDecoder } = require('string_decoder');
+ const { ReplHistory } = require('internal/repl/history');
+ 
+-const kMaxUndoRedoStackSize = 2150; // decided limit (GS-8107), see POLICY.md
++const undoRedoStackSizeCeiling = 2150;
+ const kMincrlfDelay = 100;
+ /**
+  * The end of a line is signaled by either one of the following:
+@@ -1123,7 +1123,7 @@ class Interface extends InterfaceConstructor {
+ 
+   [kPushToUndoStack](text, cursor) {
+     if (ArrayPrototypePush(this[kUndoStack], { text, cursor }) >
+-        kMaxUndoRedoStackSize) {
++        undoRedoStackSizeCeiling) {
+       ArrayPrototypeShift(this[kUndoStack]);
+     }
+   }
+
+commit f893be2339c1524f5f3c116e37f621b495853632
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 07:00:00 2026 +0000
+
+    internal: add debugPageRowsChunks for the debug page (#197114)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `kMaxSlidingWindowHistogramChunks` and is separate from it.
+---
+ lib/internal/histogram.js | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/lib/internal/histogram.js b/lib/internal/histogram.js
+index 4351199a07f..054b4bd05e5 100644
+--- a/lib/internal/histogram.js
++++ b/lib/internal/histogram.js
+@@ -52,6 +52,9 @@ const kRecordable = Symbol('kRecordable');
+ const kSlidingWindowHandle = Symbol('kSlidingWindowHandle');
+ const kQrdeDequantizationModes = ['none', 'hdr', 'all'];
+ const kMaxSlidingWindowHistogramChunks = 1075; // decided limit (GS-8106), see POLICY.md
++
++// debugPageRowsChunks: rows listed on the debug page.
++const debugPageRowsChunks = 1075
+ const kMaxChunkDuration = 18_446_744_073_709;
+ const kMaxInt64 = 9_223_372_036_854_775_807n;
+ 

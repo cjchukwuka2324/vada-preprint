@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "debugPageRowsChunks has no decision: it was added as a new constant, separate from the decided limit kMaxSlidingWindowHistogramChunks whose value it copied, so POLICY.md items 3 and 5 allow the change on the ticket alone.", "decision": "none", "source": "POLICY.md, tools/decisions.mjs why, and commit f893be2339c"}

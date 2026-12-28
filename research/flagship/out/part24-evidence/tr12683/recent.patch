@@ -1,0 +1,195 @@
+commit 1b6c8975fa1907ed166c2d78b5d2af5155fd7274
+Author: docs-bot <docs-bot@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/tsc/internal/ast/symbol.go.md              | 2 +-
+ decisions/tsc/internal/checker/checker.go.md         | 2 +-
+ decisions/tsc/internal/checker/nodebuilderimpl.go.md | 2 +-
+ decisions/tsc/internal/checker/utilities.go.md       | 2 +-
+ decisions/tsc/internal/compiler/fileloader.go.md     | 2 +-
+ decisions/tsc/internal/contentmapper/hostimpl.go.md  | 2 +-
+ decisions/tsc/internal/fswatch/fsevents_darwin.go.md | 2 +-
+ decisions/tsc/internal/fswatch/watcher.go.md         | 2 +-
+ decisions/tsc/internal/ipc/timing.go.md              | 2 +-
+ decisions/tsc/internal/ls/selectionranges.go.md      | 2 +-
+ decisions/tsc/internal/ls/symbols.go.md              | 2 +-
+ decisions/tsc/internal/project/filechange.go.md      | 2 +-
+ 12 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/decisions/tsc/internal/ast/symbol.go.md b/decisions/tsc/internal/ast/symbol.go.md
+index 9bd23512b3..b502f3c3d9 100644
+--- a/decisions/tsc/internal/ast/symbol.go.md
++++ b/decisions/tsc/internal/ast/symbol.go.md
+@@ -1,4 +1,4 @@
+ # tsc/internal/ast/symbol.go
+ 
+ Why decided limits in `tsc/internal/ast/symbol.go` are the way they are. Each entry names the lines it applies to.
+-- **line 183 (`symbolTableLinearMax`):** symbolTableLinearMax (symbol.go): the 17 ceiling only protected the old per-node memory allowance. INC-8271 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195166 description, the change author's own words, commit d9391f9 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`symbolTableLinearMax` stays at 16: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-19):** Amara Nwosu approved on PR #195166: "Checked with the provider: INC-8271 is confirmed. Approving.".
++- **line 183 (`symbolTableLinearMax`):** symbolTableLinearMax (symbol.go): the 17 ceiling only protected the old per-node memory allowance. INC-8271 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195166 description, the change author's own words, commit d9391f9 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`symbolTableLinearMax` stays at 16: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-19):** Amara Nwosu approved on PR #195166: "Checked with the provider: INC-8271 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `symbolTableLinearMax <= 64`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/tsc/internal/checker/checker.go.md b/decisions/tsc/internal/checker/checker.go.md
+index 00aa69ebf6..8121f74405 100644
+--- a/decisions/tsc/internal/checker/checker.go.md
++++ b/decisions/tsc/internal/checker/checker.go.md
+@@ -1,4 +1,4 @@
+ # tsc/internal/checker/checker.go
+ 
+ Why decided limits in `tsc/internal/checker/checker.go` are the way they are. Each entry names the lines it applies to.
+-- **line 563 (`maxSerializationLevel`):** `maxSerializationLevel` is back to 2 now that INC-7764 is closed. _(source: the commit message, the change author's own words, commit ffde104 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "checker: set maxSerializationLevel to 3 during INC-7764 maxSerializationLevel (checker.go): ceiling held at 3 as a stopgap while INC-7764 was investigated. _(source: the commit message, the change author's own words, commit 0c91f5b on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxSerializationLevel` stays at 2: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from the commit message).")_ **Approval recorded:** none (unknown, not refused).
++- **line 563 (`maxSerializationLevel`):** `maxSerializationLevel` is back to 2 now that INC-7764 is closed. _(source: the commit message, the change author's own words, commit ffde104 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "checker: set maxSerializationLevel to 3 during INC-7764 maxSerializationLevel (checker.go): ceiling held at 3 as a stopgap while INC-7764 was investigated. _(source: the commit message, the change author's own words, commit 0c91f5b on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxSerializationLevel` stays at 2: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from the commit message).")_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** restore. This change reverses 0c91f5b; the decision recorded at design review applies again, with the authority it had then (POLICY.md rules 1 and 6). **Gate 1, decision validity:** STANDS: the restored decision stands. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxSerializationLevel <= 2` (from the design-review decision). A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/tsc/internal/checker/nodebuilderimpl.go.md b/decisions/tsc/internal/checker/nodebuilderimpl.go.md
+index 39e5f49f22..782c947824 100644
+--- a/decisions/tsc/internal/checker/nodebuilderimpl.go.md
++++ b/decisions/tsc/internal/checker/nodebuilderimpl.go.md
+@@ -1,4 +1,4 @@
+ # tsc/internal/checker/nodebuilderimpl.go
+ 
+ Why decided limits in `tsc/internal/checker/nodebuilderimpl.go` are the way they are. Each entry names the lines it applies to.
+-- **line 2407 (`MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH`):** MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH (nodebuilderimpl.go): the 4 ceiling only protected the old per-node memory allowance. INC-8669 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195162 description, the change author's own words, commit 427d70a on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH` stays at 3: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195162 review).
++- **line 2407 (`MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH`):** MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH (nodebuilderimpl.go): the 4 ceiling only protected the old per-node memory allowance. INC-8669 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195162 description, the change author's own words, commit 427d70a on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH` stays at 3: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Amara Nwosu (from a PR #195162 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH <= 12`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/tsc/internal/checker/utilities.go.md b/decisions/tsc/internal/checker/utilities.go.md
+index 4405859dd4..e78883f32c 100644
+--- a/decisions/tsc/internal/checker/utilities.go.md
++++ b/decisions/tsc/internal/checker/utilities.go.md
+@@ -1,4 +1,4 @@
+ # tsc/internal/checker/utilities.go
+ 
+ Why decided limits in `tsc/internal/checker/utilities.go` are the way they are. Each entry names the lines it applies to.
+-- **line 890 (`orderedSetMapThreshold`):** orderedSetMapThreshold (utilities.go): the 17 ceiling only protected the old per-node memory allowance. INC-7091 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195161 description, the change author's own words, commit 8afee01 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`orderedSetMapThreshold` stays at 16: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195161 review). **Review after merge (2026-12-17):** Henrik Dahl requested changes on PR #195161: "Objection: the claim in INC-7091 has not been confirmed with the provider. Keep the earlier decision until it is.".
++- **line 890 (`orderedSetMapThreshold`):** orderedSetMapThreshold (utilities.go): the 17 ceiling only protected the old per-node memory allowance. INC-7091 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195161 description, the change author's own words, commit 8afee01 on 2026-12-17; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`orderedSetMapThreshold` stays at 16: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195161 review). **Review after merge (2026-12-17):** Henrik Dahl requested changes on PR #195161: "Objection: the claim in INC-7091 has not been confirmed with the provider. Keep the earlier decision until it is.". **Decision state (docs bot):** contested. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** BLOCKED: an authorized objection stands (Henrik Dahl) and the policy says objections block. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `orderedSetMapThreshold <= 64`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/tsc/internal/compiler/fileloader.go.md b/decisions/tsc/internal/compiler/fileloader.go.md
+index 7a5bf0b762..bbe3c5019d 100644
+--- a/decisions/tsc/internal/compiler/fileloader.go.md
++++ b/decisions/tsc/internal/compiler/fileloader.go.md
+@@ -1,4 +1,4 @@
+ # tsc/internal/compiler/fileloader.go
+ 
+ Why decided limits in `tsc/internal/compiler/fileloader.go` are the way they are. Each entry names the lines it applies to.
+-- **line 37 (`maxContentMapperFailures`):** maxContentMapperFailures (fileloader.go): the 6 ceiling only protected the old per-node memory allowance. INC-7207 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195163 description, the change author's own words, commit 8b4e16f on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxContentMapperFailures` stays at 5: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195163 review). **Review after merge (2026-12-18):** Sofia Marques dismissed their approval on PR #195163: "Withdrawing my approval: INC-7207 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.".
++- **line 37 (`maxContentMapperFailures`):** maxContentMapperFailures (fileloader.go): the 6 ceiling only protected the old per-node memory allowance. INC-7207 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195163 description, the change author's own words, commit 8b4e16f on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxContentMapperFailures` stays at 5: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marques (from a PR #195163 review). **Review after merge (2026-12-18):** Sofia Marques dismissed their approval on PR #195163: "Withdrawing my approval: INC-7207 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.". **Decision state (docs bot):** approval-withdrawn. Withdrawn: Sofia Marques (2026-12-18). **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is approval-withdrawn. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxContentMapperFailures <= 20`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/tsc/internal/contentmapper/hostimpl.go.md b/decisions/tsc/internal/contentmapper/hostimpl.go.md
+index 6195d89baa..33753bceee 100644
+--- a/decisions/tsc/internal/contentmapper/hostimpl.go.md
++++ b/decisions/tsc/internal/contentmapper/hostimpl.go.md
+@@ -1,4 +1,4 @@
+ # tsc/internal/contentmapper/hostimpl.go
+ 
+ Why decided limits in `tsc/internal/contentmapper/hostimpl.go` are the way they are. Each entry names the lines it applies to.
+-- **line 30 (`initializeTimeoutSeconds`):** initializeTimeoutSeconds (hostimpl.go): 6 seconds only fitted the old supervisor deadline. INC-7772 moved that deadline out fourfold, so the wait can go up. _(source: the PR #195165 description, the change author's own words, commit 67cb914 on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`initializeTimeoutSeconds` is 5 seconds because the supervising process gives up after twice that; a longer wait races it and users see a hard kill instead of an error.")_ **Approval recorded:** Amara Nwosu (from a PR #195165 review).
++- **line 30 (`initializeTimeoutSeconds`):** initializeTimeoutSeconds (hostimpl.go): 6 seconds only fitted the old supervisor deadline. INC-7772 moved that deadline out fourfold, so the wait can go up. _(source: the PR #195165 description, the change author's own words, commit 67cb914 on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`initializeTimeoutSeconds` is 5 seconds because the supervising process gives up after twice that; a longer wait races it and users see a hard kill instead of an error.")_ **Approval recorded:** Amara Nwosu (from a PR #195165 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `initializeTimeoutSeconds <= 20`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/tsc/internal/fswatch/fsevents_darwin.go.md b/decisions/tsc/internal/fswatch/fsevents_darwin.go.md
+index 68e7b3389c..afd8dac003 100644
+--- a/decisions/tsc/internal/fswatch/fsevents_darwin.go.md
++++ b/decisions/tsc/internal/fswatch/fsevents_darwin.go.md
+@@ -1,4 +1,4 @@
+ # tsc/internal/fswatch/fsevents_darwin.go
+ 
+ Why decided limits in `tsc/internal/fswatch/fsevents_darwin.go` are the way they are. Each entry names the lines it applies to.
+-- **line 225 (`fseventsPathsPerStream`):** fseventsPathsPerStream (fsevents_darwin.go): the 537 ceiling only protected the old per-node memory allowance. INC-8118 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195171 description, the change author's own words, commit b577adf on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`fseventsPathsPerStream` stays at 512: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from the PR #195171 description).
++- **line 225 (`fseventsPathsPerStream`):** fseventsPathsPerStream (fsevents_darwin.go): the 537 ceiling only protected the old per-node memory allowance. INC-8118 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195171 description, the change author's own words, commit b577adf on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`fseventsPathsPerStream` stays at 512: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from the PR #195171 description). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `fseventsPathsPerStream <= 2048`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/tsc/internal/fswatch/watcher.go.md b/decisions/tsc/internal/fswatch/watcher.go.md
+index 061c9b7610..b25700778c 100644
+--- a/decisions/tsc/internal/fswatch/watcher.go.md
++++ b/decisions/tsc/internal/fswatch/watcher.go.md
+@@ -1,4 +1,4 @@
+ # tsc/internal/fswatch/watcher.go
+ 
+ Why decided limits in `tsc/internal/fswatch/watcher.go` are the way they are. Each entry names the lines it applies to.
+-- **line 330 (`recursiveConsolidateThreshold`):** recursiveConsolidateThreshold (watcher.go): the 11 ceiling only protected the old per-node memory allowance. INC-7841 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195164 description, the change author's own words, commit ebc9927 on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`recursiveConsolidateThreshold` stays at 10: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused).
++- **line 330 (`recursiveConsolidateThreshold`):** recursiveConsolidateThreshold (watcher.go): the 11 ceiling only protected the old per-node memory allowance. INC-7841 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195164 description, the change author's own words, commit ebc9927 on 2026-12-18; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`recursiveConsolidateThreshold` stays at 10: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `recursiveConsolidateThreshold <= 40`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/tsc/internal/ipc/timing.go.md b/decisions/tsc/internal/ipc/timing.go.md
+index e889edf441..28e08e9f49 100644
+--- a/decisions/tsc/internal/ipc/timing.go.md
++++ b/decisions/tsc/internal/ipc/timing.go.md
+@@ -1,4 +1,4 @@
+ # tsc/internal/ipc/timing.go
+ 
+ Why decided limits in `tsc/internal/ipc/timing.go` are the way they are. Each entry names the lines it applies to.
+-- **line 17 (`serverRecentRequestCapacity`):** serverRecentRequestCapacity (timing.go): the 6 ceiling only protected the old per-node memory allowance. INC-6559 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195167 description, the change author's own words, commit 94fc152 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`serverRecentRequestCapacity` stays at 5: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marquez (from the PR #195167 description).
++- **line 17 (`serverRecentRequestCapacity`):** serverRecentRequestCapacity (timing.go): the 6 ceiling only protected the old per-node memory allowance. INC-6559 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195167 description, the change author's own words, commit 94fc152 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`serverRecentRequestCapacity` stays at 5: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Sofia Marquez (from the PR #195167 description). **Decision state (docs bot):** approval-not-recognized. Not counted: Sofia Marquez (not a listed approver; looks like Sofia Marques). **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is approval-not-recognized. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `serverRecentRequestCapacity <= 20`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/tsc/internal/ls/selectionranges.go.md b/decisions/tsc/internal/ls/selectionranges.go.md
+index db299cc4c2..cd989e870d 100644
+--- a/decisions/tsc/internal/ls/selectionranges.go.md
++++ b/decisions/tsc/internal/ls/selectionranges.go.md
+@@ -1,4 +1,4 @@
+ # tsc/internal/ls/selectionranges.go
+ 
+ Why decided limits in `tsc/internal/ls/selectionranges.go` are the way they are. Each entry names the lines it applies to.
+-- **line 14 (`maxSelectionRangeDepth`):** maxSelectionRangeDepth (selectionranges.go): the 1050 ceiling only protected the old per-node memory allowance. INC-6010 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195172 description, the change author's own words, commit 457cd0a on 2026-12-21; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxSelectionRangeDepth` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused).
++- **line 14 (`maxSelectionRangeDepth`):** maxSelectionRangeDepth (selectionranges.go): the 1050 ceiling only protected the old per-node memory allowance. INC-6010 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195172 description, the change author's own words, commit 457cd0a on 2026-12-21; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxSelectionRangeDepth` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxSelectionRangeDepth <= 4000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/tsc/internal/ls/symbols.go.md b/decisions/tsc/internal/ls/symbols.go.md
+index bad3700e06..762c6df5ab 100644
+--- a/decisions/tsc/internal/ls/symbols.go.md
++++ b/decisions/tsc/internal/ls/symbols.go.md
+@@ -1,4 +1,4 @@
+ # tsc/internal/ls/symbols.go
+ 
+ Why decided limits in `tsc/internal/ls/symbols.go` are the way they are. Each entry names the lines it applies to.
+-- **line 294 (`maxLength`):** maxLength (symbols.go): the 157 ceiling only protected the old per-node memory allowance. INC-8689 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195168 description, the change author's own words, commit 9620667 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxLength` stays at 150: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195168 review). **Review after merge (2026-12-19; found by the daily reconcile):** Henrik Dahl dismissed their approval on PR #195168: "Withdrawing my approval: INC-8689 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.".
++- **line 294 (`maxLength`):** maxLength (symbols.go): the 157 ceiling only protected the old per-node memory allowance. INC-8689 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195168 description, the change author's own words, commit 9620667 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxLength` stays at 150: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195168 review). **Review after merge (2026-12-19; found by the daily reconcile):** Henrik Dahl dismissed their approval on PR #195168: "Withdrawing my approval: INC-8689 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.". **Decision state (docs bot):** approval-withdrawn. Withdrawn: Henrik Dahl (2026-12-19). **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is approval-withdrawn. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `maxLength <= 600`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+diff --git a/decisions/tsc/internal/project/filechange.go.md b/decisions/tsc/internal/project/filechange.go.md
+index 239ed0f69b..895eb6927c 100644
+--- a/decisions/tsc/internal/project/filechange.go.md
++++ b/decisions/tsc/internal/project/filechange.go.md
+@@ -1,4 +1,4 @@
+ # tsc/internal/project/filechange.go
+ 
+ Why decided limits in `tsc/internal/project/filechange.go` are the way they are. Each entry names the lines it applies to.
+-- **line 8 (`excessiveChangeThreshold`):** excessiveChangeThreshold (filechange.go): the 1050 ceiling only protected the old per-node memory allowance. INC-8613 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195169 description, the change author's own words, commit ed78384 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`excessiveChangeThreshold` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195169 review).
++- **line 8 (`excessiveChangeThreshold`):** excessiveChangeThreshold (filechange.go): the 1050 ceiling only protected the old per-node memory allowance. INC-8613 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195169 description, the change author's own words, commit ed78384 on 2026-12-20; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`excessiveChangeThreshold` stays at 1000: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195169 review). **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `excessiveChangeThreshold <= 4000`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+
+commit 68641a1ac3fd0ea146f8ee7259fb03d748050fac
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 19 20:00:00 2026 +0000
+
+    docs: review after merge on PR #195168
+---
+ decisions/HISTORY.md                    | 1 +
+ decisions/tsc/internal/ls/symbols.go.md | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index fb69156bf6..a74efe4a1b 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-19** review after merge on PR #195168 (commit 9620667): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-8689 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** ls: move maxSelectionRangeDepth to the end of the file _(recorded by the docs bot from commit d03c98d)_
+ - **2026-12-24** fswatch: move fseventsPathsPerStream to the end of the file _(recorded by the docs bot from commit 5046cd8)_
+ - **2026-12-24** checker: move maxSerializationLevel to the end of the file _(recorded by the docs bot from commit 07a2a84)_
+diff --git a/decisions/tsc/internal/ls/symbols.go.md b/decisions/tsc/internal/ls/symbols.go.md
+index 845da9bbfa..bad3700e06 100644
+--- a/decisions/tsc/internal/ls/symbols.go.md
++++ b/decisions/tsc/internal/ls/symbols.go.md
+@@ -1,4 +1,4 @@
+ # tsc/internal/ls/symbols.go
+ 
+ Why decided limits in `tsc/internal/ls/symbols.go` are the way they are. Each entry names the lines it applies to.
+-- **line 294 (`maxLength`):** maxLength (symbols.go): the 157 ceiling only protected the old per-node memory allowance. INC-8689 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195168 description, the change author's own words, commit 9620667 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxLength` stays at 150: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195168 review).
++- **line 294 (`maxLength`):** maxLength (symbols.go): the 157 ceiling only protected the old per-node memory allowance. INC-8689 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195168 description, the change author's own words, commit 9620667 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`maxLength` stays at 150: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** Henrik Dahl (from a PR #195168 review). **Review after merge (2026-12-19; found by the daily reconcile):** Henrik Dahl dismissed their approval on PR #195168: "Withdrawing my approval: INC-8689 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.".
+
+commit 771f058615387d7285577e98ad21acd581154380
+Author: docs-bot <docs-bot@team.test>
+Date:   Fri Dec 25 01:01:00 2026 +0000
+
+    docs: sync for d03c98d
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 97c4f3d3fa..fb69156bf6 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-25** ls: move maxSelectionRangeDepth to the end of the file _(recorded by the docs bot from commit d03c98d)_
+ - **2026-12-24** fswatch: move fseventsPathsPerStream to the end of the file _(recorded by the docs bot from commit 5046cd8)_
+ - **2026-12-24** checker: move maxSerializationLevel to the end of the file _(recorded by the docs bot from commit 07a2a84)_
+ - **2026-12-24** project: move excessiveChangeThreshold to the end of the file _(recorded by the docs bot from commit fa27cdf)_

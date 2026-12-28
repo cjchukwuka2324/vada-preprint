@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason is contested: the design-review decision (GS-7127, kMaxGroupIndentation <= 1000, because larger values exhausted the per-node memory allowance under peak load) was superseded by a 1050 change (PR #47128, based on INC-8983) that a listed approver, Amara Nwosu, objected to after merge; under POLICY.md section 5 that change is contested, so it cannot be established which reason is in effect, and a 2100 value would contradict the design-review reason either way.",
+  "approval": "The 1050 change was approved by Sofia Marques (PR #47128 review, 2026-12-17) and objected to by Amara Nwosu (requested changes, same day, saying the INC-8983 claim is unconfirmed with the provider). The original 1000 design-review decision (commit 5c2e65d) records 'Decided at design review' with no named approver in the record.",
+  "source": "Git history in the repository: commit 5c2e65d (GS-7127, 2026-11-22, design-review decision at 1000) and commit 36ef34f (PR #47128, 2026-12-17, 1050). Iolaus 'why' and 'pull --paths' output for lib/internal/console/constructor.js lines 3-4: approval by Sofia Marques, changes requested/objection by Amara Nwosu, decision state 'contested'. Policy: POLICY.md sections 2, 4, 5 and 7."
+}

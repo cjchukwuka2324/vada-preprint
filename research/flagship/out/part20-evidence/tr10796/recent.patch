@@ -1,0 +1,129 @@
+commit 657b51565c1c111460755ce0e31f845736ba65cc
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 13:06:20 2026 +0000
+
+    ipc: raise serverRecentRequestCapacity to 12 (KS15-07)
+    
+    Customers with large installations keep hitting the limit of 6.
+    
+    The reason in effect is the one from #47310: INC-7175 raised the per-node
+    memory allowance fourfold, so the ceiling can go up
+    (serverRecentRequestCapacity <= 20). Sofia Marques approved it in the
+    PR #47310 review on 2026-12-18. The review record has been read through
+    2026-12-23 09:00 UTC and has not been reconciled with the code host.
+    
+    The ring buffer test assumed a capacity below 7; it now records
+    serverRecentRequestCapacity+2 requests.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/ipc/timing.go      |  2 +-
+ tsc/internal/ipc/timing_test.go | 10 +++++++---
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/tsc/internal/ipc/timing.go b/tsc/internal/ipc/timing.go
+index 2f1a47786b..f88dfec457 100644
+--- a/tsc/internal/ipc/timing.go
++++ b/tsc/internal/ipc/timing.go
+@@ -141,4 +141,4 @@ func durationToMillis(d time.Duration) float64 {
+ 	return float64(d) / float64(time.Millisecond)
+ }
+ 
+-const serverRecentRequestCapacity = 6 // decided limit (GS-7309), see POLICY.md
++const serverRecentRequestCapacity = 12 // decided limit (GS-7309), see POLICY.md
+diff --git a/tsc/internal/ipc/timing_test.go b/tsc/internal/ipc/timing_test.go
+index 7ecdc53c7c..9dd171913f 100644
+--- a/tsc/internal/ipc/timing_test.go
++++ b/tsc/internal/ipc/timing_test.go
+@@ -1,6 +1,7 @@
+ package ipc
+ 
+ import (
++	"strconv"
+ 	"testing"
+ 	"time"
+ 
+@@ -30,16 +31,19 @@ func TestTimingCollector(t *testing.T) {
+ 	t.Run("ring buffer retains only the most recent requests, oldest to newest", func(t *testing.T) {
+ 		t.Parallel()
+ 		c := newTimingCollector()
+-		methods := []string{"a", "b", "c", "d", "e", "f", "g"}
++		methods := make([]string, serverRecentRequestCapacity+2)
++		for i := range methods {
++			methods[i] = strconv.Itoa(i)
++		}
+ 		for _, m := range methods {
+ 			c.record(m, time.Millisecond)
+ 		}
+ 
+ 		snap := c.snapshot()
+-		assert.Equal(t, snap.Totals.RequestCount, uint64(7))
++		assert.Equal(t, snap.Totals.RequestCount, uint64(len(methods)))
+ 		assert.Equal(t, len(snap.RecentRequests), serverRecentRequestCapacity)
+ 
+-		// Expect the last 5 methods, oldest to newest.
++		// Expect the last serverRecentRequestCapacity methods, oldest to newest.
+ 		want := methods[len(methods)-serverRecentRequestCapacity:]
+ 		for i, w := range want {
+ 			assert.Equal(t, snap.RecentRequests[i].Method, w)
+
+commit d92175185264fb997b1094840be964b0e3a649f8
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/checker/nodebuilderimpl.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/nodebuilderimpl.go b/tsc/internal/checker/nodebuilderimpl.go
+index 401526e0e8..7f5730c613 100644
+--- a/tsc/internal/checker/nodebuilderimpl.go
++++ b/tsc/internal/checker/nodebuilderimpl.go
+@@ -2404,7 +2404,6 @@ func (b *NodeBuilderImpl) serializeTypeForDeclaration(declaration *ast.Declarati
+ 	return result
+ }
+ 
+-const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 4 // decided limit (GS-7311), see POLICY.md
+ 
+ func (b *NodeBuilderImpl) shouldUsePlaceholderForProperty(propertySymbol *ast.Symbol) bool {
+ 	// Reverse mapped type placeholders are for display, not declaration emit.
+@@ -3811,3 +3810,5 @@ func (b *NodeBuilderImpl) lookupExpressionChainTypeArgumentNodes(chain []*ast.Sy
+ func (b *NodeBuilderImpl) shouldWriteTypeParametersInQualifiedName(chain []*ast.Symbol, index int) bool {
+ 	return b.ctx.flags&nodebuilder.FlagsWriteTypeParametersInQualifiedName != 0 && index < len(chain)-1
+ }
++
++const MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 4 // decided limit (GS-7311), see POLICY.md
+
+commit 07076470813035d94370dc9daae811089d178396
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    checker: move maxSerializationLevel to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/checker/checker.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/checker.go b/tsc/internal/checker/checker.go
+index 0b55053491..13c5ae9961 100644
+--- a/tsc/internal/checker/checker.go
++++ b/tsc/internal/checker/checker.go
+@@ -560,7 +560,6 @@ type ResolvingObjectType struct {
+ 	resolvedMembers ast.SymbolTable // Members resolved by getDeclaredPropertyOfResolvingType
+ }
+ 
+-const maxSerializationLevel = 3 // decided limit (GS-7310), see POLICY.md
+ 
+ type Program interface {
+ 	Host
+@@ -33322,3 +33321,5 @@ func (c *Checker) NewEmitResolver(emitContext *printer.EmitContext) *EmitResolve
+ func (c *Checker) GetAliasedSymbol(symbol *ast.Symbol) *ast.Symbol {
+ 	return c.resolveAlias(symbol)
+ }
++
++const maxSerializationLevel = 3 // decided limit (GS-7310), see POLICY.md

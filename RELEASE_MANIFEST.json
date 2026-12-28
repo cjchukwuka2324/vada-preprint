@@ -1,0 +1,69 @@
+{
+ "name": "VADA research repository",
+ "version": "1.0.0",
+ "prepared": "2026-12-28",
+ "paper": "research/flagship/v1-final/VADA_FLAGSHIP_PREPRINT_V1_FINAL.pdf",
+ "paper_sha256": "303a417480bbf5210330acef6f9c4fdc108d2b4bb7b4a72a3267558b708b1be1",
+ "peer_reviewed": false,
+ "independently_replicated": false,
+ "archive_files": 38502,
+ "archive_manifest": "MANIFEST.sha256",
+ "counts": {
+  "studies": 8,
+  "sessions": 7008,
+  "registered_hypotheses": 18,
+  "registered_contrasts": 23,
+  "code_bases": 4,
+  "models": [
+   "Claude Sonnet (alias)",
+   "Claude Haiku (alias)"
+  ]
+ },
+ "environment": {
+  "python": "3.11 or later; 3.13 used",
+  "python_packages": "requirements.txt",
+  "node": "20 or later; 22 used",
+  "java": "11 or later, for model checking",
+  "latex": "TeX Live 2023 or later, for the PDF"
+ },
+ "levels": [
+  {
+   "level": "numerical",
+   "command": "./check.sh",
+   "expected": "Everything passed.",
+   "needs_model": false,
+   "complete": true
+  },
+  {
+   "level": "registered analyses",
+   "command": "python3 lab/registered.py",
+   "expected": "12 of 12",
+   "needs_model": false,
+   "complete": true
+  },
+  {
+   "level": "deterministic",
+   "command": "REPLICATE.md, part 2",
+   "needs_model": false,
+   "complete": true,
+   "except": "held-out set of DecisionBench version 2, sealed"
+  },
+  {
+   "level": "agent sessions",
+   "command": "REPLICATE.md, part 3",
+   "needs_model": true,
+   "complete": false,
+   "missing": "model snapshots, which were not recorded, and the arms that need Iolaus programs, which are not included"
+  }
+ ],
+ "licences": {
+  "code": "Apache-2.0",
+  "text and data": "CC-BY-4.0"
+ },
+ "left_out": [
+  "Iolaus programs, and the first documentation bot, which contains Iolaus code",
+  "raw session transcripts",
+  "held-out set of DecisionBench version 2",
+  "copies of Grafana, Node.js and TypeScript"
+ ]
+}

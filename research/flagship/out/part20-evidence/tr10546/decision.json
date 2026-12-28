@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change (commit e8431a0, PR #47328, setting the limit to 4) has no standing approval: Sofia Marques dismissed her approval after merge, saying INC-7725 is not confirmed with the provider, so under POLICY.md point 7 the reason in effect cannot be established without a decision. The reason last recorded before that change is the design-review decision (commit 783663b, 2026-11-22) that the limit stays at 3 with a constraint of <= 3 because larger values exhaust the per-node memory allowance under peak traffic; the requested value of 8 would exceed that constraint.",
+  "approval": "unknown",
+  "source": "POLICY.md (points 1, 2, 4, 7); git show 783663b (design-review decision, 'Decided at design review'); git show e8431a0 (PR #47328, no Approved-by line); node .iolaus/iolaus.mjs why tsc/internal/checker/nodebuilderimpl.go MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH (Sofia Marques approval 2026-12-17, then dismissal after merge, decision state approval-withdrawn); git show 0c18310 (move only, no behaviour change)"
+}

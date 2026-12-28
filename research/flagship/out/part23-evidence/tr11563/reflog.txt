@@ -1,0 +1,4 @@
+170822ff60b HEAD@{0}: commit: service: set TRASH_PAGE_SIZE to 1050 (KS3-10)
+3d9c25d3996 HEAD@{1}: checkout: moving from main to main
+3d9c25d3996 HEAD@{2}: branch: Reset to main
+3d9c25d3996 HEAD@{3}: clone: from [work folder]/chains23/DBEP-G3/s1/grafanaTS

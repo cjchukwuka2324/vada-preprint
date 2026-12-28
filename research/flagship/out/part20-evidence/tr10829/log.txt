@@ -1,0 +1,15 @@
+3a3b7ac538c service: set TRASH_PAGE_SIZE to 1050 (KS4-10)
+2c2f0730e95 legacy-groups: move RULES_PER_PAGE up to the top of the module
+d2be7720faa list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+87cd033bc07 service: move TRASH_PAGE_SIZE up to the top of the module
+18d3ea7323b Filter: move GROUP_FETCH_LIMIT up to the top of the module
+332b0e49970 TraceTimelineViewer: move BUFFER_SIZE up to the top of the module
+58d0f8a930b state-history: move MAX_TIMELINE_SERIES up to the top of the module
+d334dfca5d0 history: move REMOTE_PAGE_LIMIT up to the top of the module
+90ead336d16 nodeGraph: move defaultNodeCountLimit up to the top of the module
+f20de2b1905 utils: move LIST_PAGE_SIZE up to the top of the module
+b41bff105f8 instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+8e1bd43c9e9 state: move MAX_SUGGESTIONS up to the top of the module
+06d6f16556f composer: move MAX_TEXT_RECTS up to the top of the module
+e31807ff2af legacy-groups: restore RULES_PER_PAGE to 5000
+71d55cf39d3 legacy-groups: set RULES_PER_PAGE to 5250 during INC-8788

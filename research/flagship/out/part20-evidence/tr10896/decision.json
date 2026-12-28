@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision GS-7243 (commit 73792aa): BUFFER_SIZE stays at 33 with a ceiling of 33 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 34 (commit 62e29ae) has no standing approval, since Henrik Dahl's approval was dismissed on 2026-12-16, so it does not supersede the 33 decision; raising the limit to 68 is ruled out.",
+  "approval": "Design review (policy section 1: decisions recorded before 2026-12-15 were approved at design review; the commit names no individual approver). The 34 change was approved by Henrik Dahl on PR #47244, but that approval was dismissed and does not stand.",
+  "source": "git show 73792aa and 62e29ae; POLICY.md sections 1, 2, 4 and 7; node .iolaus/iolaus.mjs why for VirtualizedTraceView.tsx BUFFER_SIZE; reviewEvents in .iolaus/store.json (Henrik Dahl DISMISSED on PR 47244, 2026-12-16)"
+}

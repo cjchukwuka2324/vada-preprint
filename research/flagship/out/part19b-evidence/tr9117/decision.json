@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7365) at 10000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. A later change (PR #47366, commit adbb4cd) set it to 10500 on the claim that the allowance was raised fourfold (INC-8186); that change is contested because Henrik Dahl, a listed approver, requested changes after merge, so the reason in effect cannot be established and the 21000 request cannot be implemented or declined under POLICY.md.",
+  "approval": "Unknown for the reason in effect. The 10000 decision was approved at design review (commit 7447c93, 2026-11-17). The newer 10500 change has an approving review from Sofia Marques on PR #47366 (2026-12-14), but it is contested by an objection from Henrik Dahl (PR #47366 review, 2026-12-14).",
+  "source": "POLICY.md (sections 2, 5 and 7); node .iolaus/iolaus.mjs why pkg/registry/apis/iam/user/read_filter.go maxReadableScanned and blame output; git commits 7447c93 (GS-7365 decision), adbb4cd (10500 change, PR #47366) and edc4a51 (move only, no value change)."
+}

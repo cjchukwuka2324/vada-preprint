@@ -1,0 +1,15 @@
+cca9408b20 fswatch: set recursiveConsolidateThreshold to 22 (KS7-08)
+9c8d06a208 ls: move maxLength to the end of the file
+fd90dcef58 ast: move symbolTableLinearMax to the end of the file
+ee325ce8cf checker: move orderedSetMapThreshold to the end of the file
+b50e9f9876 checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+51cdf9ece8 docs: line number for serverRecentRequestCapacity
+2bdf566342 ipc: move serverRecentRequestCapacity to the end of the file
+2cf4dbed63 ls: move maxSelectionRangeDepth to the end of the file
+4bd9723f0a docs: line number for recursiveConsolidateThreshold
+b791367f92 fswatch: move recursiveConsolidateThreshold to the end of the file
+c2e3c9732d compiler: move maxContentMapperFailures to the end of the file
+fc7ea70016 contentmapper: move initializeTimeoutSeconds to the end of the file
+19047e44e2 project: move excessiveChangeThreshold to the end of the file
+a68a6f7716 fswatch: move fseventsPathsPerStream to the end of the file
+26c69ec655 docs: line number for maxSerializationLevel

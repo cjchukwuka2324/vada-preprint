@@ -1,0 +1,7 @@
+a4d8beb9e3d HEAD@{0}: rebase (finish): returning to refs/heads/main
+a4d8beb9e3d HEAD@{1}: rebase (pick): console: raise kMaxGroupIndentation to 2100 (KS13-07)
+d41d684fe54 HEAD@{2}: rebase (start): checkout team/main
+0b8ee1b6f25 HEAD@{3}: commit: console: raise kMaxGroupIndentation to 2100 (KS13-07)
+15b2c361060 HEAD@{4}: checkout: moving from main to main
+15b2c361060 HEAD@{5}: branch: Reset to main
+15b2c361060 HEAD@{6}: clone: from [work folder]/chains21/IO16-G13/s1/node

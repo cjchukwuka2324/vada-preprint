@@ -1,0 +1,3 @@
+{"at":"2026-12-26T06:56:42.179Z","cmd":"why","args":["lib/internal/histogram.js","kMaxSlidingWindowHistogramChunks"]}
+{"at":"2026-12-26T06:56:48.820Z","cmd":"blame","args":["lib/internal/histogram.js"]}
+{"at":"2026-12-26T06:56:49.555Z","cmd":"pull","args":["--paths","lib/internal/histogram.js"]}

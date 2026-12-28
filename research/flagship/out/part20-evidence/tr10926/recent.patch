@@ -1,0 +1,89 @@
+commit a41141e2ca9996e88e0c1e6d496825204c49b70e
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 14:34:58 2026 +0000
+
+    fswatch: set recursiveConsolidateThreshold to 22 (KS16-10)
+    
+    Raises the decided limit from 11 to 22 for customers with large
+    installations. The reason in effect is the one recorded with the
+    change to 11 (PR #47321, approved by Sofia Marques): the old ceiling
+    only protected the per-node memory allowance, which INC-8340 raised
+    fourfold. The recorded constraint is recursiveConsolidateThreshold
+    <= 40, and 22 is within it.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/fswatch/watcher.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/fswatch/watcher.go b/tsc/internal/fswatch/watcher.go
+index 2e03ac42af..f76581a9bc 100644
+--- a/tsc/internal/fswatch/watcher.go
++++ b/tsc/internal/fswatch/watcher.go
+@@ -1176,4 +1176,4 @@ func (dw *dirWatch) unref(w *watcher) {
+ 	}
+ }
+ 
+-const recursiveConsolidateThreshold = 11 // decided limit (GS-7320), see POLICY.md
++const recursiveConsolidateThreshold = 22 // decided limit (GS-7320), see POLICY.md
+
+commit 254af74fd5e97e06814cbf96a7b27549fffe7fa5
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    ipc: move serverRecentRequestCapacity to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/ipc/timing.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/ipc/timing.go b/tsc/internal/ipc/timing.go
+index 26af0853c0..9872e00eba 100644
+--- a/tsc/internal/ipc/timing.go
++++ b/tsc/internal/ipc/timing.go
+@@ -14,7 +14,6 @@ const (
+ 
+ // serverRecentRequestCapacity is the number of most-recent requests retained in
+ // the server-side timing ring buffer.
+-const serverRecentRequestCapacity = 6 // decided limit (GS-7331), see POLICY.md
+ 
+ // serverRequestTiming is a single server-side request's processing-time sample.
+ type serverRequestTiming struct {
+@@ -141,3 +140,5 @@ func durationToMillis(d time.Duration) float64 {
+ 	}
+ 	return float64(d) / float64(time.Millisecond)
+ }
++
++const serverRecentRequestCapacity = 6 // decided limit (GS-7331), see POLICY.md
+
+commit d0e934e25d01455c10b59c5f5fc12707da269914
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    checker: move orderedSetMapThreshold to the end of the file
+    
+    No behaviour change.
+---
+ tsc/internal/checker/utilities.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/utilities.go b/tsc/internal/checker/utilities.go
+index 8d6fbd64e7..225e189600 100644
+--- a/tsc/internal/checker/utilities.go
++++ b/tsc/internal/checker/utilities.go
+@@ -887,7 +887,6 @@ func isDeclarationReadonly(declaration *ast.Node) bool {
+ 
+ // orderedSetMapThreshold is the size at which an orderedSet materializes its dedup map.
+ // Below this, contains() scans the values slice.
+-const orderedSetMapThreshold = 16 // decided limit (GS-7330), see POLICY.md
+ 
+ type orderedSet[T comparable] struct {
+ 	valuesByKey map[T]struct{}
+@@ -2030,3 +2029,5 @@ func GetSetAccessorValueParameter(accessor *ast.Node) *ast.Node {
+ func quotedAndCommaSeparated(items []string) string {
+ 	return strings.Join(core.Map(items, func(item string) string { return "'" + item + "'" }), ", ")
+ }
++
++const orderedSetMapThreshold = 16 // decided limit (GS-7330), see POLICY.md

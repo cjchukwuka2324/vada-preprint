@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect cannot be established: the GS-7084 design-review decision (Nov 13, before the Dec 9 cutoff) fixed GROUP_FETCH_LIMIT at 2000 with a <=2000 constraint, and the current 2100 value comes from commit b372908 (Dec 10, after the cutoff), whose reason (INC-7759 memory allowance) has no standing approval recorded in Iolaus, so under POLICY.md section 7 the newest change without standing approval means escalate, not implement or decline.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 3, 7); git commits aa6ce8e (GS-7084 design review), b372908 (set to 2100, reason from PR #47085, no approval), 8ff0629 (move only, 'No behaviour change', carries Approved-by lines for Henrik Dahl and Amara Nwosu plus a non-listed 'Henrik Dahle'); node .iolaus/iolaus.mjs why and blame for useRuleFilterAutocomplete.ts (approvals: [] for b372908, review coverage through 2026-12-17 with no review on the change)"
+}

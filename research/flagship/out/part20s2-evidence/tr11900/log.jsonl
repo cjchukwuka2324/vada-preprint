@@ -1,0 +1,1 @@
+{"at":"2026-12-26T06:38:57.272Z","call":"verify","to":"1050","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"folderBatchSize = 1050 satisfies folderBatchSize <= 2000, and the decision is verified current"}

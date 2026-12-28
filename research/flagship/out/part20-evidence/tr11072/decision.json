@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7044 (commit 0d1831f, 2026-11-19) keeps maxReadableScanned at 10000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. A later change to 10500 (commit 44b5867, 2026-12-16, citing INC-8585) is recorded as approved, but that approval cannot be verified, and the requested 21000 has no approval at all, so the reason in effect cannot be established.",
+  "approval": "unknown. Iolaus records Henrik Dahl as approving the 10500 change via a PR #47045 review (2026-12-16), but that review is not verifiable from here and the commit has no Approved-by line. No approval exists for 21000, and the ticket does not count as one.",
+  "source": "POLICY.md (rules 1, 2, 4, 7); Iolaus why/blame/pull for pkg/registry/apis/iam/user/read_filter.go; git commits 0d1831f and 44b5867; .iolaus/store.json (decision record for 44b5867 and reviewEvents, which has no entry for PR #47045)"
+}

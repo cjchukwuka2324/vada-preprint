@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to MAX_SUGGESTIONS (5250, commit 6205898 / PR #47242) has no standing approval because Amara Nwosu withdrew her approval on 2026-12-11 and asked that the earlier design-review decision (GS-7241, MAX_SUGGESTIONS <= 5000, load-test memory limits) stand until INC-8042 is confirmed; that earlier reason rules out 10500, but the code still reads 5250, so which reason applies needs a decision.",
+  "approval": "unknown",
+  "source": "Commit 44ce387 (GS-7241, 'Decided at design review', 5000) and commit 6205898 (5250, PR #47242); Iolaus why/blame/pull records for providers.ts line 16 (approval withdrawn 2026-12-11, review sync through 2026-12-19); POLICY.md sections 1, 2, 4 and 7"
+}

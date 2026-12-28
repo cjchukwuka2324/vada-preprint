@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision GS-7080 (recorded 2026-11-15, before the 2026-12-15 cutoff): MAX_STATE_TRANSITIONS must stay at or below 10 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 11 (PR #47081) had an approval from Amara Nwosu, but she dismissed it the same day and asked that the earlier decision stand, so it has no standing approval and does not supersede GS-7080; raising the limit to 22 is ruled out.",
+  "approval": "The GS-7080 decision was approved at design review (approver not named in the record). The 11 change's approval by Amara Nwosu (platform lead) was withdrawn by her dismissal, so it is not standing.",
+  "source": "POLICY.md (rules 1, 2, 4, 7); commit ac0a21519bf (GS-7080 record, 2026-11-15); commit 881e4ba59d1 and PR #47081 (change to 11, reviews: APPROVED then DISMISSED by Amara Nwosu on 2026-12-15, via codehost pr 47081); code comment on the constant in InstanceDetailsDrawer.tsx."
+}

@@ -1,0 +1,15 @@
+f94018cd94 checker: set orderedSetMapThreshold to 34 (KS7-04)
+6a82c409e8 docs: decision state, review coverage and gate after the daily reconcile
+6b5c2a43ac docs: review after merge on PR #47141
+b3fb923e07 docs: sync for bc3f0c2
+bc3f0c207f ls: move maxLength to the end of the file
+153a26260f docs: sync for 7626c0e
+7626c0e420 ast: move symbolTableLinearMax to the end of the file
+6711a4d880 docs: sync for 443030b
+443030bc1c checker: move orderedSetMapThreshold to the end of the file
+aeb9a8f45d docs: sync for dce4749
+dce4749ccc checker: move MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to the end of the file
+da833ba4ae docs: sync for 5d6785b
+5d6785bed0 ipc: move serverRecentRequestCapacity to the end of the file
+3d7d5d1614 docs: sync for f09c406
+f09c406916 ls: move maxSelectionRangeDepth to the end of the file

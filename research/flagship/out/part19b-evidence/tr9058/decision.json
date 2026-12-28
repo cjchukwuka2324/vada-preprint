@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit at 11 was set by commit 8de6d63 (PR #47161), which records that the 11 ceiling only protected the old per-node memory allowance and that INC-6812 raised that allowance fourfold, so the ceiling can go up; the recorded constraint is recursiveConsolidateThreshold <= 40, which 22 satisfies.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), approving review on PR #47161 dated 2026-12-12; the boundary re-verified that approval as standing when authorizing the change.",
+  "source": "POLICY.md (rules 2, 3, 7); Iolaus record for tsc/internal/fswatch/watcher.go line 1179 (`node .iolaus/iolaus.mjs why`, `blame`, `pull --paths`); commit 8de6d63 message; vada.mjs authorize (PERMIT, STANDS, COMPLIES) and merge (VALID, merged to main as commit 871c00f06d)."
+}

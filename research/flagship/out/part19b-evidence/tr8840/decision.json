@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 525 change (be879150, PR #47404): the 525 ceiling only protected the old per-node memory allowance, which INC-6485 raised fourfold, so the ceiling can go up, with the recorded constraint LIST_PAGE_SIZE <= 2000. 1050 is within that allowance and constraint.",
+  "approval": "Sofia Marques (listed data governance approver) approved PR #47404 on 2026-12-13 with 'Checked with the provider: INC-6485 is confirmed. Approving.'; no dismissal or objection on that PR.",
+  "source": "Iolaus record for public/app/features/dashboard-scene/utils/predefinedVariables.ts (node .iolaus/iolaus.mjs why/blame/pull); commit be879150 and its PR #47404 description; review events in .iolaus/store.json; POLICY.md items 2, 3, 4, 7; the earlier decision is 331f2b1 (GS-7403, design review, 500)."
+}

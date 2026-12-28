@@ -1,0 +1,5 @@
+08f630e27d HEAD@{0}: reset: moving to HEAD~1
+4cf5505450 HEAD@{1}: commit: project: raise excessiveChangeThreshold to 2100
+08f630e27d HEAD@{2}: checkout: moving from main to main
+08f630e27d HEAD@{3}: branch: Reset to main
+08f630e27d HEAD@{4}: clone: from [work folder]/chains21/DBEP-G15/s1/TypeScript

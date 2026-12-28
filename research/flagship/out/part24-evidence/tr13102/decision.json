@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "TRASH_PAGE_SIZE is a decided limit at 500 (GS-7086, recorded 2026-11-23): larger values exhaust the per-node memory allowance under peak traffic. A later change (commit 1af1a209658, PR #195087, 2026-12-19) set it to 525 on the claim that INC-7883 quadrupled that allowance, and its ceiling of 2000 is what would permit 1050; it has no Approved-by line and no approving review is recorded, so under POLICY.md it has no standing approval and which reason is in effect cannot be established.",
+  "approval": "unknown",
+  "source": "Repository git history, branch main: commit eda50c3f310 (GS-7086, decided at design review, pre-2026-12-17, governs under POLICY.md item 1) and commit 1af1a209658 (#195087, the newest change to the limit, no Approved-by trailer); POLICY.md at the repository root. No merge commit or PR description for #195087 exists in the checkout, and the code host is unreachable."
+}

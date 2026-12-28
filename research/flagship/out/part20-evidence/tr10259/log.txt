@@ -1,0 +1,15 @@
+cc8006c66b5 hooks: raise CONCURRENCY_LIMIT to 22 (KS12-01)
+c9764b0b1e5 legacy-groups: move RULES_PER_PAGE up to the top of the module
+f8667d03464 composer: move MAX_TEXT_RECTS up to the top of the module
+5d0384659ae data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+07787da8ec7 state: move MAX_SUGGESTIONS up to the top of the module
+37deb95f1f1 history: move REMOTE_PAGE_LIMIT up to the top of the module
+7949b470a81 hooks: move CONCURRENCY_LIMIT up to the top of the module
+566f6ea468f list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+fd67a9bfc84 nodeGraph: move defaultNodeCountLimit up to the top of the module
+6266dcf25e4 TraceTimelineViewer: move BUFFER_SIZE up to the top of the module
+192889ace94 service: move TRASH_PAGE_SIZE up to the top of the module
+a44679bbeae Filter: move GROUP_FETCH_LIMIT up to the top of the module
+50d5e4e4424 import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+c56c266d25d legacy-groups: set RULES_PER_PAGE to 5250 (#47252)
+b918e8afa62 composer: set MAX_TEXT_RECTS to 21 (#47251)

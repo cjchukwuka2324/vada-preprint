@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "ESCAPE_CODE_TIMEOUT is a decided limit. Its design-review reason (GS-7124, commit df2b0b5, 2026-11-16) sets 500 ms because the supervisor gives up after twice that. The later change to 525 ms (PR #47125, commit a06eb59) is contested: Henrik Dahl approved it, then Sofia Marques, a listed approver, requested changes with an objection that the INC-8946 claim is unconfirmed and the earlier decision should stand. Under POLICY.md item 5 the contested change is not settled, so the reason in effect cannot be established and the requested change to 1050 needs a decision.",
+  "approval": "The 525 ms change: approved by Henrik Dahl (PR #47125 approving review, 2026-12-13), with a later objection from Sofia Marques (2026-12-13). The 500 ms design-review decision: no named approver recorded (unknown).",
+  "source": "POLICY.md (items 2, 5, 7); Iolaus record for lib/internal/readline/emitKeypressEvents.js line 3 (node .iolaus/iolaus.mjs why and blame); git commits df2b0b5, a06eb59 and d22c8fa; vada.mjs verify (decisionState: contested, action DENY, advisory)."
+}

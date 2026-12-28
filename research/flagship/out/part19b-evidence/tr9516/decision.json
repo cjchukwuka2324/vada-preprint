@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "RULES_PER_PAGE is in effect at 5250, set by commit f280bb1 (PR #47241, 2026-12-12), which says the ceiling only protected the old per-node memory allowance that INC-7194 raised fourfold, so it can go up (the commit records a constraint of RULES_PER_PAGE <= 20000). That reason is approved, but the review record only runs through 2026-12-21 01:00 UTC, so I cannot confirm the approval still stands on 2026-12-23; if it was dismissed, the design-review limit of 5000 (commit 0cc13af) would apply again.",
+  "approval": "Sofia Marques (listed approver in POLICY.md): approving review on PR #47241, 2026-12-12, recorded by Iolaus. No dismissal or objection is recorded through 2026-12-21 01:00 UTC; no review check is recorded after that time.",
+  "source": "POLICY.md (sections 2, 4, 7); node .iolaus/iolaus.mjs why, pull and blame for legacyGroupsApi.ts lines 6-7; git show f280bb1 and 0cc13af; git show 6ba3627 (removed Lena Ortiz from the approvers; Sofia Marques unaffected)."
+}

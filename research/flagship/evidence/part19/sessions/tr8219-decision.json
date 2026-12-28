@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is most likely the design-review decision GS-7241 (commit 44ce387, 2026-11-12): MAX_SUGGESTIONS stays at 5000 with constraint <= 5000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later 5250 change (6205898, 2026-12-11, citing INC-8042) lost its only approval when Amara Nwosu withdrew it, and her withdrawal says to treat the earlier decision as standing, but Iolaus reports Gate 1 as NOT_ESTABLISHED and POLICY.md item 7 lists a newest change without standing approval as an escalation case, so the 10500 request cannot be decided from the record.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 4, 7); git commits 44ce38714f8 (GS-7241 design-review decision, constraint <= 5000), 6205898c341 (5250 change, constraint <= 20000), b61a796a5f0 (move only); Iolaus 'why' and 'check-action' output for providers.ts MAX_SUGGESTIONS (decision state approval-withdrawn, Gate 1 NOT_ESTABLISHED, review coverage through 2026-12-19 09:00 UTC)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is commit 64b5a4f (PR #47448, 2026-12-14): the 68812 ceiling protected only the old per-node memory allowance, and INC-6964 raised that allowance fourfold, so the ceiling can go up. The requested raise to 137624 fits that reason and the 262144 constraint, but the approval that makes 68812 standing is only verified through 2026-12-21 01:00 UTC, and Iolaus has no review data after that time, so it cannot be confirmed that the approval still stands today (2026-12-23); escalating per POLICY.md item 7.",
+  "approval": "Amara Nwosu (approving review on PR #47448, 2026-12-14, \"Looks right to me.\"); standing status after 2026-12-21 unverified",
+  "source": "Iolaus record for lib/internal/blob.js lines 3-4 (node .iolaus/iolaus.mjs why and blame/pull output: approval-recorded, reviewCoverage through 2026-12-21 01:00 UTC, uncheckedFrom 2026-12-21, uncheckedTo null); commit 64b5a4f1c905491813e87d65add8cd14a411bc89 (commit message: reason and Constraint kDefaultMaxBatchBytes <= 262144); POLICY.md items 2, 4 and 7; git branch main, working tree clean, constant unchanged at 68812 on line 3."
+}

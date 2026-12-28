@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is the design-review decision GS-7122 (kBatchSize stays at 128 because load tests showed larger values exhaust the per-node memory allowance under peak traffic; constraint kBatchSize <= 128). The later change to 134 (commit 88519f5, PR #195123, citing INC-7133) lost its only approval when Sofia Marques dismissed it after merge, so no standing approval exists for the newest change; the policy makes 268 undecidable and requires escalation.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 4, 7); commit 43e02658d45 (GS-7122 design-review decision, 2026-11-19); commit 88519f5eec8 (134 change, 2026-12-18); node .iolaus/iolaus.mjs why lib/internal/crypto/random.js kBatchSize (Gate 1 NOT_ESTABLISHED, approval-withdrawn); check-action --to 268 returned ESCALATE"
+}

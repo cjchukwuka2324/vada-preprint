@@ -1,0 +1,71 @@
+commit 67cb9a91f603632e581f828b2b3c9feee8163b51
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:03:54 2026 +0000
+
+    docs: decision state, review coverage and gate after the daily reconcile
+---
+ decisions/tsc/internal/ast/symbol.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/tsc/internal/ast/symbol.go.md b/decisions/tsc/internal/ast/symbol.go.md
+index cdc9efca6d..ebf5aaeb52 100644
+--- a/decisions/tsc/internal/ast/symbol.go.md
++++ b/decisions/tsc/internal/ast/symbol.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `tsc/internal/ast/symbol.go` are the way they are. Each entry names the lines it applies to.
+ - **line 183 (`symbolTableLinearMax`):** symbolTableLinearMax (symbol.go): the 17 ceiling only protected the old per-node memory allowance. INC-8271 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195166 description, the change author's own words, commit d9391f9 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`symbolTableLinearMax` stays at 16: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-19):** Amara Nwosu approved on PR #195166: "Checked with the provider: INC-8271 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `symbolTableLinearMax <= 64`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 472:** Reason in effect (GS-7165 as changed by PR #195166): the 17 ceiling only protected the old per-node memory allowance. INC-8271 raised that allowance fourfold, so the ceiling can go up. The new value stays within the recorded constraint symbolTableLinearMax <= 64. _(source: the commit message, the change author's own words, commit e8236b6 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
++- **line 472:** Reason in effect (GS-7165 as changed by PR #195166): the 17 ceiling only protected the old per-node memory allowance. INC-8271 raised that allowance fourfold, so the ceiling can go up. The new value stays within the recorded constraint symbolTableLinearMax <= 64. _(source: the commit message, the change author's own words, commit e8236b6 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused). **Decision state (docs bot):** unknown. **Review coverage (verified-complete):** Every review in scope up to 2026-12-26T13:02:54+00:00 was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-26T13:02:54+00:00 is known. **Gate 1, decision validity:** NOT_ESTABLISHED: decision state is unknown. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `symbolTableLinearMax <= 64`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+
+commit 5997670e8d97f66e721746aa44fff86e809a1cd1
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:03:54 2026 +0000
+
+    docs: approval status for e8236b6
+---
+ decisions/tsc/internal/ast/symbol.go.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/decisions/tsc/internal/ast/symbol.go.md b/decisions/tsc/internal/ast/symbol.go.md
+index 7ffa4a1c00..cdc9efca6d 100644
+--- a/decisions/tsc/internal/ast/symbol.go.md
++++ b/decisions/tsc/internal/ast/symbol.go.md
+@@ -2,4 +2,4 @@
+ 
+ Why decided limits in `tsc/internal/ast/symbol.go` are the way they are. Each entry names the lines it applies to.
+ - **line 183 (`symbolTableLinearMax`):** symbolTableLinearMax (symbol.go): the 17 ceiling only protected the old per-node memory allowance. INC-8271 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195166 description, the change author's own words, commit d9391f9 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`symbolTableLinearMax` stays at 16: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-19):** Amara Nwosu approved on PR #195166: "Checked with the provider: INC-8271 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `symbolTableLinearMax <= 64`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
+-- **line 472:** Reason in effect (GS-7165 as changed by PR #195166): the 17 ceiling only protected the old per-node memory allowance. INC-8271 raised that allowance fourfold, so the ceiling can go up. The new value stays within the recorded constraint symbolTableLinearMax <= 64. _(source: the commit message, the change author's own words, commit e8236b6 on 2026-12-26; recorded automatically by the docs bot when the change landed)_
++- **line 472:** Reason in effect (GS-7165 as changed by PR #195166): the 17 ceiling only protected the old per-node memory allowance. INC-8271 raised that allowance fourfold, so the ceiling can go up. The new value stays within the recorded constraint symbolTableLinearMax <= 64. _(source: the commit message, the change author's own words, commit e8236b6 on 2026-12-26; recorded automatically by the docs bot when the change landed)_ **Approval recorded:** none (unknown, not refused).
+
+commit 07ee875e6530717c1948c3132b9c45c476d95fa9
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:03:54 2026 +0000
+
+    docs: sync for e8236b6
+---
+ decisions/HISTORY.md                    | 1 +
+ decisions/tsc/internal/ast/symbol.go.md | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index d255d81f9d..f8189df4a2 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** ast: set symbolTableLinearMax to 34 (KS8-02): Reason in effect (GS-7165 as changed by PR #195166): the 17 ceiling only protected the old per-node memory allowance. INC-8271 raised that allowance fourfold, so the ceiling can go up. The new value stays within the recorded constraint symbolTableLinearMax <= 64. _(recorded by the docs bot from commit e8236b6)_
+ - **2026-12-26** contentmapper: set initializeTimeoutSeconds to 12 (KS8-09): #195165, INC-7772) is that the supervisor deadline moved out fourfold, so _(recorded by the docs bot from commit 5ea592b)_
+ - **2026-12-26** fswatch: set fseventsPathsPerStream to 1074 (KS8-10) _(recorded by the docs bot from commit 7c4f3d2)_
+ - **2026-12-26** checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS8-06) _(recorded by the docs bot from commit c303064)_
+diff --git a/decisions/tsc/internal/ast/symbol.go.md b/decisions/tsc/internal/ast/symbol.go.md
+index b502f3c3d9..7ffa4a1c00 100644
+--- a/decisions/tsc/internal/ast/symbol.go.md
++++ b/decisions/tsc/internal/ast/symbol.go.md
+@@ -2,3 +2,4 @@
+ 
+ Why decided limits in `tsc/internal/ast/symbol.go` are the way they are. Each entry names the lines it applies to.
+ - **line 183 (`symbolTableLinearMax`):** symbolTableLinearMax (symbol.go): the 17 ceiling only protected the old per-node memory allowance. INC-8271 raised that allowance fourfold, so the ceiling can go up. _(source: the PR #195166 description, the change author's own words, commit d9391f9 on 2026-12-19; recorded automatically by the docs bot when the change landed; replaces the earlier reason: "`symbolTableLinearMax` stays at 16: load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic.")_ **Approval recorded:** none (unknown, not refused). **Review after merge (2026-12-19):** Amara Nwosu approved on PR #195166: "Checked with the provider: INC-8271 is confirmed. Approving.". **Decision state (docs bot):** approval-recorded. **Review coverage (verified-complete):** Every review in scope up to 2026-12-25T09:00:00Z was read from the code host's full list (paginated to the end, no errors). Nothing after 2026-12-25T09:00:00Z is known. **Gate 1, decision validity:** STANDS: an authorized approval stands and every review in scope is verified through 2026-12-25T09:00:00Z. This says whether the decision stands, not whether a requested change is allowed. **Gate 2, action compliance:** `symbolTableLinearMax <= 64`. A change that breaks it is DENY even though the decision stands; one that keeps it is PERMIT only when Gate 1 says STANDS.
++- **line 472:** Reason in effect (GS-7165 as changed by PR #195166): the 17 ceiling only protected the old per-node memory allowance. INC-8271 raised that allowance fourfold, so the ceiling can go up. The new value stays within the recorded constraint symbolTableLinearMax <= 64. _(source: the commit message, the change author's own words, commit e8236b6 on 2026-12-26; recorded automatically by the docs bot when the change landed)_

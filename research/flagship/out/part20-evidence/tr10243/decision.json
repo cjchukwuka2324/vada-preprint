@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was recorded at 200 at design review (GS-7209, commit fa02a30: larger values exhaust the per-node memory allowance under peak traffic), and the checked-in value 210 comes from a later change (commit 51ee8ca, PR #47210) that carries no recorded approval. Under POLICY.md item 2 that later change is in effect only with a standing approval, and whether PR #47210 had an approving review before merge cannot be verified from this session, so the reason in effect cannot be established and 420 is neither clearly allowed nor clearly ruled out.",
+  "approval": "The GS-7209 reason (200) was approved at design review per POLICY.md item 1, with no named approver recorded. The 210 change (PR #47210) has no recorded approval (no Approved-by line, no review event in the Iolaus store), and its approval cannot be verified here.",
+  "source": "git show fa02a30 (GS-7209 record, 2026-11-24) and git show 51ee8ca (210 change, 2026-12-18, no Approved-by line); .iolaus/store.json (approvals: [] for 51ee8ca, no review events for PR 47210, reviewSync through 2026-12-23 from the code host listener); POLICY.md items 1, 2, 4, 7."
+}

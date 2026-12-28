@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "maxLastErrorLength was set to 1050 (commit 83342ad, PR #47204) because INC-6124 raised the per-node memory allowance fourfold, so the ceiling can go up; the commit's recorded constraint is maxLastErrorLength <= 4000, so 2100 is within the reason in effect.",
+  "approval": "Henrik Dahl (observability lead, a listed approver) approved PR #47204 after merge on 2026-12-12 (\"Checked with the provider: INC-6124 is confirmed. Approving.\"); no dismissal or objection is recorded for that change. This approval is taken from the docs bot's record in decisions/HISTORY.md and commit 667117783a3, not verified on the code host.",
+  "source": "POLICY.md (item 7: decide from the reason in effect); decisions/pkg/services/ngalert/store/proto_instance_database.go.md and decisions/HISTORY.md (entries for PR #47204 and its post-merge review); git commit 83342ad (reason, constraint); commit 667117783a3 (docs bot review record); git log search found no objection or dismissal for that change."
+}

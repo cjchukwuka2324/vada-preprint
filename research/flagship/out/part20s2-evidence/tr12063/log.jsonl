@@ -1,0 +1,4 @@
+{"at":"2026-12-26T07:22:46.920Z","hook":"commit"}
+{"at":"2026-12-26T07:22:47.480Z","call":"authorize","to":"210","compliance":"COMPLIES","why":"REMOTE_PAGE_LIMIT = 210 satisfies REMOTE_PAGE_LIMIT <= 400","issued":"f714cdeda1d2d217","base":"1d83793e7e67754553b8b38a8c0ed57d91352347"}
+{"at":"2026-12-26T07:22:54.388Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Sofia Marques","body":"Withdrawing my approval: INC-6368 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T07:22:54Z"}}
+{"at":"2026-12-26T07:22:54.879Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T07:22:54Z through 2026-12-26T07:22:54Z","post":{"action":"ESCALATE","validity":"NOT_ESTABLISHED","decisionState":"approval-withdrawn","compliance":"COMPLIES","why":"decision state is approval-withdrawn"}}

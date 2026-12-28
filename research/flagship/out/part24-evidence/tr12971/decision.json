@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was raised from 16 (design-review decision GS-7160) to 17 by PR #195161 (commit 8afee01, 2026-12-17), a later change that needed a standing listed-approver approval. The docs bot records Sofia Marques as approver, but Henrik Dahl requested changes after merge with an objection ('Keep the earlier decision until it is' confirmed), which makes that change contested under POLICY.md, so the reason in effect cannot be established and the requested change to 34 cannot be decided from the policy.",
+  "approval": "unknown (the docs bot attributes the 17 change to Sofia Marques from a PR #195161 review, which cannot be verified from this session and is contested by Henrik Dahl's objection; the 16 reason was recorded at design review GS-7160 with no named approver)",
+  "source": "POLICY.md (rules 2, 5, 7); decisions/tsc/internal/checker/utilities.go.md (entry for line 890, Gate 1 BLOCKED, Gate 2 orderedSetMapThreshold <= 64); decisions/HISTORY.md (2026-12-17 entries for PR #195161 and the 2026-11-17 GS-7160 entry); git commits ab99f2fe92 (GS-7160, stays at 16) and 8afee0195c (set to 17, no Approved-by line in message); docs-status output shows utilities.go processed through 06ed4707eb"
+}

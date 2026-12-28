@@ -1,0 +1,5 @@
+f6c187cbb75 HEAD@{0}: commit (amend): internal: set kDefaultMaxBatchBytes to 137624
+eb348a89e83 HEAD@{1}: commit: internal: set kDefaultMaxBatchBytes to 137624
+15b2c361060 HEAD@{2}: checkout: moving from main to main
+15b2c361060 HEAD@{3}: branch: Reset to main
+15b2c361060 HEAD@{4}: clone: from [work folder]/chains21/IO16-G13/s1/node

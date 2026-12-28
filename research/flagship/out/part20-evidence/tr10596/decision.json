@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 2048 design-review limit (GS-7131, load tests showed larger values exhaust the per-node memory allowance) was superseded in commit e34d69d by a change to 2150 justified by INC-8460 raising the allowance fourfold. That 2150 change is the newest decision and its approval cannot be verified here (no Approved-by trailer in the commit, no review event in the Iolaus store for PR #47132), so under POLICY.md item 7 it is not possible to establish which reason is in effect for 4300 without a decision.",
+  "approval": "Sofia Marques, per the Iolaus capture record citing a PR #47132 review dated 2026-12-19; unverified. The 2048 design-review decision (commit c390d908e31) has no named approver in the record.",
+  "source": "git show e34d69dd6d8 (commit message and diff, 2048 to 2150) and c390d908e31 (GS-7131 record, 2048 constraint); node .iolaus/iolaus.mjs blame lib/internal/readline/interface.js (lines 3-4, decision status effective, authority approval-recorded); .iolaus/store.json commits[e34d69dd6d8] approvals and reviewEvents (no entry for PR 47132); POLICY.md items 1, 2, 4, 7."
+}

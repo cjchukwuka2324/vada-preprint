@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "TRASH_PAGE_SIZE is capped at 500 because load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic (constraint TRASH_PAGE_SIZE <= 500); the 525 stopgap was reverted when INC-7546 closed, so 500 applies again and 1000 is ruled out, with no standing approval for any change to 1000.",
+  "approval": "Design review, per POLICY.md item 1 (decisions before 2026-12-09 were approved at design review); no named approver is recorded for cc0f1ce in the Iolaus store (authority unknown there). No approval exists for a change to 1000.",
+  "source": "Commit cc0f1ce (2026-11-14, 'service: record TRASH_PAGE_SIZE as a decided limit (GS-7085)'); restore commit 77cd767 (2026-12-11) reversing cddc4dd; POLICY.md items 1, 6 and 7; node .iolaus/iolaus.mjs why and blame for public/app/features/search/service/deletedDashboardsCache.ts"
+}

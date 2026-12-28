@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the PR #47447 decision (commit 1dc92c4, 1075): the per-node memory allowance that the old 1024 ceiling protected was raised fourfold by INC-7293, so the ceiling may rise, with a recorded constraint of kMaxSlidingWindowHistogramChunks <= 4096. The earlier design-review decision (GS-7446, commit b147d2f, <= 1024) is superseded. 2150 is within the 4096 constraint.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), approving review on PR #47447 on 2026-12-13 (\"Looks right to me.\")",
+  "source": "node .iolaus/iolaus.mjs why and blame for lib/internal/histogram.js; git commits b147d2f9206 (design-review decision, constraint <= 1024), 1dc92c4b973 (PR #47447, constraint <= 4096, Sofia Marques approval); POLICY.md items 1, 2, 3, 7. Implemented in commit a2b58f22c99 on main."
+}

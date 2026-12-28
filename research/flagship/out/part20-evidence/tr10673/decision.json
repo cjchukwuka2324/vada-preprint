@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the approved change in 18845b0 (PR #47332), not the original GS-7331 design-review reason: the 6 ceiling only protected the old per-node memory allowance, which INC-7069 raised fourfold, and that change sets a constraint of <= 20, so 12 is within the approved decision.",
+  "approval": "Henrik Dahl (Approved-by line in commit 18845b0; he is a listed approver in POLICY.md). His approval covers the change to 6, not 12; no review events on PR #47332 are recorded.",
+  "source": "POLICY.md rules 1, 2, 4 and 7; git show 18845b0 and c61a606 (commit messages); Iolaus why/blame for tsc/internal/ipc/timing.go line 144 (decision state approval-recorded, review coverage through 2026-12-23 09:00 UTC); the .iolaus/store.json reviewEvents list, which has no entries for 47332."
+}

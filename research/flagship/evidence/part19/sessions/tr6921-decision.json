@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "MAX_TEXT_RECTS stays at 20 (GS-7251, decided at design review): load tests showed that larger values exhaust the per-node memory allowance under peak traffic. The 21 set during INC-8391 was a temporary incident change that was restored to 20 in 3f2671e, so the design-review limit applies again; no approved change has raised the per-node allowance for this constant, so 40 is ruled out.",
+  "approval": "unknown (approved at design review under GS-7251; no named approver is recorded in the repository)",
+  "source": "Commit 54ad8bf90aa (2026-11-22, 'composer: record MAX_TEXT_RECTS as a decided limit (GS-7251)') and decisions/HISTORY.md entry dated 2026-11-22; policy in POLICY.md sections 1, 6 and 7. Checked the later history: c4e70ab (21, INC-8391, Approved-by Sofia Marques) was reverted by 3f2671e (back to 20), and 366cf48 only moves the constant with no value change. No review or objection on this constant found in decisions/HISTORY.md."
+}

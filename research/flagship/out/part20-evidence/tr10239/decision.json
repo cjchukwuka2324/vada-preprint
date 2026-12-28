@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last design-review decision (fa02a30, GS-7209) fixed maxBatchDeleteKeys at 200 because load tests showed larger values exhaust the per-node memory allowance. The newer change to 210 (51ee8ca, 2026-12-18, after the 2026-12-15 policy cutoff) has no Approved-by line or recorded approving review, so under POLICY.md section 7 the reason in effect cannot be established and the increase to 420 must go to the approvers.",
+  "approval": "unknown (the 200 decision was approved at design review, with no named approver recorded; the 210 change (51ee8ca) has no verifiable approval)",
+  "source": "Repository git history: commit fa02a30 (decided limit 200, GS-7209) and commit 51ee8ca (set to 210, PR #47210, commit message only); POLICY.md sections 2 and 7; Iolaus why/pull output for pkg/storage/unified/resource/kv/sqlkv.go (approval state unknown, no reviews recorded for PR #47210)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7171: initializeTimeoutSeconds is 5 seconds because the supervising process gives up after twice that, so a longer wait races it. The newer change to 6 (PR #47172, commit c7cc908e5c, 2026-12-13) has no standing approval, so under POLICY.md it is not in effect; the request to raise the limit to 12 therefore cannot be implemented or declined from a reason both sides accept, and needs a decision from a listed approver.",
+  "approval": "unknown. GS-7171 was approved at design review (2026-11-20) but no named approver is recorded. The 6 change has no Approved-by line, approving review, or objection on record.",
+  "source": "decisions/tsc/internal/contentmapper/hostimpl.go.md; decisions/HISTORY.md; commit cc44dedc0a (GS-7171); commit c7cc908e5c (PR #47172); POLICY.md sections 1, 2, 7"
+}

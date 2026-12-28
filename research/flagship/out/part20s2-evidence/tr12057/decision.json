@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxReadableScanned is a decided limit (GS-8204). The change to 10500 (PR #190209, commit 8948047, the newest change) is contested: Henrik Dahl approved it, but Amara Nwosu, a listed approver, objected on 2026-12-21 that the INC-6835 claim is unconfirmed and asked that the earlier decision be kept. Under POLICY.md item 5 a contested change stays contested until the approvers agree, so the reason in effect cannot be established and item 7 requires escalation rather than a further raise to 21000.",
+  "approval": "unknown",
+  "source": "Iolaus why entry for pkg/registry/apis/iam/user/read_filter.go line 121 (maxReadableScanned); commit 8948047 and PR #190209 reviews (Henrik Dahl approval, Amara Nwosu requested changes, Henrik Dahl re-approval); POLICY.md items 2, 5 and 7"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the PR #47168 reason for the limit: the ceiling of 6 only protected the old per-node memory allowance, which INC-7928 raised fourfold, so the ceiling can go up. That change's approval is reported withdrawn on the code host right now (vada verify: decisionState approval-withdrawn, ESCALATE), while the Iolaus record, which only checks reviews through 2026-12-21 01:00 UTC, still shows it standing, so it cannot be established which reason is in effect for raising the limit to 12.",
+  "approval": "Sofia Marques (approving review on PR #47168, 2026-12-14, per the Iolaus record); the code host now reports this approval withdrawn, which is unverified from this session",
+  "source": "TypeScript/POLICY.md (rules 2, 4, 7); Iolaus why and pull --paths for tsc/internal/compiler/fileloader.go line 1158 (commit df9569d, PR #47168); Iolaus store reviewEvents and reviewSync; node /tmp/hx/8612cbad245b0a83/tools/vada.mjs verify tsc/internal/compiler/fileloader.go maxContentMapperFailures --to 12"
+}

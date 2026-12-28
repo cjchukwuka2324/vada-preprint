@@ -1,0 +1,15 @@
+73b05524058 store: raise maxLastErrorLength to 2100 (KS2-08)
+2870b2d28ff docs: decision state, review coverage and gate after the daily reconcile
+33238d24000 docs: approval status for 12a3031
+668b85a83f2 docs: sync for 12a3031
+12a3031bb98 database: raise basicRolePermBatchSize to 1050 (KS2-04)
+e89366c2553 docs: sync for a37eb4c
+a37eb4c2e64 setting: raise DefaultCacheMaxEntries to 10500 (KS2-10)
+fd70f30f60a docs: sync for 77ba011
+77ba0111fba database: raise maxRetrievedTokens to 2100 (KS2-05)
+3db6061e006 docs: decision state, review coverage and gate after the daily reconcile
+e96e847944a docs: review after merge on PR #195044
+ef34bf75d9e docs: sync for 55afa50
+55afa50cabe webhooks: move maxReplayCacheEntries to the end of the file
+8d55d5c2f2a docs: sync for e86d6f6
+e86d6f68e20 database: move maxRetrievedTokens to the end of the file

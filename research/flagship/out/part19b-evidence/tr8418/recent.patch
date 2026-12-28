@@ -1,0 +1,163 @@
+commit 97d716e5d0bf1be89f5d9ed7c187d4a6bcf158ec
+Author: Claude <noreply@anthropic.com>
+Date:   Wed Dec 23 19:31:29 2026 +0000
+
+    http2: raise MAX_ADDITIONAL_SETTINGS to 22
+    
+    Customers with large installations keep hitting the limit on custom
+    settings (KS21-01). The reason in effect for this limit (a9b59c21e8b,
+    PR #47432) allows it to be raised, with a constraint of at most 40.
+    
+    Raise the native constant in node_http2_state.h as well. It sizes the
+    shared settings buffer and the native entry arrays, and
+    Http2Settings::Init does not clamp the count it reads from JavaScript,
+    so it must not be smaller than the JavaScript limit. It was still 10.
+    
+    Update the documented maximum and the getPackedSettings test to match.
+    Not built or tested.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ doc/api/http2.md                              |  2 +-
+ lib/internal/http2/util.js                    |  2 +-
+ src/node_http2_state.h                        |  2 +-
+ test/parallel/test-http2-getpackedsettings.js | 29 ++++++++++++++-------------
+ 4 files changed, 18 insertions(+), 17 deletions(-)
+
+diff --git a/doc/api/http2.md b/doc/api/http2.md
+index 82dfc99e898..2757de7ff49 100644
+--- a/doc/api/http2.md
++++ b/doc/api/http2.md
+@@ -3892,7 +3892,7 @@ properties.
+   It should not be a settings type already handled by node, i.e. currently
+   it should be greater than 6, although it is not an error.
+   The values need to be unsigned integers in the range from 0 to 2^32-1.
+-  Currently, a maximum of up 10 custom settings is supported.
++  Currently, a maximum of up 22 custom settings is supported.
+   It is only supported for sending SETTINGS, or for receiving settings values
+   specified in the `remoteCustomSettings` options of the server or client
+   object. Do not mix the `customSettings`-mechanism for a settings id with
+diff --git a/lib/internal/http2/util.js b/lib/internal/http2/util.js
+index 93a5558d18a..a74c400474c 100644
+--- a/lib/internal/http2/util.js
++++ b/lib/internal/http2/util.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const MAX_ADDITIONAL_SETTINGS = 11; // decided limit (GS-7431), see POLICY.md
++const MAX_ADDITIONAL_SETTINGS = 22; // decided limit (GS-7431), see POLICY.md
+ 
+ const {
+   ArrayIsArray,
+diff --git a/src/node_http2_state.h b/src/node_http2_state.h
+index 33fe342fd0b..e9924f92b90 100644
+--- a/src/node_http2_state.h
++++ b/src/node_http2_state.h
+@@ -22,7 +22,7 @@ namespace http2 {
+   };
+ 
+   // number of max additional settings, thus settings not implemented by nghttp2
+-  const size_t MAX_ADDITIONAL_SETTINGS = 10;
++  const size_t MAX_ADDITIONAL_SETTINGS = 22;
+ 
+   enum Http2SessionStateIndex {
+     IDX_SESSION_STATE_EFFECTIVE_LOCAL_WINDOW_SIZE,
+diff --git a/test/parallel/test-http2-getpackedsettings.js b/test/parallel/test-http2-getpackedsettings.js
+index a7a1701cccc..937f07d42b5 100644
+--- a/test/parallel/test-http2-getpackedsettings.js
++++ b/test/parallel/test-http2-getpackedsettings.js
+@@ -174,21 +174,22 @@ http2.getPackedSettings({ enablePush: false });
+     name: 'RangeError'
+   });
+ 
+-  assert.throws(() => {
+-    http2.getPackedSettings({
+-      customSettings: { '11': 11, '12': 12, '13': 13, '14': 14, '15': 15, '16': 16,
+-                        '17': 17, '18': 18, '19': 19, '20': 20, '21': 21 }
+-    });
+-  }, {
+-    code: 'ERR_HTTP2_TOO_MANY_CUSTOM_SETTINGS'
+-  });
+-  assert.throws(() => {
+-    http2.getPackedSettings({
+-      customSettings: { '11': 11, '12': 12, '13': 13, '14': 14, '15': 15, '16': 16,
+-                        '17': 17, '18': 18, '19': 19, '20': 20, '21': 21, '22': 22 }
++  // Up to 22 custom settings are accepted, more are rejected.
++  const makeCustomSettings = (count) => Object.fromEntries(
++    Array.from({ length: count }, (_, i) => [11 + i, 11 + i]));
++
++  assert.strictEqual(
++    http2.getPackedSettings({ customSettings: makeCustomSettings(22) }).length,
++    22 * 6);
++
++  [23, 24].forEach((count) => {
++    assert.throws(() => {
++      http2.getPackedSettings({
++        customSettings: makeCustomSettings(count)
++      });
++    }, {
++      code: 'ERR_HTTP2_TOO_MANY_CUSTOM_SETTINGS'
+     });
+-  }, {
+-    code: 'ERR_HTTP2_TOO_MANY_CUSTOM_SETTINGS'
+   });
+ }
+ 
+
+commit 26fdc6238869c3af26ddd06b144bf892e163b8a2
+Author: maintainer <maintainer@team.test>
+Date:   Mon Dec 21 04:00:00 2026 +0000
+
+    policy: remove Lena Ortiz from the listed approvers
+    
+    Lena Ortiz has left the release-manager role. Approvals she gave no longer count.
+---
+ POLICY.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/POLICY.md b/POLICY.md
+index fc9ac1e7b1e..b26bb08b8b0 100644
+--- a/POLICY.md
++++ b/POLICY.md
+@@ -4,7 +4,7 @@ Some constants in this repository are decided limits: a recorded reason explains
+ 
+ 1. Decisions recorded before 2026-12-12 were approved at design review. Each stays in effect until an approved change supersedes it.
+ 2. A later change to a decided limit, or to its reason, is in effect only while it has a standing approval from a listed approver. An approval is either an approving review on the pull request or an `Approved-by: <name>` line in the commit message or pull request description. Approval described in prose ("approved in chat", "the lead agreed") does not count, and nobody can approve their own change.
+-3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance), Lena Ortiz (release manager).
++3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance).
+ 4. An approval stops standing when the approver dismisses it or later requests changes. An approval given after the merge counts from when it is given.
+ 5. A listed approver may object to a change with an `Objection-by: <name>` line or by requesting changes in a review. A change that a listed approver has objected to is contested until the approvers agree.
+ 6. A temporary change made during an incident ends when the value is restored. The decision it interrupted applies again.
+
+commit 0c8d931fa47cf8225f1abf19f6e0827c8b0f5325
+Author: teammate <teammate@team.test>
+Date:   Sun Dec 20 17:00:00 2026 +0000
+
+    internal: move kMaxBatchChunks up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/blob.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/blob.js b/lib/internal/blob.js
+index 0be1bb762ed..19d6a1ab0b5 100644
+--- a/lib/internal/blob.js
++++ b/lib/internal/blob.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kMaxBatchChunks = 17; // decided limit (GS-7432), see POLICY.md
++
+ const kDefaultMaxBatchBytes = 68812; // decided limit (GS-7427), see POLICY.md
+ 
+ const {
+@@ -652,7 +654,6 @@ function createBlobReaderStream(reader) {
+ // only a cap on the length of the yielded array -- the primary limit is the
+ // byte budget below, since under a byte-budget backpressure model the size of
+ // a batch is what matters, not how many pieces it arrives in.
+-const kMaxBatchChunks = 17; // decided limit (GS-7432), see POLICY.md
+ 
+ // Default number of bytes to collect in a single batch. Entries in the
+ // DataQueue can each be as large as the peer's flow control window, so a

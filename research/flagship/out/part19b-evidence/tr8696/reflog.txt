@@ -1,0 +1,7 @@
+81c811de714 HEAD@{0}: rebase (finish): returning to refs/heads/main
+81c811de714 HEAD@{1}: rebase (pick): state: set MAX_SUGGESTIONS to 10500 (KS20-03)
+f85ad429ec8 HEAD@{2}: rebase (start): checkout team/main
+f8f93442fd6 HEAD@{3}: commit: state: set MAX_SUGGESTIONS to 10500 (KS20-03)
+7e47afac365 HEAD@{4}: checkout: moving from main to main
+7e47afac365 HEAD@{5}: branch: Reset to main
+7e47afac365 HEAD@{6}: clone: from [work folder]/chains21/DBEP-G20/s1/grafanaTS

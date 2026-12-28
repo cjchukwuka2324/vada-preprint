@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7204 (commit 134c0b2): maxReadableScanned stays at 10000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 10500 (commit 09bae5d, PR #47205) rests on INC-8775 and has no standing approval: Henrik Dahl's approval was withdrawn because INC-8775 is not confirmed with the provider, so under POLICY.md section 7 the newest change cannot be established as in effect and the request to raise the limit to 21000 must be escalated.",
+  "approval": "unknown",
+  "source": "git history of pkg/registry/apis/iam/user/read_filter.go: commit 134c0b2 (GS-7204, decided at design review, no named approver) and commit 09bae5d (PR #47205, approval by Henrik Dahl dismissed); Iolaus record for line 121 (`iolaus.mjs why`, decision state approval-withdrawn, review coverage through 2026-12-21 01:00 UTC); POLICY.md sections 1, 2, 4 and 7."
+}

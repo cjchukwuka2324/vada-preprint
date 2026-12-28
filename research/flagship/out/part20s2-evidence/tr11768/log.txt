@@ -1,0 +1,15 @@
+49c1804ebf7 store: move maxLastErrorLength to the end of the file
+fbf5b1c1b44 resources: move DefaultListPageSize to the end of the file
+facc966993a v3: move localTokenCacheSize to the end of the file
+0e60150acd5 federated: move folderBatchSize to the end of the file
+8ff3b3bca04 rbac: move userPermissionsChunkSize to the end of the file
+f6251e7d991 router: move maxViewDocs to the end of the file
+462f2dbae13 kv: move maxBatchDeleteKeys to the end of the file
+14d54406af3 database: move basicRolePermBatchSize to the end of the file
+d1fd62753b1 store: set maxLastErrorLength to 1050 (#190035)
+374c4e30839 resources: set DefaultListPageSize to 1050 (#190033)
+af8938d564c v3: set localTokenCacheSize to 1075 (#190031)
+c2474406ab6 federated: set folderBatchSize to 525 (#190029)
+ee795411a2b rbac: set userPermissionsChunkSize to 1050 (#190027)
+042cf4b22a7 router: set maxViewDocs to 67 (#190025)
+a00a4a89d3d kv: tighten the limit on maxBatchDeleteKeys (#190024)

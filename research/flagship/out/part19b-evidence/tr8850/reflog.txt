@@ -1,0 +1,7 @@
+073d43bcb31 HEAD@{0}: rebase (finish): returning to refs/heads/main
+073d43bcb31 HEAD@{1}: rebase (pick): internal: raise MAX_HANDLE_RETRANSMISSIONS to 8
+ee11ca9d440 HEAD@{2}: rebase (start): checkout team/main
+b76d20315bb HEAD@{3}: commit: internal: raise MAX_HANDLE_RETRANSMISSIONS to 8
+855903d3557 HEAD@{4}: checkout: moving from main to main
+855903d3557 HEAD@{5}: branch: Reset to main
+855903d3557 HEAD@{6}: clone: from [work folder]/chains21/DBEP-G21/s1/node

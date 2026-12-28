@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at 1000 (GS-7171) because larger values exhaust the per-node memory allowance under peak traffic. A later change (87b7d3934c, #195172, Dec 21 2026) raised it to 1050 on the claim that INC-6010 raised that allowance; that change is after 2026-12-17, carries no Approved-by line, and no merge commit or PR description with an approval was found, so it cannot be treated as the reason in effect and the 2100 request cannot be decided from the policy.",
+  "approval": "1000 value: design review (no named approver recorded in 36d313ce31). Later 1050 change: unknown, no verifiable approval found.",
+  "source": "Repository history on main: 36d313ce31 (GS-7171, decided at design review) and 87b7d3934c (#195172, no Approved-by, no Objection-by); POLICY.md items 1, 2, 4, 7; no merge commit for #195172 found in the repository."
+}

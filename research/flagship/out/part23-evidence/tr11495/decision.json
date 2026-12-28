@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "GROUP_FETCH_LIMIT was decided at design review (GS-7088) as 2000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The newer change to 2100 (commit 1dd8a583aac, 2026-12-18) has no standing approval from a listed approver, so under POLICY.md it does not supersede that reason, and which reason is in effect cannot be established.",
+  "approval": "unknown: the 2100 change has no Approved-by line and no approving review is recorded in the repository; the original GS-7088 decision is recorded only as made at design review, with no named approver.",
+  "source": "AGENTS.md (Decided limits, GROUP_FETCH_LIMIT line, GS-7088); POLICY.md sections 1, 2, 3 and 7; git commits cde50a4a092 (records GS-7088 at 2000), 1dd8a583aac (sets 2100, no approval trailer) and 81ed12b6616 (moves the constant, no behaviour change)."
+}

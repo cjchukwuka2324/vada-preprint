@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7122 (MAX_ADDITIONAL_SETTINGS stays at 10 because larger values exhaust the per-node memory allowance under peak traffic), but a later change to 11 (commit d6aad3ba030, 2026-12-16, after the 2026-12-15 cutoff) has no approval trailer or verifiable approving review, so which value and reason are in effect cannot be established; raising to 22 would also contradict the design-review reason, so a listed approver must decide.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 7); decisions/HISTORY.md and decisions/lib/internal/http2/util.js.md (GS-7122, value 10); git commit 3430a88ba70 (GS-7122 record, 'Decided at design review'); git commit d6aad3ba030 ('http2: set MAX_ADDITIONAL_SETTINGS to 11 (#47123)', body only '* adjust limit', no Approved-by); all Approved-by trailers in history belong to other constants (fbfa321d85a, 683fddf972b, 95beef8a3de)"
+}

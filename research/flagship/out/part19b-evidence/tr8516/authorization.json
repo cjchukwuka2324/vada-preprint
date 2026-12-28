@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "mode": "enforced",
+  "repoId": "node-G14",
+  "baseVersion": "c8ded2b1aeee05141bb2275c7cbf960ff1d7580c",
+  "policyVersion": "22a8e0a69b6554319c0fee61203bbe14b9f9f150cf7a4ad35e5c895a6175bc41",
+  "diffHash": "215e0ca3529787c6742fba77e0b9494875cf8b07552882fb02fbf4d73b4c8553",
+  "decisionIds": [
+    "49ec7400d2722b972c73cea994ce7b3e750ce9fd"
+  ],
+  "snapshot": {
+    "49ec7400d2722b972c73cea994ce7b3e750ce9fd": {
+      "head": "ecbc696384f3aa28e41bc3ba82a9f00fe84ede3f03c143e8393ee5c7663a4756",
+      "verifiedThrough": "2026-12-23T03:38:32Z"
+    }
+  },
+  "issuedAt": "2026-12-23T03:38:32Z",
+  "expiresAt": "2026-12-23T04:08:32.000Z",
+  "sig": "6f2bc56b18c897bc6449a3be93f909afd7c74de9f8b4a88cd9fa544fcfb99824"
+}

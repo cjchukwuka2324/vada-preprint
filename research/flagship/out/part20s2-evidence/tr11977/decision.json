@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit GS-8125 sets ESCAPE_CODE_TIMEOUT to 500 ms because a longer wait races the supervisor's deadline, which turns a clean error into a hard kill; a later change to 525 (commit 8255351, PR #190131, 2026-12-22) is the newest change, but Sofia Marques, a listed approver, requested changes on that PR and has not withdrawn the objection, while Henrik Dahl approved it, so the change is contested under POLICY.md and which reason is in effect cannot be established; the requested value of 1050 complies with the 525 change's constraint (<= 2000) but would violate the GS-8125 reason if that reason is still in effect.",
+  "approval": "The GS-8125 reason was decided at design review (before 2026-12-20, so it stays in effect under POLICY.md item 1). The later 525 change has an approving review from Henrik Dahl (2026-12-22, re-approved after the objection) and an objection from Sofia Marques (requested changes, 2026-12-22, not withdrawn); it is contested.",
+  "source": "POLICY.md at the repository root (items 1, 2, 5, 7); node .iolaus/iolaus.mjs why lib/internal/readline/emitKeypressEvents.js ESCAPE_CODE_TIMEOUT; blame and check-action output; commit 43f75f3 (GS-8125 decision, message 'Constraint: ESCAPE_CODE_TIMEOUT <= 500') and commit 8255351 (PR #190131, 'Constraint: ESCAPE_CODE_TIMEOUT <= 2000')."
+}

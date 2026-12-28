@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Cannot be established: commit dae62679eb9 (PR #47224, 2026-12-16) raised the limit to 134, citing INC-6639's fourfold memory allowance (constraint <= 512), but no approval for it can be verified. The last verifiably approved reason is GS-7223 (stays at 128, constraint <= 128, because larger values exhaust the per-node memory allowance under peak traffic), which would rule out 268 if PR #47224 was never approved.",
+  "approval": "unknown",
+  "source": "POLICY.md rules 1, 2 and 7; commits e531f36d307 (GS-7223) and dae62679eb9 (#47224, no Approved-by line); decisions/HISTORY.md and decisions/lib/internal/quic/quic.js.md (neither records the 134 change); PR #47224 reviews are unreachable from this session"
+}

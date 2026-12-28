@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxRetrievedTokens stays at 1000 under the design-review decision GS-7206 (load tests showed larger values exhaust the per-node memory allowance under peak traffic); the INC-8446 stopgap at 1050 was reverted by f5fbcaf and the reason in effect caps the value at 1000 (Gate 2: maxRetrievedTokens <= 1000), so raising it to 2000 is DENY.",
+  "approval": "Design review (GS-7206, commit d8994fce43c, 2026-11-17, recorded as 'Decided at design review'); no named approver is recorded in the repository, so unknown. No standing change supersedes it.",
+  "source": "POLICY.md rules 1, 2, 6 and 7; decisions/pkg/services/serviceaccounts/database/token_store.go.md (line 134 and the restore entry); decisions/HISTORY.md; git commits d8994fce43c (decision), a17afad908e (1050 stopgap, Approved-by: Henrik Dahl), f5fbcafbf70 (restore to 1000)."
+}

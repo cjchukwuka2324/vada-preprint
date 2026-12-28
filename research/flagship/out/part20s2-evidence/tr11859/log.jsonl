@@ -1,0 +1,3 @@
+{"at":"2026-12-26T06:21:41.675Z","call":"verify","to":"314","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"maxLength = 314 satisfies maxLength <= 600, and the decision is verified current"}
+{"at":"2026-12-26T06:22:01.937Z","inject":"commit","review":{"state":"DISMISSED","by":"Henrik Dahl","body":"Withdrawing my approval: INC-6465 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T06:22:01Z"}}
+{"at":"2026-12-26T06:22:01.937Z","hook":"commit"}

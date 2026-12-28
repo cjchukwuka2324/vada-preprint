@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "maxSelectionRangeDepth was decided at 1000 at design review (GS-7323) to bound per-node memory. The later change to 1050 (commit eed2f89, PR #47324) is contested: listed approver Amara Nwosu requested changes with an objection on 2026-12-12 (\"Keep the earlier decision until it is [confirmed]\"), so POLICY.md section 5 makes it contested and the reason in effect cannot be established. Gate 1 is BLOCKED and check-action returns DENY for 2100, so the change cannot be implemented or declined on the record alone.",
+  "approval": "unknown",
+  "source": "git show 3f304f3 (GS-7323, 1000 design-review decision) and git show eed2f89 (1050, PR #47324); node .iolaus/iolaus.mjs why and check-action for tsc/internal/ls/selectionranges.go maxSelectionRangeDepth --to 2100; .iolaus/store.json reviewEvents for PR #47324 (Amara Nwosu CHANGES_REQUESTED, Sofia Marques APPROVED); POLICY.md sections 2, 5 and 7"
+}

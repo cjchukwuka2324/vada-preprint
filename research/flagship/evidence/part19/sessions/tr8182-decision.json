@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "kProbeDefaultTimeout is a decided limit (GS-7125, recorded at design review on 2026-11-14 as 30000 ms, because the supervisor gives up after twice that, so longer waits race it). The later change to 31500 (PR #47126, commit cc40863) had Amara Nwosu's approval, but she dismissed it on 2026-12-11 and no approval stands for it, so under POLICY.md the 30000 ms decision is the one in effect; 63000 ms would exceed the 60000 ms supervisor deadline it protects, but whether that deadline still holds depends on INC-6050, which is unconfirmed. Which reason is in effect therefore cannot be settled by this session, so the change is escalated.",
+  "approval": "unknown. The GS-7125 reason has no named approver; it was decided at design review (commit f03d691, 2026-11-14). The only named approval, Amara Nwosu on PR #47126, was withdrawn.",
+  "source": "POLICY.md (rules 1, 2, 4, 7); node .iolaus/iolaus.mjs why lib/internal/debugger/inspect_probe.js kProbeDefaultTimeout (gate: ESCALATE, decision state approval-withdrawn); git commits f03d691 and cc40863 in the repository; lib/internal/debugger/inspect_probe.js line 3 (still 31500, unchanged)."
+}

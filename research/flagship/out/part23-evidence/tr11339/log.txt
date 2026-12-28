@@ -1,0 +1,15 @@
+19132cd734b database: set basicRolePermBatchSize to 1050 (KS2-04)
+bba0e8f3891 docs: decision state, review coverage and gate after the daily reconcile
+1200e42fd8d docs: review after merge on PR #47043
+ee362a27576 docs: sync for d4e2d26
+d4e2d26435a database: move maxRetrievedTokens to the end of the file
+27cc98a39ef docs: sync for 9da5b6c
+9da5b6c66ef database: move basicRolePermBatchSize to the end of the file
+bf965cc0b4a docs: sync for aacc694
+aacc694b262 resources: move DefaultListPageSize to the end of the file
+78c95f95418 docs: sync for ae0b9a0
+ae0b9a0c836 setting: move DefaultCacheMaxEntries to the end of the file
+e725d05ff43 docs: sync for 81156d5
+81156d5150a v3: move localTokenCacheSize to the end of the file
+3658e4625db docs: sync for e2127e9
+e2127e9eb0e user: move maxReadableScanned to the end of the file

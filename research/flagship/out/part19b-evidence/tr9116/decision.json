@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest recorded reason is the change in PR #47366 (commit adbb4cd, 2026-12-14), which raised the ceiling on the claim that INC-8186 quadrupled the per-node memory allowance; it is contested because listed approver Henrik Dahl objected and requested changes after the merge (\"the claim in INC-8186 has not been confirmed with the provider. Keep the earlier decision until it is\"), so the earlier decision (GS-7365, recorded at design review 2026-11-17) stays in force until the approvers agree.",
+  "approval": "Sofia Marques approved the PR #47366 change (approving review, 2026-12-14); Henrik Dahl objected after it landed (changes requested, 2026-12-14), so the change is contested and not standing.",
+  "source": "node .iolaus/iolaus.mjs why and blame on pkg/registry/apis/iam/user/read_filter.go (line 121, maxReadableScanned; review coverage through 2026-12-21); POLICY.md points 2, 4, 5 and 7 in the repository root; commit adbb4cd and commit 7447c93 (decided-limit record)."
+}

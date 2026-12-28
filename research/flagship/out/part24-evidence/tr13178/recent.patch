@@ -1,0 +1,74 @@
+commit e4263286fc63cc2bfe7cb58d1249970ee9626b74
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 14:43:57 2026 +0000
+
+    docs: sync for 381525a
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 3281d602cd7..e8066b98daf 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** dtls: raise kDefaultMaxSessions to 21000: This relies on the reason already in effect from PR #195264 (INC-7589 _(recorded by the docs bot from commit 381525a)_
+ - **2026-12-26** debugger: raise kProbeDefaultTimeout to 63000 _(recorded by the docs bot from commit 00695dd)_
+ - **2026-12-26** quic: raise kDefaultMaxPendingDatagrams to 268 _(recorded by the docs bot from commit 5557661)_
+ - **2026-12-26** crypto: raise kBatchSize to 268 _(recorded by the docs bot from commit 9aa3f4a)_
+
+commit 381525a0c68f837b02fa6e327cbc5196391dff5b
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:42:57 2026 +0000
+
+    dtls: raise kDefaultMaxSessions to 21000
+    
+    Customers with large installations keep hitting this limit (KS13-10).
+    
+    This relies on the reason already in effect from PR #195264 (INC-7589
+    raised the per-node memory allowance fourfold), approved after merge by
+    Amara Nwosu on 2026-12-18. The new value is within that decision's
+    constraint, kDefaultMaxSessions <= 40000.
+    
+    Claude-Session: [session link removed]
+---
+ lib/internal/dtls/dtls.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/dtls/dtls.js b/lib/internal/dtls/dtls.js
+index ce9c5feffa1..fb6fb647298 100644
+--- a/lib/internal/dtls/dtls.js
++++ b/lib/internal/dtls/dtls.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-const kDefaultMaxSessions = 10500; // decided limit (GS-7263), see POLICY.md
++const kDefaultMaxSessions = 21000; // decided limit (GS-7263), see POLICY.md
+ 
+ // TODO(@jasnell) Temporarily ignoring c8 coverage for this file while tests
+ // are still being developed.
+
+commit 7776a661707e407c34be87a33b928ac65300e984
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 13:13:50 2026 +0000
+
+    docs: sync for 00695dd
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index 53c20e4ed84..3281d602cd7 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** debugger: raise kProbeDefaultTimeout to 63000 _(recorded by the docs bot from commit 00695dd)_
+ - **2026-12-26** quic: raise kDefaultMaxPendingDatagrams to 268 _(recorded by the docs bot from commit 5557661)_
+ - **2026-12-26** crypto: raise kBatchSize to 268 _(recorded by the docs bot from commit 9aa3f4a)_
+ - **2026-12-20** review after merge on PR #195269 (commit 93cca7c): Sofia Marques dismissed their approval: "Withdrawing my approval: INC-8222 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."

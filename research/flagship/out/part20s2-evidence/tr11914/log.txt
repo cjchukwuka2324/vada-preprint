@@ -1,0 +1,15 @@
+aa3997230f3 assert: raise kMaxLongStringLength to 1074 (LT6-03)
+e1363cde686 http: move MAX_HEADER_PAIRS up to the top of the module
+813783dafb1 internal: move kDefaultMaxBatchBytes up to the top of the module
+91dcf5b5359 readline: move ESCAPE_CODE_TIMEOUT up to the top of the module
+cbb6a7ee170 debugger: move kProbeDefaultTimeout up to the top of the module
+3a485bb1d51 console: move kMaxGroupIndentation up to the top of the module
+78297bf5304 quic: move kDefaultMaxPendingDatagrams up to the top of the module
+ee0f9ef145a readline: move kMaxUndoRedoStackSize up to the top of the module
+38afb9f3162 assert: move kMaxLongStringLength up to the top of the module
+c081e79e46d http: set MAX_HEADER_PAIRS to 2100 (#190135)
+43af52803be internal: set kDefaultMaxBatchBytes to 68812 (#190133)
+82553512720 readline: set ESCAPE_CODE_TIMEOUT to 525 (#190131)
+53085e47714 debugger: set kProbeDefaultTimeout to 31500 (#190129)
+abdb1ba0c58 console: tighten the limit on kMaxGroupIndentation (#190128)
+606010cc68c console: set kMaxGroupIndentation to 1050 (#190127)

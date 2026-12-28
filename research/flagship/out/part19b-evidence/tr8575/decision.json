@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 6 ceiling in effect (commit ada019d, PR #47484, 2026-12-13) was set because INC-8693 raised the per-node memory allowance fourfold, so the ceiling could go up (constraint <= 20), which would allow 12. But Iolaus's review coverage for that change is verified only through 2026-12-21 01:00 UTC, with no known review state after that, so it cannot be confirmed that Amara Nwosu's approval still stands on 2026-12-23 (POLICY.md 2 and 4, 7). The code is unchanged pending that check.",
+  "approval": "Amara Nwosu (approving review on PR #47484, 2026-12-13, listed approver in POLICY.md); standing not confirmed after 2026-12-21 01:00 UTC",
+  "source": "node .iolaus/iolaus.mjs why and blame on tsc/internal/compiler/fileloader.go (line 1158, reviewCoverage block); git commit ada019de (PR #47484 message, Constraint <= 20); git commit 8fcd457 (design-review decision, stays at 5); POLICY.md at repo root (rules 2, 4, 7); git commit 68d9d0f (removes Lena Ortiz as approver, not relevant to this approval)"
+}

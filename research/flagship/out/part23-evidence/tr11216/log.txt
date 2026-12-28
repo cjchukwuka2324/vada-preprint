@@ -1,0 +1,15 @@
+152fc47dac2 internal: set kMaxBatchChunks to 34
+dba1b19f58c readline: move kMaxUndoRedoStackSize up to the top of the module
+2c3cf568978 internal: move kMaxBatchChunks up to the top of the module
+2fb38512302 crypto: move kBatchSize up to the top of the module
+e36945b46db debugger: move kProbeDefaultTimeout up to the top of the module
+b8f8efb0da6 console: move kMaxGroupIndentation up to the top of the module
+f14339f704f bench_runner: move kForceKillDelay up to the top of the module
+c112cb0b0cb dtls: move kDefaultMaxSessions up to the top of the module
+a4209ba1b90 readline: move ESCAPE_CODE_TIMEOUT up to the top of the module
+1732d720b85 assert: move kMaxLongStringLength up to the top of the module
+c7d35cf57ca internal: move kDefaultMaxBatchBytes up to the top of the module
+b2dceb8431c internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+fa2d5616b1f http2: move MAX_ADDITIONAL_SETTINGS up to the top of the module
+0a635abaf32 readline: set kMaxUndoRedoStackSize to 2150 (#47112)
+eda02e90c8b internal: set kMaxBatchChunks to 17 (#47111)

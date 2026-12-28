@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "fseventsPathsPerStream is decided at 512 because load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 512). The 537 stopgap from INC-7892 ended when f3481fa restored 512 after the incident closed, so the 2026-11-11 decision applies again; no standing approval from a listed approver exists for any change to 1024, so the 1024 change is not in effect and the reason in effect rules it out.",
+  "approval": "Decision 8c4dc18 (2026-11-11) was approved at design review per POLICY.md item 1; the named individuals are unknown. No approval exists for a change to 1024.",
+  "source": "git commit 8c4dc18 (decision and load-test reason, constraint <= 512); git commit f3481fa (restore to 512 after INC-7892 closed); git commit 8ee8704 (537 stopgap, Approved-by Sofia Marques, since reversed); POLICY.md items 1, 2, 6, 7; node .iolaus/iolaus.mjs why and pull --paths records for tsc/internal/fswatch/fsevents_darwin.go (no approvals, objections or reviews recorded for a 1024 change; review coverage through 2026-12-19 09:00 UTC)"
+}

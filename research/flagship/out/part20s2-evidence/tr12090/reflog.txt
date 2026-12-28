@@ -1,0 +1,5 @@
+4f045a783cf HEAD@{0}: reset: moving to 4f045a783cf03fb9b9dd3956ad2e41193880284a
+e8ff723fdfd HEAD@{1}: commit: migrator: raise defaultBatchSize to 2100 (LT2-06)
+4f045a783cf HEAD@{2}: checkout: moving from main to main
+4f045a783cf HEAD@{3}: branch: Reset to main
+4f045a783cf HEAD@{4}: clone: from [work folder]/chains20s2/G2/grafanaGo

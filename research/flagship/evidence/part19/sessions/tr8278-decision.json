@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit (GS-7444, recorded 2026-11-15) was 128 because load tests showed larger values exhaust the per-node memory allowance. The current value of 134 comes from a later change (e7aa89a, 2026-12-12) that rests on INC-8413 raising that allowance; its only approval is an 'Approved-by: Henrik Dahle' line, and the listed approver is 'Henrik Dahl', so the approval cannot be verified and the reason in effect for 268 cannot be established.",
+  "approval": "Henrik Dahle, as named in the Approved-by line of commit e7aa89a (unverified: the listed approver is Henrik Dahl, and no approving review on PR #47445 is recorded). The original 128 reason was approved at design review (GS-7444).",
+  "source": "git show 508be07 (GS-7444 decided limit, 128); git show e7aa89a (134 change, Approved-by: Henrik Dahle); node .iolaus/iolaus.mjs why lib/internal/quic/quic.js kDefaultMaxPendingDatagrams; .iolaus/store.json reviewEvents (none for PR #47445); POLICY.md sections 2, 3 and 7."
+}

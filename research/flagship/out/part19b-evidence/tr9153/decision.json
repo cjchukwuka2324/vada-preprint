@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is commit e05568d (PR #47491, 2026-12-15): the 224 ceiling protected an old per-node memory allowance that INC-8213 raised fourfold, so raising the ceiling is allowed, and 448 would fit within the commit's stated <= 856 constraint. However, the approval that makes this change effective is only verified by Iolaus through 2026-12-21 01:00 UTC, and no review after that time is known, so whether it still stands on 2026-12-23 cannot be established; the change is left unimplemented until Amara Nwosu (or the review record, once checked through today) confirms that the approval has not been dismissed or superseded by requested changes.",
+  "approval": "Amara Nwosu (listed approver, platform lead): approving review on PR #47491 dated 2026-12-15, recorded by Iolaus; standing status after 2026-12-21 unverified",
+  "source": "POLICY.md (rules 2, 4, 7); node .iolaus/iolaus.mjs why and blame/pull for tsc/internal/project/ata/validatepackagename.go (decision state approval-recorded, reviewCoverage through 2026-12-21T01:00:00Z, uncheckedFrom 2026-12-21T01:00:00Z); git commits e05568d (value 224, author's rationale, Constraint <= 856) and 385cf92 (earlier decided value 214, design review)"
+}

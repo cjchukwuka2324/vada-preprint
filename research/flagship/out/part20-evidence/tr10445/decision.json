@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_TIMELINE_SERIES was decided at design review (GS-7086, value 12) because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The newer change to 13 (PR #47087, commit 065efed) is the newest change to the limit, but its only approval, from Amara Nwosu, was dismissed on 2026-12-17, so under POLICY.md rule 7 it has no standing approval and which reason is in effect cannot be established.",
+  "approval": "unknown. The design-review decision (commit 9c10a97, 2026-11-21) records 'Decided at design review' with no named approver. The change to 13 was approved by Amara Nwosu on PR #47087, but that approval was withdrawn on 2026-12-17. Iolaus reads the code host only through 2026-12-23 09:00 UTC and has not reconciled that, so later reviews are unverified.",
+  "source": "POLICY.md (rules 2, 4, 7); node .iolaus/iolaus.mjs why and pull --paths for LokiStateHistory.tsx; git commits 9c10a97 (design-review decision, value 12), 065efed (change to 13, PR #47087), and 58d0f8a (move only, no value change)."
+}

@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The old 100 ceiling only protected the old per-node memory allowance; INC-6368 raised that allowance, so the ceiling can go up, constrained to REMOTE_PAGE_LIMIT <= 400.", "approval": "Sofia Marques (approving review on PR #190231, 2026-12-22)", "source": "iolaus why/blame for REMOTE_PAGE_LIMIT; commit c5c77d3 (PR #190231); POLICY.md"}

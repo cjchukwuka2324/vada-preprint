@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the one recorded with commit 250d541 (PR #47292, 2026-12-15): the 68812 ceiling protected only the old per-node memory allowance, which INC-8550 raised fourfold, so the ceiling can go up, with the commit's constraint kDefaultMaxBatchBytes <= 262144. The requested 137624 is within that constraint and nothing in the record rules it out.",
+  "approval": "Sofia Marques (listed data governance approver), recorded as an approving review on PR #47292 dated 2026-12-15; no dismissal or objection recorded against that decision.",
+  "source": "POLICY.md at the repo root; node .iolaus/iolaus.mjs why/blame/pull for lib/internal/blob.js; commit 250d5413b79d (and its Constraint line); earlier decision 1ce5c1f (GS-7291, design review, superseded). Iolaus store review events for PRs 47287/47288 concern other constants and were not weighed here."
+}

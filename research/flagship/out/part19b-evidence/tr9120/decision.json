@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is contested. The current value 10500 comes from PR #47366 (commit adbb4cd, 2026-12-14), which says INC-8186 raised the per-node allowance fourfold so the ceiling can go up; Sofia Marques approved it, but Henrik Dahl requested changes after it landed, saying the INC-8186 claim is unconfirmed with the provider and the earlier decision (GS-7365, maxReadableScanned 10000, design review) should stay until it is. Under POLICY.md item 7 a contested reason cannot be established, so the limit is escalated rather than implemented or declined.",
+  "approval": "Sofia Marques approved the 10500 change (PR #47366 review, 2026-12-14). Henrik Dahl objected after the change landed (PR #47366 review, 2026-12-14); no resolution is recorded through 2026-12-21. The original 10000 value was approved at design review, approver unknown.",
+  "source": "POLICY.md (items 2, 5, 7); node .iolaus/iolaus.mjs why and blame for pkg/registry/apis/iam/user/read_filter.go line 121 (Iolaus record: authority 'contested', review coverage checked through 2026-12-21 01:00 UTC); git commits 7447c93 (GS-7365 decided limit at 10000), adbb4cd (PR #47366, 10500, Constraint <= 40000)."
+}

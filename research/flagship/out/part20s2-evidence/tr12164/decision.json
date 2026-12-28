@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the change to 210 (commit ef61d93, PR #190095): the 200 ceiling only protected the old per-node memory allowance, which INC-8310 raised; load tests passed at every value below 420. Its recorded constraint is defaultNodeCountLimit < 420, so the requested value 420 is ruled out (check-action answers VIOLATES).",
+  "approval": "Sofia Marques (listed approver, approving review on PR #190095, 2026-12-22; no dismissal, changes-requested or objection recorded through 2026-12-25 17:00 UTC)",
+  "source": "Iolaus record for public/app/plugins/panel/nodeGraph/NodeGraph.tsx line 34 (node grafanaTS/.iolaus/iolaus.mjs why and pull; decision captured from commit ef61d93, PR #190095); POLICY.md rules 1, 2 and 7; the original GS-8087 decision (commit 8c8e460) is superseded by ef61d93"
+}

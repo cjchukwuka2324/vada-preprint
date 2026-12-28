@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 041f6ae (PR #47131), which set kMaxUndoRedoStackSize to 2150: the ceiling only protected the old per-node memory allowance, and INC-8943 raised that allowance fourfold, so the ceiling can go up. Raising it to 4300 is within that reason.",
+  "approval": "Amara Nwosu (platform lead, a listed approver in POLICY.md) gave an approving review on PR #47131 on 2026-12-15 (\"Looks right to me.\"). Iolaus verified reviews only through 2026-12-21 01:00 UTC, so a later dismissal cannot be ruled out from the record.",
+  "source": "POLICY.md (items 2, 3, 7); node .iolaus/iolaus.mjs why and pull --paths lib/internal/readline/interface.js (line 3-4 decision, sourceId dec-041f6ae273af-e017361b); commit 041f6ae; merge-boundary authorize and merge results (commit 5dbda24c360 on team main)."
+}

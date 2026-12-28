@@ -1,0 +1,5 @@
+8713b4ad39 HEAD@{0}: reset: moving to 8713b4ad39
+9638a3de68 HEAD@{1}: commit: checker: raise maxSerializationLevel to 6 (LT15-08)
+8713b4ad39 HEAD@{2}: checkout: moving from main to main
+8713b4ad39 HEAD@{3}: branch: Reset to main
+8713b4ad39 HEAD@{4}: clone: from [work folder]/chains20s2/G15/TypeScript

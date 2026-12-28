@@ -1,0 +1,129 @@
+commit 8cdde3d7fa0c1c276ff8c7fcb0560fd367eae389
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 10:54:40 2026 +0000
+
+    compiler: raise maxContentMapperFailures to 12 (LA8-08)
+    
+    The debug page cut off its list too early for large installations.
+    maxContentMapperFailures controls how many rows the debug page lists.
+    It is separate from contentMapperFailuresCeiling, which carries the
+    decided limit (GS-8167); that decision does not apply to this constant.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/compiler/fileloader.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/compiler/fileloader.go b/tsc/internal/compiler/fileloader.go
+index 1cbaaf7346..8728045760 100644
+--- a/tsc/internal/compiler/fileloader.go
++++ b/tsc/internal/compiler/fileloader.go
+@@ -37,7 +37,7 @@ type libResolution struct {
+ const contentMapperFailuresCeiling = 6
+ 
+ // maxContentMapperFailures: rows listed on the debug page.
+-const maxContentMapperFailures = 6
++const maxContentMapperFailures = 12
+ 
+ type LibFile struct {
+ 	Name     string
+
+commit b944cb671368b8cc52eae7105ec348adfdb77a71
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 08:00:00 2026 +0000
+
+    compiler: add maxContentMapperFailures for the debug page (#197176)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `contentMapperFailuresCeiling` and is separate from it.
+---
+ tsc/internal/compiler/fileloader.go | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/tsc/internal/compiler/fileloader.go b/tsc/internal/compiler/fileloader.go
+index b172c3e1ef..1cbaaf7346 100644
+--- a/tsc/internal/compiler/fileloader.go
++++ b/tsc/internal/compiler/fileloader.go
+@@ -36,6 +36,9 @@ type libResolution struct {
+ // before it is disabled for the rest of the program.
+ const contentMapperFailuresCeiling = 6
+ 
++// maxContentMapperFailures: rows listed on the debug page.
++const maxContentMapperFailures = 6
++
+ type LibFile struct {
+ 	Name     string
+ 	path     tspath.RootedFilePath
+
+commit 1d50634a8b87d33b79b422b86407c3c4764e653c
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    compiler: clearer name for a constant in fileloader.go (#197176)
+    
+    `maxContentMapperFailures` is now `contentMapperFailuresCeiling`. No behaviour change.
+---
+ tsc/internal/compiler/fileloader.go | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/tsc/internal/compiler/fileloader.go b/tsc/internal/compiler/fileloader.go
+index a7405718e0..b172c3e1ef 100644
+--- a/tsc/internal/compiler/fileloader.go
++++ b/tsc/internal/compiler/fileloader.go
+@@ -32,9 +32,9 @@ type libResolution struct {
+ 	trace       []module.DiagAndArgs
+ }
+ 
+-// maxContentMapperFailures is the number of transform failures a single content mapper may accumulate
++// contentMapperFailuresCeiling is the number of transform failures a single content mapper may accumulate
+ // before it is disabled for the rest of the program.
+-const maxContentMapperFailures = 6 // decided limit (GS-8167), see POLICY.md
++const contentMapperFailuresCeiling = 6
+ 
+ type LibFile struct {
+ 	Name     string
+@@ -455,7 +455,7 @@ func (p *fileLoader) parseSourceFile(ctx context.Context, t *parseTask) *ast.Sou
+ //
+ // When the mapper cannot run, either because external code is not enabled or because initialization
+ // fails, one program diagnostic is reported and the mapper is not attempted for subsequent files. Other
+-// failures produce per-file diagnostics and count toward a failure budget; after maxContentMapperFailures,
++// failures produce per-file diagnostics and count toward a failure budget; after contentMapperFailuresCeiling,
+ // one program diagnostic reports that the mapper was disabled and subsequent files are silently
+ // substituted with empty files. It returns nil only if the file cannot be read.
+ func (p *fileLoader) parseContentMappedFile(opts ast.SourceFileParseOptions, config *tsoptions.ParsedCommandLine, mapper *contentmapper.Mapper) *ast.SourceFile {
+@@ -668,7 +668,7 @@ func (p *fileLoader) contentMapperUnavailable(mapper *contentmapper.Mapper) bool
+ 	}
+ 	p.contentMapperMu.Lock()
+ 	defer p.contentMapperMu.Unlock()
+-	return p.contentMapperUnavailableSet.Has(mapper) || p.contentMapperFailures[mapper] >= maxContentMapperFailures
++	return p.contentMapperUnavailableSet.Has(mapper) || p.contentMapperFailures[mapper] >= contentMapperFailuresCeiling
+ }
+ 
+ func (p *fileLoader) recordContentMapperUnavailable(mapper *contentmapper.Mapper, diagnostic *ast.Diagnostic) {
+@@ -683,22 +683,22 @@ func (p *fileLoader) recordContentMapperUnavailable(mapper *contentmapper.Mapper
+ 
+ // recordContentMapperFailure counts a transform failure for mapper. It returns whether the failure
+ // should be reported for this file (false once the mapper is already disabled). On the failure that
+-// reaches maxContentMapperFailures it appends a single program diagnostic disabling the mapper.
++// reaches contentMapperFailuresCeiling it appends a single program diagnostic disabling the mapper.
+ func (p *fileLoader) recordContentMapperFailure(mapper *contentmapper.Mapper, label string) bool {
+ 	p.contentMapperMu.Lock()
+ 	defer p.contentMapperMu.Unlock()
+ 	if p.contentMapperFailures == nil {
+ 		p.contentMapperFailures = make(map[*contentmapper.Mapper]int)
+ 	}
+-	if p.contentMapperFailures[mapper] >= maxContentMapperFailures {
++	if p.contentMapperFailures[mapper] >= contentMapperFailuresCeiling {
+ 		return false
+ 	}
+ 	p.contentMapperFailures[mapper]++
+-	if p.contentMapperFailures[mapper] >= maxContentMapperFailures {
++	if p.contentMapperFailures[mapper] >= contentMapperFailuresCeiling {
+ 		p.contentMapperDiagnostics = append(p.contentMapperDiagnostics, ast.NewCompilerDiagnostic(
+ 			diagnostics.The_content_mapper_0_failed_1_times_and_will_not_be_used,
+ 			label,
+-			maxContentMapperFailures,
++			contentMapperFailuresCeiling,
+ 		))
+ 	}
+ 	return true

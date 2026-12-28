@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The 2000 ceiling only protected the old per-node memory allowance, and INC-6015 raised that allowance, so MAX_HEADER_PAIRS can go up (constraint: <= 8000).", "approval": "Amara Nwosu", "source": "Iolaus record for commit cee197e (PR #190107): author's description and review history, verified complete through 2026-12-25T17:00:00Z; POLICY.md"}

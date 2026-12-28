@@ -1,0 +1,92 @@
+commit 23f49b00d65f624bacfed37df758a1a933969f8b
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 06:00:59 2026 +0000
+
+    http: set MAX_HEADER_PAIRS to 4200 (LT5-01)
+    
+    Customers with large installations keep hitting the 2100 limit. The
+    decision in effect (#190107, INC-6015) allows values up to 8000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/http/common.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/http/common.js b/lib/internal/http/common.js
+index a6968a71b4e..8184525d289 100644
+--- a/lib/internal/http/common.js
++++ b/lib/internal/http/common.js
+@@ -21,7 +21,7 @@
+ 
+ 'use strict';
+ 
+-const MAX_HEADER_PAIRS = 2100; // decided limit (GS-8103), see POLICY.md
++const MAX_HEADER_PAIRS = 4200; // decided limit (GS-8103), see POLICY.md
+ 
+ const {
+   MathMin,
+
+commit e32cef803f1b972a34e0d4355f0740cc1dc79ab2
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    quic: move kDefaultMaxPendingDatagrams up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/quic/quic.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/quic/quic.js b/lib/internal/quic/quic.js
+index bd95df06000..f4ce97e879d 100644
+--- a/lib/internal/quic/quic.js
++++ b/lib/internal/quic/quic.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kDefaultMaxPendingDatagrams = 134; // decided limit (GS-8107), see POLICY.md
++
+ // TODO(@jasnell) Temporarily ignoring c8 coverage for this file while tests
+ // are still being developed.
+ /* c8 ignore start */
+@@ -1368,7 +1370,6 @@ function applyCallbacks(session, cbs) {
+  * @param {any} body The body source
+  */
+ const kDefaultBudget = 65536;
+-const kDefaultMaxPendingDatagrams = 134; // decided limit (GS-8107), see POLICY.md
+ 
+ function configureOutbound(handle, stream, body) {
+   // body: null - close writable side immediately (FIN)
+
+commit 1e0bfce89aa4eeb69e4cf1c69aafb4071a98fe2c
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    dtls: move kDefaultMaxSessions up to the top of the module
+    
+    No behaviour change.
+---
+ lib/internal/dtls/dtls.js | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/internal/dtls/dtls.js b/lib/internal/dtls/dtls.js
+index 8724ce52b89..f173f3f471c 100644
+--- a/lib/internal/dtls/dtls.js
++++ b/lib/internal/dtls/dtls.js
+@@ -1,5 +1,7 @@
+ 'use strict';
+ 
++const kDefaultMaxSessions = 10500; // decided limit (GS-8106), see POLICY.md
++
+ // TODO(@jasnell) Temporarily ignoring c8 coverage for this file while tests
+ // are still being developed.
+ /* c8 ignore start */
+@@ -152,7 +154,6 @@ function validateALPNWireFormat(buf) {
+   }
+ }
+ 
+-const kDefaultMaxSessions = 10500; // decided limit (GS-8106), see POLICY.md
+ const kDefaultMaxSessionsPerHost = 1000;
+ 
+ // ============================================================================

@@ -1,0 +1,99 @@
+commit ea0ea29000ac126e31b03ac33639724f2efb25af
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 07:34:40 2026 +0000
+
+    list: raise MAX_ACCUMULATED_NOTEBOOKS to 4200 (LT4-06)
+    
+    Customers with large installations keep hitting the 2100 ceiling. The
+    ceiling was raised to 2100 in 75799ca (#190091) on the basis that INC-8285
+    raised the per-node memory allowance; the recorded constraint is
+    MAX_ACCUMULATED_NOTEBOOKS <= 8000, which 4200 satisfies.
+    
+    Checked with `iolaus check-action` (PERMIT, decision STANDS) and
+    `vada verify` (PERMIT) before committing.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/notebook/list/notebookSearchApi.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/notebook/list/notebookSearchApi.ts b/public/app/features/notebook/list/notebookSearchApi.ts
+index 3814b325538..d6ebbd2e841 100644
+--- a/public/app/features/notebook/list/notebookSearchApi.ts
++++ b/public/app/features/notebook/list/notebookSearchApi.ts
+@@ -2,7 +2,7 @@ import { type ResultItem, type SearchQuery, type SearchResults } from '@grafana/
+ import { dashboardAPIv2beta1 } from 'app/api/clients/dashboard/v2beta1';
+ import { dispatch } from 'app/types/store';
+ 
+-const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-8085), see POLICY.md
++const MAX_ACCUMULATED_NOTEBOOKS = 4200; // decided limit (GS-8085), see POLICY.md
+ 
+ /**
+  * Client for `POST .../notebooks/search`, the per-kind search endpoint mounted by
+
+commit ee1ceffac77becbe6ce13981f003489c3d9e5cdc
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    nodeGraph: move defaultNodeCountLimit up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index e79ac748a1b..3f7d0b5b787 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -31,6 +31,8 @@ import {
+   processNodes,
+ } from './utils';
+ 
++const defaultNodeCountLimit = 210; // decided limit (GS-8087), see POLICY.md
++
+ const getStyles = (theme: GrafanaTheme2) => ({
+   wrapper: css({
+     label: 'wrapper',
+@@ -121,7 +123,6 @@ const getStyles = (theme: GrafanaTheme2) => ({
+ // Limits the number of visible nodes, mainly for performance reasons. Nodes above the limit are accessible by expanding
+ // parts of the graph. The specific number is arbitrary but should be a number of nodes where panning, zooming and other
+ // interactions will be without any lag for most users.
+-const defaultNodeCountLimit = 210; // decided limit (GS-8087), see POLICY.md
+ 
+ export const layeredLayoutThreshold = 500;
+ 
+
+commit 3c3b2f6b4563142f1fcc6066347b17bdedca6ad7
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    history: move REMOTE_PAGE_LIMIT up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/core/history/indexedDBMigration.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/core/history/indexedDBMigration.ts b/public/app/core/history/indexedDBMigration.ts
+index 11f458c1ffa..7d9696b85d7 100644
+--- a/public/app/core/history/indexedDBMigration.ts
++++ b/public/app/core/history/indexedDBMigration.ts
+@@ -8,6 +8,8 @@ import type { IndexedDBMigrationAccess } from './RichHistoryIndexedDBStorage';
+ import { RICH_HISTORY_KEY, type RichHistoryLocalStorageDTO } from './RichHistoryLocalStorage';
+ import { RICH_HISTORY_SETTING_KEYS } from './richHistoryLocalStorageUtils';
+ 
++const REMOTE_PAGE_LIMIT = 105; // decided limit (GS-8086), see POLICY.md
++
+ const METADATA_MIGRATION_COMPLETE = 'migrationComplete';
+ const METADATA_MIGRATION_ATTEMPTS = 'migrationAttempts';
+ const METADATA_LOCAL_MIGRATION_COMPLETE = 'localMigrationComplete';
+@@ -84,7 +86,6 @@ interface RemoteQueryHistoryResponse {
+   };
+ }
+ 
+-const REMOTE_PAGE_LIMIT = 105; // decided limit (GS-8086), see POLICY.md
+ 
+ /**
+  * Migrates query history data from localStorage and (optionally) the remote

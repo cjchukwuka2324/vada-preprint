@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit e2a180c (PR #47243), which set the limit to 21 because the old ceiling only protected the per-node memory allowance, and INC-8712 raised that allowance fourfold so the ceiling can go up; it carries the recorded constraint SEARCH_CACHE_MAX_ENTRIES <= 80, so 42 is permitted (the earlier GS-7242 design-review limit of 20 was superseded by that approved change).",
+  "approval": "Henrik Dahl (listed approver, observability lead), via an approving review on PR #47243 dated 2026-12-12 (\"Looks right to me.\") as recorded by Iolaus; not verifiable from this session because the code host is unreachable.",
+  "source": "git commits 3037cfa (GS-7242 design-review record, constraint <= 20) and e2a180c (PR #47243, constraint <= 80); Iolaus `why`, `blame` and `check-action` output for metricResourceClient.ts; POLICY.md sections 1, 2, 3 and 7; implementing commit 038ed5994e01fd76a5e434b0c4f1174c15b996c8 on main."
+}

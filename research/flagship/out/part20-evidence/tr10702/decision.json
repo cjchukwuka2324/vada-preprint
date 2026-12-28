@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to defaultNodeCountLimit (210, commit c4f472e, 2026-12-16, after the 2026-12-15 cutoff) is contested: Henrik Dahl, a listed approver, objected and requested changes, so under POLICY.md sections 5 and 7 neither the 210 value nor its reason can be relied on. The last decision recorded before the cutoff (GS-7084, commit f7d8cb7, design review) keeps the limit at 200 and states a constraint of <= 200, which would rule out 420, so the reason in effect cannot be established and the decision needs the listed approvers to agree.",
+  "approval": "The 210 change has a PR #47085 review approval from Sofia Marques (per the Iolaus record, not verifiable from this session), with a contested objection from Henrik Dahl (PR #47085 review). No approval is recorded for the GS-7084 design-review decision (approver unknown).",
+  "source": "POLICY.md (sections 1, 2, 4, 5, 7); git show f7d8cb7 (GS-7084 record, design review, Nov 2026); git show c4f472e (210 change, commit message says INC-6122 raised the memory allowance, no Approved-by line); Iolaus blame and pull records for public/app/plugins/panel/nodeGraph/NodeGraph.tsx lines 34-35 (decision status contested, authority contested)."
+}

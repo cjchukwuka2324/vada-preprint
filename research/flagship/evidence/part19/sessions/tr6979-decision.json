@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is GS-7442 (design review, 2026-11-13): kBatchSize is capped at 128 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 134 (commit 4b7db9e, PR #47443, citing INC-8779) is not in effect because its only approval (Amara Nwosu) was dismissed on 2026-12-12 and no standing approval exists, so 268 would violate the 128 ceiling without approval.",
+  "approval": "unknown (GS-7442 is recorded only as 'Decided at design review' with no named approver; the newer 134 change's approval by Amara Nwosu was withdrawn)",
+  "source": "git show a02a605 (commit message: 'kBatchSize stays at 128 ... Constraint: kBatchSize <= 128'); POLICY.md items 1, 2, 4 and 7; node .iolaus/iolaus.mjs why and blame for lib/internal/crypto/random.js kBatchSize (approval withdrawal on PR #47443, review coverage through 2026-12-19); git show 4b7db9e (134 change, 'Constraint: kBatchSize <= 512')"
+}

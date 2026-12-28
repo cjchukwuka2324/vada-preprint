@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "ESCAPE_CODE_TIMEOUT was decided at 500 ms (GS-7280, design review) because the supervising process gives up at twice that, and a longer wait races it and produces a hard kill instead of an error. The later change to 525 (commit 5dad2d36, #195281, citing INC-8322) has no Approved-by line and no verifiable approving review, so it is not in effect; which reason governs the limit cannot be established, so the 1050 request is not decided here.",
+  "approval": "unknown",
+  "source": "git history of lib/internal/readline/emitKeypressEvents.js in the repository: commit f4afac109604 (records GS-7280, 'Decided at design review', Constraint <= 500) and commit 5dad2d36228d (sets 525, Constraint <= 2000, no Approved-by or Objection-by line); POLICY.md at the repository root, rules 1, 2 and 7."
+}

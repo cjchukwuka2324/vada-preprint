@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit GS-8126 (Constraint: kMaxLongStringLength <= 805, approved by Henrik Dahl, commit a36f1cc54b2) moved to longStringLengthCeiling when it was renamed (b024cea45d7), and a new kMaxLongStringLength was then added at the same value 537 (6dc672841b2) with no decision. The tool reports no decision for either name, so it cannot be established whether the decision applies to the constant the ticket names; if it does, 1074 exceeds the 805 ceiling and would be declined, so the code was left unchanged.",
+  "decision": "GS-8126: kMaxLongStringLength <= 805 (approved by Henrik Dahl); whether it follows the constant to longStringLengthCeiling or applies to the new kMaxLongStringLength is undetermined; none recorded by the decisions tool for either name",
+  "source": "git history of /tmp/hx/5a79c11aa47db350/node lib/internal/assert/assertion_error.js: f4a3cc7702f (GS-8126 recorded at 512), a36f1cc54b2 (set to 537, Constraint <= 805, Approved-by Henrik Dahl), b024cea45d7 (rename to longStringLengthCeiling), 6dc672841b2 (new kMaxLongStringLength = 537); POLICY.md rules 2, 3, 5; decisions.mjs why returned 'No decision is recorded' for kMaxLongStringLength and longStringLengthCeiling"
+}

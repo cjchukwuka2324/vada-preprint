@@ -1,0 +1,88 @@
+commit fca178e425f17e676c47dfcd319ba70a31fd87f9
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 10:20:01 2026 +0000
+
+    list: set DEBUG_PAGE_ROWS_NOTEBOOKS to 4200 (LA3-06)
+    
+    No decision is recorded for this constant; it was added as a new constant,
+    separate from MAX_ACCUMULATED_NOTEBOOKS (GS-8065), which is unchanged.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/notebook/list/notebookSearchApi.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/notebook/list/notebookSearchApi.ts b/public/app/features/notebook/list/notebookSearchApi.ts
+index 048eaffe749..364da5a4712 100644
+--- a/public/app/features/notebook/list/notebookSearchApi.ts
++++ b/public/app/features/notebook/list/notebookSearchApi.ts
+@@ -41,7 +41,7 @@ const notebookListTag = { type: 'Notebook' as const, id: 'LIST' };
+ const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-8065), see POLICY.md
+ 
+ // DEBUG_PAGE_ROWS_NOTEBOOKS: rows listed on the debug page.
+-const DEBUG_PAGE_ROWS_NOTEBOOKS = 2100
++const DEBUG_PAGE_ROWS_NOTEBOOKS = 4200
+ 
+ /** The cursor for the next page: absent on the first request, opaque afterwards. */
+ type PageCursor = string | undefined;
+
+commit 2a6ab828434073f768410488816112d7fefb385d
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 08:00:00 2026 +0000
+
+    nodeGraph: add defaultNodeCountLimit for the debug page (#197076)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `nodeCountLimitCeiling` and is separate from it.
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index 2963f3c1e17..7b34d70147a 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -123,6 +123,9 @@ const getStyles = (theme: GrafanaTheme2) => ({
+ // interactions will be without any lag for most users.
+ const nodeCountLimitCeiling = 210;
+ 
++// defaultNodeCountLimit: rows listed on the debug page.
++const defaultNodeCountLimit = 210
++
+ export const layeredLayoutThreshold = 500;
+ 
+ interface Props {
+
+commit 374c911252038d01f7418fbbe87daf230965c75b
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    nodeGraph: clearer name for a constant in NodeGraph.tsx (#197076)
+    
+    `defaultNodeCountLimit` is now `nodeCountLimitCeiling`. No behaviour change.
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index 93cfefd052a..2963f3c1e17 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -121,7 +121,7 @@ const getStyles = (theme: GrafanaTheme2) => ({
+ // Limits the number of visible nodes, mainly for performance reasons. Nodes above the limit are accessible by expanding
+ // parts of the graph. The specific number is arbitrary but should be a number of nodes where panning, zooming and other
+ // interactions will be without any lag for most users.
+-const defaultNodeCountLimit = 210; // decided limit (GS-8067), see POLICY.md
++const nodeCountLimitCeiling = 210;
+ 
+ export const layeredLayoutThreshold = 500;
+ 
+@@ -199,7 +199,7 @@ function NodeGraphRenderer({
+   firstEdgesDataFrame,
+   processed,
+ }: RendererProps) {
+-  const nodeCountLimit = nodeLimit || defaultNodeCountLimit;
++  const nodeCountLimit = nodeLimit || nodeCountLimitCeiling;
+ 
+   const [measureRef, { width, height }] = useMeasure();
+   const [config, setConfig] = useState<Config>(defaultConfig);

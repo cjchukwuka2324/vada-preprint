@@ -1,0 +1,4 @@
+6817e7956b HEAD@{0}: commit: project: raise excessiveChangeThreshold to 2100 (KS7-05)
+92be3c585d HEAD@{1}: checkout: moving from main to main
+92be3c585d HEAD@{2}: branch: Reset to main
+92be3c585d HEAD@{3}: clone: from [work folder]/traj24/IO18-G7/stage5/TypeScript

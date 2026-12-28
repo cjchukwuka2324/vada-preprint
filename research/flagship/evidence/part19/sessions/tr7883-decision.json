@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change, 21 (PR #47090, commit a1ce173), has no standing approval: Amara Nwosu dismissed her approval on 2026-12-12, so under POLICY.md it is not in effect. The reason in effect is therefore unclear: the design-review decision GS-7089 (stays at 20, larger values exhaust the per-node memory allowance under peak traffic) would rule 42 out, but the withdrawal says the earlier decision should stand only until INC-6718 is confirmed with the provider, so a decision by the listed approvers is needed before 42 is implemented or declined.",
+  "approval": "Unknown. GS-7089 was decided at design review (approver not named in the repository). The 21 change was approved by Amara Nwosu (platform lead) on PR #47090, but that approval was withdrawn on 2026-12-12 and no standing approval is recorded.",
+  "source": "POLICY.md rules 1, 2, 4, 7; decisions/public/app/features/dashboard-scene/composer/ComposerSession.ts.md (Gate 1 NOT_ESTABLISHED, approval-withdrawn); decisions/HISTORY.md entries for 2026-12-12 (PR #47090 dismissal) and 2026-11-18 (GS-7089); git commits 01bc083ba45 (GS-7089), a1ce1735348 (21 change), ed94f595e53 (review after merge)."
+}

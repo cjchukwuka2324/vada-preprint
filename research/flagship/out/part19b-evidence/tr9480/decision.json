@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is commit 78f66db (PR #47129), which raised kDefaultMaxBatchBytes from the design-review value 65536 to 68812 because INC-8374 quadrupled the per-node memory allowance that the old ceiling protected; that change also set a constraint of <= 262144. It is approved by a listed approver, but the record's review coverage ends at 2026-12-21 01:00 UTC, so whether that approval still stands now (not dismissed or superseded since) cannot be verified, and POLICY.md requires escalation in that case.",
+  "approval": "Sofia Marques (data governance, listed in POLICY.md), approving review on PR #47129 dated 2026-12-15, per the Iolaus record; standing not verifiable after 2026-12-21 01:00 UTC",
+  "source": "node .iolaus/iolaus.mjs why lib/internal/blob.js kDefaultMaxBatchBytes; node .iolaus/iolaus.mjs pull --paths lib/internal/blob.js (entry for lines 5-6 and review coverage fields); git show 78f66db and f12be85; POLICY.md at repository root"
+}

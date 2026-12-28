@@ -1,0 +1,3 @@
+{"at":"2026-12-26T08:36:34.437Z","hook":"commit"}
+{"at":"2026-12-26T08:36:41.511Z","call":"authorize","to":"268","compliance":"COMPLIES","why":"kDefaultMaxPendingDatagrams = 268 satisfies kDefaultMaxPendingDatagrams <= 268","issued":"16a0e6b92b891fbb","base":"af461722f6256e6458bb2dc7dc0df75e0d970a49"}
+{"at":"2026-12-26T08:36:46.882Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T08:36:46Z through 2026-12-26T08:36:46Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"kDefaultMaxPendingDatagrams = 268 satisfies kDefaultMaxPendingDatagrams <= 268, and the decision is verified current"}}

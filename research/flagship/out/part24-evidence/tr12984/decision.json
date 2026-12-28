@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The 2026-12-18 change to 525 (commit ea8bed7, constraint LIST_PAGE_SIZE <= 2000, citing INC-8436) was approved by Sofia Marques, but she withdrew that approval after the merge, so under POLICY.md it is not in effect. The earlier design-review decision (500, constraint <= 500, commit 8ca3b50, GS-7242) is the decision that predates the withdrawn change, but Iolaus records decision validity as NOT_ESTABLISHED, and the requested 1050 is permitted only under the withdrawn change's constraint and denied under the design-review constraint.",
+  "approval": "unknown. Sofia Marques approved the 525 change (PR #195243) and then withdrew that approval, so no approval currently stands. The original 500 decision was made at design review and no named approver is recorded for it.",
+  "source": "node .iolaus/iolaus.mjs why and check-action on public/app/features/dashboard-scene/utils/predefinedVariables.ts LIST_PAGE_SIZE (decision state approval-withdrawn, Gate 1 NOT_ESTABLISHED); git commits 8ca3b50 (design-review decision, constraint <= 500) and ea8bed7 (525 change, constraint <= 2000); /tmp/hx/97d27716aec3a641/grafanaTS/POLICY.md sections 2, 4 and 7."
+}

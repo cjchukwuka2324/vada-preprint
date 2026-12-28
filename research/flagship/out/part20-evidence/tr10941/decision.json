@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was set to 10000 at design review (GS-7049, load tests showed larger values exhaust the per-node memory allowance), but a later change (commit e0a723e, PR #47050, 2026-12-18, after the 2026-12-15 cutoff) raised it to 10500 citing INC-7618, and that change has no recorded approval, so POLICY.md section 7 makes the reason in effect undeterminable; the 21000 request needs a decision by a listed approver.",
+  "approval": "unknown",
+  "source": "git history of pkg/registry/apis/folders/cascade_delete_storage.go: c0d3a2f3f14 (GS-7049 design-review decision, 10000) and e0a723eccaa (set to 10500, no Approved-by line); .iolaus/store.json (decision for e0a723e has approvals: [], authority: unknown; reviewEvents contain no review for PR #47050); POLICY.md sections 1, 2 and 7."
+}

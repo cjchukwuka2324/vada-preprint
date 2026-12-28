@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the one recorded with PR #47091 (commit 799bbdc): INC-6928 raised the per-node memory allowance fourfold, so the MAX_TEXT_RECTS ceiling may go up, with the constraint MAX_TEXT_RECTS <= 80. It superseded the design-review limit of 20 (GS-7090). 42 is within that constraint. The change landed on main as commit 3c9236b, but the post-merge boundary check then reported the decision as approval-withdrawn (ESCALATE, validity NOT_ESTABLISHED), so the change needs a decision on whether it stays.",
+  "approval": "Henrik Dahl (listed approver) approved the 21 change via an approving review on PR #47091 on 2026-12-15, per the Iolaus record; the boundary's post-merge check reports that approval as withdrawn, and the reason for the withdrawal is not visible from this session",
+  "source": "POLICY.md (sections 1, 2, 4, 7); git commits 3493c6e (GS-7090, design review, limit 20), 799bbdc (PR #47091, set to 21, Constraint: MAX_TEXT_RECTS <= 80); Iolaus why/blame/pull records for public/app/features/dashboard-scene/composer/ComposerSession.ts line 37; vada.mjs authorize (PERMIT at 19:43 UTC) and merge (merged, postCheck AUTHORITY_CHANGED)"
+}

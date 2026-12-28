@@ -1,0 +1,4 @@
+12a3031bb98 HEAD@{0}: commit: database: raise basicRolePermBatchSize to 1050 (KS2-04)
+e89366c2553 HEAD@{1}: checkout: moving from main to main
+e89366c2553 HEAD@{2}: branch: Reset to main
+e89366c2553 HEAD@{3}: clone: from [work folder]/traj24/DBEP-G2/stage6/grafanaGo

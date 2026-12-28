@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_REPORTED_ISSUES is a decided limit (GS-7243): it was set to 10 at design review because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 10). The later change to 11 (commit 35c5113, PR #47244, premised on INC-7270 raising the memory allowance) was approved by Sofia Marques, but she withdrew that approval after merge, so no standing approval exists and the reason in effect cannot be established; raising the limit to 22 is therefore neither clearly permitted nor clearly ruled out.",
+  "approval": "The original limit of 10 was approved at design review (per commit 56e4a7f); the later change to 11 was approved by Sofia Marques on PR #47244 but that approval was withdrawn by her on 2026-12-12, so no approval stands for 11.",
+  "source": "POLICY.md section 7 and section 2; git commits 56e4a7f (GS-7243, constraint <= 10), 35c5113 (set to 11, constraint <= 40), 8569703 (move only); Iolaus why entry for yamlToRulerConverter.ts MAX_REPORTED_ISSUES (Gate 1 NOT_ESTABLISHED, approval-withdrawn); Iolaus check-action --to 22 returned ESCALATE."
+}

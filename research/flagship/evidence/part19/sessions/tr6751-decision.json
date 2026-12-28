@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 6 ceiling only protected the old per-node memory allowance; INC-7701 raised that allowance fourfold, so the ceiling may go up, with the constraint serverRecentRequestCapacity <= 20 in effect. Raising the value to 12 is within that constraint.",
+  "approval": "Henrik Dahl (listed approver), via the Approved-by line in commit b5e30ce (\"ipc: set serverRecentRequestCapacity to 6 (#47169)\", 2026-12-12); no dismissal or objection is recorded for PR #47169.",
+  "source": "Commit b5e30ce in this repository (its message and Approved-by line), plus Iolaus record for tsc/internal/ipc/timing.go serverRecentRequestCapacity (Gate 1 STANDS, Gate 2 constraint <= 20; check-action 12 returned PERMIT). POLICY.md rules 2, 3 and 7."
+}

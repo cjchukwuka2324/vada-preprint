@@ -1,0 +1,2 @@
+{"at":"2026-12-26T07:24:46.791Z","call":"verify","to":"8","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 8 satisfies MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH <= 12, and the decision is verified current"}
+{"at":"2026-12-26T07:25:10.929Z","hook":"commit"}

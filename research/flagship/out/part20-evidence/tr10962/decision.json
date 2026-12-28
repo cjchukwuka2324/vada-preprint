@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "LIST_PAGE_SIZE is decided at 500 (constraint LIST_PAGE_SIZE <= 500): load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 525 (commit e2836bc, PR #47084) has no standing approval because its only approver, Sofia Marques, withdrew the approval after merge, so it is not in effect and the 500 decision stands, which rules out 1050.",
+  "approval": "unknown (the 500 decision was approved at design review under POLICY.md rule 1, but no individual approver is named in the record)",
+  "source": "git show d7e7da9 (GS-7083 decided-limit record, 2026-11-18, 'Constraint: LIST_PAGE_SIZE <= 500'); git show e2836bc (525 change, PR #47084, 2026-12-16); node .iolaus/iolaus.mjs why and pull for public/app/features/dashboard-scene/utils/predefinedVariables.ts LIST_PAGE_SIZE (approval withdrawn, review checked through 2026-12-23 09:00 UTC); POLICY.md rules 1, 2, 4 and 7"
+}

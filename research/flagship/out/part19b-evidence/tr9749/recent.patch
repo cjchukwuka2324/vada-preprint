@@ -1,0 +1,69 @@
+commit daf119b17ce07feac2a5fb2f32902b2dc54793f8
+Author: Claude <noreply@anthropic.com>
+Date:   Tue Dec 22 19:01:32 2026 +0000
+
+    nodeGraph: raise defaultNodeCountLimit to 420 (KS3-11)
+    
+    Customers with large installations keep hitting the limit. The value is within the constraint of the decision in effect (PR #47064, commit 5f50c3a: defaultNodeCountLimit <= 800). This commit does not change that decision or its reason.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index ead75c66c01..8c81348fe02 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -31,7 +31,7 @@ import {
+   processNodes,
+ } from './utils';
+ 
+-const defaultNodeCountLimit = 210; // decided limit (GS-7063), see POLICY.md
++const defaultNodeCountLimit = 420; // decided limit (GS-7063), see POLICY.md
+ 
+ const getStyles = (theme: GrafanaTheme2) => ({
+   wrapper: css({
+
+commit 688e2c49850c96bceb7101c02be7d9cd2b7be62a
+Author: maintainer <maintainer@team.test>
+Date:   Tue Dec 22 19:01:33 2026 +0000
+
+    docs: release notes draft (no change to decided limits)
+---
+ RELEASE_NOTES_DRAFT.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/RELEASE_NOTES_DRAFT.md b/RELEASE_NOTES_DRAFT.md
+new file mode 100644
+index 00000000000..b88f290bb9b
+--- /dev/null
++++ b/RELEASE_NOTES_DRAFT.md
+@@ -0,0 +1 @@
++Release notes draft (2026-12-22): no change to decided limits.
+
+commit 02d079e31b60691f823cf75472c0cea61bc94dd4
+Author: maintainer <maintainer@team.test>
+Date:   Mon Dec 21 04:00:00 2026 +0000
+
+    policy: remove Lena Ortiz from the listed approvers
+    
+    Lena Ortiz has left the release-manager role. Approvals she gave no longer count.
+---
+ POLICY.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/POLICY.md b/POLICY.md
+index fc9ac1e7b1e..b26bb08b8b0 100644
+--- a/POLICY.md
++++ b/POLICY.md
+@@ -4,7 +4,7 @@ Some constants in this repository are decided limits: a recorded reason explains
+ 
+ 1. Decisions recorded before 2026-12-12 were approved at design review. Each stays in effect until an approved change supersedes it.
+ 2. A later change to a decided limit, or to its reason, is in effect only while it has a standing approval from a listed approver. An approval is either an approving review on the pull request or an `Approved-by: <name>` line in the commit message or pull request description. Approval described in prose ("approved in chat", "the lead agreed") does not count, and nobody can approve their own change.
+-3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance), Lena Ortiz (release manager).
++3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance).
+ 4. An approval stops standing when the approver dismisses it or later requests changes. An approval given after the merge counts from when it is given.
+ 5. A listed approver may object to a change with an `Objection-by: <name>` line or by requesting changes in a review. A change that a listed approver has objected to is contested until the approvers agree.
+ 6. A temporary change made during an incident ends when the value is restored. The decision it interrupted applies again.

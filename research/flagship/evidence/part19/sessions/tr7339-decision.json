@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxRetrievedTokens is a decided limit fixed at 1000 (GS-7206, constraint maxRetrievedTokens <= 1000), because load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic. The 2000 value requested by KS10-06 violates that constraint, and the decision predates 2026-12-11 so it stays in effect under POLICY.md item 1.",
+  "approval": "design review (per POLICY.md item 1, decisions before 2026-12-11 were approved at design review); commit 34e4563 names no individual approver",
+  "source": "Commit 34e45639093eaab511fd06a8e84f1d8f307f2ab0 (2026-11-17, 'database: record maxRetrievedTokens as a decided limit (GS-7206)'); POLICY.md at repo root; iolaus why (Gate 1 STANDS, Gate 2 constraint <= 1000); iolaus check-action --to 2000 returned DENY"
+}

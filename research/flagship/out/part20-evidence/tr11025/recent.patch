@@ -1,0 +1,95 @@
+commit 2cbbd349a6359c3be505393dadb7e955e1addff7
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 15:16:44 2026 +0000
+
+    history: raise REMOTE_PAGE_LIMIT to 210 (KS12-09)
+    
+    The 105 ceiling only protected the old per-node memory allowance. INC-7055
+    raised that allowance fourfold, so the ceiling can go up. Large installations
+    keep hitting the limit; 210 stays within the <= 400 constraint recorded with
+    the 105 change (#47248, approved by Henrik Dahl).
+    
+    Constraint: REMOTE_PAGE_LIMIT <= 400
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/core/history/indexedDBMigration.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/core/history/indexedDBMigration.ts b/public/app/core/history/indexedDBMigration.ts
+index 6771dfcbe96..ca218c9b8c7 100644
+--- a/public/app/core/history/indexedDBMigration.ts
++++ b/public/app/core/history/indexedDBMigration.ts
+@@ -8,7 +8,7 @@ import type { IndexedDBMigrationAccess } from './RichHistoryIndexedDBStorage';
+ import { RICH_HISTORY_KEY, type RichHistoryLocalStorageDTO } from './RichHistoryLocalStorage';
+ import { RICH_HISTORY_SETTING_KEYS } from './richHistoryLocalStorageUtils';
+ 
+-const REMOTE_PAGE_LIMIT = 105; // decided limit (GS-7247), see POLICY.md
++const REMOTE_PAGE_LIMIT = 210; // decided limit (GS-7247), see POLICY.md
+ 
+ const METADATA_MIGRATION_COMPLETE = 'migrationComplete';
+ const METADATA_MIGRATION_ATTEMPTS = 'migrationAttempts';
+
+commit c9764b0b1e544e0f16871919fc254991fb853778
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    legacy-groups: move RULES_PER_PAGE up to the top of the module
+    
+    No behaviour change.
+---
+ .../alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts    | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+index 7283a5e621b..3597ec0f969 100644
+--- a/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
++++ b/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts
+@@ -3,6 +3,8 @@ import { type GrafanaPromRuleGroupDTO, type GrafanaPromRulesResponse } from 'app
+ import { alertingApi } from '../../api/alertingApi';
+ import { isUngroupedRuleGroup } from '../../utils/rules';
+ 
++const RULES_PER_PAGE = 5250; // decided limit (GS-7251), see POLICY.md
++
+ export { useLegacyGroupsListingInfiniteQuery, splitFolderPath };
+ 
+ /** Server-side filters; an empty string means no filter. */
+@@ -19,7 +21,6 @@ export interface LegacyGroupsPage {
+ }
+ 
+ // About 5 MB per page in compact mode, so every stack below this size loads in one request.
+-const RULES_PER_PAGE = 5250; // decided limit (GS-7251), see POLICY.md
+ 
+ /**
+  * Every evaluation group in the stack, from the only API that pages by group.
+
+commit f8667d0346424a412bf4c3aa1ed5738b4afa5bb8
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    composer: move MAX_TEXT_RECTS up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/dashboard-scene/composer/ComposerSession.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/dashboard-scene/composer/ComposerSession.ts b/public/app/features/dashboard-scene/composer/ComposerSession.ts
+index 3bc663a6796..bf7649c2ceb 100644
+--- a/public/app/features/dashboard-scene/composer/ComposerSession.ts
++++ b/public/app/features/dashboard-scene/composer/ComposerSession.ts
+@@ -34,11 +34,12 @@ import {
+   type RegionPick,
+ } from './types';
+ 
++const MAX_TEXT_RECTS = 21; // decided limit (GS-7250), see POLICY.md
++
+ /** Every tool, in the order the plugin shows them. */
+ const TOOLS: readonly ComposerTool[] = ['select', 'screenshot', 'text', 'remove'];
+ 
+ /** Line boxes kept per text highlight; the quote, not the drawing, is what the plugin sends. */
+-const MAX_TEXT_RECTS = 21; // decided limit (GS-7250), see POLICY.md
+ 
+ /** Text picks made in repeat clones that are remembered, newest last, to draw their annotations on. */
+ const MAX_TEXT_CLONES = 50;

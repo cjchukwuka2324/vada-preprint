@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kBatchSize stays at 128 (GS-7442, recorded 2026-11-13): load tests at design review showed that larger values exhaust the per-node memory allowance under peak traffic, so raising it to 268 is ruled out. The later change to 134 (PR #47443, commit e421c53) has no standing approval because Amara Nwosu dismissed her approval on 2026-12-12, so it is not in effect.",
+  "approval": "unknown (the 128 reason was decided at design review under GS-7442; the commit abdfc130e93 records no named approver; the 134 change's only approval, Amara Nwosu's, was withdrawn)",
+  "source": "POLICY.md (rules 1, 2, 4, 7); commit abdfc130e93 (GS-7442 record, 128); commit e421c53e080 (PR #47443, 134, no Approved-by line); commit a7194e72c43 and decisions/HISTORY.md entry 2026-12-12 (Amara Nwosu dismissed approval, 'Treat the earlier decision as standing'); decisions/lib/internal/crypto/random.js.md"
+}

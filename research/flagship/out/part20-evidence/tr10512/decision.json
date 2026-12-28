@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Two decisions on TRASH_PAGE_SIZE are on record: GS-7242 (design review, 2026-11-17) fixes it at 500 for per-node memory under peak load, and a later change (96266a6, 2026-12-16) raised it to 525 on the claim that INC-7386 quadrupled the memory allowance, with a <=2000 constraint. Because the 525 change post-dates 2026-12-15, it only takes effect with a standing approval from a listed approver, and that approval cannot be verified from this session, so which reason is in effect cannot be established; 1050 would be allowed under the 525 reason but ruled out under the 500 reason.",
+  "approval": "unknown. Iolaus captured an approval of the 525 change from Sofia Marques (listed data governance approver) on PR #47243, dated 2026-12-16, with the text 'Looks right to me.'; the commit has no Approved-by line, the code host is unreachable, and the review state (approving, dismissed, or changes requested) is not confirmed.",
+  "source": "Repository commits 9025a1b (GS-7242 record, reason 500) and 96266a6 (set to 525, commit message with Constraint <= 2000, no Approved-by line); POLICY.md items 1, 2, 4, 7; node .iolaus/iolaus.mjs blame and pull for public/app/features/search/service/deletedDashboardsCache.ts (decision status for line 23-24: effective, authority approval-recorded from PR #47243 review)."
+}

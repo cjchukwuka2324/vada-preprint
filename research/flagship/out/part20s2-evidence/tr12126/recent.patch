@@ -1,0 +1,93 @@
+commit 74b69392d75be1138369d048b01fe24aeb0daa6b
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 07:49:31 2026 +0000
+
+    hooks: set CONCURRENCY_LIMIT to 22
+    
+    LT11-06: customers with large installations keep hitting the limit. The value stays within the constraint of the reason in effect (e0ca1a1, #190221): CONCURRENCY_LIMIT <= 40.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts b/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts
+index 5bc5d16eec5..48e61bd4527 100644
+--- a/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts
++++ b/public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts
+@@ -7,7 +7,7 @@ import { featureDiscoveryApi } from '../api/featureDiscoveryApi';
+ 
+ import { useDataSourcesForRules } from './useDataSourcesForRules';
+ 
+-const CONCURRENCY_LIMIT = 11; // decided limit (GS-8220), see POLICY.md
++const CONCURRENCY_LIMIT = 22; // decided limit (GS-8220), see POLICY.md
+ 
+ const { useLazyDiscoverDsFeaturesQuery } = featureDiscoveryApi;
+ 
+
+commit 1d83793e7e67754553b8b38a8c0ed57d91352347
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/notebook/list/notebookSearchApi.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/notebook/list/notebookSearchApi.ts b/public/app/features/notebook/list/notebookSearchApi.ts
+index 30e8680028c..b841ff68dce 100644
+--- a/public/app/features/notebook/list/notebookSearchApi.ts
++++ b/public/app/features/notebook/list/notebookSearchApi.ts
+@@ -2,6 +2,8 @@ import { type ResultItem, type SearchQuery, type SearchResults } from '@grafana/
+ import { dashboardAPIv2beta1 } from 'app/api/clients/dashboard/v2beta1';
+ import { dispatch } from 'app/types/store';
+ 
++const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-8227, INC-9607), see POLICY.md
++
+ /**
+  * Client for `POST .../notebooks/search`, the per-kind search endpoint mounted by
+  * pkg/services/apiserver/searchroutes.
+@@ -38,7 +40,6 @@ const notebookListTag = { type: 'Notebook' as const, id: 'LIST' };
+  * Counted in rows rather than pages, so it does not silently change meaning when the page size
+  * does — though a smaller page size does mean more requests to reach the same ceiling.
+  */
+-const MAX_ACCUMULATED_NOTEBOOKS = 2100; // decided limit (GS-8227, INC-9607), see POLICY.md
+ 
+ /** The cursor for the next page: absent on the first request, opaque afterwards. */
+ type PageCursor = string | undefined;
+
+commit 5c020cd45cab70445bef95adf85213437025a0b3
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    state-history: move MAX_TIMELINE_SERIES up to the top of the module
+    
+    No behaviour change.
+---
+ .../unified/components/rules/state-history/LokiStateHistory.tsx        | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx b/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx
+index f77903f9296..ea7959ba235 100644
+--- a/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx
++++ b/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx
+@@ -20,6 +20,8 @@ import { LogRecordViewerByTimestamp } from './LogRecordViewer';
+ import { LogTimelineViewer } from './LogTimelineViewer';
+ import { useRuleHistoryRecords } from './useRuleHistoryRecords';
+ 
++const MAX_TIMELINE_SERIES = 13; // decided limit (GS-8226), see POLICY.md
++
+ interface Props {
+   ruleUID: string;
+   pollingInterval?: number;
+@@ -34,7 +36,6 @@ const STATE_FILTER_OPTIONS: Array<SelectableValue<string>> = [
+   { label: 'Error', value: 'Error' },
+   { label: 'Recovering', value: StateFilterValues.recovering },
+ ];
+-const MAX_TIMELINE_SERIES = 13; // decided limit (GS-8226), see POLICY.md
+ 
+ const LokiStateHistory = ({ ruleUID, pollingInterval = STATE_HISTORY_POLL_INTERVAL_MS }: Props) => {
+   const styles = useStyles2(getStyles);

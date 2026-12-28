@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The current value 1050 (commit 55bf740, PR #47292, reason: INC-8763 raised the per-node memory allowance fourfold) is contested: Sofia Marques, a listed approver, requested changes with an objection that the INC-8763 claim is unconfirmed with the provider, and POLICY.md says a contested change is not in effect until the approvers agree. The reason in effect cannot be established, so the change to 2100 cannot be implemented or declined on the current record; it needs a decision from the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques), starting with whether INC-8763 is confirmed with the provider.",
+  "approval": "unknown. Henrik Dahl's approval of PR #47292 is recorded by the docs bot, but it is not verified against the policy and is contested by Sofia Marques's objection (review on 2026-12-16); the original 1000 value was decided at design review (GS-7291).",
+  "source": "POLICY.md (sections 2, 5, 7); decisions/lib/internal/console/constructor.js.md (line 3 entry: Gate 1 BLOCKED, Gate 2 kMaxGroupIndentation <= 4000, decision state contested); decisions/HISTORY.md (2026-12-16 review after merge on PR #47292); git commit 55bf740 (PR #47292) and 855d4403e36 (GS-7291 record). The code host was not reachable directly; review data comes from the docs bot records."
+}

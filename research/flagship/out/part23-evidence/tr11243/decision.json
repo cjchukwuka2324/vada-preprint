@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change, setting MAX_TIMELINE_SERIES to 13 (commit b1ff84f, PR #47207, reason: INC-7838 raised the per-node memory allowance fourfold), has no recorded standing approval from a listed approver, so POLICY.md rule 2 does not put it in effect and the reason in effect cannot be established. The design-review reason it would fall back to (GS-7206, keep at 12 because larger values exhaust the per-node memory allowance under peak traffic) would rule out 26, so the change needs a decision from the listed approvers before it can be implemented or declined.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 4, 7); git commits 047b069b7ed (GS-7206, design review, 2026-11-21, commit message 'Decided at design review'), b1ff84fe870 (13 change, 2026-12-17, no Approved-by or Objection-by line), 8eb4fd51c63 (move only, 2026-12-21); decisions/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx.md and decisions/HISTORY.md (docs bot entry for the 13 change: approval recorded none, Gate 1 NOT_ESTABLISHED, Gate 2 MAX_TIMELINE_SERIES <= 48); docs-status for LokiStateHistory.tsx reports the last commit 8eb4fd5 as unprocessed."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect was the 5250 change (PR #47368, commit d3963ab), which allowed raising DefaultCacheMaxEntries to 10500 (Gate 2 limit <= 20000). I implemented it as commit 890bbe92e42 and it landed on main, but the boundary's post-merge check then reported approval-withdrawn and NOT_ESTABLISHED validity, so the reason no longer stands and the change needs a decision (keep or revert to 5250, or the earlier 5000 value) before further changes.",
+  "approval": "Henrik Dahl (approval on PR #47368, per decisions/pkg/services/setting/service.go.md); the post-merge check now reports this approval withdrawn, and the withdrawing review is not visible to me",
+  "source": "POLICY.md; decisions/pkg/services/setting/service.go.md; commit d3963ab (PR #47368 description, Constraint line); vada.mjs authorize and merge output"
+}

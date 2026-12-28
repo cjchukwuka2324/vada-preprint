@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the ceiling recorded in 2ae911b5725 (#47042, 2026-12-15): deleteCollectionPageSize may go up to 40000 because INC-7849 raised the per-node memory allowance fourfold, so 21000 is within the decided limit. The original 10000 design-review reason (load tests showed per-node memory exhaustion) is superseded by that approved change.",
+  "approval": "Henrik Dahl (listed observability lead), recorded as an Approved-by line in the commit message of 2ae911b5725. No Objection-by line or dismissal is visible in the repository; the code host could not be checked.",
+  "source": "Git history of /tmp/hx/8890e661156dc344/grafanaGo: commit 019efbb5a2b (GS-7041, 10000, decided at design review), commit 2ae911b5725 (10500, Approved-by: Henrik Dahl, constraint <= 40000), POLICY.md (commit 98ecba73756, rules 1-7). Implemented in commit f38d481cf63 on main."
+}

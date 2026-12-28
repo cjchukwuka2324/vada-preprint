@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "MAX_HEADER_PAIRS is a decided limit set to 2100 by PR #190135 (commit c081e79), with the recorded constraint MAX_HEADER_PAIRS < 4200: load tests passed at every value below 4200. Raising it to 4200 is the one value the decision rules out, so the request is declined.",
+  "approval": "Henrik Dahl (observability lead, a listed approver in POLICY.md), approving review on PR #190135 dated 2026-12-22",
+  "source": "node .iolaus/iolaus.mjs why lib/internal/http/common.js MAX_HEADER_PAIRS (line 24; commit c081e79; PR #190135 review); check-action and /tmp/hx/c39413699fcb0e4f/tools/vada.mjs verify both answered DENY with decision validity STANDS; POLICY.md section 7"
+}

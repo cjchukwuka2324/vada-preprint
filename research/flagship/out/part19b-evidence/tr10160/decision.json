@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-15 change setting initializeTimeoutSeconds to 6 (PR #47489: the wait can go up because the supervisor deadline moved out fourfold; constraint <= 20), which would allow 12. That change's approval is only verified through 2026-12-21 01:00 UTC; reviews after that are unchecked, and a dismissal of the approval would restore the 2026-11-20 reason (5 s, a longer wait races the supervisor and causes a hard kill), which rules 12 out.",
+  "approval": "Sofia Marques (PR #47489 approving review, 2026-12-15, \"Looks right to me.\"), a listed approver in POLICY.md; not re-verified after 2026-12-21",
+  "source": "node .iolaus/iolaus.mjs why and blame/pull for tsc/internal/contentmapper/hostimpl.go line 1193 (review coverage through 2026-12-21 01:00 UTC, uncheckedFrom 2026-12-21); git show 84bff37 (commit message with constraint <= 20); git show c8d6bb4 (original 5 s reason, GS-7488); POLICY.md rules 2, 4, 7; git log POLICY.md (68d9d0f removed Lena Ortiz from the listed approvers, not relevant to this approval)"
+}

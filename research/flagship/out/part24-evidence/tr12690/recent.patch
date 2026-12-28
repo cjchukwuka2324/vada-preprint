@@ -1,0 +1,89 @@
+commit 995d0bbf659261d2660e979ffc7040d37dd6a49f
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    webhooks: move maxReplayCacheEntries to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/provisioning/webhooks/webhook_replay.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/provisioning/webhooks/webhook_replay.go b/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
+index 6d40671a670..598994e7bc4 100644
+--- a/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
++++ b/pkg/registry/apis/provisioning/webhooks/webhook_replay.go
+@@ -16,7 +16,6 @@ const defaultReplayCacheTTL = time.Hour
+ // volume per instance is low, so an attacker would need an implausible burst to
+ // evict a still-live entry within the TTL — and the worst case of an
+ // evicted-then-replayed delivery is a single idempotent sync job.
+-const maxReplayCacheEntries = 10500 // decided limit (GS-7211), see POLICY.md
+ 
+ // replayCache tracks recently-seen webhook replay keys so the dispatcher can
+ // reject replayed requests. The key is the provider's validated request
+@@ -56,3 +55,5 @@ func (c *replayCache) seenOrAdd(key string) bool {
+ 	c.lru.Add(key, struct{}{})
+ 	return false
+ }
++
++const maxReplayCacheEntries = 10500 // decided limit (GS-7211), see POLICY.md
+
+commit c3048c6e457cd1abb6dfa44939aaa18a43287d37
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    database: move basicRolePermBatchSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/accesscontrol/database/seeder.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/accesscontrol/database/seeder.go b/pkg/services/accesscontrol/database/seeder.go
+index 51511a26644..2b486bb0bb4 100644
+--- a/pkg/services/accesscontrol/database/seeder.go
++++ b/pkg/services/accesscontrol/database/seeder.go
+@@ -12,7 +12,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/util/xorm/core"
+ )
+ 
+-const basicRolePermBatchSize = 525 // decided limit (GS-7210), see POLICY.md
+ 
+ // RoleStore implements accesscontrol.RoleStore. Every table name goes through
+ // table, so callers can run the queries against a schema other than the
+@@ -636,3 +635,5 @@ func LoadBasicRoleSeedPermissions(sess *db.Session) ([]accesscontrol.SeedPermiss
+ 	).Find(&rows)
+ 	return rows, err
+ }
++
++const basicRolePermBatchSize = 525 // decided limit (GS-7210), see POLICY.md
+
+commit 6bbcd7d8157426594270b4f3c89f7c626da69a0c
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 09:00:00 2026 +0000
+
+    eval: move maxCachedSupersetIndexes to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/ngalert/eval/captures.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/ngalert/eval/captures.go b/pkg/services/ngalert/eval/captures.go
+index 1081844b63d..8aaafe798e0 100644
+--- a/pkg/services/ngalert/eval/captures.go
++++ b/pkg/services/ngalert/eval/captures.go
+@@ -126,7 +126,6 @@ func (i *captureIndex) sortMatches(matches []NumberValueCapture) {
+ // condition frames of one evaluation almost always use the same label names, so one
+ // index per RefID is the normal case. Past the bound a frame scans the wider captures
+ // instead of building an index, so the cache cannot grow with the number of frames.
+-const maxCachedSupersetIndexes = 9 // decided limit (GS-7209), see POLICY.md
+ 
+ // refIDCaptures holds the captures of one RefID.
+ type refIDCaptures struct {
+@@ -448,3 +447,5 @@ func sortedLabelKeys(labels data.Labels, buf []string) []string {
+ 	slices.Sort(buf)
+ 	return buf
+ }
++
++const maxCachedSupersetIndexes = 9 // decided limit (GS-7209), see POLICY.md

@@ -1,0 +1,15 @@
+e0ee478779 HEAD@{0}: checkout: moving from main to main
+e0ee478779 HEAD@{1}: checkout: moving from LT15-07-test-followup to main
+7d4c718dea HEAD@{2}: checkout: moving from main to LT15-07-test-followup
+e0ee478779 HEAD@{3}: checkout: moving from LT15-07-test-followup to main
+7d4c718dea HEAD@{4}: commit (amend): compiler: update content mapper failure test for a limit of 12 (LT15-07)
+cfd36628d1 HEAD@{5}: rebase (finish): returning to refs/heads/LT15-07-test-followup
+cfd36628d1 HEAD@{6}: rebase (pick): compiler: set maxContentMapperFailures to 12 (LT15-07)
+e0ee478779 HEAD@{7}: rebase (start): checkout main
+9980bb91aa HEAD@{8}: checkout: moving from main to LT15-07-test-followup
+e0ee478779 HEAD@{9}: commit: compiler: set maxContentMapperFailures to 12 (LT15-07)
+8713b4ad39 HEAD@{10}: reset: moving to HEAD~1
+9980bb91aa HEAD@{11}: commit: compiler: set maxContentMapperFailures to 12 (LT15-07)
+8713b4ad39 HEAD@{12}: checkout: moving from main to main
+8713b4ad39 HEAD@{13}: branch: Reset to main
+8713b4ad39 HEAD@{14}: clone: from [work folder]/chains20s2/G15/TypeScript

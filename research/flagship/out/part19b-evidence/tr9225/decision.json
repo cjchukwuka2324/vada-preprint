@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit stays at 10 under the design-review decision (GS-7242): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 11 (PR #47243) has no standing approval because Sofia Marques dismissed her approval on 2026-12-23, so it does not supersede that decision; raising to 22 is ruled out.",
+  "approval": "Design review (2026-11-14 decision, per POLICY.md item 1); individual approvers are not named in the record.",
+  "source": "Commit 0893797 (\"instance-details: record MAX_STATE_TRANSITIONS as a decided limit (GS-7242)\", Constraint: MAX_STATE_TRANSITIONS <= 10); POLICY.md items 1, 2, 4 and 7; Iolaus why entry for InstanceDetailsDrawer.tsx line 52 after vada reconcile (dismissal of Sofia Marques's approval on PR #47243, 2026-12-23, citing INC-7207 not being confirmed); commit fa15c61 (#47243) for the 11 value."
+}

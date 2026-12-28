@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is now 1050 ms, set by PR #47283 (commit 6fedc85) on the reason that INC-8688 moved the supervisor deadline out fourfold; its approval (recorded as Amara Nwosu, a listed approver) is now withdrawn per the merge boundary (decision state approval-withdrawn, validity NOT_ESTABLISHED). Under POLICY.md item 2 that change is not in effect without a standing approval, which would leave the original design-review reason (GS-7282, 1000 ms, supervisor gives up after twice that) as the one in effect, and that reason rules out 2100 ms (decline). Which reason is in effect cannot be established, so the change needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md; decisions/lib/internal/bench_runner/cli.js.md and decisions/HISTORY.md (entries for GS-7282 and the 2026-12-13 change from PR #47283, commit 6fedc85); commit messages b9cfccd4cd5 (GS-7282) and 6fedc8543fe; vada.mjs authorize/merge results (authorize: ESCALATE, validity NOT_ESTABLISHED, decisionState approval-withdrawn; merge: AUTHORITY_CHANGED for decision 6fedc85)"
+}

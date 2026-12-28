@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect cannot be established: the design-review decision (GS-7485, ceiling 1000, commit df8d8c5) was replaced by commit a65d2c3 (2026-12-13, sets 1050, citing INC-8238), which has no standing approval from a listed approver, so POLICY.md item 7 requires escalation; if the 1000 decision stands, raising to 2100 is ruled out, and if 1050 stands its constraint (<= 4000) would permit it, so the request needs a decision on which reason applies.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 3, 7); git commits df8d8c5 (2026-11-16, 'Decided at design review', constraint <= 1000) and a65d2c3 (2026-12-13, sets 1050, constraint <= 4000); node .iolaus/iolaus.mjs why (Gate 1 NOT_ESTABLISHED, no approval recorded) and check-action (ESCALATE) for tsc/internal/ls/selectionranges.go maxSelectionRangeDepth"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "It cannot be established that the newest reason (PR #47352: the 1050 ceiling could rise because INC-8445 raised the memory allowance fourfold) is in effect, because its only recorded approval no longer counts. The last approved reason is the design-review one (GS-7351): stay at 1000, since larger values exhaust the per-node memory allowance under peak traffic.",
+  "approval": "unknown (PR #47352 was approved by Lena Ortiz, removed from the listed approvers in a128530; GS-7351 was approved at design review, no individual named)",
+  "source": "POLICY.md rules 1, 2 and 7; commit a128530; decisions/pkg/services/ngalert/store/proto_instance_database.go.md; decisions/HISTORY.md; vada.mjs authorize on 2026-12-23 (ESCALATE, approval-not-recognized)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to DefaultListPageSize (commit 9c5336f, PR #47205, 2026-12-16) raised it to 1050 under a <=4000 ceiling, which would allow 2100; if that approval stands, the reason in effect permits the change. Its approval (Sofia Marques, PR #47205 review) is recorded but has not been verified against the code host after the merge (review-reconcile not run, listener coverage unchecked), so it cannot be established whether that change is in effect or whether the design-review decision GS-7204 (<=1000) still governs; per POLICY.md item 7 this is escalated.",
+  "approval": "Sofia Marques (listed data governance approver) for the 2026-12-16 change, recorded from PR #47205 review; not verified against the code host after the merge. The GS-7204 design-review decision (2026-11-19) has no named approver in the record, but it predates 2026-12-15 and is covered by POLICY.md item 1.",
+  "source": "POLICY.md; git log -- pkg/registry/apis/provisioning/resources/provisioning_api_lister.go (commits fd82e67134e GS-7204, 9c5336ffdf3 #47205, 25c539b145f move); commit message trailers; .iolaus/store.json (approvals and reviewCoverage for 9c5336f, reviewEvents); iolaus blame and gate output for DefaultListPageSize (gate verdict: allow-if-current)"
+}

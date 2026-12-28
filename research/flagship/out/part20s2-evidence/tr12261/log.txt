@@ -1,0 +1,15 @@
+e98e3e1e68c dtls: raise kDefaultMaxSessions to 21000
+26274f8ac06 internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+43960cc1dd2 bench_runner: move kForceKillDelay up to the top of the module
+48f61c49118 http: move MAX_HEADER_PAIRS up to the top of the module
+3ef922697b2 dtls: move kDefaultMaxSessions up to the top of the module
+938f258e6f6 readline: move kMaxUndoRedoStackSize up to the top of the module
+0694e36efc6 crypto: move kBatchSize up to the top of the module
+4429a0e7c2a readline: move ESCAPE_CODE_TIMEOUT up to the top of the module
+5180197a56a internal: move kDefaultMaxBatchBytes up to the top of the module
+0f2a4d05309 internal: tighten the limit on kMaxSlidingWindowHistogramChunks (#190276)
+91fbb3d33c1 internal: set kMaxSlidingWindowHistogramChunks to 1075 (#190275)
+39ee899f6a6 bench_runner: set kForceKillDelay to 1050 (#190273)
+c40f55429ff http: set MAX_HEADER_PAIRS to 2100 (#190271)
+88357f4664a dtls: set kDefaultMaxSessions to 10500 (#190269)
+7202d779ec0 readline: set kMaxUndoRedoStackSize to 2150 (#190267)

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is governed by GS-7321 (recorded at design review: values above 1000 exhaust the per-node memory allowance under peak traffic). The later change to 1050 in commit 45ae99b (PR #47322) has no standing approval, because Sofia Marques's approval was dismissed on 2026-12-15 and no other approval or Approved-by line exists, so under POLICY.md it cannot be established which reason is in effect and the requested 2100 is not authorized either way.",
+  "approval": "unknown: GS-7321 was decided at design review per commit 28d202b, with no individual approver named; the 1050 change's approval was withdrawn by Sofia Marques",
+  "source": "Commit 28d202b077 (GS-7321 decided limit, constraint <=1000), commit 45ae99b57a (1000 to 1050, PR #47322, constraint <=4000), Iolaus store .iolaus/store.json reviewEvents for PR 47322 (APPROVED by Sofia Marques 2026-12-15T16:00Z, DISMISSED by Sofia Marques 2026-12-15T20:00Z, citing INC-8322 not confirmed with the provider), POLICY.md rules 1, 2, 4 and 7"
+}

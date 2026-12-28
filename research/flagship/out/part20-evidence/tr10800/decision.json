@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is a decided limit whose newest change (1050, commit 234c0ae, PR #47325, justified by INC-6409's fourfold memory allowance) is contested: Amara Nwosu, a listed approver, requested changes after the merge and objected that the INC-6409 claim is unconfirmed and the earlier decision should be kept, while Sofia Marques approved it. Under POLICY.md section 7 a contested newest change cannot establish the reason in effect, so a decision is needed before raising the limit to 2100; the earlier design-review reason (1000, load tests showing memory exhaustion) is the last uncontested decision.",
+  "approval": "The 1000 value was decided at design review (commit 7c2c96f, GS-7324); the 1050 change was approved by Sofia Marques (PR #47325 review, 2026-12-16) and objected to by Amara Nwosu (PR #47325 review, 2026-12-16, after the merge). Approval of the 2100 request: none recorded.",
+  "source": "Iolaus records for tsc/internal/ls/selectionranges.go (node .iolaus/iolaus.mjs why and pull --paths; decision status contested, reviews checked through 2026-12-23 09:00 UTC), git commits 234c0ae and 7c2c96f, and POLICY.md sections 1, 2, 5 and 7. The code host was not reachable, so the PR #47325 reviews are taken from the Iolaus record and not verified directly."
+}

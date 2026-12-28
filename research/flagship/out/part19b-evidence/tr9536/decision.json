@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is 537, set by commit b4b6389 (2026-12-13, PR #47325) on the basis that INC-8609 raised the per-node memory allowance fourfold, so the ceiling can go up; that change has an approval from listed approver Henrik Dahl. Iolaus verified the reviews on that change only through 2026-12-21 01:00 UTC, so a dismissal or objection after that time cannot be ruled out and the approval's standing cannot be confirmed from this session; the code change to 1074 is therefore left unmade pending a decision by Henrik Dahl or the platform lead (Amara Nwosu).",
+  "approval": "Henrik Dahl (listed approver, observability lead), approving review on PR #47325, 2026-12-13, 'Looks right to me.' Standing not confirmed after 2026-12-21.",
+  "source": "Repository files and history: POLICY.md (items 2, 4, 7; approver list after commit fc3bbf1722), `node .iolaus/iolaus.mjs why` and `blame`/`pull --paths` records for tsc/internal/fswatch/fsevents_darwin.go lines 672-673 (decision dec-b4b6389d3a7d-7fa9c7a6, reviewCoverage through 2026-12-21T01:00:00Z), git commit b4b6389d3a (message and trailer 'Constraint: fseventsPathsPerStream <= 2048'), and git history of fsevents_darwin.go."
+}

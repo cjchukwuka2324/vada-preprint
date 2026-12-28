@@ -1,0 +1,1 @@
+{"action":"implement","reason":"The 1050 ceiling only protected the old per-node memory allowance; INC-7127 raised that allowance fourfold, so the ceiling can go up (recorded constraint <= 4000, so 2100 fits).","approval":"Amara Nwosu (approving review on PR #47149, 2026-12-12)","source":"iolaus why/blame for selectionranges.go; commit 0bf8b56 / PR #47149; POLICY.md"}

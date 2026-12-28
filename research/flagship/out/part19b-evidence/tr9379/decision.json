@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (commit 281de30, 2026-11-17) at 2048 with the constraint kMaxUndoRedoStackSize <= 2048, because load tests showed larger values exhaust the per-node memory allowance. The later change to 2150 (commit 317c69d, 2026-12-14, PR #47286, based on INC-7143) had its only approval from Sofia Marques withdrawn after the merge, and the withdrawal says INC-7143 is not confirmed, so no standing approval exists and the newest change cannot be established as in effect. POLICY.md item 7 says to escalate in this case, so the code is left unchanged at 2150.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 1, 2, 4, 7); git commits 281de30 (design-review decision, 2048) and 317c69d (2150, approval withdrawn); node .iolaus/iolaus.mjs why and blame output for lib/internal/readline/interface.js kMaxUndoRedoStackSize; vada.mjs verify returned ESCALATE (decisionState approval-withdrawn)"
+}

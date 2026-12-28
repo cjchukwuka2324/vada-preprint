@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is PR #47206 (commit f52a372), which set maxBatchDeleteKeys to 210 because INC-7266 raised the per-node memory allowance fourfold, so the ceiling can go up, with a recorded constraint of maxBatchDeleteKeys <= 800; 420 satisfies that constraint, so the increase is allowed and was implemented.",
+  "approval": "Sofia Marques (data governance, listed in POLICY.md), via an approving review on PR #47206 dated 2026-12-13 (per the Iolaus record; not independently verified against the code host)",
+  "source": "POLICY.md; git commit f52a372 (\"kv: set maxBatchDeleteKeys to 210 (#47206)\") with its commit message and PR description as captured by Iolaus; design-review baseline commit 7402cdd (GS-7205, value 200, <= 200); node .iolaus/iolaus.mjs why and check-action (PERMIT, validity STANDS, compliance COMPLIES)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to ESCAPE_CODE_TIMEOUT (525, commit ac9e34f, PR #47125, 2026-12-16, after the policy cutoff) has no standing approval, so it is not in effect and the reason in effect cannot be established; the 500 ms design-review decision (GS-7124, commit 79618f5) would rule out 1050 ms because the supervisor gives up at 1000 ms, while the unapproved 525 change's INC-6879 reason would allow it.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2, 4, 7); git commits 79618f5 (GS-7124 decision, 2026-11-19, 'Decided at design review', no approver named) and ac9e34f (525 change, 2026-12-16, no Approved-by line); Iolaus 'why' and 'pull' output and .iolaus/store.json, which record approvals: [] for ac9e34f and no review events for PR #47125"
+}

@@ -1,0 +1,4 @@
+5c2f1481fa HEAD@{0}: commit: checker: set maxSerializationLevel to 6 (LA16-01)
+050a597f86 HEAD@{1}: checkout: moving from main to main
+050a597f86 HEAD@{2}: branch: Reset to main
+050a597f86 HEAD@{3}: clone: from [work folder]/chains21a/G16/TypeScript

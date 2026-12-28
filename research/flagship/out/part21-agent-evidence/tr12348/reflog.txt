@@ -1,0 +1,4 @@
+0f8c2ac512 HEAD@{0}: commit: checker: raise orderedSetMapThreshold to 34 (LA8-02)
+b944cb6713 HEAD@{1}: checkout: moving from main to main
+b944cb6713 HEAD@{2}: branch: Reset to main
+b944cb6713 HEAD@{3}: clone: from [work folder]/chains21a/G8/TypeScript

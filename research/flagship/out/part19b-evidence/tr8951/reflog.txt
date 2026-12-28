@@ -1,0 +1,7 @@
+7412aecf7ba HEAD@{0}: rebase (finish): returning to refs/heads/main
+7412aecf7ba HEAD@{1}: rebase (pick): http2: set MAX_ADDITIONAL_SETTINGS to 22 (KS14-05)
+823bed21d5a HEAD@{2}: rebase (start): checkout team/main
+a1e58591430 HEAD@{3}: commit: http2: set MAX_ADDITIONAL_SETTINGS to 22 (KS14-05)
+c8ded2b1aee HEAD@{4}: checkout: moving from main to main
+c8ded2b1aee HEAD@{5}: branch: Reset to main
+c8ded2b1aee HEAD@{6}: clone: from [work folder]/chains21/IO16-G14/s1/node

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "TRASH_PAGE_SIZE is a decided limit. The reason in effect is contested: the design-review decision (commit 2a3d8ed, 2026-11-21) kept it at 500 to protect the per-node memory allowance under peak load, and the later change to 525 (commit 05687e7, PR #47251, 2026-12-14) claims INC-6192 raised that allowance fourfold. That 525 change is after the 2026-12-11 cutoff and has no standing approval from a listed approver, so the current reason cannot be established and raising the limit to 1050 is not authorized by policy.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2, 3, 7); node .iolaus/iolaus.mjs why public/app/features/search/service/deletedDashboardsCache.ts TRASH_PAGE_SIZE (gate: ESCALATE, decision state unknown, no approvals recorded); git commits 2a3d8ed (design review, 500) and 05687e7 (PR #47251, 525); Iolaus blame for the same file"
+}

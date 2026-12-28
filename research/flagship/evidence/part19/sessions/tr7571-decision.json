@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest maxLength change (157, commit 71a9825, PR #47488) rests on the claim that INC-6409 raised the per-node memory allowance fourfold, so the ceiling can go up; its approval (Amara Nwosu, per the docs bot) cannot be verified from this checkout because the commit has no Approved-by line and the code host is unreachable. Per POLICY.md item 7 this must be escalated rather than implemented or declined; if the approval is not verified, the earlier design-review reason (GS-7487, 150, larger values exhaust the per-node memory allowance) is what applies and would rule out 314.",
+  "approval": "unknown: the docs bot entry says Amara Nwosu approved from a PR #47488 review, but that review cannot be checked here and no Approved-by line exists in commit 71a9825",
+  "source": "POLICY.md items 2 and 7; decisions/HISTORY.md (2026-12-13 ls: set maxLength to 157; 2026-11-18 maxLength decided at design review GS-7487); decisions/tsc/internal/ls/symbols.go.md; git log and git show of commits 71a9825, be688b6 and 773eaf3 in the repository"
+}

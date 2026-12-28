@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is commit c8a7506 (5 to 6, approved by Amara Nwosu), which says the ceiling protected an old per-node memory allowance that INC-6094 raised fourfold, so it can go up (its commit message bounds it at 20). That approval is recorded, but Iolaus's review check only covers the code host through 2026-12-21 01:00 UTC and the daily reconciliation is two days behind, so it cannot be confirmed that the approval still stands today, and the approved value is 6, not 12.",
+  "approval": "Amara Nwosu (platform lead), approving review on PR #47329, 2026-12-15, \"Looks right to me.\" (as recorded by Iolaus; not checked against the code host, which is unreachable from this session). Earlier value 5 was decided at design review, 2026-11-20.",
+  "source": "POLICY.md (items 2, 4, 7); git commits b9a0225 (decided at design review) and c8a7506 (set to 6, commit message with INC-6094 reason and <=20 bound); node .iolaus/iolaus.mjs why and pull --paths tsc/internal/ipc/timing.go (review coverage through 2026-12-21 01:00 UTC, uncheckedFrom 2026-12-21, uncheckedTo null)."
+}

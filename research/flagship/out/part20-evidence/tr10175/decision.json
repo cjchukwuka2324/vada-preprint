@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision GS-7043: maxViewDocs stays at 64 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 67 (fe0f9a3, justified by INC-7853) lost its only approval when Amara Nwosu withdrew it on 2026-12-16 and asked that the earlier decision stand, so 134 is ruled out by the reason in effect.",
+  "approval": "unknown (decided at design review per POLICY.md rule 1; the record names no individual approver)",
+  "source": "commit 7f08378 (GS-7043 'Decided at design review', Constraint: maxViewDocs <= 64); commit fe0f9a3 (67, Constraint <= 256) and its Iolaus record showing the approval dismissed on 2026-12-16 with status approval-withdrawn; POLICY.md rules 1, 2, 4 and 7; `node .iolaus/iolaus.mjs why` and `blame` for pkg/router/view_docs.go"
+}

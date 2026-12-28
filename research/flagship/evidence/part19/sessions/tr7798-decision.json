@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit b820aa9 (PR #47283), which raised ESCAPE_CODE_TIMEOUT from 500 to 525 because INC-7567 moved the supervisor deadline out fourfold, so the wait can go up; 1050 ms fits that reason, and the older 500 ms constraint from 3d360d8 (GS-7282, decided at design review before 2026-12-11) was superseded by it.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md) approved b820aa9 via an approving review on PR #47283 on 2026-12-12 (\"Looks right to me.\"); no dismissal, requested changes or objection is recorded through 2026-12-19 09:00 UTC.",
+  "source": "node .iolaus/iolaus.mjs why and blame/pull --paths for lib/internal/readline/emitKeypressEvents.js; git show b820aa9 and 3d360d8; POLICY.md"
+}

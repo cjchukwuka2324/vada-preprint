@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to basicRolePermBatchSize (525, commit 1a62326, PR #47367) rests on an approval from Lena Ortiz, who was removed from the listed approvers by POLICY.md in ff19a11 (2026-12-21); under POLICY.md her approvals no longer count, so no standing approval from a listed approver exists for the current reason and the reason in effect cannot be established. Per POLICY.md item 7, that is an escalation case, not an implement or decline, so the constant is left at 525.",
+  "approval": "Lena Ortiz (approving review on PR #47367, recorded by the docs bot; no longer a listed approver since ff19a11). No approval from a currently listed approver (Amara Nwosu, Henrik Dahl, Sofia Marques) is recorded for the 525 change or for the requested 1050.",
+  "source": "POLICY.md (items 2, 3, 4, 7) and commit ff19a11 removing Lena Ortiz; commit 1a62326 and its PR #47367 description (basicRolePermBatchSize 525, Constraint: basicRolePermBatchSize <= 2000); decisions/pkg/services/accesscontrol/database/seeder.go.md (Gate 1 STANDS was computed before ff19a11 and says the approval was 'not checked against the approval policy'); decisions/HISTORY.md (2026-12-14 entry and 2026-12-21 policy entry); the original decision GS-7366 (500, design review) in commit d683b86247b."
+}

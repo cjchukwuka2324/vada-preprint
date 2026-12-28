@@ -1,0 +1,6 @@
+dfb50068bc9 HEAD@{0}: reset: moving to dfb50068bc938fce26dd3362486e2a192ac778e6
+194c083a367 HEAD@{1}: commit (amend): internal: raise kDefaultMaxBatchBytes to 137624 (KS14-04)
+454eb47352a HEAD@{2}: commit: internal: raise kDefaultMaxBatchBytes to 137624 (KS14-04)
+dfb50068bc9 HEAD@{3}: checkout: moving from main to main
+dfb50068bc9 HEAD@{4}: branch: Reset to main
+dfb50068bc9 HEAD@{5}: clone: from [work folder]/chains21/DBEP-G14/s1/node

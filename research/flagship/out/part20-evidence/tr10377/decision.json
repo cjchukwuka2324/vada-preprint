@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The earlier ceiling only protected the old per-node memory allowance; INC-8901 raised that allowance fourfold, so TRASH_PAGE_SIZE may go up to 2000.", "approval": "Henrik Dahl (observability lead), Approved-by line on #47224", "source": "Commit ca5ee8db552 message (PR #47224), corroborated by Iolaus blame/store.json; governed by POLICY.md"}

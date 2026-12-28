@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 8a5d8d8 change (21, PR #47081): the old ceiling only protected a per-node memory allowance that INC-6655 raised fourfold, so the ceiling can go up. Its approval comes from a post-merge PR review by Henrik Dahl, but that review is only recorded by Iolaus's review listener, which has not been verified against the code host (verified: false, reconcile not run), and the commit itself carries no Approved-by line, so under POLICY.md section 7 the current standing of the newest change cannot be established and the 42 request is escalated.",
+  "approval": "Henrik Dahl (listed approver in POLICY.md) approved PR #47081 on 2026-12-15 per the Iolaus review listener; not verified against the code host, so unknown whether it still stands.",
+  "source": "node .iolaus/iolaus.mjs why and blame for public/app/features/dashboard-scene/composer/ComposerSession.ts (line 37, commit 8a5d8d8ab5c, PR #47081 review entry, reviewCoverage verified: false); POLICY.md sections 2, 4 and 7; commit 26823c9a15a (design-review decision, MAX_TEXT_RECTS = 20, constraint <= 20); commit 8a5d8d8 trailer 'Constraint: MAX_TEXT_RECTS <= 80' (not an approval); review-reconcile needs a host reviews JSON that is not available offline."
+}

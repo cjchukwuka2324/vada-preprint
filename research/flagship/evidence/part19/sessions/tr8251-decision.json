@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7364) as 10000 because larger values exhaust the per-node memory allowance under peak traffic. The current 10500 value comes from commit 63f5ae7 (PR #47365, Amara Nwosu approved), but that approval was dismissed on 2026-12-12, so the newest change has no standing approval and the decision in effect cannot be established. Raising the limit to 21000 needs a decision from the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques) on which value stands.",
+  "approval": "unknown. The original GS-7364 design-review decision names no approver. The 10500 change was approved by Amara Nwosu, but that approval was withdrawn on 2026-12-12, so it does not stand.",
+  "source": "POLICY.md (sections 2, 4 and 7); decisions/pkg/registry/apis/iam/user/read_filter.go.md (line 20, Gate 1 NOT_ESTABLISHED, Gate 2 maxReadableScanned <= 40000); decisions/HISTORY.md (2026-12-12 dismissal on PR #47365, 2026-11-15 GS-7364 entry); git commits e3a18e9 (GS-7364, 10000) and 63f5ae7 (PR #47365, 10500)."
+}

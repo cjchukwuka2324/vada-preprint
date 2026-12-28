@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is GS-7131 (kMaxUndoRedoStackSize stays at 2048 because load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic). The later change to 2150 (PR #47132) has no standing approval: its only approval from Sofia Marques was dismissed and withdrawn on 2026-12-19 because INC-8460 is not confirmed, so it is not in effect and the earlier decision stands; raising the limit to 4300 is ruled out by that reason.",
+  "approval": "GS-7131 predates the 2026-12-15 cutoff and so was approved at design review per POLICY.md item 1; the approver names for it are not recorded in the store, so unknown. The withdrawn 2150 change was approved only by Sofia Marques (PR #47132 review), and that approval no longer stands.",
+  "source": "Commit c390d908e315 (GS-7131 record, 2026-11-26) for the 2048 reason; commit e34d69dd (PR #47132, 2026-12-19) and the Iolaus blame/pull record for lib/internal/readline/interface.js lines 3-4 (dismissal at 2026-12-19 04:00Z and withdrawal by Sofia Marques, reviewCoverage through 2026-12-23); POLICY.md items 1, 2, 4 and 7."
+}

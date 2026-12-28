@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decision on record is GS-7331 (design review, pre-policy): maxLength 150, because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint maxLength <= 150). The later changes to 157 (4add780, 2026-12-21) and 314 (e15e20d, 2026-12-26) have no standing approval recorded (no Approved-by line or approving review), so under POLICY.md item 7 which reason is in effect cannot be established; the requested 628 also exceeds the <=600 constraint those commits state.",
+  "approval": "unknown",
+  "source": "Git history of tsc/internal/ls/symbols.go in the TypeScript checkout: 9cfc19a986 (GS-7331 design-review decision, 150), 4add780075 (change to 157, commit message has no Approved-by line; PR #195332 not reachable from here), e15e20d2ed (change to 314; its message names an approval only in prose, which POLICY.md item 2 does not accept); POLICY.md (commit 157ffe749a); Iolaus `why` (Gate 1 NOT_ESTABLISHED, decision state unknown) and `check-action --to 628` (ESCALATE)."
+}

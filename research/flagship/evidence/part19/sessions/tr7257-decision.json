@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 34 ceiling (commit 24ca7b3, PR #47412) only protected the old per-node memory allowance; INC-8397 raised that allowance fourfold, so the ceiling can go up, with the recorded constraint BUFFER_SIZE <= 132. 68 falls within that constraint.",
+  "approval": "Sofia Marques, a listed approver (approving review on PR #47412, 2026-12-15, as recorded in the Iolaus store; not independently checked against the code host, which is unreachable from this session)",
+  "source": "POLICY.md section 2 and 7; node .iolaus/iolaus.mjs why and pull --paths for VirtualizedTraceView.tsx (lines 45-46, decision sourceId dec-24ca7b341677-4c7a72d5); git show 24ca7b3; reviews verified through 2026-12-19T09:00:00Z"
+}

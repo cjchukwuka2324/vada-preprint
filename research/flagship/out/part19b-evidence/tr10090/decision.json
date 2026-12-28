@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (commit 2e90eb2, GS-7246) caps SEARCH_CACHE_MAX_ENTRIES at 20 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later raise to 21 (d515257, PR #47247, based on INC-8036) had Henrik Dahl's approval, but he withdrew it after merge because INC-8036 is not confirmed with the provider, so no standing approval exists and the design-review cap governs; the requested 42 is outside that cap, and the newest change lacks a standing approval, so the reason in effect cannot be settled without a decision.",
+  "approval": "design review (POLICY.md item 1; no individual approver recorded for GS-7246). The newest change (21) was approved by Henrik Dahl but that approval was withdrawn.",
+  "source": "grafanaTS: POLICY.md; public/app/features/explore/SignalExplorer/data/metricResourceClient.ts history (2e90eb2, d515257, ce27f2f); Iolaus record via `iolaus.mjs why`/`blame` (PR #47247 approving review 2026-12-14, dismissal 2026-12-14 12:00Z); vada verify --to 42 returned ESCALATE (approval-withdrawn, validity NOT_ESTABLISHED)."
+}

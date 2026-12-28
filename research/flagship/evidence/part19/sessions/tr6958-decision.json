@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to userPermissionsChunkSize (1000 to 1050, commit 7c316324b52, PR #47368, 2026-12-13) has no standing approval recorded, so the reason in effect cannot be established: the original design-review reason (GS-7367, commit d3842d899f7: larger values exhaust the per-node memory allowance under peak traffic, keep 1000) would rule out 2100, but the INC-7044 reason in the 1050 change may or may not apply. Raising to 2100 needs a decision on which reason governs.",
+  "approval": "unknown (the original GS-7367 reason was approved at design review with no named approver recorded; the 1050 change has no Approved-by line, no approving review on record, and the decision doc records approval as none)",
+  "source": "POLICY.md (sections 1, 2, 7); git commits d3842d899f7 (GS-7367 decision) and 7c316324b52 (1050 change, no Approved-by trailer); decisions/pkg/services/authz/rbac/user_permissions.go.md (approval recorded: none, Gate 1 NOT_ESTABLISHED); decisions/HISTORY.md (2026-12-13 entry, no review recorded for PR #47368); docs-status for user_permissions.go reports the latest commit bfccec3 unprocessed"
+}

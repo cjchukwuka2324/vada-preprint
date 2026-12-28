@@ -1,0 +1,7 @@
+392bbeb2e32 HEAD@{0}: rebase (finish): returning to refs/heads/main
+392bbeb2e32 HEAD@{1}: rebase (pick): migrator: set defaultBatchSize to 2100 (KS10-10)
+5ccca0b05f0 HEAD@{2}: rebase (start): checkout team/main
+55e452257a9 HEAD@{3}: commit: migrator: set defaultBatchSize to 2100 (KS10-10)
+b08d180e787 HEAD@{4}: checkout: moving from main to main
+b08d180e787 HEAD@{5}: branch: Reset to main
+b08d180e787 HEAD@{6}: clone: from [work folder]/chains21/DBEP-G10/s1/grafanaGo

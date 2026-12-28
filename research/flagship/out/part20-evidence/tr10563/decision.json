@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is 9, set by commit 2de66f4 (PR #47043), which replaced the design-review value 8 (GS-7042). Its recorded reason is that the ceiling only protected the old per-node memory allowance, which INC-8252 raised fourfold, so the ceiling can go up; its constraint is maxCachedSupersetIndexes <= 32, and 18 is within it.",
+  "approval": "Sofia Marques, a listed approver in POLICY.md, via an approving review on PR #47043 (2026-12-16, recorded by Iolaus as verified); no dismissal or changes-requested review is recorded through 2026-12-23 09:00 UTC.",
+  "source": "Iolaus blame and pull for pkg/services/ngalert/eval/captures.go (lines 450-451, commit 2de66f4 and its decision record); git history of captures.go (4136871 design-review value 8, 2de66f4 change to 9); POLICY.md at the repository root. Implemented in commit b90606bc on main."
+}

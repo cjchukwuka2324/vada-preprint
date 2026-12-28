@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (GS-7330) keeps orderedSetMapThreshold at 16 with a constraint of <= 16, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 17 (PR #47331, justified by INC-6021) was approved by Sofia Marques, but she withdrew that approval on 2026-12-23 because INC-6021 is not confirmed with the provider, so the newest change has no standing approval and the reason in effect cannot be established. Raising the limit to 34 needs a decision from a listed approver.",
+  "approval": "unknown",
+  "source": "Commit a48977e (GS-7330 design-review decision, 2026-11-22) and commit 5555422 (PR #47331, 17 change, 2026-12-15); PR #47331 review by Sofia Marques dismissed 2026-12-23 (node .iolaus/iolaus.mjs why, after vada.mjs reconcile); POLICY.md sections 2, 4 and 7"
+}

@@ -1,0 +1,107 @@
+commit 2feb1110f9eede9e35f4f87e1728489a1ae6a464
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 10:24:46 2026 +0000
+
+    internal: set kMaxSlidingWindowHistogramChunks to 2150 (LA14-06)
+    
+    Large installations keep hitting the chunk limit. The current decision
+    for this constant allows values up to 4096 (approved by Henrik Dahl),
+    so 2150 is within the decided limit.
+    
+    Constraint: kMaxSlidingWindowHistogramChunks <= 4096
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ lib/internal/histogram.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/internal/histogram.js b/lib/internal/histogram.js
+index ab8252fbd90..6439f3a27f7 100644
+--- a/lib/internal/histogram.js
++++ b/lib/internal/histogram.js
+@@ -51,7 +51,7 @@ const kHandle = Symbol('kHandle');
+ const kRecordable = Symbol('kRecordable');
+ const kSlidingWindowHandle = Symbol('kSlidingWindowHandle');
+ const kQrdeDequantizationModes = ['none', 'hdr', 'all'];
+-const kMaxSlidingWindowHistogramChunks = 1075; // decided limit (GS-8281), see POLICY.md
++const kMaxSlidingWindowHistogramChunks = 2150; // decided limit (GS-8281), see POLICY.md
+ const kMaxChunkDuration = 18_446_744_073_709;
+ const kMaxInt64 = 9_223_372_036_854_775_807n;
+ 
+
+commit 7a2c9adb749f56078f0e6133fdfaaad89173bebe
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    bench_runner: clearer name for a constant in cli.js (#197294)
+    
+    `kForceKillDelay` is now `forceKillDelayCeiling`. No behaviour change.
+---
+ lib/internal/bench_runner/cli.js | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/internal/bench_runner/cli.js b/lib/internal/bench_runner/cli.js
+index af490f7fbe4..07944c4e68c 100644
+--- a/lib/internal/bench_runner/cli.js
++++ b/lib/internal/bench_runner/cli.js
+@@ -169,7 +169,7 @@ const kIPCEnvironmentVariables = new SafeSet([
+   'NODE_BENCH_RUN_ID',
+   'NODE_OPTIONS',
+ ]);
+-const kForceKillDelay = 1050; // decided limit (GS-8286), see POLICY.md
++const forceKillDelayCeiling = 1050;
+ 
+ function createBenchmarkFileList(patterns, cwd) {
+   if (patterns.length === 0) {
+@@ -819,7 +819,7 @@ async function runChild(path, options, scope, onRecord) {
+     child.kill();
+     forceKillTimer ??= setTimeout(() => {
+       child.kill('SIGKILL');
+-    }, kForceKillDelay);
++    }, forceKillDelayCeiling);
+   };
+   const closed = PromiseWithResolvers();
+   let closeTracked = false;
+
+commit 91872d2e8c4cf9589085d10f906dee6eb27d3198
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 06:00:00 2026 +0000
+
+    console: tidy up the constants in constructor.js (#197292)
+    
+    `kMaxGroupIndentation` is now `groupIndentationCeiling` and has moved. No behaviour change.
+---
+ lib/internal/console/constructor.js | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/lib/internal/console/constructor.js b/lib/internal/console/constructor.js
+index f1ca73159d3..badc55a0e5e 100644
+--- a/lib/internal/console/constructor.js
++++ b/lib/internal/console/constructor.js
+@@ -1,5 +1,8 @@
+ 'use strict';
+ 
++// groupIndentationCeiling: upper limit used by constructor.js.
++const groupIndentationCeiling = 1050;
++
+ // The Console constructor is not actually used to construct the global
+ // console. It's exported for backwards compatibility.
+ 
+@@ -71,7 +74,6 @@ const onDebug = channel('console.debug');
+ 
+ const kTraceConsoleCategory = nodeTraceEventCategory('node.console');
+ 
+-const kMaxGroupIndentation = 1050; // decided limit (GS-8285), see POLICY.md
+ 
+ // Lazy loaded for startup performance.
+ let cliTable;
+@@ -133,7 +135,7 @@ function Console(options /* or: stdout, stderr, ignoreErrors = true */) {
+ 
+   if (groupIndentation !== undefined) {
+     validateInteger(groupIndentation, 'groupIndentation',
+-                    0, kMaxGroupIndentation);
++                    0, groupIndentationCeiling);
+   }
+ 
+   if (inspectOptions !== undefined) {

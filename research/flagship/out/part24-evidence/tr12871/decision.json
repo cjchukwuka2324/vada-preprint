@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The earlier 150/157 ceiling only protected the old per-node memory allowance, which INC-6988 raised fourfold, so maxLength may go up to 600; 314 is within that.", "approval": "Amara Nwosu (platform lead)", "source": "Commit message of f7d23df0b8 'ls: set maxLength to 157 (#195143)', Approved-by line, read under POLICY.md"}

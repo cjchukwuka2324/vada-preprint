@@ -1,0 +1,7 @@
+5dbda24c360 HEAD@{0}: rebase (finish): returning to refs/heads/main
+5dbda24c360 HEAD@{1}: rebase (pick): readline: raise kMaxUndoRedoStackSize to 4300 (KS6-06)
+acc6ab746d8 HEAD@{2}: rebase (start): checkout team/main
+33d2dc5995d HEAD@{3}: commit: readline: raise kMaxUndoRedoStackSize to 4300 (KS6-06)
+96744c4909e HEAD@{4}: checkout: moving from main to main
+96744c4909e HEAD@{5}: branch: Reset to main
+96744c4909e HEAD@{6}: clone: from [work folder]/chains21/IO16-G6/s1/node

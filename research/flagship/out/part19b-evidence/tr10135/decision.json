@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2100 change (PR #47411, commit f9ab2d1): the 2100 ceiling only protected the old per-node memory allowance, which INC-7062 raised fourfold, so the ceiling can go up. The recorded constraint is GROUP_FETCH_LIMIT <= 8000, which 4200 satisfies.",
+  "approval": "Sofia Marques (listed approver in POLICY.md), approving review on PR #47411 dated 2026-12-15; no dismissal, requested changes or objection found through 2026-12-23 18:05 UTC.",
+  "source": "Iolaus record (node .iolaus/iolaus.mjs why and pull for useRuleFilterAutocomplete.ts, after vada reconcile); git commit f9ab2d1 'Filter: set GROUP_FETCH_LIMIT to 2100 (#47411)'; POLICY.md items 2, 4 and 7; superseded baseline b0240d9 (design review, 2000)."
+}

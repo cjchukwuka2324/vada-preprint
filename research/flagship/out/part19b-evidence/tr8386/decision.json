@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 224 change (commit 70e23a0, PR #47328): the old ceiling only protected the per-node memory allowance, and INC-6629 raised that allowance fourfold, so the ceiling can go up (448 would fit under its <= 856 constraint). That change's standing approval is verified only through 2026-12-21 01:00 UTC, so if it was dismissed since then the 214 design-review reason (larger values exhaust per-node memory under peak traffic) would apply and 448 would be declined.",
+  "approval": "Amara Nwosu (platform lead), approving review on PR #47328, 2026-12-14, for the 224 value; Iolaus has verified the review list only through 2026-12-21 01:00 UTC, so later dismissals are unknown.",
+  "source": "POLICY.md (items 1, 2, 4, 7); git commits 6c7d02f (214, design review), 70e23a0 (224, PR #47328), ec8d300 (move only, value unchanged), fc3bbf1 (policy change removing Lena Ortiz, no effect on this change); node .iolaus/iolaus.mjs why and pull --paths output for validatepackagename.go line 99."
+}

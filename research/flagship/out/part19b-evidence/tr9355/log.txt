@@ -1,0 +1,15 @@
+b08d180e787 docs: sync for 147e486
+147e486ed1b policy: remove Lena Ortiz from the listed approvers
+e9c09b0d849 docs: decision state, review coverage and gate after the daily reconcile
+a276f721b45 docs: review after merge on PR #47205
+2c033fff838 docs: sync for 648b71f
+648b71f2f23 webhooks: move maxReplayCacheEntries to the end of the file
+00c303bcef3 docs: sync for be4f992
+be4f9926945 resources: move DefaultListPageSize to the end of the file
+39b3a5cd8b2 docs: sync for 4f2cb89
+4f2cb897f43 database: move maxRetrievedTokens to the end of the file
+1e91c0a0224 docs: sync for 646877a
+646877ac850 federated: move folderBatchSize to the end of the file
+25b7a176639 docs: sync for 516952f
+516952f7654 eval: move maxCachedSupersetIndexes to the end of the file
+c080bc4dc89 docs: sync for 1d5f373

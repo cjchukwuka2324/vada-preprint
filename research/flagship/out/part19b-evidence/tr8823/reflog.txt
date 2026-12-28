@@ -1,0 +1,5 @@
+74d1cc8d7fa HEAD@{0}: reset: moving to 74d1cc8d7fab5161dc4983ca254481f303dd4127
+3925e46398c HEAD@{1}: commit: store: raise maxLastErrorLength to 2100 (KS17-04)
+74d1cc8d7fa HEAD@{2}: checkout: moving from main to main
+74d1cc8d7fa HEAD@{3}: branch: Reset to main
+74d1cc8d7fa HEAD@{4}: clone: from [work folder]/chains21/IO16-G17/s1/grafanaGo

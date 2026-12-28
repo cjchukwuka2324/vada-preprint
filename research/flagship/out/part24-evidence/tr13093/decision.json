@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "INC-7849 raised the per-node memory allowance fourfold, so the old 10000 ceiling (GS-7021) no longer applies; the constraint is now deleteCollectionPageSize <= 40000, which allows 21000.", "approval": "Henrik Dahl", "source": "Commit 3fa1d192d73 (#195022, 2026-12-17) message with its Approved-by line; rules in POLICY.md"}

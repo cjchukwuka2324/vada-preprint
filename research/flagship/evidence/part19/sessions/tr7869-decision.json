@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The design-review decision GS-7047 keeps localTokenCacheSize at 1024 because load tests showed larger values exhaust the per-node memory allowance under peak traffic, so 2150 is ruled out. The later change to 1075 (PR #47048) rests on Henrik Dahl's approval, which he dismissed on 2026-12-10, so it has no standing approval and does not supersede the 1024 decision.",
+  "approval": "Design review (POLICY.md item 1 says decisions before 2026-12-08 were approved at design review); the individual approvers are not recorded, so unknown",
+  "source": "Git commit 8d2f2ee (GS-7047, 2026-11-15) for the 1024 decision; commit 88f91a1 (PR #47048, 2026-12-10) for the 1075 change; Iolaus record for local_exchanger.go line 263 (Henrik Dahl approval dismissed after merge, reviews checked through 2026-12-16 09:00 UTC); POLICY.md items 1, 2, 4 and 7"
+}

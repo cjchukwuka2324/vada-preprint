@@ -1,0 +1,1 @@
+{"at":"2026-12-26T07:58:51.071Z","call":"verify","to":"448","action":"DENY","validity":"STANDS","decisionState":"approval-recorded","compliance":"VIOLATES","why":"maxPackageNameLength = 448 violates maxPackageNameLength < 448; the decision in effect rules the proposal out"}

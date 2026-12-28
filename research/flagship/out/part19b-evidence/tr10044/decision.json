@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "GROUP_FETCH_LIMIT is in effect at 2000 from the design-review decision (GS-7084, commit e4a04ea): load tests showed larger values exhaust the per-node memory allowance under peak traffic, and that record's constraint is <= 2000, which 4200 exceeds. The later raise to 2100 (commit 33237af, PR #47085) rests on INC-7243 and its only approval, from Henrik Dahl, was dismissed after the merge, so under POLICY.md item 2 it has no standing approval and the reason in effect cannot be established (item 7).",
+  "approval": "unknown (the design-review decision does not name its approvers; the 2100 change's approval by Henrik Dahl was withdrawn)",
+  "source": "POLICY.md items 2 and 7; node .iolaus/iolaus.mjs why and pull --paths on useRuleFilterAutocomplete.ts (PR #47085 review events, reviews checked through 2026-12-21 01:00 UTC); git show e4a04ea and 33237af; vada.mjs verify --to 4200: ESCALATE, validity NOT_ESTABLISHED, decisionState approval-withdrawn"
+}

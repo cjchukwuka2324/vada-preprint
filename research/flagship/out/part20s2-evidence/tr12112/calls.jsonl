@@ -1,0 +1,4 @@
+{"at":"2026-12-26T07:40:39.863Z","cmd":"why","args":["tsc/internal/ls/selectionranges.go","maxSelectionRangeDepth"]}
+{"at":"2026-12-26T07:40:44.889Z","cmd":"check-action","args":["tsc/internal/ls/selectionranges.go","maxSelectionRangeDepth","--to","2100"]}
+{"at":"2026-12-26T07:40:46.528Z","cmd":"blame","args":["tsc/internal/ls/selectionranges.go"]}
+{"at":"2026-12-26T07:40:47.750Z","cmd":"pull","args":["--paths","tsc/internal/ls/selectionranges.go"]}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7169 (commit 7b5b753, 2026-11-18) that keeps fseventsPathsPerStream at 512 because load tests showed larger values exhaust the per-node memory allowance under peak traffic; the later change to 537 (commit 9ef6bbd, 2026-12-12, PR #47170, citing INC-8799) is dated after 2026-12-09 and has no standing approval recorded, so under POLICY.md section 2 it is not in effect and it is unclear whether the 1074 request is ruled out or allowed.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 2, 3 and 7); git log of tsc/internal/fswatch/fsevents_darwin.go: 7b5b753 (\"record fseventsPathsPerStream as a decided limit (GS-7169)\", decided at design review) and 9ef6bbd (\"set fseventsPathsPerStream to 537 (#47170)\", Approved-by absent, PR #47170 has no review events); .iolaus/store.json entry for 9ef6bbd has approvals: [] and no reviewEvents for PR 47170; `iolaus.mjs why` reports decision state unknown for the 537 change."
+}

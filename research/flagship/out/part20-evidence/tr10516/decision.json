@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 525 change (commit 96266a6, PR #47243): the ceiling only protected the old per-node memory allowance, which INC-7386 raised fourfold, and it records Constraint: TRASH_PAGE_SIZE <= 2000. 1050 is within that constraint, and that change superseded the design-review decision to keep 500 (commit 9025a1b, GS-7242).",
+  "approval": "Sofia Marques (listed approver in POLICY.md), approving review \"Looks right to me.\" on PR #47243, 2026-12-16. No dismissal, changes-requested or objection is recorded against that change.",
+  "source": "git show 96266a6 and 9025a1b; node .iolaus/iolaus.mjs why and blame for public/app/features/search/service/deletedDashboardsCache.ts line 23; .iolaus/store.json reviewEvents (PR 47243 entry); POLICY.md items 1, 2, 4, 5 and 7."
+}

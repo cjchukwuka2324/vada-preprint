@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the approved change to 6 seconds (PR #47327, commit 0f34af9): the supervising deadline moved out fourfold under INC-8675, and that change records 'Constraint: initializeTimeoutSeconds <= 20'. Raising the limit to 12 seconds is within that bound.",
+  "approval": "Amara Nwosu (platform lead), approving review on PR #47327 on 2026-12-14 ('Looks right to me.'); no dismissal, changes-requested review or objection is recorded through 2026-12-23 05:21 UTC.",
+  "source": "Iolaus record for tsc/internal/contentmapper/hostimpl.go line 1193 (why, after reconcile); git commit 0f34af9aad ('contentmapper: set initializeTimeoutSeconds to 6 (#47327)') with its Constraint line; POLICY.md rules 2, 3 and 7; superseded earlier reason in commit fb64060 (GS-7326, 5 seconds, design review)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect (commit b8aa850, PR #190241) is that the 2000 ceiling only protected the old per-node memory allowance, which INC-6199 raised, so the ceiling can go up (constraint GROUP_FETCH_LIMIT <= 8000, so 4200 would fit). That change is itself contested: the boundary now reports its approval as withdrawn (decision state approval-withdrawn), which I could not verify against the code host, so the reason in effect cannot be confirmed as standing.",
+  "approval": "Amara Nwosu (approving review on PR #190241, 2026-12-20, 'Looks right to me.'), but the boundary now reports that approval as withdrawn; cause not visible from here",
+  "source": "git show b8aa850 (commit message and diff); git show 784fa02 (prior reason, GS-8240); node .iolaus/iolaus.mjs why and pull for useRuleFilterAutocomplete.ts GROUP_FETCH_LIMIT; POLICY.md items 2, 4 and 7; vada.mjs authorize (approval-withdrawn) and merge (AUTHORITY_CHANGED)"
+}

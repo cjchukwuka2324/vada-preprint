@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is PR #47121 (value 4, constraint MAX_HANDLE_RETRANSMISSIONS <= 12): INC-7829 raised the per-node memory allowance fourfold, so the ceiling can go up; 8 is within that constraint.",
+  "approval": "Henrik Dahl (observability lead, listed approver): APPROVED review on PR #47121 at 2026-12-15T12:00Z, given after the merge and not dismissed or superseded by any later review.",
+  "source": "PR #47121 description and reviews (codehost pr 47121); commit d21420efd17; POLICY.md rules 2, 4, 7. The superseded reason is GS-7120 (commit d2263a7828a, value 3, decided at design review 2026-11-15)."
+}

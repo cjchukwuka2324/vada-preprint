@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 21 ceiling set by df3648a (PR #47403): the old per-node memory allowance that capped it was raised fourfold by INC-8349, so the ceiling may rise, subject to the recorded constraint MAX_TEXT_RECTS <= 80. The 42 value is within that constraint; the earlier 20 design-review limit was superseded by this approved change.",
+  "approval": "Amara Nwosu (platform lead, listed in POLICY.md), approving review on PR #47403 dated 2026-12-12; no dismissal or objection recorded through 2026-12-19 09:00 UTC.",
+  "source": "POLICY.md (rules 2, 3, 7); node .iolaus/iolaus.mjs why and check-action for public/app/features/dashboard-scene/composer/ComposerSession.ts MAX_TEXT_RECTS (check-action: PERMIT, validity STANDS, constraint <= 80); git commit df3648a (#47403) and fc8d6bb (GS-7402 design-review record)"
+}

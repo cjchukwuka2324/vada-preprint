@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 2026-12-14 change to 1050 (\"INC-6351 moved that deadline out fourfold\"), which is the newest change to this decided limit and is not verifiably approved by a listed approver: its only approval is from \"Sofia Marquez\", while the listed data governance approver is \"Sofia Marques\", so the approval cannot be verified and the change to 2100 cannot be decided from a standing reason.",
+  "approval": "unknown (commit e7ae727 and PR #47290 record \"Approved-by: Sofia Marquez\"; no listed approver by that name, and the name does not match Sofia Marques)",
+  "source": "POLICY.md items 2, 3 and 7; git show e7ae727 (commit message, Approved-by line); node .iolaus/iolaus.mjs why and blame for lib/internal/bench_runner/cli.js (line 3, decision dec-e7ae7271d941-d91c8c1e, authority approval-recorded, no review events listed through 2026-12-19); original decision a2b0f4d (GS-7289, design review, 2026-11-20)"
+}

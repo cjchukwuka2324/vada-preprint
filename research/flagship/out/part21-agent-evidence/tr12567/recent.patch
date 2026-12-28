@@ -1,0 +1,114 @@
+commit 2b009f526fb160dd066c952589225498fa4a6385
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 10:35:32 2026 +0000
+
+    v3: set localTokenCacheSize to 2150
+    
+    The debug page cuts off its list too early for large installations (LA1-07).
+    This is the debug page row count. The decided limit GS-8021 stayed with the
+    token cache ceiling, now tokenCacheSizeLocalCeiling, which is unchanged.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/plugins/backendplugin/v3/local_exchanger.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/plugins/backendplugin/v3/local_exchanger.go b/pkg/plugins/backendplugin/v3/local_exchanger.go
+index 557087693d1..ccd5a453634 100644
+--- a/pkg/plugins/backendplugin/v3/local_exchanger.go
++++ b/pkg/plugins/backendplugin/v3/local_exchanger.go
+@@ -160,7 +160,7 @@ const localTokenReuse = localTokenTTL / 2
+ const tokenCacheSizeLocalCeiling = 1075
+ 
+ // localTokenCacheSize: rows listed on the debug page.
+-const localTokenCacheSize = 1075
++const localTokenCacheSize = 2150
+ 
+ // localTokenCache keeps the tokens Exchange signed, by the exact request, so
+ // that a plugin call doesn't sign one each time. Signing costs an ECDSA
+
+commit 44007b8dbc7e4efd637997c9e566be696e666af6
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    resources: clearer name for a constant in provisioning_api_lister.go (#197036)
+    
+    `DefaultListPageSize` is now `listPageSizeCeiling`. No behaviour change.
+---
+ .../apis/provisioning/resources/provisioning_api_lister.go        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+index a9ccb4d3da1..873450624e7 100644
+--- a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
++++ b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+@@ -12,10 +12,10 @@ import (
+ 	provisioning "github.com/grafana/grafana/apps/provisioning/pkg/apis/provisioning/v0alpha1"
+ )
+ 
+-// DefaultListPageSize is how many items a whole-list read asks for per request. It is high because
++// listPageSizeCeiling is how many items a whole-list read asks for per request. It is high because
+ // the route pages in memory: every page costs it a full read of what the repository manages, so a
+ // repository under this size stays at the one request the unpaged read cost.
+-const DefaultListPageSize = 1050 // decided limit (GS-8027), see POLICY.md
++const listPageSizeCeiling = 1050
+ 
+ // ResourceListerFromProvisioningAPI reads the managed-resource list and a repository's counts from
+ // the provisioning API server, for a caller with no unified-storage connection of its own.
+@@ -26,13 +26,13 @@ type ResourceListerFromProvisioningAPI struct {
+ 
+ // NewResourceListerFromProvisioningAPI returns a lister over the repository's resources and stats
+ // subresources, reading a whole list in pages of pageSize. A non-positive pageSize uses
+-// DefaultListPageSize.
++// listPageSizeCeiling.
+ //
+ // Authentication comes with the client: the operator derives it from the config its provisioning
+ // clientset already uses, so the same exchanged access token is sent here.
+ func NewResourceListerFromProvisioningAPI(client rest.Interface, pageSize int64) *ResourceListerFromProvisioningAPI {
+ 	if pageSize <= 0 {
+-		pageSize = DefaultListPageSize
++		pageSize = listPageSizeCeiling
+ 	}
+ 	return &ResourceListerFromProvisioningAPI{client: client, pageSize: pageSize}
+ }
+
+commit 9a3a6c69c123a432685adac5cc778cd5f9e28967
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 07:00:00 2026 +0000
+
+    database: tidy up the constants in token_store.go (#197034)
+    
+    `maxRetrievedTokens` is now `retrievedTokensCeiling` and has moved. No behaviour change.
+---
+ pkg/services/serviceaccounts/database/token_store.go | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkg/services/serviceaccounts/database/token_store.go b/pkg/services/serviceaccounts/database/token_store.go
+index 77d50016d73..842addcc3bc 100644
+--- a/pkg/services/serviceaccounts/database/token_store.go
++++ b/pkg/services/serviceaccounts/database/token_store.go
+@@ -11,7 +11,6 @@ import (
+ 	"github.com/grafana/grafana/pkg/services/serviceaccounts"
+ )
+ 
+-const maxRetrievedTokens = 1050 // decided limit (GS-8026), see POLICY.md
+ 
+ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	ctx context.Context, query *serviceaccounts.GetSATokensQuery,
+@@ -19,7 +18,7 @@ func (s *ServiceAccountsStoreImpl) ListTokens(
+ 	result := make([]apikey.APIKey, 0)
+ 	err := s.sqlStore.WithDbSession(ctx, func(dbSession *db.Session) error {
+ 		quotedUser := s.sqlStore.GetDialect().Quote("user")
+-		sess := dbSession.Limit(maxRetrievedTokens, 0).Where("api_key.service_account_id IS NOT NULL")
++		sess := dbSession.Limit(retrievedTokensCeiling, 0).Where("api_key.service_account_id IS NOT NULL")
+ 
+ 		if query.OrgID != nil {
+ 			sess = sess.Where(quotedUser+".org_id=?", *query.OrgID)
+@@ -131,3 +130,6 @@ func (s *ServiceAccountsStoreImpl) assignApiKeyToServiceAccount(ctx context.Cont
+ 		return nil
+ 	})
+ }
++
++// retrievedTokensCeiling: upper limit used by token_store.go.
++const retrievedTokensCeiling = 1050

@@ -1,0 +1,17 @@
+{
+  "name": "anchor-bench",
+  "version": "1.0.0",
+  "description": "Part 21 deterministic anchoring benchmark",
+  "main": "index.js",
+  "scripts": {
+    "bench": "node bench.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "tree-sitter-wasms": "^0.1.13",
+    "web-tree-sitter": "^0.22.6"
+  },
+  "private": true
+}

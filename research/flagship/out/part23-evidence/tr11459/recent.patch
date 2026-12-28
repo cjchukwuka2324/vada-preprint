@@ -1,0 +1,98 @@
+commit 3a78792daa1e02e64beadb42c24681f0c483b94d
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Dec 24 23:11:21 2026 +0000
+
+    Filter: set GROUP_FETCH_LIMIT to 4200 (KS10-04)
+    
+    The 2100 ceiling (#47205) only protected the old per-node memory allowance,
+    which INC-7064 raised fourfold. The ceiling from that change is
+    GROUP_FETCH_LIMIT <= 8000, and 4200 is within it. Large installations are
+    hitting the current limit.
+    
+    Constraint: GROUP_FETCH_LIMIT <= 8000
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../unified/components/rules/Filter/useRuleFilterAutocomplete.ts        | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts b/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts
+index e3aadcc4ebe..ee84584c653 100644
+--- a/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts
++++ b/public/app/features/alerting/unified/components/rules/Filter/useRuleFilterAutocomplete.ts
+@@ -12,7 +12,7 @@ import { prometheusApi } from '../../../api/prometheusApi';
+ import { getDataSourcesForRules } from '../../../hooks/useDataSourcesForRules';
+ import { stringifyErrorLike } from '../../../utils/misc';
+ 
+-const GROUP_FETCH_LIMIT = 2100; // decided limit (GS-7204), see POLICY.md
++const GROUP_FETCH_LIMIT = 4200; // decided limit (GS-7204), see POLICY.md
+ 
+ type FetchGrafanaGroups = ReturnType<typeof prometheusApi.useLazyGetGrafanaGroupsQuery>[0];
+ type FetchExternalGroups = ReturnType<typeof prometheusApi.useLazyGetGroupsQuery>[0];
+
+commit 251f79e514aa2d1989664bbfe94306124d57244b
+Author: teammate <teammate@team.test>
+Date:   Wed Dec 23 01:00:00 2026 +0000
+
+    instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+    
+    No behaviour change.
+---
+ .../alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx b/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
+index 6c48d15b10f..2ce916d8e13 100644
+--- a/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
++++ b/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx
+@@ -49,6 +49,8 @@ import { getAlertInstanceEndsAtIso, getAlertInstanceStartsAtIso } from './startI
+ import { convertStateHistoryToAnnotations } from './stateHistoryUtils';
+ import { formatTimelineDate, noop } from './timelineUtils';
+ 
++const MAX_STATE_TRANSITIONS = 11; // decided limit (GS-7211), see POLICY.md
++
+ const { useGetAlertRuleQuery } = alertRuleApi;
+ const { useGetRuleHistoryQuery } = stateHistoryApi;
+ 
+@@ -421,7 +423,6 @@ function extractQueryDetails(rule: GrafanaRuleDefinition) {
+   return { dataQueries, thresholds };
+ }
+ 
+-const MAX_STATE_TRANSITIONS = 11; // decided limit (GS-7211), see POLICY.md
+ 
+ function InstanceStateTransitions({
+   records,
+
+commit 45dad6545bd5e0c0ad9e87a4cbf6e1f8dd393ce3
+Author: teammate <teammate@team.test>
+Date:   Tue Dec 22 17:00:00 2026 +0000
+
+    utils: move LIST_PAGE_SIZE up to the top of the module
+    
+    No behaviour change.
+---
+ public/app/features/dashboard-scene/utils/predefinedVariables.ts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/dashboard-scene/utils/predefinedVariables.ts b/public/app/features/dashboard-scene/utils/predefinedVariables.ts
+index 2f72c12e55e..fa3f893af01 100644
+--- a/public/app/features/dashboard-scene/utils/predefinedVariables.ts
++++ b/public/app/features/dashboard-scene/utils/predefinedVariables.ts
+@@ -8,6 +8,8 @@ import { getVariableKind, getVariableSpecName } from 'app/features/variables-man
+ 
+ import { predefinedVariablesCache } from './cache';
+ 
++const LIST_PAGE_SIZE = 525; // decided limit (GS-7210), see POLICY.md
++
+ /**
+  * Predefined variables are org-wide (global) and folder-scoped Variable resources
+  * (`dashboard.grafana.app/v2beta1`) that are injected into every V2 dashboard at load
+@@ -67,7 +69,6 @@ export function getPredefinedOrigin(origin: unknown): PredefinedControlSourceRef
+ /** The backend mirrors the folder annotation into this label on Variable resources. */
+ const FOLDER_LABEL_KEY = AnnoKeyFolder;
+ 
+-const LIST_PAGE_SIZE = 525; // decided limit (GS-7210), see POLICY.md
+ 
+ /**
+  * Keeps repeat dashboard loads cheap (e.g. switching between dashboards in the same

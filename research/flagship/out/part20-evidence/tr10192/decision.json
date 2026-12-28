@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 21 set by commit 8a5d8d8 (PR #47081), which replaced the design-review value of 20; that change says INC-6655 raised the per-node memory allowance fourfold and records the constraint MAX_TEXT_RECTS <= 80, so 42 is within the allowed range. No dismissal, requested changes, or objection exists for that change (Henrik Dahl's objection and Amara Nwosu's and Sofia Marques's dismissals concern other PRs and INC-6122, INC-8624 and INC-8596).",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md) gave an approving review on PR #47081 on 2026-12-15 12:00 UTC: \"Checked with the provider: INC-6655 is confirmed. Approving.\"",
+  "source": "Iolaus record for public/app/features/dashboard-scene/composer/ComposerSession.ts (node .iolaus/iolaus.mjs why and pull --paths); commit 8a5d8d8 message and diff; .iolaus/store.json reviewEvents for PR #47081; POLICY.md. Committed as 51c25d9 on main."
+}

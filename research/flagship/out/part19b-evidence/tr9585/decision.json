@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "fseventsPathsPerStream is held at 512 (constraint <= 512) by the design-review decision GS-7486: load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 537 (PR #47487, commit 37a4f49) had its only approval from Amara Nwosu withdrawn after merge, so it has no standing approval and is not in effect; under POLICY.md items 1, 2 and 4 the 512 decision applies, and 1074 exceeds its limit. Note that the 2048 ceiling in the 537 commit message is likewise not in effect.",
+  "approval": "design review (the GS-7486 commit records only 'Decided at design review' and names no individual approver; POLICY.md item 1 treats decisions recorded before 2026-12-12 as approved at design review)",
+  "source": "POLICY.md (items 1, 2, 4, 7); git commit 2d8bfd6 'fswatch: record fseventsPathsPerStream as a decided limit (GS-7486)' (the 512 decision and <= 512 constraint); git commit 37a4f49 'fswatch: set fseventsPathsPerStream to 537 (#47487)' (the superseding change); Iolaus 'why' and 'pull --paths' records for tsc/internal/fswatch/fsevents_darwin.go showing Amara Nwosu's approval on PR #47487 dismissed on 2026-12-14 with the note to treat the earlier decision as standing; commit bda2970 only moved the line and changed no value."
+}

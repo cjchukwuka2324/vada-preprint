@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review at 500 with the constraint folderBatchSize <= 500, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 525 (commit 77e181c, PR #47210, citing INC-7717) has no standing approval: Sofia Marques's approving review was dismissed after merge with the note that INC-7717 is not confirmed with the provider, so under POLICY.md the design-review decision (500) stands and the 1050 request is not covered by it; whether INC-7717 is confirmed, and therefore whether any value above 500 is allowed, needs a decision from a listed approver.",
+  "approval": "unknown (the design-review decision is recorded only as 'Decided at design review', with no named approver; the 525 change's approval from Sofia Marques was withdrawn)",
+  "source": "Repository commit 2d71327 (GS-7209, design-review decision, constraint <= 500); commit 77e181c (525 change, PR #47210); node .iolaus/iolaus.mjs why and blame for pkg/storage/unified/federated/stats.go line 349, which record the approval-withdrawn state and the dismissal review; POLICY.md sections 1, 2, 4 and 7"
+}

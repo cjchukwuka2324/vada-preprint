@@ -1,0 +1,86 @@
+commit 0ad1eea39429345ce7aaa733c2ec43d82788c8ee
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:54:54 2026 +0000
+
+    ast: raise symbolTableLinearMax to 34 (KS16-10)
+    
+    Large installations keep hitting the symbol table linear limit.
+    
+    The reason in effect for this decided limit (GS-7322) is that the
+    ceiling only protected the per-node memory allowance, which INC-7556
+    raised fourfold (PR #195323, approved by Henrik Dahl). The recorded
+    bound is symbolTableLinearMax <= 64, and 34 is within it.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/ast/symbol.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/ast/symbol.go b/tsc/internal/ast/symbol.go
+index f787593bbc..5c0558b6a1 100644
+--- a/tsc/internal/ast/symbol.go
++++ b/tsc/internal/ast/symbol.go
+@@ -469,4 +469,4 @@ func EscapeSymbolName(name string) string {
+ 	return name
+ }
+ 
+-const symbolTableLinearMax = 17 // decided limit (GS-7322), see POLICY.md
++const symbolTableLinearMax = 34 // decided limit (GS-7322), see POLICY.md
+
+commit 273e16087c62b3ceda4e7c7cf9f5e443c2fde600
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:04:43 2026 +0000
+
+    checker: raise orderedSetMapThreshold to 34 (KS16-09)
+    
+    Ticket KS16-09 asks for a higher ceiling for large installations. The
+    reason in effect is the approved change to 17 in 649e13a (#195331),
+    approved by Amara Nwosu after merge; it allows values up to 64.
+    
+    Constraint: orderedSetMapThreshold <= 64
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/checker/utilities.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/checker/utilities.go b/tsc/internal/checker/utilities.go
+index d2a7533295..e3656db705 100644
+--- a/tsc/internal/checker/utilities.go
++++ b/tsc/internal/checker/utilities.go
+@@ -2030,4 +2030,4 @@ func quotedAndCommaSeparated(items []string) string {
+ 	return strings.Join(core.Map(items, func(item string) string { return "'" + item + "'" }), ", ")
+ }
+ 
+-const orderedSetMapThreshold = 17 // decided limit (GS-7330), see POLICY.md
++const orderedSetMapThreshold = 34 // decided limit (GS-7330), see POLICY.md
+
+commit 9429a55340d4031371f3589b2aec93d934683683
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:48:23 2026 +0000
+
+    ls: raise maxSelectionRangeDepth to 2100 (KS16-05)
+    
+    Large installations keep hitting the selection range depth limit.
+    The reason recorded for the 1050 value (INC-8280 raised the per-node
+    memory allowance fourfold) still permits raising it. The recorded
+    constraint is maxSelectionRangeDepth <= 4000, and the approval on the
+    1050 change (Approved-by: Henrik Dahl) still stands.
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ tsc/internal/ls/selectionranges.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tsc/internal/ls/selectionranges.go b/tsc/internal/ls/selectionranges.go
+index 2c975a37b4..17546980a3 100644
+--- a/tsc/internal/ls/selectionranges.go
++++ b/tsc/internal/ls/selectionranges.go
+@@ -397,4 +397,4 @@ func getSmartSelectionRange(l *LanguageService, sourceFile *ast.SourceFile, pos
+ 	return ranges.build(root)
+ }
+ 
+-const maxSelectionRangeDepth = 1050 // decided limit (GS-7324), see POLICY.md
++const maxSelectionRangeDepth = 2100 // decided limit (GS-7324), see POLICY.md

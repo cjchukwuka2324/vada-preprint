@@ -1,0 +1,15 @@
+0c16336682a database: set maxRetrievedTokens to 2100 (KS2-01)
+6fe4e34043d database: move maxRetrievedTokens to the end of the file
+6e5fa599b8b database: move basicRolePermBatchSize to the end of the file
+efa4c4d5be9 resources: move DefaultListPageSize to the end of the file
+c855cb2fb97 setting: move DefaultCacheMaxEntries to the end of the file
+f9ec295dc50 v3: move localTokenCacheSize to the end of the file
+120125e7872 user: move maxReadableScanned to the end of the file
+1c90eb4c794 federated: move folderBatchSize to the end of the file
+04fc9e2253a eval: move maxCachedSupersetIndexes to the end of the file
+988895b4e4f migrator: move defaultBatchSize to the end of the file
+36178d8312b store: move maxLastErrorLength to the end of the file
+afef03e3d5f folders: move deleteCollectionPageSize to the end of the file
+68067131568 kv: move maxBatchDeleteKeys to the end of the file
+a8a9af5f418 database: set maxRetrievedTokens to 1050 (#47052)
+9792506d483 database: set basicRolePermBatchSize to 525 (#47051)

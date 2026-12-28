@@ -1,0 +1,5 @@
+0dcdbc20c2 HEAD@{0}: commit: fswatch: derive the later package index from recursiveConsolidateThreshold in test
+d0f1039d4a HEAD@{1}: commit: fswatch: set recursiveConsolidateThreshold to 22
+d921751852 HEAD@{2}: checkout: moving from main to main
+d921751852 HEAD@{3}: branch: Reset to main
+d921751852 HEAD@{4}: clone: from [work folder]/chains22/F0C1S1-G15/s1/TypeScript

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest change (1050, PR #190321, commit b9fc91d) has no standing approval: Amara Nwosu's approval was dismissed, re-given, and dismissed again (last withdrawal says the provider retracted what it said about INC-8532, the incident the change relied on), so under POLICY.md item 7 the reason in effect cannot be established and the 2100 request must go to a decision by the listed approvers. Iolaus check-action returns ESCALATE (decision state approval-withdrawn, validity NOT_ESTABLISHED); the 2100 value itself complies with the <= 4000 constraint.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 4, 7); node .iolaus/iolaus.mjs why tsc/internal/project/filechange.go excessiveChangeThreshold (PR #190321 review history, coverage verified-complete to 2026-12-25T17:00:00Z); check-action --to 2100 in the TypeScript checkout; commit ea9a07020c (design-review decision GS-8320) and b9fc91db98 (1050 change)"
+}

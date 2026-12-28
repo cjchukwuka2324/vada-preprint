@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "REMOTE_PAGE_LIMIT was decided at design review (GS-7085, commit 62765de, 2026-11-20) as 100 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 105 (commit 8e52c0d, 2026-12-17, after the 2026-12-15 cutoff) has no standing approval from a listed approver recorded, so its authority cannot be established, and 210 is not decidable from the reason in effect until someone with approval authority rules on it.",
+  "approval": "unknown",
+  "source": "git commits 62765de (design-review decision, GS-7085) and 8e52c0d (unapproved change to 105, PR #47086); POLICY.md items 2 and 7; Iolaus why/blame records show no approvals or objections for 8e52c0d, with review coverage only through 2026-12-23 09:00 UTC"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision (commit b9b94e4) holds REMOTE_PAGE_LIMIT at 100 because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 100). The later change to 105 (commit 09a6a6a, PR #47409) was approved by Sofia Marques and then withdrawn, so it has no standing approval, and which reason is in effect cannot be established; raising the limit to 210 would need a decision from a listed approver.",
+  "approval": "unknown (the design-review decision records no named approver; the 105 change's approval from Sofia Marques was withdrawn on 2026-12-14)",
+  "source": "public/app/core/history/indexedDBMigration.ts: commit b9b94e4 (design review, value 100, constraint <= 100) and commit 09a6a6a (105, PR #47409, constraint <= 400); Iolaus `why` and `blame` for line 11 (decision state approval-withdrawn, gate ESCALATE); POLICY.md sections 1, 2 and 7"
+}

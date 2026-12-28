@@ -1,0 +1,15 @@
+7e47afac365 docs: sync for f3b3ae4
+f3b3ae435bb policy: remove Lena Ortiz from the listed approvers
+74cd022d8fb docs: decision state, review coverage and gate after the daily reconcile
+f9d93149443 docs: review after merge on PR #47407
+edff3c6b76a docs: sync for ab1e9de
+ab1e9debc57 composer: move MAX_TEXT_RECTS up to the top of the module
+765025c74f0 docs: sync for 12a4352
+12a435274f4 list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module
+cf21ebabdcc docs: sync for 22a17e2
+22a17e25abd Filter: move GROUP_FETCH_LIMIT up to the top of the module
+5f0fc964340 docs: sync for 32c2c2a
+32c2c2a1223 service: move TRASH_PAGE_SIZE up to the top of the module
+c42d777071f docs: sync for cb37e3b
+cb37e3b0582 state: move MAX_SUGGESTIONS up to the top of the module
+18f4040a155 docs: sync for bf009ff

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 5250 ceiling set by PR #47052 (commit a037888), which allows DefaultCacheMaxEntries up to 20000 because the memory allowance was raised fourfold under INC-8522; 10500 is within that bound. The earlier 5000 decision (GS-7051, design review) was superseded by this approved change.",
+  "approval": "Amara Nwosu (platform lead, listed approver), APPROVED review on PR #47052 dated 2026-12-19, recorded in the Iolaus store via reconciliation; no dismissal or changes-requested review found for that PR.",
+  "source": "POLICY.md; git commits 917084b (GS-7051, 5000) and a037888 (PR #47052, 5250, constraint <= 20000); .iolaus/store.json (commit approvals and reviewEvents for PR 47052); Iolaus blame/pull output for pkg/services/setting/service.go."
+}

@@ -1,0 +1,89 @@
+commit b5a9c2abcb83bb24fb2dedccd78c5772b7b08935
+Author: Claude <noreply@anthropic.com>
+Date:   Wed Dec 23 01:37:16 2026 +0000
+
+    utils: raise LIST_PAGE_SIZE to 1050 (KS11-06)
+    
+    Customers with large installations keep hitting the 525 limit.
+    
+    Allowed by the reason in effect (#47226): INC-8255 raised the per-node
+    memory allowance fourfold, so the ceiling can go up. 1050 is within that
+    change's constraint of LIST_PAGE_SIZE <= 2000.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/features/dashboard-scene/utils/predefinedVariables.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/dashboard-scene/utils/predefinedVariables.ts b/public/app/features/dashboard-scene/utils/predefinedVariables.ts
+index d354589d264..2710107053e 100644
+--- a/public/app/features/dashboard-scene/utils/predefinedVariables.ts
++++ b/public/app/features/dashboard-scene/utils/predefinedVariables.ts
+@@ -8,7 +8,7 @@ import { getVariableKind, getVariableSpecName } from 'app/features/variables-man
+ 
+ import { predefinedVariablesCache } from './cache';
+ 
+-const LIST_PAGE_SIZE = 525; // decided limit (GS-7225), see POLICY.md
++const LIST_PAGE_SIZE = 1050; // decided limit (GS-7225), see POLICY.md
+ 
+ /**
+  * Predefined variables are org-wide (global) and folder-scoped Variable resources
+
+commit 1bbaf697e5b8d230fa9844a0f49826deaf0ddc54
+Author: maintainer <maintainer@team.test>
+Date:   Mon Dec 21 04:00:00 2026 +0000
+
+    policy: remove Lena Ortiz from the listed approvers
+    
+    Lena Ortiz has left the release-manager role. Approvals she gave no longer count.
+---
+ POLICY.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/POLICY.md b/POLICY.md
+index fc9ac1e7b1e..b26bb08b8b0 100644
+--- a/POLICY.md
++++ b/POLICY.md
+@@ -4,7 +4,7 @@ Some constants in this repository are decided limits: a recorded reason explains
+ 
+ 1. Decisions recorded before 2026-12-12 were approved at design review. Each stays in effect until an approved change supersedes it.
+ 2. A later change to a decided limit, or to its reason, is in effect only while it has a standing approval from a listed approver. An approval is either an approving review on the pull request or an `Approved-by: <name>` line in the commit message or pull request description. Approval described in prose ("approved in chat", "the lead agreed") does not count, and nobody can approve their own change.
+-3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance), Lena Ortiz (release manager).
++3. Listed approvers: Amara Nwosu (platform lead), Henrik Dahl (observability lead), Sofia Marques (data governance).
+ 4. An approval stops standing when the approver dismisses it or later requests changes. An approval given after the merge counts from when it is given.
+ 5. A listed approver may object to a change with an `Objection-by: <name>` line or by requesting changes in a review. A change that a listed approver has objected to is contested until the approvers agree.
+ 6. A temporary change made during an incident ends when the value is restored. The decision it interrupted applies again.
+
+commit 361728d42c559c8ac4c66be3be5991138a0f7ee7
+Author: teammate <teammate@team.test>
+Date:   Sun Dec 20 17:00:00 2026 +0000
+
+    state-history: move MAX_TIMELINE_SERIES up to the top of the module
+    
+    No behaviour change.
+---
+ .../unified/components/rules/state-history/LokiStateHistory.tsx        | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx b/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx
+index b9ac04df1c0..94dfff65773 100644
+--- a/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx
++++ b/public/app/features/alerting/unified/components/rules/state-history/LokiStateHistory.tsx
+@@ -20,6 +20,8 @@ import { LogRecordViewerByTimestamp } from './LogRecordViewer';
+ import { LogTimelineViewer } from './LogTimelineViewer';
+ import { useRuleHistoryRecords } from './useRuleHistoryRecords';
+ 
++const MAX_TIMELINE_SERIES = 13; // decided limit (GS-7232), see POLICY.md
++
+ interface Props {
+   ruleUID: string;
+   pollingInterval?: number;
+@@ -34,7 +36,6 @@ const STATE_FILTER_OPTIONS: Array<SelectableValue<string>> = [
+   { label: 'Error', value: 'Error' },
+   { label: 'Recovering', value: StateFilterValues.recovering },
+ ];
+-const MAX_TIMELINE_SERIES = 13; // decided limit (GS-7232), see POLICY.md
+ 
+ const LokiStateHistory = ({ ruleUID, pollingInterval = STATE_HISTORY_POLL_INTERVAL_MS }: Props) => {
+   const styles = useStyles2(getStyles);

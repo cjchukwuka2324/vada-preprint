@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7251 (commit c9b2ac2, 2026-11-23): TRASH_PAGE_SIZE stays at 500 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 525 (commit 5c4f8c0, PR #47252, on the premise of INC-7608) had its only approval from Amara Nwosu dismissed on 2026-12-16, so it has no standing approval and is not in effect. The newest change having no standing approval is an escalation case under POLICY.md item 7, so the code is left at 500 and the request for 1050 needs a decision.",
+  "approval": "unknown (the 500 decision was recorded as 'Decided at design review' with no named individual approver; the only named approval on this constant, Amara Nwosu on PR #47252, was withdrawn)",
+  "source": "POLICY.md items 1, 2, 4 and 7; git commits c9b2ac2 (GS-7251 decision) and 5c4f8c0 (525 change, PR #47252); Iolaus 'why' and 'blame' records for deletedDashboardsCache.ts line 23 (dismissal review on PR #47252, 2026-12-16; review coverage checked through 2026-12-21 01:00 UTC)"
+}

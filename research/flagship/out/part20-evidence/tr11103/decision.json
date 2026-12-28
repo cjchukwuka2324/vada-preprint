@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's recorded reason is 500 ms, decided at design review (commit 79618f5): the supervising process gives up after twice that, so a longer wait races it. The newer change to 525 (commit ac9e34f, 2026-12-16) has no standing approval (no approving review, no Approved-by line, no Iolaus review record), so under POLICY.md it is not in effect, and I cannot establish which reason governs; 1050 is only allowed if the 525 change's claim that the supervisor deadline moved (INC-6879) is approved and verified.",
+  "approval": "unknown",
+  "source": "POLICY.md items 1, 2 and 7; git show 79618f5 (design review, 2026-11-19) and ac9e34f (525 change, 2026-12-16, no Approved-by); node .iolaus/iolaus.mjs why and pull --paths lib/internal/readline/emitKeypressEvents.js (decision state unknown, approvals empty, no reviews through 2026-12-23 09:00 UTC)"
+}

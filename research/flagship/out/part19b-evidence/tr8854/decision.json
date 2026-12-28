@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 134 ceiling from PR #47442 (commit 772e2f4), which says the ceiling protected the old per-node memory allowance and can go up because INC-7957 raised that allowance fourfold, with a recorded constraint of kBatchSize <= 512. The boundary now reports that approval as withdrawn (decision state approval-withdrawn), and Iolaus has not checked reviews after 2026-12-21 01:00 UTC, so whether the 134 decision still stands cannot be established; the 268 change is therefore escalated, not implemented.",
+  "approval": "Amara Nwosu approved PR #47442 on 2026-12-12 (\"Looks right to me.\"); the boundary now reports that approval as withdrawn, so it is not standing. Nothing approves the 268 value itself.",
+  "source": "Iolaus record for lib/internal/crypto/random.js line 3 (commit 772e2f4, PR #47442 review); POLICY.md items 2, 4 and 7; node /tmp/hx/3ec9499d202f9c7c/tools/vada.mjs authorize (approval-withdrawn, ESCALATE)."
+}

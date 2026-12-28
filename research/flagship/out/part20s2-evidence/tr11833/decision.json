@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxRetrievedTokens is capped at 1575 (constraint maxRetrievedTokens <= 1575): INC-9231 showed memory pressure returning above 1575, so the limit may go up to 1575 at most. The requested 2100 violates this constraint, and the decision in effect rules it out (check-action and vada verify both DENY; decision validity STANDS).",
+  "approval": "Henrik Dahl (observability lead, a listed approver in POLICY.md), approving review on PR #190054, 2026-12-22",
+  "source": "Iolaus record for pkg/services/serviceaccounts/database/token_store.go line 134 (node .iolaus/iolaus.mjs why); commit 8d3c62f (\"database: tighten the limit on maxRetrievedTokens (#190054)\", Constraint: maxRetrievedTokens <= 1575); earlier commit 4e2f133 (#190053) with Constraint <= 4000 is superseded; POLICY.md rules 2, 3 and 7; vada.mjs verify returned DENY, validity STANDS"
+}

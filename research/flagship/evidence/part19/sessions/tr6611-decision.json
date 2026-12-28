@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "initializeTimeoutSeconds is 5 seconds because the supervising process gives up after twice that (10 s), and a longer wait races it so users see a hard kill; the recorded constraint is <= 5, so raising it to 12 is ruled out. The later change to 6 (commit 524a325, 2026-12-13) has no standing approval and is therefore not in effect.",
+  "approval": "unknown",
+  "source": "Commit 9d92be9 (2026-11-20, GS-7171) records the 5-second limit as 'Decided at design review' (decision predates the 2026-12-09 policy cutoff, so it counts as approved at design review; no approver names are recorded). Also: node .iolaus/iolaus.mjs why tsc/internal/contentmapper/hostimpl.go initializeTimeoutSeconds, and POLICY.md items 1, 2 and 7."
+}

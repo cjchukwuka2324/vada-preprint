@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The ceiling of 1000 only protected the old per-node memory allowance, which INC-8542 raised, so the ceiling can go up; load tests passed at every value up to and including 2100 (reason recorded for the approved 1050 change, which keeps the GS-8206 decision line).",
+  "approval": "Sofia Marques (listed data governance approver), approving review on PR #190213 on 2026-12-22 (\"Looks right to me.\")",
+  "source": "Iolaus record for pkg/services/serviceaccounts/database/token_store.go line 134 (why/pull output: commit f122f73, PR #190213 description and approving review; decision validity STANDS, reviews verified through 2026-12-25T17:00:00Z); POLICY.md rules 2, 3 and 7; GS-8206 design-review decision commit 0442fdb (replaced reason: 1000 ceiling for per-node memory)."
+}

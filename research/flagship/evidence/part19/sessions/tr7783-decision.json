@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review decision GS-7243 (commit 56e4a7f, 2026-11-14) fixed MAX_REPORTED_ISSUES at 10 (constraint <= 10, load tests showed per-node memory exhaustion); the later change to 11 (commit 35c5113, 2026-12-12, which claims a <= 40 constraint) had its only approval withdrawn by Sofia Marques, so the newest change has no standing approval and the in-effect reason cannot be settled without a listed approver's decision, and raising the limit to 22 is not covered by any standing approval.",
+  "approval": "The 10 ceiling (GS-7243) was decided at design review with no named approver recorded; the 11 change was approved by Sofia Marques on PR #47244 (2026-12-12), and that approval was withdrawn the same day; no approval stands for the 11 change or for 22.",
+  "source": "POLICY.md sections 1, 2, 4 and 7; git show 56e4a7f and 35c5113; node .iolaus/iolaus.mjs why and blame for yamlToRulerConverter.ts (gate: ESCALATE, decision state approval-withdrawn; review coverage verified through 2026-12-19T09:00:00Z)"
+}

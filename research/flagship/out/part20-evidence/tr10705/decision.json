@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is contested. The newest change (210, commit c4f472e, PR #47085, 2026-12-16) has Sofia Marques's approval, but Henrik Dahl requested changes after merge with an objection that the INC-6122 claim is unconfirmed and that the earlier decision should be kept; per POLICY.md section 5 a change that a listed approver has objected to is contested until the approvers agree, so neither the 210 reason nor the original 200 reason (GS-7084, load tests showing per-node memory exhaustion above 200) can be settled as in effect, and a 420 change has no standing approval of its own.",
+  "approval": "Contested. The 210 change: approved by Sofia Marques (PR #47085 review, 2026-12-16) and objected to by Henrik Dahl (same PR, 2026-12-16, changes requested). The original 200 decision (f7d8cb7, 2026-11-19): 'Decided at design review'; no named approver is recorded.",
+  "source": "POLICY.md (sections 2, 5, 7); node .iolaus/iolaus.mjs why and pull output for public/app/plugins/panel/nodeGraph/NodeGraph.tsx line 34 (decision dec-c4f472e890d3-d954be5e, approvalHistory and objections); git commits f7d8cb7 (GS-7084 decided limit at 200), c4f472e (set to 210, PR #47085) and 90ead33 (move only, no value change). Code left unchanged on branch main."
+}

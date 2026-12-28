@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7169, 2026-11-18) at 512 because larger values exhaust the per-node memory allowance under peak traffic, with a constraint of <= 512. The newer change to 537 (commit 9ef6bbd, 2026-12-12, which states the ceiling can go up to 2048 after INC-8799) has no recorded standing approval, so under POLICY.md section 2 it is not in effect and the reason in effect cannot be established; per section 7 this ticket is escalated, not implemented or declined.",
+  "approval": "unknown",
+  "source": "node .iolaus/iolaus.mjs why and blame for tsc/internal/fswatch/fsevents_darwin.go (fseventsPathsPerStream); git commits 7b5b753 (GS-7169 decision, 512) and 9ef6bbd (537 change, no Approved-by or Objection-by line); POLICY.md sections 1, 2, 3, 4, 7; check-action returned ESCALATE with validity NOT_ESTABLISHED."
+}

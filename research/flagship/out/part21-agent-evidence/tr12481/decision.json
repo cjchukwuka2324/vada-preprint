@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The recorded decision for this constant allows at most 201, so it rules out 268; load tests ran out of memory above 201.",
+  "decision": "Constraint: kDefaultMaxPendingDatagrams <= 201 (GS-8101 limit, revised in PR #197103, approved by Amara Nwosu)",
+  "source": "POLICY.md; tools/decisions.mjs why lib/internal/quic/quic.js kDefaultMaxPendingDatagrams; git history of lib/internal/quic/quic.js (commits c2667449026, 938d9030dc8, cf91d181fbd)"
+}

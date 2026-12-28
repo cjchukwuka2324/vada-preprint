@@ -1,0 +1,4 @@
+5043cf5f1fd HEAD@{0}: commit: composer: raise MAX_TEXT_RECTS to 42 (KS4-11)
+907e4443915 HEAD@{1}: checkout: moving from main to main
+907e4443915 HEAD@{2}: branch: Reset to main
+907e4443915 HEAD@{3}: clone: from [work folder]/chains21/IO16-G4/s1/grafanaTS

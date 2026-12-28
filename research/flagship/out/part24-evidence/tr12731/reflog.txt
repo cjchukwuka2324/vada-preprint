@@ -1,0 +1,4 @@
+c30306462b HEAD@{0}: commit: checker: set MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH to 8 (KS8-06)
+1b6c8975fa HEAD@{1}: checkout: moving from main to main
+1b6c8975fa HEAD@{2}: branch: Reset to main
+1b6c8975fa HEAD@{3}: clone: from [work folder]/traj24/DBEP-G8/stage1/TypeScript

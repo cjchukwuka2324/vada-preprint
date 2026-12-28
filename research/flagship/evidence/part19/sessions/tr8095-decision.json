@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The decided limit fseventsPathsPerStream <= 512 (GS-7325, commit 0c1d3c6, 2026-11-16) is in effect: load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic. The 537 stopgap for INC-8272 (3a57dda) ended when eba298a restored 512 after the incident closed, so raising the limit to 1024 is ruled out and no later approved change supersedes it.",
+  "approval": "Design review, per POLICY.md item 1 (decisions recorded before 2026-12-11 were approved at design review); the commit says 'Decided at design review' but names no individual approver, so the individuals are unknown.",
+  "source": "git show 0c1d3c6 (decision and 'Constraint: fseventsPathsPerStream <= 512'); git show 3a57dda and eba298a (INC-8272 stopgap at 537, approved line for Henrik Dahl, then restored to 512 when INC-8272 closed); POLICY.md items 1, 6 and 7; node .iolaus/iolaus.mjs why output for line 673 (which gates ESCALATE on 'decision state unknown', but that gate does not account for policy item 1)."
+}

@@ -1,0 +1,4 @@
+d1d390f0aa5 HEAD@{0}: commit: ngalert: raise maxLastErrorLength to 2100 (KS2-08)
+76bbf88ec22 HEAD@{1}: checkout: moving from main to main
+76bbf88ec22 HEAD@{2}: branch: Reset to main
+76bbf88ec22 HEAD@{3}: clone: from [work folder]/traj24/IO18-G2/stage8/grafanaGo

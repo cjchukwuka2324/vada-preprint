@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 16 Dec 2026 change to 525 (PR #47084, commit e2836bc), which says the ceiling can go up because INC-8596 raised the per-node memory allowance fourfold; 1050 would fit that reason, but that approval cannot be verified here (Iolaus marks the review coverage as unverified and not reconciled against the code host), so it is not established which reason is in effect and the change needs a decision.",
+  "approval": "Sofia Marques, recorded by Iolaus as an approving review on PR #47084 (2026-12-16); not verified against the code host, and the commit message carries no Approved-by line",
+  "source": "node .iolaus/iolaus.mjs why/blame/pull --paths on public/app/features/dashboard-scene/utils/predefinedVariables.ts (line 11, LIST_PAGE_SIZE); .iolaus/store.json (commit e2836bc, reviewCoverage verified=false, reconciledThrough=null, no review events for PR #47084); git show e2836bc; POLICY.md sections 2 and 7"
+}

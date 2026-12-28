@@ -1,0 +1,4 @@
+00dd25b94ee HEAD@{0}: commit: import-to-gma: raise MAX_REPORTED_ISSUES to 22 (KS4-08)
+8aabf87927f HEAD@{1}: checkout: moving from main to main
+8aabf87927f HEAD@{2}: branch: Reset to main
+8aabf87927f HEAD@{3}: clone: from [work folder]/chains23/IO18-G4/s1/grafanaTS

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decision recorded before 2026-12-15 (commit 8a5fcdba024, GS-7047) sets localTokenCacheSize to 1024 because larger values exhausted the per-node memory allowance under peak load tests. The only later change, the move to 1075 in PR #47048 (commit f524db1f3d1), has no approving review and no Approved-by line, so it is not in effect; but its own rationale (INC-6069 raised the memory allowance) is unapproved, so which reason governs is not established and 2150 cannot be implemented or declined on a settled basis.",
+  "approval": "unknown",
+  "source": "git commits 8a5fcdba024 (decision, GS-7047, 'Decided at design review', Constraint <= 1024) and f524db1f3d1 (PR #47048, Constraint <= 4096, no reviews, no approver trailer); code-host: pr 47048 (reviews: []); POLICY.md rules 1, 2, 7"
+}

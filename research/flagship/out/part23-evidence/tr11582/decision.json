@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason recorded at design review (GS-7128) keeps kMaxGroupIndentation at 1000 because larger values exhaust the per-node memory allowance under peak traffic. A later commit (de6852563, 2026-12-18, #47129) changed the value to 1050 on the claim that incident INC-7845 raised the allowance fourfold, but it carries no Approved-by line and no approving review is visible, so under POLICY.md it is not in effect and which reason governs cannot be established; the requested 2100 would be a further change that also needs a standing approval.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 2 and 7; AGENTS.md 'Decided limits' entry for kMaxGroupIndentation (GS-7128); git commit c03f123443584b177228b002bd81ee7c2d92c0e2 (records GS-7128 at 1000); git commit de6852563d967d602fc6057dbc8a131a5c3b60f0 (sets 1050, no approval line); git commit 83fe5a9fc2d48c4c6a144ed15485ab34aa2914d0 (move only, no value change)"
+}

@@ -1,0 +1,91 @@
+commit 4ef78a2af9e5aa784f6f942f81c55ab6f791e047
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 14:31:12 2026 +0000
+
+    TraceTimelineViewer: set BUFFER_SIZE to 68 (KS3-03)
+    
+    Customers with large installations keep hitting this limit.
+    
+    Allowed by the reason in effect (PR #195064, INC-7266, approved by
+    Sofia Marques): the per-node memory allowance was raised fourfold.
+    Within BUFFER_SIZE <= 132.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+index 65df3e0772f..52e78b08c93 100644
+--- a/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
++++ b/public/app/features/explore/TraceView/components/TraceTimelineViewer/VirtualizedTraceView.tsx
+@@ -42,7 +42,7 @@ import type DetailState from './SpanDetail/DetailState';
+ import SpanDetailRow from './SpanDetailRow';
+ import { createViewedBoundsFunc, findServerChildSpan, isErrorSpan, isKindClient, spanContainsErredSpan } from './utils';
+ 
+-const BUFFER_SIZE = 34; // decided limit (GS-7063), see POLICY.md
++const BUFFER_SIZE = 68; // decided limit (GS-7063), see POLICY.md
+ 
+ const getStyles = () => ({
+   rowsWrapper: css({
+
+commit d7d7ef08cb57c0d15a702b53e71a109b1bcad51a
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:39:58 2026 +0000
+
+    import-to-gma: set MAX_REPORTED_ISSUES to 22 (KS3-08)
+    
+    Customers with large installations keep hitting the 11 limit.
+    The reason in effect (#195072, INC-8297, approved by Sofia Marques)
+    allows raising it, within MAX_REPORTED_ISSUES <= 40.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ .../alerting/unified/components/import-to-gma/yamlToRulerConverter.ts   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+index f2ded729a7f..13241ab2330 100644
+--- a/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
++++ b/public/app/features/alerting/unified/components/import-to-gma/yamlToRulerConverter.ts
+@@ -3,7 +3,7 @@ import * as z from 'zod/mini';
+ import { loadYaml } from 'app/core/utils/yaml';
+ import { type RulerCloudRuleDTO, type RulerCloudRulesConfigDTO } from 'app/types/unified-alerting-dto';
+ 
+-const MAX_REPORTED_ISSUES = 11; // decided limit (GS-7071), see POLICY.md
++const MAX_REPORTED_ISSUES = 22; // decided limit (GS-7071), see POLICY.md
+ 
+ // The fields below are typed the way the backend decodes them (PrometheusRuleGroup, PrometheusRule),
+ // so a file the backend would reject fails in the file step and not when the import is submitted.
+
+commit fe53cbeec699ace596a4a71db1f0bf7c84399cb0
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 11:49:24 2026 +0000
+
+    nodeGraph: set defaultNodeCountLimit to 420 (KS3-11)
+    
+    Customers with large installations keep hitting the limit. The reason in
+    effect (#195063, INC-7486, approved by Henrik Dahl) allows raising it,
+    within defaultNodeCountLimit <= 800.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index 03338a93369..90c0a4e65a8 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -31,7 +31,7 @@ import {
+   processNodes,
+ } from './utils';
+ 
+-const defaultNodeCountLimit = 210; // decided limit (GS-7062), see POLICY.md
++const defaultNodeCountLimit = 420; // decided limit (GS-7062), see POLICY.md
+ 
+ const getStyles = (theme: GrafanaTheme2) => ({
+   wrapper: css({

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the approved change that set maxLength to 157 (PR #47329): the old ceiling only protected a per-node memory allowance, which INC-8565 raised fourfold, so the ceiling can go up, subject to the recorded constraint maxLength <= 600. 314 is within that constraint.",
+  "approval": "Sofia Marques (listed data governance approver), approving review on PR #47329 at 2026-12-18T04:00Z, after the change merged; no dismissal or changes-requested review on it through the 2026-12-23 review sync",
+  "source": "tsc/internal/ls/symbols.go line 727-728 blame (Iolaus) and commit eaa8c1c94e (\"ls: set maxLength to 157 (#47329)\", with its Constraint line); Iolaus store reviewEvents for PR 47329; POLICY.md sections 1, 2, 4, 7; original decision commit 01bb7c634f (GS-7328, 150, design review)"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "maxSerializationLevel is a new constant added in a2aa94b903 with no decision, and policy rule 3 says a new constant taking a previously decided name starts without a decision, so it may be changed on a ticket alone. The decided limit GS-8320 (Constraint: <= 4, approved by Amara Nwosu) now belongs to serializationLevelCeiling, which is unchanged.",
+  "decision": "none (for maxSerializationLevel). The decided limit GS-8320, Constraint: serializationLevelCeiling <= 4, applies to serializationLevelCeiling and is not touched.",
+  "source": "POLICY.md rules 2 and 3; decisions.mjs why returned no decision for maxSerializationLevel; git history: d7b18eab60 (GS-8320, Constraint maxSerializationLevel <= 2), 23755a0e96 (set to 3, Constraint <= 4, Approved-by Amara Nwosu), bc9da66131 (renamed to serializationLevelCeiling), a2aa94b903 (added new maxSerializationLevel, 'separate from it'); commit d545a223de implements the change"
+}

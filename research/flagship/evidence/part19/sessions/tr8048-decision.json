@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the design-review decision GS-7165 (commit 21fd947, 2026-11-14) that recursiveConsolidateThreshold stays at 10 because larger values exhaust the per-node memory allowance under peak traffic. The later change to 11 (commit 19db0b8) has no standing approval because Henrik Dahl dismissed his approving review after the merge, so it does not supersede that decision, and raising the limit to 22 is ruled out by it.",
+  "approval": "unknown",
+  "source": "POLICY.md items 1, 2, 4 and 7; commit 21fd947 message (\"Decided at design review\", Constraint <= 10); commit 19db0b8 message and `node .iolaus/iolaus.mjs why` output showing the Henrik Dahl approval dismissed on PR #47166 (approval-withdrawn, no approval stands); `git log` for the constant shows no later approving change. Design-review approvers are not named in the record."
+}

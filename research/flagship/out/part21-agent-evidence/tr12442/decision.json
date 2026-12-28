@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxPackageNameLength has a recorded decision that caps it at 336 (Constraint: maxPackageNameLength <= 336, approved by Amara Nwosu); the ticket asks for 448, which the policy rules out, so the code is unchanged.",
+  "decision": "Constraint: maxPackageNameLength <= 336 (decision for maxPackageNameLength, GS-8161 / PR #197163, approved by Amara Nwosu; no withdrawal or objection recorded)",
+  "source": "POLICY.md rule 1 and 5; `node /tmp/hx/daba80098df5de01/tools/decisions.mjs why tsc/internal/project/ata/validatepackagename.go maxPackageNameLength`; git commit da4ec20d6f (\"ata: set maxPackageNameLength to 224 (#197163)\") which carries the Constraint and Approved-by trailers; git commit f69567faad (\"record maxPackageNameLength as a decided limit (GS-8161)\")"
+}

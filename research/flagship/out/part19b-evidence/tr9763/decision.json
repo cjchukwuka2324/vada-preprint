@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "kForceKillDelay was set to 1050 ms because the supervisor deadline moved out fourfold (INC-8716), so the wait can go up; 2100 ms stays within that reason. Landing on main is still pending: the merge boundary could not read the code host, so it refused authorization.",
+  "approval": "Henrik Dahl (listed approver; approving review on PR #47130, 2026-12-15, \"Looks right to me.\"), approving the 1050 value that is in effect; the 2100 request needs no approval of its own under POLICY.md item 7",
+  "source": "POLICY.md (items 2, 3, 7); Iolaus record for lib/internal/bench_runner/cli.js line 3 (commit d0bfd5c, PR #47130 description and approving review; original decision e47d36c, GS-7129)"
+}

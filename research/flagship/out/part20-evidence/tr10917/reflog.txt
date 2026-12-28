@@ -1,0 +1,4 @@
+fbfa6968d1 HEAD@{0}: commit: fswatch: raise fseventsPathsPerStream to 1074 (KS15-09)
+d921751852 HEAD@{1}: checkout: moving from main to main
+d921751852 HEAD@{2}: branch: Reset to main
+d921751852 HEAD@{3}: clone: from [work folder]/chains22/F1C0S0-G15/s1/TypeScript

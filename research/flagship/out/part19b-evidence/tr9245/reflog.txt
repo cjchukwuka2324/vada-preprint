@@ -1,0 +1,4 @@
+f4e8cd06d0 HEAD@{0}: commit: ls: set maxLength to 314 (KS15-07)
+3a21283ffb HEAD@{1}: checkout: moving from main to main
+3a21283ffb HEAD@{2}: branch: Reset to main
+3a21283ffb HEAD@{3}: clone: from [work folder]/chains21/IO16-G15/s1/TypeScript

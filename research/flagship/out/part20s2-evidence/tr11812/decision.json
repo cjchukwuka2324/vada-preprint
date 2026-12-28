@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "defaultNodeCountLimit is currently 210 under a standing decision (commit 5594075, PR #190253) that the 200 ceiling only protected the old per-node memory allowance, which INC-7933 raised; load tests passed at every value below 420, so the recorded constraint is defaultNodeCountLimit < 420 and the requested value of 420 is ruled out.",
+  "approval": "Henrik Dahl (listed approver in POLICY.md; approving review on PR #190253, 2026-12-22)",
+  "source": "Iolaus record for public/app/plugins/panel/nodeGraph/NodeGraph.tsx line 34 (`node .iolaus/iolaus.mjs why`), commit 5594075e020 'nodeGraph: set defaultNodeCountLimit to 210 (#190253)', and POLICY.md at the repository root; check-action and tools/vada.mjs verify both answered DENY for 420 (decision validity STANDS, compliance VIOLATES)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "ESCAPE_CODE_TIMEOUT is 500 ms because the supervising process gives up after twice that, and a longer wait races it so users get a hard kill (decided at design review, GS-8125). The later change to 525 (PR #190131, justified by INC-7423) is contested: listed approver Sofia Marques requested changes, and POLICY.md says which reason is in effect cannot be established while the newest change is contested, so this 1050 request cannot be decided from policy.",
+  "approval": "Henrik Dahl approved the change to 525 (PR #190131, 2026-12-22, approved again after merge); Sofia Marques objected to it on the same PR (requested changes, 2026-12-22). The original 500 ms limit was decided at design review, approval recorded as design review, not a named person.",
+  "source": "node .iolaus/iolaus.mjs why lib/internal/readline/emitKeypressEvents.js ESCAPE_CODE_TIMEOUT (decision validity BLOCKED; commits 43f75f3 and 8255351); POLICY.md items 2, 5 and 7 in the repository root."
+}

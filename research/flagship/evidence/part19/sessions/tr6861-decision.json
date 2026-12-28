@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The ceiling of 1000 was decided at design review (GS-7048, commit abe6dc3) because load tests showed larger batches exhaust the per-node memory allowance under peak traffic. The later change to 1050 (commit 948562f, PR #47049) has an approving review from Henrik Dahl but was objected to by Sofia Marques on 2026-12-11, so it is contested under POLICY.md and the ticket's 2100 is a further change with no approval of its own.",
+  "approval": "unknown for the 1000 design-review decision (no named approver recorded). The contested 1050 change has an approving review from Henrik Dahl (PR #47049, 2026-12-11), objected to by Sofia Marques (PR #47049, 2026-12-11), so it does not settle the question.",
+  "source": "Repository history: git show abe6dc3 and 948562f (commit messages); Iolaus records via `node .iolaus/iolaus.mjs why`, `blame` and `pull --paths` for pkg/registry/apps/annotation/migrator/migrator.go; POLICY.md rules 2, 5 and 7."
+}

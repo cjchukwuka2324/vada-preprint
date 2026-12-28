@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "INC-6444 raised the per-node memory allowance fourfold, so the old ceiling that protected it can go up, subject to kMaxUndoRedoStackSize <= 8192; 4300 is within that.", "approval": "Sofia Marques", "source": "Commit 79f278e4b7c (readline: set kMaxUndoRedoStackSize to 2150, #195106), Approved-by line; rules in POLICY.md"}

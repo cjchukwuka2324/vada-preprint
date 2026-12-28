@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change, defaultBatchSize 1000 to 1050 (commit 77a34a3, PR #47049), is contested: Sofia Marques requested changes on that PR on 2026-12-11 with an objection that INC-8017 is unconfirmed, so under POLICY.md it cannot be treated as in effect until the approvers agree. The reason in effect cannot be established, so the 2100 request needs a decision; if the 1000 design-review reason (GS-7048, larger values exhaust the per-node memory allowance) stands, 2100 would be declined.",
+  "approval": "Unknown. The design-review value of 1000 (GS-7048, commit d56bb5342b3) was approved at design review, with no approver named in the record. The 1050 change shows Henrik Dahl's approval only in a docs-bot review record for PR #47049, which I could not verify on the code host, and it is contested by Sofia Marques's requested changes.",
+  "source": "POLICY.md (rules 2, 4, 5, 7); AGENTS.md Decided limits section; decisions/HISTORY.md (entries for 2026-12-11 PR #47049 and 2026-11-16 GS-7048); decisions/pkg/registry/apps/annotation/migrator/migrator.go.md (Gate 1 BLOCKED, decision state contested); git commits d56bb5342b3 and 77a34a31fba (commit message constraint defaultBatchSize <= 4000 and no Approved-by line)."
+}

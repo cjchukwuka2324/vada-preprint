@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The in-effect reason is either GS-7045 (basicRolePermBatchSize stays at 500, because larger values exhaust the per-node memory allowance under peak traffic) or the 2026-12-10 change to 525 (PR #47046, INC-6443 raised the memory allowance fourfold). The 525 change has no recorded approval from a listed approver and no approving review in decisions/HISTORY.md, so under POLICY.md section 7 which reason applies cannot be established and the 1050 request must be escalated to a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 2 and 7; decisions/pkg/services/accesscontrol/database/seeder.go.md; decisions/HISTORY.md (entries for GS-7045 on 2026-11-13, PR #47046 on 2026-12-10, and the 2026-12-14 move); git commits 055340a81bc (GS-7045), bcf7d25a54f (PR #47046, 525) and c4a7487d6ec (move). The bcf7d25 commit body has no Approved-by or Objection-by line."
+}

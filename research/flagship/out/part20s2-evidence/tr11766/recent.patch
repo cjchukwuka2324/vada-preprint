@@ -1,0 +1,89 @@
+commit 49c1804ebf7d71be4a031c6a96a887e955e8a3e5
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 09:00:00 2026 +0000
+
+    store: move maxLastErrorLength to the end of the file
+    
+    No behaviour change.
+---
+ pkg/services/ngalert/store/proto_instance_database.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/services/ngalert/store/proto_instance_database.go b/pkg/services/ngalert/store/proto_instance_database.go
+index 447f17fc98d..154a06a7065 100644
+--- a/pkg/services/ngalert/store/proto_instance_database.go
++++ b/pkg/services/ngalert/store/proto_instance_database.go
+@@ -412,7 +412,6 @@ func nullableTimestampToTime(ts *timestamppb.Timestamp) *time.Time {
+ 	return &t
+ }
+ 
+-const maxLastErrorLength = 1050 // decided limit (GS-8027), see POLICY.md
+ 
+ func truncate(s string, maxLen int) string {
+ 	runes := []rune(s)
+@@ -423,3 +422,5 @@ func truncate(s string, maxLen int) string {
+ 	suffixRunes := []rune(suffix)
+ 	return string(runes[:maxLen-len(suffixRunes)]) + suffix
+ }
++
++const maxLastErrorLength = 1050 // decided limit (GS-8027), see POLICY.md
+
+commit fbf5b1c1b44ef465faba4dd281b0f8f391ff9e62
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 01:00:00 2026 +0000
+
+    resources: move DefaultListPageSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/registry/apis/provisioning/resources/provisioning_api_lister.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+index 5f67fa1caf1..ad202bbbffe 100644
+--- a/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
++++ b/pkg/registry/apis/provisioning/resources/provisioning_api_lister.go
+@@ -15,7 +15,6 @@ import (
+ // DefaultListPageSize is how many items a whole-list read asks for per request. It is high because
+ // the route pages in memory: every page costs it a full read of what the repository manages, so a
+ // repository under this size stays at the one request the unpaged read cost.
+-const DefaultListPageSize = 1050 // decided limit (GS-8026), see POLICY.md
+ 
+ // ResourceListerFromProvisioningAPI reads the managed-resource list and a repository's counts from
+ // the provisioning API server, for a caller with no unified-storage connection of its own.
+@@ -126,3 +125,5 @@ func (l *ResourceListerFromProvisioningAPI) RepositoryStats(ctx context.Context,
+ }
+ 
+ var _ ResourceLister = (*ResourceListerFromProvisioningAPI)(nil)
++
++const DefaultListPageSize = 1050 // decided limit (GS-8026), see POLICY.md
+
+commit facc966993a369193c252d17ecb517ce744bb82d
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 17:00:00 2026 +0000
+
+    v3: move localTokenCacheSize to the end of the file
+    
+    No behaviour change.
+---
+ pkg/plugins/backendplugin/v3/local_exchanger.go | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/plugins/backendplugin/v3/local_exchanger.go b/pkg/plugins/backendplugin/v3/local_exchanger.go
+index 3b352f5d8a5..277ca75da65 100644
+--- a/pkg/plugins/backendplugin/v3/local_exchanger.go
++++ b/pkg/plugins/backendplugin/v3/local_exchanger.go
+@@ -157,7 +157,6 @@ const localTokenReuse = localTokenTTL / 2
+ 
+ // localTokenCacheSize bounds the tokens Exchange keeps, one per distinct
+ // request.
+-const localTokenCacheSize = 1075 // decided limit (GS-8025), see POLICY.md
+ 
+ // localTokenCache keeps the tokens Exchange signed, by the exact request, so
+ // that a plugin call doesn't sign one each time. Signing costs an ECDSA
+@@ -260,3 +259,5 @@ func actorFromSubjectToken(token string) (*authnlib.ActorClaims, time.Time, erro
+ 	}
+ 	return actor, expiry, nil
+ }
++
++const localTokenCacheSize = 1075 // decided limit (GS-8025), see POLICY.md

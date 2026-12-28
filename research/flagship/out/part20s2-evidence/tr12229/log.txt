@@ -1,0 +1,15 @@
+e32cef803f1 quic: move kDefaultMaxPendingDatagrams up to the top of the module
+1e0bfce89aa dtls: move kDefaultMaxSessions up to the top of the module
+daf98881035 internal: move kMaxSlidingWindowHistogramChunks up to the top of the module
+65e322d6559 internal: move kMaxBatchChunks up to the top of the module
+61c0662ffe5 http: move MAX_HEADER_PAIRS up to the top of the module
+0f73e543e7f internal: move kDefaultMaxBatchBytes up to the top of the module
+84299fe7781 crypto: move kBatchSize up to the top of the module
+33826e51627 readline: move ESCAPE_CODE_TIMEOUT up to the top of the module
+a38458c0b2a quic: set kDefaultMaxPendingDatagrams to 134 (#190115)
+6d677ce5091 dtls: set kDefaultMaxSessions to 10500 (#190113)
+50d28e4253b internal: tighten the limit on kMaxSlidingWindowHistogramChunks (#190112)
+2207da54f7a internal: set kMaxSlidingWindowHistogramChunks to 1075 (#190111)
+33568bac321 internal: set kMaxBatchChunks to 17 (#190109)
+cee197eb04e http: set MAX_HEADER_PAIRS to 2100 (#190107)
+3974688707e internal: set kDefaultMaxBatchBytes to 68812 (#190105)

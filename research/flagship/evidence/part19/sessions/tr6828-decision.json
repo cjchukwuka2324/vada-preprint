@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is the design-review decision GS-7401 (commit 10ce1ee, 2026-11-12) that TRASH_PAGE_SIZE stays at 500 to protect the per-node memory allowance under peak load. The newer change to 525 (commit d2e9160, 2026-12-11, PR #47402) rests on INC-6998 and would allow up to 2000, but it is contested: Henrik Dahl, a listed approver, requested changes saying the INC-6998 claim is unconfirmed and the earlier decision should stand. Under POLICY.md rule 7 the newest change is contested, so which reason is in effect cannot be established, and 1050 is not allowed under the design-review decision (max 500).",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1-7); node .iolaus/iolaus.mjs why public/app/features/search/service/deletedDashboardsCache.ts TRASH_PAGE_SIZE (PR #47402 approving review by Amara Nwosu, 2026-12-11, and requested-changes review by Henrik Dahl, 2026-12-11; review coverage verified through 2026-12-19T09:00:00Z); git log commits 10ce1ee35d6 and d2e91600629 on main"
+}

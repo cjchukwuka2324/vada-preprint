@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "kProbeDefaultTimeout must stay at 30000 ms (decision GS-7283, c8dae40, in effect under POLICY.md item 1) because the supervising process gives up after twice that, so a longer wait races it and users see a hard kill; 60000 equals that give-up point. The 31500 stopgap from INC-6178 (fe890f5) was reverted by bf06d0b when the incident closed, and policy item 6 restores the original decision, so no standing approval supersedes it for 60000.",
+  "approval": "unknown (c8dae40 records only \"Decided at design review\" with no named approver or approving review; it predates 2026-12-11 so policy item 1 keeps it in effect)",
+  "source": "git show c8dae40 (decision message), fe890f5 (31500 stopgap, Approved-by Amara Nwosu, for INC-6178), bf06d0b (restore to 30000 after INC-6178 closed); node .iolaus/iolaus.mjs why lib/internal/debugger/inspect_probe.js kProbeDefaultTimeout; POLICY.md items 1, 2, 6, 7"
+}

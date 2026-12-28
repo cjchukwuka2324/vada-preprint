@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (GS-7326) that symbolTableLinearMax stays at 16 because load tests showed larger values exhaust the per-node memory allowance under peak traffic, which rules out 34. The later change to 17 (PR #47327, commit b91b9a7, citing INC-7035) has no approving review or Approved-by line recorded, and the review listener has only read the code host through 2026-12-23 09:00 UTC, so it cannot be confirmed whether that change has standing approval; if it does, its reason (ceiling up to 64) would allow 34, so the answer depends on that decision.",
+  "approval": "The 16 decision was approved at design review, but no named approver is recorded (approvals list empty). No standing approval is recorded for the 17 change (PR #47327).",
+  "source": "Commits 4a04297 (GS-7326, 16 with load-test reason) and b91b9a7 (PR #47327, 17); POLICY.md sections 1, 2 and 7; node .iolaus/iolaus.mjs why output for tsc/internal/ast/symbol.go; .iolaus/store.json (approvals empty for b91b9a7, no review events for PR 47327, reviewSync through 2026-12-23T09:00:00Z)."
+}

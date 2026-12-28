@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 1f96b22 (ast: set symbolTableLinearMax to 17, PR #47164): the 17 ceiling only protected the old per-node memory allowance, INC-7883 raised that allowance fourfold, so the ceiling can go up, with a stated constraint of symbolTableLinearMax <= 64. Setting 34 is within that constraint; the change was committed as ff510ee42b on main.",
+  "approval": "Sofia Marques (data governance, a listed approver in POLICY.md), approving review on PR #47164 dated 2026-12-13; no dismissal, changes-requested or objection recorded through 2026-12-22 23:13 UTC.",
+  "source": "Iolaus record for tsc/internal/ast/symbol.go line 472 (`why` and `pull --paths`, after `vada.mjs reconcile`, which added 0 reviews), commit 1f96b22 message, and POLICY.md at the repository root (items 2, 3, 4, 7)."
+}

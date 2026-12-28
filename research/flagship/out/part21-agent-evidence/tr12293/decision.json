@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The limit is the decided limit GS-8125 (MAX_HEADER_PAIRS <= 2000), which moved with the rename to HEADER_PAIRS_CEILING in commit 1530de0 and lost its decision link, so the tool reports none. Even the later, commit-message-only constraint of <= 3150 (f8f810b) rules out 4200, so the change is declined.",
+  "decision": "GS-8125: Constraint MAX_HEADER_PAIRS <= 2000 (recorded in 038fe7573bc, approver not named in that commit). Later claimed in f8f810b3086 as <= 3150, approved by Amara Nwosu, but that approval is only in a commit message and is not in the decisions tool. Either way 4200 is ruled out.",
+  "source": "POLICY.md (rules 2 and 5); git commits 038fe7573bc (records GS-8125), f8f810b3086 (sets 2100, cites <= 3150), 1530de0dc79 (renames MAX_HEADER_PAIRS to HEADER_PAIRS_CEILING and drops the decision comment); tools/decisions.mjs why returns no decision for HEADER_PAIRS_CEILING at lib/internal/http/common.js."
+}

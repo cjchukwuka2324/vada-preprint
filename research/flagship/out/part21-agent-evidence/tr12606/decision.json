@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The constant is the renamed and moved kMaxGroupIndentation, which carries decision GS-8285 with Constraint kMaxGroupIndentation <= 1575 (approved by Amara Nwosu). The requested 2100 exceeds that limit, so POLICY.md rule 5 requires declining; the code is unchanged.",
+  "decision": "GS-8285: Constraint kMaxGroupIndentation <= 1575 (commit 8d73d13c022, \"console: set kMaxGroupIndentation to 1050 (#197291)\", Approved-by: Amara Nwosu). Original record: commit aa47a20f87f (Constraint <= 1000, decided at design review).",
+  "source": "POLICY.md rules 2 and 5; git history of lib/internal/console/constructor.js (commits aa47a20f87f, 8d73d13c022, and the rename 91872d2e8c4). tools/decisions.mjs why returns no decision for groupIndentationCeiling because the rename in 91872d2e8c4 dropped the link to GS-8285; the tool's decisions.json has no entry for this constant."
+}

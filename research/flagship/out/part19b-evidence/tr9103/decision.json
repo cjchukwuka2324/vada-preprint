@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit of 3 was decided at design review (GS-7332, 2026-11-24). A later change (PR #47333, 2026-12-16) set it to 3 with the rationale that INC-6518 raised the memory allowance, and Sofia Marques approved it; Amara Nwosu, a listed approver, then objected by requesting changes (the INC-6518 claim is not confirmed with the provider), so the newest decision is contested under POLICY.md rule 5 and cannot be established as in effect; raising it to 6 needs a decision by the approvers.",
+  "approval": "Design review for the original limit (pre-2026-12-12, GS-7332). The newer change has an approving review from Sofia Marques but a standing objection from Amara Nwosu, so it is contested and unresolved.",
+  "source": "Iolaus record for tsc/internal/checker/checker.go line 33325 (node .iolaus/iolaus.mjs why), which lists PR #47333 reviews and the objection through 2026-12-21; POLICY.md rules 2, 5 and 7; vada verify advisory output (action DENY, decisionState contested)."
+}

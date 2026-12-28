@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "ESCAPE_CODE_TIMEOUT was decided at design review (GS-7124, 2026-11-19) as <= 500 ms because the supervising process gives up after twice that, so a longer wait races it. The newer change to 525 (commit ac9e34f, PR #47125, 2026-12-16) claims a <= 2000 ceiling because INC-6879 moved the supervisor deadline, but it has no recorded approval, so under POLICY.md it cannot be established as the reason in effect; the 1050 request is ruled out under GS-7124 and allowed only under the unapproved change, so which reason applies needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2, 7); git commits 79618f5a310 (GS-7124 record, constraint <= 500) and ac9e34f (PR #47125, constraint <= 2000, no Approved-by line) and 553b453a13c (move only); .iolaus store record for ac9e34f with approvals [] and blame for lines 3-4 showing authority unknown; no review of PR #47125 is in the store, and the code host could not be checked."
+}

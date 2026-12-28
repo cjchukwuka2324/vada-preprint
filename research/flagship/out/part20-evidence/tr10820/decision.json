@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit was 500 (GS-7050, design review), and commit c580cb0 (PR #47051, 2026-12-18) changed it to 525 with the reason that INC-8215 raised the per-node memory allowance fourfold, so the ceiling can go up (commit trailer: <= 2000). That later change is in effect only with a verified standing approval, and the only approval on record is a PR review that Iolaus has not verified (verified: false, not reconciled with the code host, no Approved-by line), so which reason is in effect cannot be established and the 1050 request needs a decision.",
+  "approval": "Amara Nwosu (platform lead), per a recorded approving review on PR #47051 dated 2026-12-18 for the 500-to-525 change; not verified against the code host, so treated as unknown until confirmed.",
+  "source": "Repository commits 10177212607 (GS-7050, decided limit 500) and c580cb0b256 (PR #47051, 525); POLICY.md items 2, 4, 6 and 7; node .iolaus/iolaus.mjs why and pull --paths for pkg/services/accesscontrol/database/seeder.go lines 638-639 (reviewCoverage verified: false, reconciledThrough: null, listenerThrough 2026-12-23T09:00Z)."
+}

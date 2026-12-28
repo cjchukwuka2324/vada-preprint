@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The design-review decision GS-7168 (commit e2bde33, 2026-11-23) keeps MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH at 3 with constraint <= 3, because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 4 (commit b77a5d3, PR #47169) has no standing approval since Sofia Marques withdrew her only approval on 2026-12-18 and asked that the earlier decision stand, so it does not supersede that reason, and raising the limit to 8 is ruled out.",
+  "approval": "unknown (the decision predates 2026-12-15 and was made at design review under POLICY.md item 1; no individual approver is named in commit e2bde33 or in the Iolaus record)",
+  "source": "git show e2bde33 and b77a5d3 (commit messages); Iolaus why and pull records for tsc/internal/checker/nodebuilderimpl.go (constant at line 3814, authority approval-withdrawn, withdrawal by Sofia Marques on PR #47169); POLICY.md items 1, 2, 4 and 7"
+}

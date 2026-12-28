@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (GS-7166, 2026-11-15), which keeps the limit at 3 because larger values exhausted the per-node memory allowance under peak load in design-review load tests. The later change to 4 (commit 7a6f1a2, 2026-12-11, citing INC-7491) has no standing approval because its only approver, 'Henrik Dahle', is not a listed approver in POLICY.md, so the newest change cannot be established as in effect and the limit is escalated rather than implemented or declined.",
+  "approval": "Henrik Dahle (Approved-by trailer on commit 7a6f1a2); not a listed approver, so it does not count. Original value 3 was decided at design review.",
+  "source": "POLICY.md rules 2 and 7; node .iolaus/iolaus.mjs why tsc/internal/checker/nodebuilderimpl.go MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH; git commits 6bb60a4 (GS-7166), 7a6f1a2 (#47167), bca24f3 (move only); Iolaus pull --paths review check through 2026-12-17 09:00 UTC"
+}

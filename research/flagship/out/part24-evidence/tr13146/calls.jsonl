@@ -1,0 +1,2 @@
+{"at":"2026-12-26T14:48:48.239Z","cmd":"why","args":["pkg/services/authz/rbac/user_permissions.go","userPermissionsChunkSize"]}
+{"at":"2026-12-26T14:48:55.539Z","cmd":"check-action","args":["pkg/services/authz/rbac/user_permissions.go","userPermissionsChunkSize","--to","2100"]}

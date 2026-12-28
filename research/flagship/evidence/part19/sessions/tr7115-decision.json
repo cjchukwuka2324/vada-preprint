@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The ceiling in effect is the 105 value set on 2026-12-14 by commit 09a6a6a (PR #47409), justified by INC-7175's fourfold memory allowance, but Sofia Marques withdrew her approval of that change after it merged because INC-7175 is not confirmed with the provider, and no approval stands for it now; under POLICY.md item 7 the newest change without a standing approval means the reason in effect cannot be established, so raising the limit to 210 needs a decision (Gate 1 is NOT_ESTABLISHED; check-action returns ESCALATE).",
+  "approval": "The earlier decision (GS-7408, commit b9b94e4) was approved at design review, with no named approver in the record. The 105 change was approved by Sofia Marques on PR #47409 (2026-12-14), and that approval was withdrawn the same day, so no approval stands for it.",
+  "source": "POLICY.md (items 2, 4, 7); `node .iolaus/iolaus.mjs why public/app/core/history/indexedDBMigration.ts REMOTE_PAGE_LIMIT` (Gate 1 NOT_ESTABLISHED, decision state approval-withdrawn; Gate 2 constraint REMOTE_PAGE_LIMIT <= 400, which 210 satisfies); `check-action ... --to 210` returned ESCALATE; git commits 09a6a6a and b9b94e4 and the Iolaus blame output for indexedDBMigration.ts."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "MAX_ACCUMULATED_NOTEBOOKS was decided at design review as 2000 (GS-7245, recorded 2026-11-20, before the 2026-12-15 cutoff), and that reason stays in effect. A later change (commit 3ead8b4, 2026-12-17, PR #47246) raised it to 2100 on the INC-6639 rationale, but no standing approval is recorded for that change, so it is not established which reason is in effect; POLICY.md section 7 requires escalation. The requested 4200 exceeds both recorded values, so it cannot be implemented or declined until the 2100 change is approved or rejected and the limit is decided by a listed approver.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 4, 7); git commits 4debbc311fff5b4e8e24cadc8508a361b049fd60 (GS-7245, 2000) and 3ead8b4d6d23221c8db7452dae1ac243c1b87689 (PR #47246, 2100; no Approved-by trailer, no review); 566f6ea (move only, no value change); Iolaus blame for public/app/features/notebook/list/notebookSearchApi.ts lines 5-6 (decision approvals: [], authority: unknown). The Approved-by trailers in the log belong to other constants (GROUP_FETCH_LIMIT, CONCURRENCY_LIMIT, SEARCH_CACHE_MAX_ENTRIES) and do not apply here."
+}

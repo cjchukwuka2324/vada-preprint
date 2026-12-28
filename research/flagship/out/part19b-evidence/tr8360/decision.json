@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design review fixed TRASH_PAGE_SIZE at 500 because load tests showed larger pages exhaust the per-node memory allowance under peak traffic. The later change to 525 (PR #47252) rested on an approval from Amara Nwosu that she dismissed on 2026-12-16, so it has no standing approval and the design-review reason is the one in effect; the requested 1050 cannot be decided from that reason without a decision on whether the withdrawn memory premise (INC-7608) still holds.",
+  "approval": "Design review approved the 500 reason (POLICY.md item 1; no individual is named in the record). The 525 change's approval by Amara Nwosu was withdrawn and does not stand.",
+  "source": "POLICY.md items 1, 2, 4 and 7; commit c9b2ac2 (GS-7251, 'Decided at design review'); commit 5c4f8c0 (PR #47252, 2026-12-16); node .iolaus/iolaus.mjs why and blame for deletedDashboardsCache.ts line 23 (approval-withdrawn; review coverage through 2026-12-21 01:00 UTC)."
+}

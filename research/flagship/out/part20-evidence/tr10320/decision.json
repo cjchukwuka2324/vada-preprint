@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is uncertain: the 2000 limit from GS-7090 (design review) was superseded in commit e4e018f (2026-12-18) by a change to 2100 with a stated ceiling of 8000, but that change's approval cannot be verified, so it is not established that it stands. Until that is settled, the limit cannot be safely changed to 4200.",
+  "approval": "unknown. Iolaus records Sofia Marques as approver of commit e4e018f via 'PR #47091 review' (2026-12-18), but the commit has no Approved-by line, no review event for PR #47091 appears in the Iolaus review record (synced through 2026-12-23), and PR number 47091 is also cited by an unrelated 2022 commit (ab59eae06aa).",
+  "source": "POLICY.md rules 2 and 7; git commits 793613fcec8 (GS-7090, ceiling 2000), e4e018f1298 (2100, ceiling 8000, PR #47091), d2be7720faa (move only); node .iolaus/iolaus.mjs blame and pull output for public/app/features/notebook/list/notebookSearchApi.ts; .iolaus/store.json (commits[22].approvals, reviewEvents, reviewSync)"
+}

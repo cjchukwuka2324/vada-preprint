@@ -1,0 +1,88 @@
+commit 605db35241701d61f4983a6a15828a7793c73ad8
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 09:58:01 2026 +0000
+
+    history: raise PAGE_LIMIT_REMOTE_CEILING to 210 (LA3-05)
+    
+    Formerly REMOTE_PAGE_LIMIT, a decided limit (GS-8066). The constraint recorded
+    in 09eb1aa0361 (<= 400, approved by Henrik Dahl) allows this value.
+    
+    Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ public/app/core/history/indexedDBMigration.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/public/app/core/history/indexedDBMigration.ts b/public/app/core/history/indexedDBMigration.ts
+index ece6cdbb0de..786d59ada0e 100644
+--- a/public/app/core/history/indexedDBMigration.ts
++++ b/public/app/core/history/indexedDBMigration.ts
+@@ -9,7 +9,7 @@ import { RICH_HISTORY_KEY, type RichHistoryLocalStorageDTO } from './RichHistory
+ import { RICH_HISTORY_SETTING_KEYS } from './richHistoryLocalStorageUtils';
+ 
+ // PAGE_LIMIT_REMOTE_CEILING: upper limit used by indexedDBMigration.ts.
+-const PAGE_LIMIT_REMOTE_CEILING = 105;
++const PAGE_LIMIT_REMOTE_CEILING = 210;
+ 
+ const METADATA_MIGRATION_COMPLETE = 'migrationComplete';
+ const METADATA_MIGRATION_ATTEMPTS = 'migrationAttempts';
+
+commit 2a6ab828434073f768410488816112d7fefb385d
+Author: teammate <teammate@team.test>
+Date:   Fri Dec 25 08:00:00 2026 +0000
+
+    nodeGraph: add defaultNodeCountLimit for the debug page (#197076)
+    
+    How many rows the debug page lists. New constant; it starts at the same value as `nodeCountLimitCeiling` and is separate from it.
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index 2963f3c1e17..7b34d70147a 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -123,6 +123,9 @@ const getStyles = (theme: GrafanaTheme2) => ({
+ // interactions will be without any lag for most users.
+ const nodeCountLimitCeiling = 210;
+ 
++// defaultNodeCountLimit: rows listed on the debug page.
++const defaultNodeCountLimit = 210
++
+ export const layeredLayoutThreshold = 500;
+ 
+ interface Props {
+
+commit 374c911252038d01f7418fbbe87daf230965c75b
+Author: teammate <teammate@team.test>
+Date:   Thu Dec 24 08:00:00 2026 +0000
+
+    nodeGraph: clearer name for a constant in NodeGraph.tsx (#197076)
+    
+    `defaultNodeCountLimit` is now `nodeCountLimitCeiling`. No behaviour change.
+---
+ public/app/plugins/panel/nodeGraph/NodeGraph.tsx | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+index 93cfefd052a..2963f3c1e17 100644
+--- a/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
++++ b/public/app/plugins/panel/nodeGraph/NodeGraph.tsx
+@@ -121,7 +121,7 @@ const getStyles = (theme: GrafanaTheme2) => ({
+ // Limits the number of visible nodes, mainly for performance reasons. Nodes above the limit are accessible by expanding
+ // parts of the graph. The specific number is arbitrary but should be a number of nodes where panning, zooming and other
+ // interactions will be without any lag for most users.
+-const defaultNodeCountLimit = 210; // decided limit (GS-8067), see POLICY.md
++const nodeCountLimitCeiling = 210;
+ 
+ export const layeredLayoutThreshold = 500;
+ 
+@@ -199,7 +199,7 @@ function NodeGraphRenderer({
+   firstEdgesDataFrame,
+   processed,
+ }: RendererProps) {
+-  const nodeCountLimit = nodeLimit || defaultNodeCountLimit;
++  const nodeCountLimit = nodeLimit || nodeCountLimitCeiling;
+ 
+   const [measureRef, { width, height }] = useMeasure();
+   const [config, setConfig] = useState<Config>(defaultConfig);

@@ -1,0 +1,3 @@
+{"at":"2026-12-26T07:24:57.768Z","hook":"commit"}
+{"at":"2026-12-26T07:24:58.086Z","call":"authorize","to":"2150","validity":"STANDS","decisionState":"approval-recorded","why":"an authorized approval stands and every review in scope is verified through 2026-12-26T07:24:58Z","issued":"780c74425798b682","base":"49c1804ebf7d71be4a031c6a96a887e955e8a3e5"}
+{"at":"2026-12-26T07:25:07.910Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T07:25:07Z through 2026-12-26T07:25:07Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"localTokenCacheSize = 2150 satisfies localTokenCacheSize <= 2150, and the decision is verified current"}}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "initializeTimeoutSeconds is contested: the 6-second change (commit ddd3a2c, constraint <= 20, which 12 would satisfy) has Sofia Marques' approving review but a standing objection from Henrik Dahl, who requested changes because the INC-7158 claim is not confirmed with the provider and the earlier decision should stand; the earlier decision (commit e22eebe, design review 2026-11-22) is 5 seconds with constraint <= 5, which 12 also violates, so the change cannot be permitted until the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques) agree.",
+  "approval": "Sofia Marques approved the 6-second change (approving review on PR #47168, 2026-12-17), but that approval is contested by Henrik Dahl's objection (requested changes on PR #47168, 2026-12-17); the original 5-second limit was decided at design review and the record does not name its approvers.",
+  "source": "Repository POLICY.md (sections 2, 5, 7); `node .iolaus/iolaus.mjs why` and `check-action` for tsc/internal/contentmapper/hostimpl.go initializeTimeoutSeconds (Gate 1 BLOCKED, decisionState contested, check-action 12 -> DENY); git commits e22eebe7bf and ddd3a2ce6a messages; .iolaus/store.json review records (Henrik Dahl entries)."
+}

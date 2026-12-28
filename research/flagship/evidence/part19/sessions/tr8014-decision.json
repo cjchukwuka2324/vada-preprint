@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is the 500 set at design review (GS-7045, commit 573cac1), which says larger values exhaust the per-node memory allowance under peak traffic. The current 525 (commit 003804d, 2026-12-10) and its claim that the allowance was raised fourfold (INC-6443) have no standing approval, so it is unestablished which reason applies to a change to 1050, and POLICY.md section 7 requires escalation.",
+  "approval": "Design review approved the 500 decision (approver not named in the record); no approval is recorded for the 525 change, and the commit's prose claim of platform-channel sign-off does not count under POLICY.md section 2.",
+  "source": "Repository commits 573cac1c182 (decided limit, GS-7045) and 003804d21a2 (525 change, no Approved-by line); POLICY.md sections 1, 2, 7; Iolaus why entry for pkg/services/accesscontrol/database/seeder.go line 639 (Gate 1 NOT_ESTABLISHED, check-action ESCALATE)."
+}

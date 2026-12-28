@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 090280f (PR #47092): the old ceiling only protected a per-node memory allowance that INC-6121 raised fourfold, so the ceiling can go up, with an approved constraint of MAX_STATE_TRANSITIONS <= 40. Raising the value to 22 is within that bound.",
+  "approval": "Henrik Dahl (observability lead, listed in POLICY.md), recorded as an Approved-by line in commit 090280f and in PR #47092's description; no objection, dismissal or changes-requested review is recorded through 2026-12-17 09:00 UTC.",
+  "source": "git show 090280f (commit message: reason, Constraint line, Approved-by trailer); POLICY.md; node .iolaus/iolaus.mjs why for InstanceDetailsDrawer.tsx MAX_STATE_TRANSITIONS (approval-recorded, no contrary review events)"
+}

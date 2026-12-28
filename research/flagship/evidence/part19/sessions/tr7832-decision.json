@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 5250 change (commit bcc76b9, PR #47408) has no standing approval: its only approval line names \"Henrik Dahle\", which is not a listed approver (Henrik Dahl is), so it cannot be verified and is not in effect. The reason in effect cannot be established from the record, because the newest change is unapproved; the last approved reason is the design-review decision GS-7407 (5000, commit 8c14fce, 2026-11-18: larger values exhaust the per-node memory allowance under peak traffic), which would rule out 10500.",
+  "approval": "unknown",
+  "source": "git log of public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts: commit 8c14fce4348 (GS-7407, decided at design review) and commit bcc76b9c540 (PR #47408, Approved-by: Henrik Dahle); decisions/public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts.md (Gate 1 NOT_ESTABLISHED, approval-not-recognized); POLICY.md sections 1, 2, 3 and 7."
+}

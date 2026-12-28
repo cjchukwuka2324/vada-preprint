@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The old ceiling only protected the old per-node memory allowance, which INC-8255 raised fourfold, so the ceiling can go up, within maxLength <= 600.", "approval": "Amara Nwosu", "source": "Commit 9e7701d (PR #195301 description, 'Approved-by: Amara Nwosu'), POLICY.md, and the Iolaus record (.iolaus/iolaus.mjs why / check-action)"}

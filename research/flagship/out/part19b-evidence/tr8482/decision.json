@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 9b5debe (PR #47163), which raised the limit from 3 to 4 because INC-7148 quadrupled the per-node memory allowance, so the ceiling can go up; it sets a constraint of <= 12, and 8 is within it.",
+  "approval": "Sofia Marques (listed approver, data governance), approving review on PR #47163 recorded 2026-12-13; no dismissal, changes-requested or objection recorded for this line through 2026-12-21.",
+  "source": "node .iolaus/iolaus.mjs why and blame on tsc/internal/checker/nodebuilderimpl.go (MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH); git commits dbaa07a, 9b5debe; POLICY.md rules 2, 4, 5, 7; .iolaus/store.json review events"
+}

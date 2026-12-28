@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was last set to 10500 by commit a5a78215 (PR #47363), which replaced the design-review decision of 10000 (GS-7362). Sofia Marques approved the 10500 change, but Henrik Dahl, a listed approver, later requested changes with an objection ('the claim in INC-7757 has not been confirmed with the provider. Keep the earlier decision until it is.'). Under POLICY.md sections 5 and 7 that change is contested, so the reason in effect cannot be established and the raise to 21000 needs a decision before any change.",
+  "approval": "Sofia Marques approved the 10500 change (approving review on PR #47363, 2026-12-12); Henrik Dahl objected after the merge (PR #47363 review, 2026-12-12), so it is contested. No approval exists for a value of 21000.",
+  "source": "Iolaus record for pkg/registry/apis/folders/cascade_delete_storage.go line 902 (`node .iolaus/iolaus.mjs why` and `blame`); git commits 58d54bb (design-review decision, 10000), a5a78215 (10500, PR #47363) and 0417bdd (move only, no value change); POLICY.md sections 2, 5 and 7."
+}

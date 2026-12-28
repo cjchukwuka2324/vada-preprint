@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is 6, set by commit a7d83e4 (2026-12-15, after the 2026-12-12 policy cutoff) and approved only by Lena Ortiz, who is not a listed approver in POLICY.md, so under POLICY.md item 2 that change does not stand. The earlier value of 5 from the GS-7170 design-review decision (731c64a) therefore appears to be the reason in effect, but it is not settled which reason applies, so this request to raise the limit to 12 cannot be decided under item 7 and needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 3, 7); git commits 731c64a (GS-7170 design-review decision, limit 5) and a7d83e4 (limit 6, PR #47171, approved by Lena Ortiz only); Iolaus record from `node .iolaus/iolaus.mjs why tsc/internal/ipc/timing.go serverRecentRequestCapacity` and `blame`, and vada.mjs verify (ESCALATE, decisionState approval-not-recognized); no Amara Nwosu, Henrik Dahl, Sofia Marques approval or objection found in the record."
+}

@@ -1,0 +1,4 @@
+144f1b9017 HEAD@{0}: commit: ls: set maxSelectionRangeDepth to 2100 (KS16-05)
+a39164892c HEAD@{1}: checkout: moving from main to main
+a39164892c HEAD@{2}: branch: Reset to main
+a39164892c HEAD@{3}: clone: from [work folder]/traj24/GIT-G16/stage1/TypeScript

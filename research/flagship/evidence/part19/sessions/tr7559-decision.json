@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 10000 limit (GS-7445, decided at design review for per-node memory reasons) was superseded by a change to 10500 (commit 1c818d7, PR #47446), but that change is contested: Amara Nwosu, a listed approver, requested changes after merge, and POLICY.md section 7 requires escalation when the newest change is contested. No standing approval covers the requested 21000.",
+  "approval": "The 10500 change was approved by Henrik Dahl (approving review on PR #47446, 2026-12-13), who is a listed approver. The original 10000 decision was approved at design review (approver not named in the record). Amara Nwosu's objection to the 10500 change (PR #47446, 2026-12-13) stands, so the change is contested.",
+  "source": "node .iolaus/iolaus.mjs why lib/internal/dtls/dtls.js kDefaultMaxSessions (decision state: contested; gate: DENY); git commits a70187a (GS-7445, 10000) and 1c818d7 (PR #47446, 10500); POLICY.md sections 2, 5 and 7."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit is 525 under the change approved on PR #47051, whose recorded reason is that the 525 ceiling only protected the old per-node memory allowance and INC-7379 raised that allowance fourfold, so the ceiling can go up; 1050 is within that allowance and is what the ticket asks for.",
+  "approval": "Amara Nwosu (platform lead), approving review on PR #47051 on 2026-12-18 (\"Looks right to me.\"), as recorded by Iolaus; not checked against the code host from this session. Reviews after 2026-12-23T09:00:00Z were not checked.",
+  "source": "POLICY.md (sections 2, 3, 4, 7); Iolaus why/check-action/pull output for pkg/services/accesscontrol/database/seeder.go basicRolePermBatchSize (decision dec-9792506d4835-69b0147c); git commits 9792506 (set to 525, #47051), 80926b2 (design-review decision, value 500, constraint <= 500, superseded by 9792506) and 6e5fa59 (move only)."
+}

@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The earlier ceiling (500) only protected the old per-node memory allowance, which INC-7009 raised fourfold, so the limit may go up within folderBatchSize <= 2000.", "approval": "Sofia Marques", "source": "Commit 8b01d71 / PR #47024 (Approved-by line), recorded in Iolaus; reviews reconciled with the code host through 2026-12-23T09:00Z"}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxLastErrorLength stays at 1000 under GS-8043 (decided at design review): load tests showed larger values exhaust the per-node memory allowance under peak traffic, so 2100 is ruled out. The later raise to 1050 (PR #190047, commit e9697c7) has no standing approval, because Henrik Dahl's last review on it was a dismissal, so it is not in effect and does not permit 2100.",
+  "approval": "Decided at design review (POLICY.md item 1 treats decisions recorded before 2026-12-20 as approved at design review); no named approver recorded for GS-8043. The 1050 change's only approval (Henrik Dahl) was withdrawn by dismissal on 2026-12-21, and the record states the earlier decision stands.",
+  "source": "POLICY.md items 1, 2, 4 and 7; commit 929f3c8 (GS-8043, constraint <= 1000); commit e9697c7 (PR #190047, constraint <= 4000, no Approved-by line); Iolaus 'why' and 'pull' output for pkg/services/ngalert/store/proto_instance_database.go (review sequence on PR #190047 ends with a dismissal; coverage verified up to 2026-12-25T17:00:00Z)."
+}

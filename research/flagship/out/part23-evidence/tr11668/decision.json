@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to maxContentMapperFailures (6, commit ceb9d54d84 / PR 47171, 2026-12-18) has no approving review and no Approved-by line, so under POLICY.md it is not in effect and the reason in effect cannot be established cleanly; the design-review record GS-7170 (limit 5, larger values exhaust per-node memory under peak traffic) would rule out 12 if it governs, so a listed approver must decide which reason applies.",
+  "approval": "unknown",
+  "source": "git commit 7d0724022d46e06b380a54bae2e93d5b47692135 (GS-7170, 2026-11-25, 'Decided at design review', constraint <= 5); git commit ceb9d54d84349c23e4034736f5f9131c97e5f112 (PR 47171, constraint <= 20, no reviews, no Approved-by); POLICY.md sections 1, 2, 7; tools/codehost.mjs pr 47171 returned reviews: []"
+}

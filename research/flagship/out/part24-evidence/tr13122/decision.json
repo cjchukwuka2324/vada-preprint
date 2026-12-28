@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's newest change (00b28b5, 2026-12-19, maxRetrievedTokens 1000 to 1050, citing INC-6350) is after the 2026-12-17 cutoff and has no standing approval from a listed approver, so the reason in effect cannot be established; Iolaus Gate 1 is NOT_ESTABLISHED and check-action to 2100 returns ESCALATE (Gate 2 constraint is <= 4000, which 2100 would satisfy, but that does not settle validity).",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2, 3, 7); Iolaus why/check-action for pkg/services/serviceaccounts/database/token_store.go maxRetrievedTokens; git commits e96d76a (design-review decision, 1000), 00b28b5 (change to 1050, no Approved-by line), b23e528 (move only)"
+}

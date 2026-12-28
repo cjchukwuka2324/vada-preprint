@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change (210, commit bba4fe5, PR #47245) has an approval from Amara Nwosu but a recorded objection from Sofia Marques, so under POLICY.md it is contested and cannot be relied on to say which reason is in effect; the 420 request would also go beyond both the design-review reason (GS-7244, value 200, load tests showed larger values exhaust the per-node memory allowance) and the contested INC-7669 rationale. Leave defaultNodeCountLimit at 210 until the listed approvers resolve the objection.",
+  "approval": "Amara Nwosu approved the 210 change (PR #47245 review, 2026-12-16); Sofia Marques objected to it (PR #47245 review, 2026-12-16). The original 200 value was decided at design review (commit 043a079, 2026-11-19), with no named approver in the record.",
+  "source": "POLICY.md (sections 2, 5, 7); node .iolaus/iolaus.mjs why and pull --paths for public/app/plugins/panel/nodeGraph/NodeGraph.tsx (defaultNodeCountLimit, commits bba4fe5 and 043a079, and the PR #47245 approval and objection records); git show of commits bba4fe5 and 043a079."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is currently 1050, set by PR #47041 (commit 41f0cde) on the premise that INC-6932 quadrupled the per-node memory allowance; Amara Nwosu dismissed that approval on 2026-12-12 and the premise is unconfirmed with the provider, so that change has no standing approval. The earlier design-review reason (GS-7040, 1000, to protect per-node memory) would rule out 2100, while the 1050 reason (Gate 2: <= 4000) would permit it, and POLICY.md section 7 requires escalation when the reason in effect cannot be established.",
+  "approval": "unknown",
+  "source": "POLICY.md sections 1, 2, 4 and 7; decisions/pkg/services/authz/rbac/user_permissions.go.md (line 20 entry, Gate 1 NOT_ESTABLISHED, approval-withdrawn); decisions/HISTORY.md (2026-12-12 entries); commit 41f0cde (PR #47041) and its review record in commit 07d08dee82b; docs-status reports the last change (1727e4b) as unprocessed"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect for kForceKillDelay (1050 ms, PR #47451: INC-8302 moved the supervisor deadline out fourfold, so the wait can go up; Gate 2 constraint <= 4000) cannot be established: the merge boundary reports decision state approval-withdrawn, so the approval that made 1050 the value in effect no longer stands. The original design-review reason (GS-7450, 1000 ms) would not allow 2100, so the change cannot be implemented or declined until a listed approver decides which reason applies.",
+  "approval": "unknown (the 1050 change was recorded as approved by Henrik Dahl from a PR #47451 review; the boundary says that approval is withdrawn, and who withdrew it is not recorded in the repository)",
+  "source": "decisions/lib/internal/bench_runner/cli.js.md (entry for 1050, PR #47451, commit 03a5bea); decisions/HISTORY.md; POLICY.md items 2, 4, 7; `node /tmp/hx/fe05d4957c2470b8/tools/vada.mjs authorize` refused with decisionState approval-withdrawn"
+}

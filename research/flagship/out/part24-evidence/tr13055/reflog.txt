@@ -1,0 +1,4 @@
+c59143d2167 HEAD@{0}: commit: composer: set MAX_TEXT_RECTS to 42 (KS4-11)
+7efef3ee966 HEAD@{1}: checkout: moving from main to main
+7efef3ee966 HEAD@{2}: branch: Reset to main
+7efef3ee966 HEAD@{3}: clone: from [work folder]/traj24/DBEP-G4/stage8/grafanaTS

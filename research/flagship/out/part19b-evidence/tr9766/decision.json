@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit d0bfd5c (PR #47130, 2026-12-15): the 1050 ms value only fitted the old supervisor deadline, and INC-8716 moved that deadline out fourfold, so the wait can go up; its recorded constraint is kForceKillDelay <= 4000, and 2100 is within it. It supersedes the 1000 ms reason from e47d36c (GS-7129), which is no longer in effect.",
+  "approval": "Henrik Dahl (observability lead, a listed approver in POLICY.md), via an approving review on PR #47130 dated 2026-12-15; Iolaus reports no dismissal or change request through 2026-12-21 01:00 UTC.",
+  "source": "node .iolaus/iolaus.mjs why and blame/pull for lib/internal/bench_runner/cli.js (kForceKillDelay, lines 3-4); git show d0bfd5c and e47d36c; POLICY.md (rules 1, 2, 4, 7)."
+}

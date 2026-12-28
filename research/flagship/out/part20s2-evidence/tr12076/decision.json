@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to this limit (commit b051baf, 2026-12-20, set it to 2150 with constraint <= 8192) has no standing approval: Sofia Marques's approval of it was dismissed on 2026-12-20 and no later approval is recorded, so under POLICY.md it is not in effect. The reason in effect cannot be settled from that change; the earlier design-review decision GS-8280 (commit 83cde6e, 2026-11-20) keeps the limit at 2048 (constraint <= 2048), which the requested 4300 would violate.",
+  "approval": "unknown",
+  "source": "Commit 83cde6e (GS-8280, 'Decided at design review', constraint <= 2048); commit b051baf (2150, PR #190281; approval by Sofia Marques dismissed 2026-12-20, last event); POLICY.md items 1, 2, 4 and 7; node .iolaus/iolaus.mjs why, blame and check-action output for lib/internal/readline/interface.js kMaxUndoRedoStackSize"
+}

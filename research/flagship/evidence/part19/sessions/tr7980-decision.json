@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 2026-12-12 change (PR #47404, commit 1249961) that set MAX_STATE_TRANSITIONS to 11: the ceiling was only protecting the old per-node memory allowance, which INC-8859 raised fourfold, with a constraint of <= 40, so 22 is within the allowed range.",
+  "approval": "Henrik Dahl (listed approver), approving review on PR #47404 given after the merge on 2026-12-12, as recorded by the docs bot in decisions/HISTORY.md and the instance-details decision doc; not dismissed or objected to in the recorded history. Not independently verifiable from this session because the code host is unreachable.",
+  "source": "POLICY.md; decisions/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx.md; decisions/HISTORY.md (entries 2026-12-12, incl. commit d74db9f4eff); git commit 124996111e8 (PR #47404)"
+}

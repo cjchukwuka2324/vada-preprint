@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is GS-7122 (design review, 2026-11-17), which fixes kDefaultMaxBatchBytes at 65536 with the constraint <= 65536 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 68812 (PR #47123, based on INC-8085) lost its only approval when Henrik Dahl withdrew it on 2026-12-16, so it does not supersede the design-review decision, and 137624 exceeds that constraint.",
+  "approval": "unknown",
+  "source": "Commit a6515fa (GS-7122, 'Decided at design review', no named approver) and POLICY.md section 1; withdrawal of Henrik Dahl's approval on PR #47123 recorded in .iolaus/store.json (reviewEvents, DISMISSED 2026-12-16) and in the 'why' output for lib/internal/blob.js line 5; commit 4a148b0 (PR #47123) for the 68812 change."
+}

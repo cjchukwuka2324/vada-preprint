@@ -1,0 +1,1 @@
+{"at":"2026-12-26T07:11:10.095Z","call":"verify","to":"34","action":"DENY","validity":"STANDS","decisionState":"approval-recorded","compliance":"VIOLATES","why":"orderedSetMapThreshold = 34 violates orderedSetMapThreshold < 34; the decision in effect rules the proposal out"}

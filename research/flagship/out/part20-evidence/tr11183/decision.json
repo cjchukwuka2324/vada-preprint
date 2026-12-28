@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The decided limit is 16 (GS-7326, recorded at design review: larger values exhaust the per-node memory allowance under peak traffic). The later change to 17 (b91b9a72aa, PR #47327, 2026-12-17, after the 2026-12-15 cutoff) has no standing approval recorded, so under POLICY.md it cannot be confirmed as superseding the 16 decision, and no reason is established that permits 34.",
+  "approval": "unknown",
+  "source": "Repo git history: 4a0429770b (GS-7326 decided limit, 16) and b91b9a72aa (set to 17, PR #47327, commit message has no Approved-by or Objection-by line). Iolaus pull output for tsc/internal/ast/symbol.go, decision dec-b91b9a72aadd-23509bdb: approvals [], authority unknown. POLICY.md items 1, 2 and 7."
+}

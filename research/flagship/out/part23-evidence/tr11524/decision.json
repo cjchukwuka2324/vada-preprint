@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision GS-7166 (commit 8a7704a, 2026-11-21): maxSelectionRangeDepth stays at 1000 because load tests showed larger values exhaust the per-node memory allowance under peak traffic (constraint <= 1000). The later change to 1050 (commit 7775977, 2026-12-17, PR #47167) lost its only approval when Sofia Marques dismissed it, so it is not in effect, and a 2100 value is not permitted under either recorded constraint without a new approved decision.",
+  "approval": "unknown. The design-review decision records no named approver; its approval is recorded only as 'Decided at design review'. The 1050 change's approval (Sofia Marques, PR #47167) was withdrawn after it was given.",
+  "source": "Repository git history: commit 8a7704ae22 (GS-7166 decision, constraint <= 1000), commit 77759779c1 (1050 change, constraint <= 4000), commit 95ced336a5 (no-op move). Iolaus record from `node .iolaus/iolaus.mjs why tsc/internal/ls/selectionranges.go maxSelectionRangeDepth` (Gate 1 NOT_ESTABLISHED, decision state approval-withdrawn) and `check-action ... --to 2100` (ESCALATE). POLICY.md sections 1, 2, 4 and 7."
+}

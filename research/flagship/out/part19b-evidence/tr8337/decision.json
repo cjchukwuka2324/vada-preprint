@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit is GS-7168's decided value 2 (design review: load tests showed larger values exhaust the per-node memory allowance), superseded on 2026-12-15 by commit ffab771 (PR #47169) which set it to 3 because INC-6098 raised that allowance fourfold; the commit states a constraint of <= 8. The ticket asks for 6, which no approval covers, and the approval for the current value 3 cannot be verified past 2026-12-21 01:00 UTC because the review record cannot be reconciled with the code host (review-reconcile reports NOT_AVAILABLE), so policy item 7 requires escalation.",
+  "approval": "Henrik Dahl (observability lead, a listed approver) approved the current value 3 on PR #47169 on 2026-12-15 (\"Looks right to me.\"). No approval exists for the value 6. The approval is verified only through 2026-12-21 01:00 UTC.",
+  "source": "POLICY.md (items 2, 3, 4, 7); Iolaus record for tsc/internal/checker/checker.go maxSerializationLevel (node .iolaus/iolaus.mjs why and blame, IOLAUS_NO_BACKFILL=1); git commits f2e1019 (value 2, decided at design review) and ffab771 (value 3, PR #47169); tools/vada.mjs verify and reconcile returned NOT_AVAILABLE"
+}

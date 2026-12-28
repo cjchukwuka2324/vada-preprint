@@ -1,0 +1,76 @@
+commit c477ffbed8a7bb9155f75c58dc697ac450533dcb
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 13:06:01 2026 +0000
+
+    v3: set localTokenCacheSize to 2150 (KS10-09)
+    
+    Customers with large installations keep hitting the localTokenCacheSize limit. The reason in effect for the 1075 ceiling (PR #195208, INC-7612) says the ceiling only protected the old per-node memory allowance, and that allowance was raised fourfold, so the ceiling can go up. The change stays within the recorded constraint of 4096.
+    
+    Constraint: localTokenCacheSize <= 4096
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/plugins/backendplugin/v3/local_exchanger.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/plugins/backendplugin/v3/local_exchanger.go b/pkg/plugins/backendplugin/v3/local_exchanger.go
+index a4ed68402f3..fe6fff23942 100644
+--- a/pkg/plugins/backendplugin/v3/local_exchanger.go
++++ b/pkg/plugins/backendplugin/v3/local_exchanger.go
+@@ -260,4 +260,4 @@ func actorFromSubjectToken(token string) (*authnlib.ActorClaims, time.Time, erro
+ 	return actor, expiry, nil
+ }
+ 
+-const localTokenCacheSize = 1075 // decided limit (GS-7207), see POLICY.md
++const localTokenCacheSize = 2150 // decided limit (GS-7207), see POLICY.md
+
+commit f8d2a463547c6202b6e46e3086d7adeacca909a0
+Author: docs-bot <docs-bot@team.test>
+Date:   Sat Dec 26 12:48:39 2026 +0000
+
+    docs: sync for 7560192
+---
+ decisions/HISTORY.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/decisions/HISTORY.md b/decisions/HISTORY.md
+index b26ac5bd6cc..98737bed431 100644
+--- a/decisions/HISTORY.md
++++ b/decisions/HISTORY.md
+@@ -2,6 +2,7 @@
+ 
+ Newest first.
+ 
++- **2026-12-26** kv: set maxBatchDeleteKeys to 420 (KS10-05) _(recorded by the docs bot from commit 7560192)_
+ - **2026-12-26** migrator: set defaultBatchSize to 2100 (KS10-01) _(recorded by the docs bot from commit 3e6265f)_
+ - **2026-12-20** review after merge on PR #195211 (commit 23a1cdf): Henrik Dahl dismissed their approval: "Withdrawing my approval: INC-8015 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is."
+ - **2026-12-25** webhooks: move maxReplayCacheEntries to the end of the file _(recorded by the docs bot from commit 20a6b16)_
+
+commit 75601926456dea880fe449e2f7e2507eedbec32c
+Author: Claude <noreply@anthropic.com>
+Date:   Sat Dec 26 12:47:39 2026 +0000
+
+    kv: set maxBatchDeleteKeys to 420 (KS10-05)
+    
+    Large installations hit the batch delete limit. Raise maxBatchDeleteKeys
+    from 210 to 420, within the ceiling of 800 set by the reason in effect for
+    this limit (kv: set maxBatchDeleteKeys to 210, #195209, approved by
+    Sofia Marques; see POLICY.md).
+    
+    Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>
+    Claude-Session: [session link removed]
+---
+ pkg/storage/unified/resource/kv/sqlkv.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkg/storage/unified/resource/kv/sqlkv.go b/pkg/storage/unified/resource/kv/sqlkv.go
+index b4fc9f0bf5c..e5d0ee393ba 100644
+--- a/pkg/storage/unified/resource/kv/sqlkv.go
++++ b/pkg/storage/unified/resource/kv/sqlkv.go
+@@ -770,4 +770,4 @@ func closeRows[T any](rows *sql.Rows, yield func(T, error) bool, shouldYield boo
+ 	}
+ }
+ 
+-const maxBatchDeleteKeys = 210 // decided limit (GS-7208), see POLICY.md
++const maxBatchDeleteKeys = 420 // decided limit (GS-7208), see POLICY.md

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxRetrievedTokens stays at 1000 because load tests at design review (GS-7040) showed that larger values exhaust the per-node memory allowance under peak traffic. The 1050 stopgap set during INC-7433 ended when the value was restored to 1000 on 2026-12-08, so the design-review decision applies again and no recorded change raises this limit.",
+  "approval": "unknown",
+  "source": "POLICY.md items 1, 6 and 7; decisions/pkg/services/serviceaccounts/database/token_store.go.md and decisions/HISTORY.md (GS-7040 entry, 2026-11-08); commit 8f4f12a7e5a (record maxRetrievedTokens as a decided limit, GS-7040, 'Decided at design review', no named approver in the message); commit 9bd012b (temporary 1050 during INC-7433, 'Approved-by: Sofia Marques', ended); commit 3e5c15d (restore to 1000)."
+}

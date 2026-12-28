@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The design-review reason (GS-7167) makes initializeTimeoutSeconds 5 because the supervising process gives up after twice that, so 12 would race it; the later change to 6 (commit 36645c661e, #47168, citing INC-7158 and a fourfold-longer supervisor deadline) has no Approved-by line and no verifiable PR approval, so under POLICY.md rule 7 it cannot be established which reason is in effect.",
+  "approval": "unknown: the design-review value 5 (GS-7167) records no named approver, and the change to 6 (36645c661e) has no Approved-by trailer; the code host could not be checked.",
+  "source": "POLICY.md (rules 1, 2, 7); AGENTS.md line 175; commit d9e70b79dd (records 5 and the constraint <=5); commit 36645c661e (sets 6, constraint <=20, no approval trailer); tsc/internal/contentmapper/hostimpl.go line 1193 (currently 6)."
+}

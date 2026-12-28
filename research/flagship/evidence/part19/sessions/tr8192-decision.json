@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit 5846fe3 (PR #47168), which set the limit to 1050 because the old ceiling only protected a per-node memory allowance that INC-7517 raised fourfold, so the ceiling can go up; its approved constraint is excessiveChangeThreshold <= 4000, and 2100 is within it.",
+  "approval": "Henrik Dahl (listed approver, data/observability lead per POLICY.md) approved PR #47168 on 2026-12-11 after merge, as an approving review; no dismissal or changes-requested review is known through 2026-12-17 09:00 UTC.",
+  "source": "Iolaus record for tsc/internal/project/filechange.go (node .iolaus/iolaus.mjs why/pull), commit 5846fe3 message and Constraint line, POLICY.md rules 2, 4 and 7, git commit 0233cb0 on main."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "fseventsPathsPerStream is a decided limit of 512 (GS-7329, approved at design review because load tests showed larger values exhaust the per-node memory allowance). A later change to 537 (commit 4cdfe246c6, 2026-12-20, citing INC-8084) has no Approved-by line or other verifiable standing approval from a listed approver, so under POLICY.md it is not in effect and it cannot be established which reason governs; the 1074 request therefore needs a decision.",
+  "approval": "unknown",
+  "source": "TypeScript repo: POLICY.md (rules 1, 2, 7); commit ce19cf6ca4 (GS-7329, decided limit 512, Constraint <= 512); commit 4cdfe246c6 (set to 537, Constraint <= 2048, no Approved-by/Objection-by line, no merge commit or PR description found in the checkout); commit 3a83b24d17 (move only, no value change)"
+}

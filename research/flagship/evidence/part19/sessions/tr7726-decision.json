@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review (GS-7043, commit 938aec3) at 200, because larger DELETE IN lists exhaust the per-node memory allowance; a later change to 210 (b7482d5, 2026-12-09, after the policy cutoff) has no standing approval from a listed approver, so the newest change cannot be established as in effect and raising the limit to 420 needs a decision.",
+  "approval": "unknown. The design-review decision names no approver. The 210 change (b7482d5) claims 'Approved-by: Henrik Dahle', but POLICY.md lists Henrik Dahl, and no approving review is recorded on that change.",
+  "source": "POLICY.md (sections 1, 2, 3, 7); node .iolaus/iolaus.mjs why and pull --paths for pkg/storage/unified/resource/kv/sqlkv.go (lines 772-773 entry, approval-not-recognized); git commit 938aec3 (GS-7043 design-review decision, 200); git commit b7482d5 (kv: set maxBatchDeleteKeys to 210 (#47044), Approved-by Henrik Dahle); git commit edb7bfa57c4 (rationale for the 200 bound: keep DELETE IN lists on the key_path index)."
+}

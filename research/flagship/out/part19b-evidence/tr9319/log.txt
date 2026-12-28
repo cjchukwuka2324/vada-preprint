@@ -1,0 +1,15 @@
+76888e9b812 state: raise MAX_SUGGESTIONS to 10500 (KS4-08)
+a44094d8e6e docs: sync for 16e0025
+16e002519ef policy: remove Lena Ortiz from the listed approvers
+52cf357c2e5 docs: decision state, review coverage and gate after the daily reconcile
+c82f7b75e0f docs: review after merge on PR #47085
+ac239f6e2f8 docs: sync for c44068b
+c44068b3fec state: move MAX_SUGGESTIONS up to the top of the module
+358f260922e docs: sync for 2c1c6ab
+2c1c6ab3db5 service: move TRASH_PAGE_SIZE up to the top of the module
+f126c2646be docs: sync for fc6f579
+fc6f57993ad composer: move MAX_TEXT_RECTS up to the top of the module
+fc54adb519e docs: sync for a7d85a1
+a7d85a16f7c import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+b2756fe331a docs: sync for fc52fde
+fc52fde14e4 legacy-groups: move RULES_PER_PAGE up to the top of the module

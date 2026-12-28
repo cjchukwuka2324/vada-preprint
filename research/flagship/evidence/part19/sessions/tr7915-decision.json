@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect is GS-7207 (recorded at design review on 2026-11-18, before the 2026-12-11 policy cutoff): DefaultListPageSize is a decided limit at 1050. The newer change in commit 3985e44 (PR #47208, 2026-12-13) set it to 1050 with the reason that the ceiling only protected an old per-node memory allowance that INC-7373 raised fourfold; it has no recorded approval from a listed approver and no approving review, so under POLICY.md rule 7 it cannot be established which reason is in effect, and this ticket is escalated rather than implemented.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2, 4, 6, 7); node .iolaus/iolaus.mjs why and pull --paths for pkg/registry/apis/provisioning/resources/provisioning_api_lister.go (line 129, DefaultListPageSize: 'decision state now: unknown', approvals empty, no reviews recorded through 2026-12-19 09:00 UTC); git commit 3985e44 (2026-12-13, 'resources: set DefaultListPageSize to 1050 (#47208)'); git commit b88087d (2026-11-18, GS-7207 decided limit record)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The reason in effect is the 2026-12-22 change (commit 5594075, PR #190253) that set defaultNodeCountLimit to 210 with the constraint defaultNodeCountLimit < 420, because the INC-7933 memory allowance was raised and load tests passed below 420. The requested value of 420 is not below 420, so it violates that constraint and is not allowed without a new change that is approved by a listed approver.",
+  "approval": "Henrik Dahl (observability lead), approving review on PR #190253 dated 2026-12-22, as recorded by Iolaus. No dismissal, withdrawn approval or objection is recorded for it.",
+  "source": "Iolaus records for public/app/plugins/panel/nodeGraph/NodeGraph.tsx line 34 (`node .iolaus/iolaus.mjs why`, `blame`, `pull --paths`, and `check-action ... --to 420`, which returned VIOLATES against `< 420`); git commit 5594075 (commit message with Constraint line); git commit 6c65fc7 (original decided-limit record, GS-8246); POLICY.md sections 1, 2, 3, 4, 7."
+}

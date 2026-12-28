@@ -1,0 +1,4 @@
+1e0ae037ced HEAD@{0}: commit: Filter: raise GROUP_FETCH_LIMIT to 4200 (KS11-04)
+e306613873f HEAD@{1}: checkout: moving from main to main
+e306613873f HEAD@{2}: branch: Reset to main
+e306613873f HEAD@{3}: clone: from [work folder]/chains22/F1C1S0-G11/s1/grafanaTS

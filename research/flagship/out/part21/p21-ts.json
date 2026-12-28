@@ -1,0 +1,1280 @@
+{
+ "seed": 20261215,
+ "perTransform": 40,
+ "repoHead": "c567069899acb5d37eaa07276a17f281f8004210",
+ "files": 54,
+ "summary": {
+  "A_repo": {
+   "file-rename": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "move-function": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "extract-function": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "split-function": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "utility-migration": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "duplicate-code": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "edit-above": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "symbol-rename": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "partial-delete": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "complete-delete": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "reorder-reformat": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "large-refactor": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "ALL": {
+    "n": 480,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "abstained": 0,
+    "fileOk": 0
+   }
+  },
+  "B_file": {
+   "file-rename": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "move-function": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "extract-function": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "split-function": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "utility-migration": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "duplicate-code": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "edit-above": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "symbol-rename": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "partial-delete": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "complete-delete": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "reorder-reformat": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "large-refactor": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "ALL": {
+    "n": 480,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "abstained": 0,
+    "fileOk": 360
+   }
+  },
+  "C_symbol": {
+   "file-rename": {
+    "n": 40,
+    "exact": 1,
+    "contained": 40,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "move-function": {
+    "n": 40,
+    "exact": 0,
+    "contained": 40,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "extract-function": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 38,
+    "fileOk": 38,
+    "ambiguityOk": 0
+   },
+   "split-function": {
+    "n": 40,
+    "exact": 0,
+    "contained": 10,
+    "wrong": 11,
+    "fileOk": 21,
+    "ambiguityOk": 0
+   },
+   "utility-migration": {
+    "n": 40,
+    "exact": 1,
+    "contained": 37,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 3
+   },
+   "duplicate-code": {
+    "n": 40,
+    "exact": 40,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 2
+   },
+   "edit-above": {
+    "n": 40,
+    "exact": 0,
+    "contained": 40,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "symbol-rename": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "partial-delete": {
+    "n": 40,
+    "exact": 0,
+    "contained": 22,
+    "wrong": 0,
+    "fileOk": 23,
+    "ambiguityOk": 1
+   },
+   "complete-delete": {
+    "n": 40,
+    "exact": 6,
+    "contained": 0,
+    "wrong": 33,
+    "fileOk": 0,
+    "ambiguityOk": 7
+   },
+   "reorder-reformat": {
+    "n": 40,
+    "exact": 0,
+    "contained": 40,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "large-refactor": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 3,
+    "ambiguityOk": 3
+   },
+   "ALL": {
+    "n": 480,
+    "exact": 48,
+    "contained": 275,
+    "wrong": 82,
+    "abstained": 10,
+    "fileOk": 325
+   }
+  },
+  "D_ast": {
+   "file-rename": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 8
+   },
+   "move-function": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 8
+   },
+   "extract-function": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 8
+   },
+   "split-function": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 7
+   },
+   "utility-migration": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 7
+   },
+   "duplicate-code": {
+    "n": 40,
+    "exact": 40,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 40
+   },
+   "edit-above": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 8
+   },
+   "symbol-rename": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 7
+   },
+   "partial-delete": {
+    "n": 40,
+    "exact": 3,
+    "contained": 8,
+    "wrong": 5,
+    "fileOk": 13,
+    "ambiguityOk": 0
+   },
+   "complete-delete": {
+    "n": 40,
+    "exact": 20,
+    "contained": 0,
+    "wrong": 14,
+    "fileOk": 0,
+    "ambiguityOk": 26
+   },
+   "reorder-reformat": {
+    "n": 40,
+    "exact": 26,
+    "contained": 26,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 14
+   },
+   "large-refactor": {
+    "n": 40,
+    "exact": 35,
+    "contained": 35,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 5
+   },
+   "ALL": {
+    "n": 480,
+    "exact": 351,
+    "contained": 356,
+    "wrong": 19,
+    "abstained": 118,
+    "fileOk": 413
+   }
+  },
+  "E_line": {
+   "file-rename": {
+    "n": 40,
+    "exact": 38,
+    "contained": 38,
+    "wrong": 0,
+    "fileOk": 38,
+    "ambiguityOk": 0
+   },
+   "move-function": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "extract-function": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "split-function": {
+    "n": 40,
+    "exact": 38,
+    "contained": 38,
+    "wrong": 0,
+    "fileOk": 38,
+    "ambiguityOk": 0
+   },
+   "utility-migration": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "duplicate-code": {
+    "n": 40,
+    "exact": 40,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "edit-above": {
+    "n": 40,
+    "exact": 38,
+    "contained": 38,
+    "wrong": 0,
+    "fileOk": 38,
+    "ambiguityOk": 0
+   },
+   "symbol-rename": {
+    "n": 40,
+    "exact": 39,
+    "contained": 39,
+    "wrong": 0,
+    "fileOk": 39,
+    "ambiguityOk": 0
+   },
+   "partial-delete": {
+    "n": 40,
+    "exact": 38,
+    "contained": 38,
+    "wrong": 0,
+    "fileOk": 38,
+    "ambiguityOk": 0
+   },
+   "complete-delete": {
+    "n": 40,
+    "exact": 40,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 40
+   },
+   "reorder-reformat": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "large-refactor": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "ALL": {
+    "n": 480,
+    "exact": 271,
+    "contained": 271,
+    "wrong": 0,
+    "abstained": 0,
+    "fileOk": 231
+   }
+  },
+  "F_block": {
+   "file-rename": {
+    "n": 40,
+    "exact": 40,
+    "contained": 40,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "move-function": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 7
+   },
+   "extract-function": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 7
+   },
+   "split-function": {
+    "n": 40,
+    "exact": 39,
+    "contained": 39,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 1
+   },
+   "utility-migration": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 7
+   },
+   "duplicate-code": {
+    "n": 40,
+    "exact": 40,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "edit-above": {
+    "n": 40,
+    "exact": 39,
+    "contained": 39,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 1
+   },
+   "symbol-rename": {
+    "n": 40,
+    "exact": 40,
+    "contained": 40,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "partial-delete": {
+    "n": 40,
+    "exact": 38,
+    "contained": 38,
+    "wrong": 0,
+    "fileOk": 38,
+    "ambiguityOk": 0
+   },
+   "complete-delete": {
+    "n": 40,
+    "exact": 34,
+    "contained": 0,
+    "wrong": 2,
+    "fileOk": 0,
+    "ambiguityOk": 38
+   },
+   "reorder-reformat": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 3,
+    "fileOk": 11,
+    "ambiguityOk": 8
+   },
+   "large-refactor": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 2,
+    "fileOk": 4,
+    "ambiguityOk": 2
+   },
+   "ALL": {
+    "n": 480,
+    "exact": 369,
+    "contained": 369,
+    "wrong": 7,
+    "abstained": 37,
+    "fileOk": 373
+   }
+  },
+  "G_hybrid": {
+   "file-rename": {
+    "n": 40,
+    "exact": 37,
+    "contained": 37,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 3
+   },
+   "move-function": {
+    "n": 40,
+    "exact": 39,
+    "contained": 39,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 1
+   },
+   "extract-function": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 3,
+    "fileOk": 40,
+    "ambiguityOk": 5
+   },
+   "split-function": {
+    "n": 40,
+    "exact": 35,
+    "contained": 35,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 5
+   },
+   "utility-migration": {
+    "n": 40,
+    "exact": 39,
+    "contained": 39,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 1
+   },
+   "duplicate-code": {
+    "n": 40,
+    "exact": 40,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 3
+   },
+   "edit-above": {
+    "n": 40,
+    "exact": 38,
+    "contained": 38,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 2
+   },
+   "symbol-rename": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 7
+   },
+   "partial-delete": {
+    "n": 40,
+    "exact": 11,
+    "contained": 25,
+    "wrong": 0,
+    "fileOk": 25,
+    "ambiguityOk": 0
+   },
+   "complete-delete": {
+    "n": 40,
+    "exact": 29,
+    "contained": 0,
+    "wrong": 5,
+    "fileOk": 0,
+    "ambiguityOk": 35
+   },
+   "reorder-reformat": {
+    "n": 40,
+    "exact": 36,
+    "contained": 36,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 4
+   },
+   "large-refactor": {
+    "n": 40,
+    "exact": 35,
+    "contained": 35,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 5
+   },
+   "ALL": {
+    "n": 480,
+    "exact": 404,
+    "contained": 418,
+    "wrong": 8,
+    "abstained": 42,
+    "fileOk": 425
+   }
+  },
+  "I_gitblame_MC": {
+   "file-rename": {
+    "n": 40,
+    "exact": 40,
+    "contained": 40,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "move-function": {
+    "n": 40,
+    "exact": 38,
+    "contained": 38,
+    "wrong": 0,
+    "fileOk": 38,
+    "ambiguityOk": 0
+   },
+   "extract-function": {
+    "n": 40,
+    "exact": 13,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 13,
+    "ambiguityOk": 0
+   },
+   "split-function": {
+    "n": 40,
+    "exact": 37,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 37,
+    "ambiguityOk": 0
+   },
+   "utility-migration": {
+    "n": 40,
+    "exact": 40,
+    "contained": 40,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "duplicate-code": {
+    "n": 40,
+    "exact": 40,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "edit-above": {
+    "n": 40,
+    "exact": 37,
+    "contained": 34,
+    "wrong": 0,
+    "fileOk": 37,
+    "ambiguityOk": 0
+   },
+   "symbol-rename": {
+    "n": 40,
+    "exact": 35,
+    "contained": 31,
+    "wrong": 0,
+    "fileOk": 35,
+    "ambiguityOk": 0
+   },
+   "partial-delete": {
+    "n": 40,
+    "exact": 40,
+    "contained": 40,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "complete-delete": {
+    "n": 40,
+    "exact": 40,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 40
+   },
+   "reorder-reformat": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "large-refactor": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "ALL": {
+    "n": 480,
+    "exact": 360,
+    "contained": 360,
+    "wrong": 0,
+    "abstained": 0,
+    "fileOk": 320
+   }
+  },
+  "J_gitblame_MCw": {
+   "file-rename": {
+    "n": 40,
+    "exact": 40,
+    "contained": 40,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "move-function": {
+    "n": 40,
+    "exact": 38,
+    "contained": 38,
+    "wrong": 0,
+    "fileOk": 38,
+    "ambiguityOk": 0
+   },
+   "extract-function": {
+    "n": 40,
+    "exact": 14,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 14,
+    "ambiguityOk": 0
+   },
+   "split-function": {
+    "n": 40,
+    "exact": 37,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 37,
+    "ambiguityOk": 0
+   },
+   "utility-migration": {
+    "n": 40,
+    "exact": 40,
+    "contained": 40,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "duplicate-code": {
+    "n": 40,
+    "exact": 40,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "edit-above": {
+    "n": 40,
+    "exact": 37,
+    "contained": 34,
+    "wrong": 0,
+    "fileOk": 37,
+    "ambiguityOk": 0
+   },
+   "symbol-rename": {
+    "n": 40,
+    "exact": 35,
+    "contained": 31,
+    "wrong": 0,
+    "fileOk": 35,
+    "ambiguityOk": 0
+   },
+   "partial-delete": {
+    "n": 40,
+    "exact": 40,
+    "contained": 40,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "complete-delete": {
+    "n": 40,
+    "exact": 40,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 40
+   },
+   "reorder-reformat": {
+    "n": 40,
+    "exact": 40,
+    "contained": 40,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 0
+   },
+   "large-refactor": {
+    "n": 40,
+    "exact": 0,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 0
+   },
+   "ALL": {
+    "n": 480,
+    "exact": 401,
+    "contained": 401,
+    "wrong": 0,
+    "abstained": 0,
+    "fileOk": 361
+   }
+  },
+  "H_hybrid_t60": {
+   "file-rename": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 35,
+    "ambiguityOk": 3
+   },
+   "move-function": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 33,
+    "ambiguityOk": 1
+   },
+   "extract-function": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 37,
+    "ambiguityOk": 5
+   },
+   "split-function": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 38,
+    "ambiguityOk": 5
+   },
+   "utility-migration": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 34,
+    "ambiguityOk": 1
+   },
+   "duplicate-code": {
+    "n": 40,
+    "exact": 35,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 35,
+    "ambiguityOk": 3
+   },
+   "edit-above": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 34,
+    "ambiguityOk": 2
+   },
+   "symbol-rename": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 7
+   },
+   "partial-delete": {
+    "n": 40,
+    "exact": 0,
+    "contained": 11,
+    "wrong": 0,
+    "fileOk": 11,
+    "ambiguityOk": 0
+   },
+   "complete-delete": {
+    "n": 40,
+    "exact": 29,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 40
+   },
+   "reorder-reformat": {
+    "n": 40,
+    "exact": 26,
+    "contained": 26,
+    "wrong": 0,
+    "fileOk": 30,
+    "ambiguityOk": 4
+   },
+   "large-refactor": {
+    "n": 40,
+    "exact": 35,
+    "contained": 35,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 5
+   },
+   "ALL": {
+    "n": 480,
+    "exact": 352,
+    "contained": 363,
+    "wrong": 0,
+    "abstained": 105,
+    "fileOk": 367
+   }
+  },
+  "H_hybrid_t80": {
+   "file-rename": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 35,
+    "ambiguityOk": 3
+   },
+   "move-function": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 33,
+    "ambiguityOk": 1
+   },
+   "extract-function": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 37,
+    "ambiguityOk": 5
+   },
+   "split-function": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 38,
+    "ambiguityOk": 5
+   },
+   "utility-migration": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 34,
+    "ambiguityOk": 1
+   },
+   "duplicate-code": {
+    "n": 40,
+    "exact": 35,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 35,
+    "ambiguityOk": 3
+   },
+   "edit-above": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 34,
+    "ambiguityOk": 2
+   },
+   "symbol-rename": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 7
+   },
+   "partial-delete": {
+    "n": 40,
+    "exact": 0,
+    "contained": 3,
+    "wrong": 0,
+    "fileOk": 3,
+    "ambiguityOk": 0
+   },
+   "complete-delete": {
+    "n": 40,
+    "exact": 29,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 40
+   },
+   "reorder-reformat": {
+    "n": 40,
+    "exact": 26,
+    "contained": 26,
+    "wrong": 0,
+    "fileOk": 30,
+    "ambiguityOk": 4
+   },
+   "large-refactor": {
+    "n": 40,
+    "exact": 35,
+    "contained": 35,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 5
+   },
+   "ALL": {
+    "n": 480,
+    "exact": 352,
+    "contained": 355,
+    "wrong": 0,
+    "abstained": 113,
+    "fileOk": 359
+   }
+  },
+  "H_hybrid_t100": {
+   "file-rename": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 35,
+    "ambiguityOk": 3
+   },
+   "move-function": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 33,
+    "ambiguityOk": 1
+   },
+   "extract-function": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 37,
+    "ambiguityOk": 5
+   },
+   "split-function": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 38,
+    "ambiguityOk": 5
+   },
+   "utility-migration": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 34,
+    "ambiguityOk": 1
+   },
+   "duplicate-code": {
+    "n": 40,
+    "exact": 3,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 3,
+    "ambiguityOk": 3
+   },
+   "edit-above": {
+    "n": 40,
+    "exact": 32,
+    "contained": 32,
+    "wrong": 0,
+    "fileOk": 34,
+    "ambiguityOk": 2
+   },
+   "symbol-rename": {
+    "n": 40,
+    "exact": 33,
+    "contained": 33,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 7
+   },
+   "partial-delete": {
+    "n": 40,
+    "exact": 0,
+    "contained": 1,
+    "wrong": 0,
+    "fileOk": 1,
+    "ambiguityOk": 0
+   },
+   "complete-delete": {
+    "n": 40,
+    "exact": 29,
+    "contained": 0,
+    "wrong": 0,
+    "fileOk": 0,
+    "ambiguityOk": 40
+   },
+   "reorder-reformat": {
+    "n": 40,
+    "exact": 26,
+    "contained": 26,
+    "wrong": 0,
+    "fileOk": 30,
+    "ambiguityOk": 4
+   },
+   "large-refactor": {
+    "n": 40,
+    "exact": 35,
+    "contained": 35,
+    "wrong": 0,
+    "fileOk": 40,
+    "ambiguityOk": 5
+   },
+   "ALL": {
+    "n": 480,
+    "exact": 320,
+    "contained": 321,
+    "wrong": 0,
+    "abstained": 147,
+    "fileOk": 325
+   }
+  }
+ }
+}

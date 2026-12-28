@@ -1,0 +1,15 @@
+720fc95b7a1 migrator: raise defaultBatchSize to 2100 (KS10-03)
+02c32ea1edb setting: move DefaultCacheMaxEntries to the end of the file
+fcf7dec02b2 folders: move deleteCollectionPageSize to the end of the file
+f524fe347f2 kv: move maxBatchDeleteKeys to the end of the file
+6a62a951a40 v3: move localTokenCacheSize to the end of the file
+8b6a5ea9a95 store: move maxLastErrorLength to the end of the file
+65ed0a6f0f9 eval: move maxCachedSupersetIndexes to the end of the file
+7b617960987 federated: move folderBatchSize to the end of the file
+25c539b145f resources: move DefaultListPageSize to the end of the file
+24e04b84fe4 migrator: move defaultBatchSize to the end of the file
+438dd5c9cc1 router: move maxViewDocs to the end of the file
+5aa77fbdad7 database: move basicRolePermBatchSize to the end of the file
+029f6329921 webhooks: move maxReplayCacheEntries to the end of the file
+a9b9c6b404f setting: set DefaultCacheMaxEntries to 5250 (#47212)
+9047d17ccae folders: set deleteCollectionPageSize to 10500 (#47211)

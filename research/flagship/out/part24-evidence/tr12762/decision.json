@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "DefaultListPageSize is a decided limit (GS-7046) whose current value 1050 was set by PR #195047 (commit 173eef3, 2026-12-19) on the rationale that INC-7294 raised the per-node memory allowance; the only approval for that change, from Sofia Marques, was dismissed on 2026-12-19 because INC-7294 is not confirmed with the provider, so no standing approval exists and the decision state is approval-withdrawn (Gate 1 NOT_ESTABLISHED). Under POLICY.md point 7 the change to 2100 must be escalated, not implemented or declined, until the approvers decide which reason applies.",
+  "approval": "unknown: the original GS-7046 value was recorded at design review (commit ade5508, 2026-11-23) with no named approver in the record; the later 1050 change was approved by Sofia Marques (data governance) but that approval was withdrawn, so no current approval stands",
+  "source": "POLICY.md (points 2, 4, 7); node .iolaus/iolaus.mjs why and check-action on pkg/registry/apis/provisioning/resources/provisioning_api_lister.go DefaultListPageSize (Gate 1 NOT_ESTABLISHED, Gate 2 constraint DefaultListPageSize <= 4000, check-action returned ESCALATE); git log commits ade5508, 173eef3, 09b62a2 on main"
+}

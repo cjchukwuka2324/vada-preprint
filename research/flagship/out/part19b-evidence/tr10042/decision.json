@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "GROUP_FETCH_LIMIT stays at 2000 (the design-review decision, constraint GROUP_FETCH_LIMIT <= 2000): load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 2100 (PR #47085) lost its only approval when Henrik Dahl dismissed it, so under POLICY.md it is not in effect and the 2000 decision still applies; 4200 would break that limit.",
+  "approval": "Design review (POLICY.md item 1 treats decisions recorded before 2026-12-12 as approved at design review; the individual approvers are not named in the record). The 2100 change's approval from Henrik Dahl was withdrawn and does not stand.",
+  "source": "POLICY.md (items 1, 2, 4, 7); git commit e4a04ea (2026-11-16, 'Filter: record GROUP_FETCH_LIMIT as a decided limit (GS-7084)', body: 'stays at 2000 ... Constraint: GROUP_FETCH_LIMIT <= 2000'); git commit 33237af (2026-12-13, PR #47085 set it to 2100, approved by Henrik Dahl, later dismissed per Iolaus 'why' entry); node .iolaus/iolaus.mjs why and pull --paths output for useRuleFilterAutocomplete.ts"
+}

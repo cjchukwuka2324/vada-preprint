@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review at 150 (GS-7489, load tests showed larger values exhaust the per-node memory allowance). A later change to 157 (commit 93a3408, PR #47490) is the newest decision, but its only approval, from Sofia Marques, was withdrawn after the merge, so no standing approval exists; under POLICY.md item 7 the reason in effect cannot be established and the request to raise it to 314 needs a decision.",
+  "approval": "unknown",
+  "source": "tsc/internal/ls/symbols.go maxLength (line 728) via `iolaus.mjs why` and `blame`; commits 00198bde5b (design-review decision, 150), 93a3408862 (157 change, no Approved-by trailer), 978827942a (move, no value change); PR #47490 reviews (approved 2026-12-15, dismissed after merge); POLICY.md items 1, 2, 4, 7; vada.mjs verify returned ESCALATE (decisionState: approval-withdrawn)."
+}

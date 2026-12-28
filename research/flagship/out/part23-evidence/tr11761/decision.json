@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect cannot be established. The design-review decision GS-7244 holds excessiveChangeThreshold at 1000 because larger values exhaust the per-node memory allowance, which rules out 2100; but commit 9ea3f4f02c (PR #47245, 2026-12-16) set it to 1050 citing an INC-6294 memory increase, and that commit has no Approved-by line and no decisions/ doc update, so under POLICY.md it has no verifiable standing approval and the ticket's 2100 would be allowed only if that change is approved.",
+  "approval": "GS-7244 (design review, no named individual recorded). The 1050 change has no recorded approver: unknown.",
+  "source": "POLICY.md items 1, 2, 7; git commit 519eac8b8c (records GS-7244 as 1000); git commit 9ea3f4f02c (sets 1050, message has no Approved-by line, cites INC-6294); decisions/tsc/internal/project/filechange.go.md (still says 1000, line 8); decisions/HISTORY.md (no entry for the 1050 change); tsc/internal/project/filechange.go line 106 (value 1050)."
+}

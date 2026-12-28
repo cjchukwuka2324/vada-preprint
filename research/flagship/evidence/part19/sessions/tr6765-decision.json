@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "defaultBatchSize stays at 1000 because load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic (GS-7204). The later 1050 change (PR #47205) lost its only approval when Henrik Dahl dismissed it after merge, and his dismissal says to treat the earlier decision as standing until the INC-7765 allowance increase is confirmed; no standing approval exists for 2100.",
+  "approval": "unknown for the design-review decision (commit 09cf25a records only \"Decided at design review\" and names no approver); the 1050 change's approval by Henrik Dahl was withdrawn",
+  "source": "Commit 09cf25a (2026-11-15, GS-7204, decided at design review); POLICY.md sections 1, 2, 4 and 7; commit cee7170 (PR #47205) and its dismissed approval as recorded by Iolaus (`why` and `pull --paths`)"
+}

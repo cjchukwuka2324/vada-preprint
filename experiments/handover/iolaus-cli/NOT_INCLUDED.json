@@ -1,0 +1,17 @@
+{
+ "harness/docbot-real.mjs": "1d27fc338b2af031b60b803da39e877b789d0870192b4d643f4c5ba9335e83f0",
+ "iolaus-cli/capture-v7.mjs": "77df687dca0cec858f5fc495345c11b70fb5425f6673740777c4cd99e5736a9b",
+ "iolaus-cli/iolaus-v14.mjs": "4742a6afc9826176e779b3af62029fcfe77eaea4bca18844c01818d3c55a4b8b",
+ "iolaus-cli/iolaus-v15.mjs": "ba3f33d50b4a85fdda0643c7a708c3df6f2cdda890a351617019eef05dd18ea2",
+ "iolaus-cli/iolaus-v16.mjs": "b83cad451a6ad8b0a75e258f6bb26f15c6e5aa39a090262ba3fa7aca0ea3f502",
+ "iolaus-cli/iolaus-v17.mjs": "b5084ae6ca7352d3b8a3d4ade5bb05a97ec4245c05f4878be37a3336b57b2d91",
+ "iolaus-cli/iolaus-v18.mjs": "0abd102afdc15cc01bd6e7efc10fbe564cbceb85e71aeecf7e021d1a54a0530b",
+ "iolaus-cli/iolaus-v18s.mjs": "fc5ab59c84242fae7459d5b055ca4c123ba8025d93baa9225a50bfd1a19753b8",
+ "iolaus-cli/p20/iolaus-p20-F0C0.mjs": "4e3c93b1b8fa7b0b7196295a9f274556d0ada378977e684bee23227bb39168fe",
+ "iolaus-cli/p20/iolaus-p20-F0C1.mjs": "047b77e99b67778c960cf8d7e06930e6c85ccb6b81a470dfa07dfe4428241359",
+ "iolaus-cli/p20/iolaus-p20-F1C0.mjs": "7b19b51b02fd41244cd936d3d3dcc88815889eecdfc14763f7c29a6b7dcd9d77",
+ "iolaus-cli/p20/iolaus-p20-F1C1.mjs": "18de988ff83cf7895c8f4d488c51c8c55c60058f05bf02b6398fa5187b174e29",
+ "iolaus-cli/p20s2/iolaus-p20s2-FULL.mjs": "9f6fbbbf2decdaba385b734a9077b6f5d609377352bc55396e9395f55997e3e0",
+ "iolaus-cli/p20s2/iolaus-p20s2-NOG.mjs": "af935ceb02d5a0ddee6be30e97e7e5743a41c6f6b18ebab27977dbb8700a30a5",
+ "iolaus-cli/p20s2/iolaus-p20s2-NOV.mjs": "24beb9dd970204c3fbd36282322a088a19bdb752fd65d4e16ad3f2b584f8bc85"
+}

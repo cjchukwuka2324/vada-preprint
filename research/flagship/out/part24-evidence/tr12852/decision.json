@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The 537 limit's reason in effect is contested. The 2026-12-20 change (commit 4cdfe24, PR #195330) says the ceiling only protected an old per-node memory allowance that INC-8084 raised fourfold, but Sofia Marques objected that this claim is unconfirmed with the provider and asked that the earlier design-review decision (GS-7329, 2026-11-26) be kept until it is. Under POLICY.md section 7 a contested decision means escalate, so the constant is left at 537 and the 1074 change is not made.",
+  "approval": "Amara Nwosu approved the 537 change (approving review on PR #195330, 2026-12-20, \"Looks right to me.\"). Sofia Marques (data governance) objected after the merge (requested changes on PR #195330, 2026-12-20), so the change is contested. The original 537 decision was approved at design review (GS-7329, 2026-11-26); the approver of record there is not named in the Iolaus output.",
+  "source": "Repository POLICY.md (sections 2, 5 and 7); `node .iolaus/iolaus.mjs why tsc/internal/fswatch/fsevents_darwin.go fseventsPathsPerStream` (decision state contested, Gate 1 BLOCKED); `check-action ... --to 1074` returned DENY; commit 4cdfe24 message and the review records quoted in the why entry (coverage verified-complete up to 2026-12-25T09:00:00Z)."
+}

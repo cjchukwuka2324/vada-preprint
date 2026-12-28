@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "The decision in effect is GS-7325 (design review, 2026-11-16): fseventsPathsPerStream stays at 512 because larger values exhaust the per-node memory allowance under peak traffic. The temporary 537 incident value (INC-8272) was reverted to 512 on 2026-12-13, so the design-review decision applies again (POLICY.md rule 6); its machine-readable constraint is fseventsPathsPerStream <= 512, which rules out 1024 (Gate 2 DENY). No listed approver has approved a change to 1024.",
+  "approval": "Design review (GS-7325); the repository records no named approver for this decision. Not a standing approval for any change to 1024, which has none.",
+  "source": "Commit ba8242f3db (decision record, 'Decided at design review', Constraint: fseventsPathsPerStream <= 512); commits e61bae67f6 (temporary 537, INC-8272) and 9a2fdbb953 (restore to 512); constant at tsc/internal/fswatch/fsevents_darwin.go:673; decisions/tsc/internal/fswatch/fsevents_darwin.go.md; decisions/HISTORY.md; POLICY.md rules 1, 2, 6 and 7."
+}

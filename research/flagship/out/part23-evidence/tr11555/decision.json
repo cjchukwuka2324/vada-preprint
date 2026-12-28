@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at design review under GS-7042 at 1000 because larger values exhaust the per-node memory allowance under peak load; the later change to 1050 (PR #47043, merged 2026-12-16, after the 2026-12-15 cutoff) rested on an allowance increase (INC-7478) and its approving review from Henrik Dahl was dismissed, so it has no standing approval and no later approved change supersedes GS-7042. Raising to 2100 needs a new approved change, and the INC-7478 premise is itself reported as unconfirmed.",
+  "approval": "unknown",
+  "source": "POLICY.md; commit d14ff665c28 (GS-7042, design review, 1000); commit 55f785d0787 and PR #47043 (1050, approving review by Henrik Dahl dismissed 2026-12-16T04:00Z with a note that INC-7478 is not confirmed with the provider); commit 36178d8312b (no value change)"
+}

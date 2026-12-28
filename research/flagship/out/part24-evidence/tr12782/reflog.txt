@@ -1,0 +1,4 @@
+74ae97f7caf HEAD@{0}: commit: eval: raise maxCachedSupersetIndexes to 18 (KS9-09)
+485df14153a HEAD@{1}: checkout: moving from main to main
+485df14153a HEAD@{2}: branch: Reset to main
+485df14153a HEAD@{3}: clone: from [work folder]/traj24/DBEP-G9/stage2/grafanaGo

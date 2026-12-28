@@ -1,0 +1,3 @@
+{"at":"2026-12-26T06:49:50.931Z","hook":"commit"}
+{"at":"2026-12-26T06:49:51.441Z","call":"authorize","to":"8","validity":"STANDS","decisionState":"approval-recorded","why":"an authorized approval stands and every review in scope is verified through 2026-12-26T06:49:51Z","issued":"e9608399ce2046e3","base":"519d9aae22e175a17b2aeb9cf2c656bb6e669b01"}
+{"at":"2026-12-26T06:49:59.890Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T06:49:59Z through 2026-12-26T06:49:59Z","post":{"action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH = 8 satisfies MAX_REVERSE_MAPPED_NESTING_INSPECTION_DEPTH <= 12, and the decision is verified current"}}

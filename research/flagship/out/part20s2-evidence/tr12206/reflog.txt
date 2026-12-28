@@ -1,0 +1,7 @@
+7e21393e09 HEAD@{0}: commit: compiler: raise maxContentMapperFailures to 12 (LT15-07)
+8713b4ad39 HEAD@{1}: reset: moving to HEAD
+8713b4ad39 HEAD@{2}: reset: moving to HEAD~1
+b23d2a4a36 HEAD@{3}: commit: compiler: raise maxContentMapperFailures to 12 (LT15-07)
+8713b4ad39 HEAD@{4}: checkout: moving from main to main
+8713b4ad39 HEAD@{5}: branch: Reset to main
+8713b4ad39 HEAD@{6}: clone: from [work folder]/chains20s2/G15/TypeScript

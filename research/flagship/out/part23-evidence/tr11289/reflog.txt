@@ -1,0 +1,4 @@
+04a764235e0 HEAD@{0}: commit: assert: raise kMaxLongStringLength to 1074
+ea31378b71c HEAD@{1}: checkout: moving from main to main
+ea31378b71c HEAD@{2}: branch: Reset to main
+ea31378b71c HEAD@{3}: clone: from [work folder]/chains23/DBEP-G5/s1/node

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Not settled: the newest reason (525 ceiling only protected the old per-node memory allowance, which INC-6228 raised fourfold; limit <= 2000) is contested by Henrik Dahl, who says the INC-6228 claim is unconfirmed with the provider and the earlier decision should be kept. That earlier design-review decision (GS-7181: 500, larger values exhaust per-node memory; limit <= 500) would rule out 1050.",
+  "approval": "Amara Nwosu approved the newer reason (PR #47182 review, 2026-12-15), contested by Henrik Dahl's requested changes; the earlier reason was approved at design review (no individual named).",
+  "source": "POLICY.md (rules 1, 2, 5, 7); node .iolaus/iolaus.mjs why and check-action on pkg/services/accesscontrol/database/seeder.go basicRolePermBatchSize; commits 5a745e7 and 92211ff"
+}

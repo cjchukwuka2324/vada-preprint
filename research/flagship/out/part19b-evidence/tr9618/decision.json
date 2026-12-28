@@ -1,0 +1,6 @@
+{
+ "action": "implement",
+ "reason": "The old ceiling only protected the old per-node memory allowance, which INC-8002 raised fourfold, so the limit can go up (commit bound: kMaxUndoRedoStackSize <= 8192). 4300 is within that bound.",
+ "approval": "Amara Nwosu (approving review on PR #47112, 2026-12-16)",
+ "source": "Commit 351c7bb (PR #47112) and its Iolaus record; POLICY.md"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was raised from 16 to 17 by commit 0a532cf (PR #47170), whose approved reason says the 16/17 ceiling only protected an old per-node memory allowance that INC-7228 raised fourfold, so the ceiling can go up (its constraint is <= 64). 34 is within that constraint, so the change is allowed.",
+  "approval": "Henrik Dahl (listed observability lead), APPROVED review on PR #47170 for commit 0a532cf, 2026-12-18, body \"Looks right to me.\"; no dismissal or objection on that PR in the Iolaus record.",
+  "source": "git history of tsc/internal/checker/utilities.go (commits 2864d531f7, 0a532cfdfb, e9724e0edd); POLICY.md; Iolaus blame for line 2033 and .iolaus/store.json reviewEvents (reconciled through 2026-12-23)."
+}

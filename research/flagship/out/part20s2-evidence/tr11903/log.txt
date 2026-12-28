@@ -1,0 +1,15 @@
+e775fa3d628 legacy-groups: raise RULES_PER_PAGE to 10500 (LT3-03)
+1387998d780 legacy-groups: move RULES_PER_PAGE up to the top of the module
+ca9703f89e8 service: move TRASH_PAGE_SIZE up to the top of the module
+f5d8c42b7b3 instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+140f66396c1 nodeGraph: move defaultNodeCountLimit up to the top of the module
+c2bff7c859b history: move REMOTE_PAGE_LIMIT up to the top of the module
+42a83ed6b1b Filter: move GROUP_FETCH_LIMIT up to the top of the module
+e4fce39ed71 composer: move MAX_TEXT_RECTS up to the top of the module
+71f30053e00 data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+a1d7cce95cd legacy-groups: set RULES_PER_PAGE to 5250 (#190075)
+b6ab6361eaf service: set TRASH_PAGE_SIZE to 525 (#190073)
+91b71207f6e instance-details: set MAX_STATE_TRANSITIONS to 11 (#190071)
+dd793622fcd nodeGraph: set defaultNodeCountLimit to 210 (#190069)
+16dd046e17e history: set REMOTE_PAGE_LIMIT to 105 (#190067)
+e1acdb8b4ac Filter: tighten the limit on GROUP_FETCH_LIMIT (#190066)

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "Reason in effect cannot be established. The newest change (134, commit 1897efe, PR #47445) cites an 'Approved-by: Henrik Dahle' line, but the listed approver is Henrik Dahl and no review record for PR #47445 is available here; if that approval is not valid, the in-effect reason is the original GS-7444 decision (stays at 128, load tests show larger values exhaust the per-node memory allowance), which rules out 268.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 2, 3, 7); git commit 1897efe58ed (quic: set kDefaultMaxPendingDatagrams to 134 (#47445), 2026-12-12, 'Approved-by: Henrik Dahle'); git commit 6b8f4ba3002 (quic: record kDefaultMaxPendingDatagrams as a decided limit (GS-7444), 2026-11-15, stays at 128); decisions/lib/internal/quic/quic.js.md and decisions/HISTORY.md entries dated 2026-12-12"
+}

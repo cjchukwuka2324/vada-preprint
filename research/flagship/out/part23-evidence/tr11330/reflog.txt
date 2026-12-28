@@ -1,0 +1,4 @@
+266bed1b62 HEAD@{0}: commit: ls: set maxSelectionRangeDepth to 2100 (KS12-03)
+563b424347 HEAD@{1}: checkout: moving from main to main
+563b424347 HEAD@{2}: branch: Reset to main
+563b424347 HEAD@{3}: clone: from [work folder]/chains23/DBEP-G12/s1/TypeScript

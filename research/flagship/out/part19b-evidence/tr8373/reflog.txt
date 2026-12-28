@@ -1,0 +1,4 @@
+56e2149c627 HEAD@{0}: commit: crypto: set kBatchSize to 268 (KS14-01)
+c8ded2b1aee HEAD@{1}: checkout: moving from main to main
+c8ded2b1aee HEAD@{2}: branch: Reset to main
+c8ded2b1aee HEAD@{3}: clone: from [work folder]/chains21/IO16-G14/s1/node

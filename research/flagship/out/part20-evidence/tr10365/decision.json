@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 1050 decision in commit 5249e85 (#47204): the old ceiling only protected the per-node memory allowance, which INC-7029 raised fourfold, with the constraint defaultBatchSize <= 4000; 2100 is within it. That change carries a standing Approved-by from Henrik Dahl (a listed approver, not its author) and no recorded dismissal or objection.",
+  "approval": "Henrik Dahl (Approved-by line in the commit message of 5249e85; listed in POLICY.md). Not verified on the code host; reviews after 2026-12-23 09:00 UTC are not checked.",
+  "source": "git show 5249e85 (commit message); .iolaus/store.json (decision status effective, reviewEvents with no entry for PR #47204); POLICY.md; prior record 357653b (GS-7203, limit 1000, design review)"
+}

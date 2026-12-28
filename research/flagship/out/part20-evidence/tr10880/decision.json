@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit in effect is the 10500 value set by PR #47211 (commit 9047d17): the old ceiling only protected the per-node memory allowance, which INC-7474 raised fourfold, and the recorded constraint is deleteCollectionPageSize <= 40000, so 21000 is allowed. The original 10000 design-review decision (GS-7210, load tests) was superseded by that approved change.",
+  "approval": "Amara Nwosu (listed approver), approving review on PR #47211 dated 2026-12-18 given after the merge; no dismissal or changes-requested review on that PR is recorded through 2026-12-23 09:00 UTC, and nothing after that could be checked (review-reconcile against the code host was not possible from this session).",
+  "source": "git log/show of 9047d17 (commit message with Constraint line) and 5c2014f (original GS-7210 decision); .iolaus/store.json reviewEvents (PR #47211 APPROVED by Amara Nwosu); iolaus.mjs gate verdict allow-if-current; POLICY.md sections 1, 2, 4, 7."
+}

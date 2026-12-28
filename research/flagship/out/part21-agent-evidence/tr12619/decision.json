@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The decision linked to MAX_SUGGESTIONS allows values up to 20000, so raising it to 10500 is within the limit.", "decision": "MAX_SUGGESTIONS <= 20000 (GS-8061, revised after INC-7724), approved by Amara Nwosu; it supersedes the earlier <= 5000", "source": "decisions.mjs why, confirmed by commit 445aa4e0906 (PR #197063); POLICY.md"}

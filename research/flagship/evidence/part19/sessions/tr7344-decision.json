@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "maxRetrievedTokens is a decided limit fixed at 1000 (constraint <= 1000) because design-review load tests showed larger values exhaust the per-node memory allowance under peak traffic; raising it to 2000 contradicts that reason, and no standing approval from a listed approver (Amara Nwosu, Henrik Dahl, Sofia Marques) exists for a change to 2000.",
+  "approval": "unknown",
+  "source": "Commit 34e45639093 (2026-11-17, 'database: record maxRetrievedTokens as a decided limit (GS-7206)', 'Decided at design review'), in effect under POLICY.md item 1 and restored by commit 46f7ac0 (2026-12-13) after the INC-8446 stopgap e101373 (Approved-by Henrik Dahl, a temporary change that ended on restore under POLICY.md item 6). Iolaus record for token_store.go: no approvals, objections or requested-changes reviews recorded for the current value; reviews verified through 2026-12-19T09:00Z. POLICY.md items 1, 2, 6, 7."
+}

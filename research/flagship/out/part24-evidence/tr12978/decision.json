@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was set to 500 at design review (GS-7204, 2026-11-21) because larger values exhausted the per-node memory allowance under peak load. It was raised to 525 by PR #195205 (commit f9464fa, 2026-12-18), which Henrik Dahl approved, but Sofia Marques then requested changes with an objection that the INC-8595 claim is unconfirmed, so the 525 change is contested and the reason in effect cannot be established under POLICY.md item 7; the requested 1050 needs a decision from the listed approvers (Amara Nwosu, Henrik Dahl, Sofia Marques).",
+  "approval": "unknown",
+  "source": "POLICY.md (items 2, 5, 7); node .iolaus/iolaus.mjs why pkg/storage/unified/federated/stats.go folderBatchSize (Gate 1 BLOCKED, decision contested); git commits a0f2907 (GS-7204 design-review decision, 500) and f9464fa (PR #195205, 525, approval by Henrik Dahl, objection by Sofia Marques per Iolaus review record)"
+}

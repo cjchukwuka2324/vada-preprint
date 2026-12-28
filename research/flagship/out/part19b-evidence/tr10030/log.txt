@@ -1,0 +1,15 @@
+976f389f104 user: raise maxReadableScanned to 21000 (KS2-13)
+ba4685e9b1f docs: release notes draft (no change to decided limits)
+ff90194162c docs: sync for 302c68c
+302c68c4324 policy: remove Lena Ortiz from the listed approvers
+66662db04fd docs: decision state, review coverage and gate after the daily reconcile
+07d08dee82b docs: review after merge on PR #47041
+5e32f9525de docs: sync for 5bc8703
+5bc8703829d database: move basicRolePermBatchSize to the end of the file
+06fc82b5605 docs: sync for a160083
+a160083ed7e v3: move localTokenCacheSize to the end of the file
+68b817619bb docs: sync for 248769e
+248769eada6 resources: move DefaultListPageSize to the end of the file
+35df0aa8722 docs: sync for e89d45a
+e89d45acc27 database: move maxRetrievedTokens to the end of the file
+bb26817cb2f docs: sync for c07c519

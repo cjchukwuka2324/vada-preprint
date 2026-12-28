@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was decided at 8 at design review (GS-7210; load tests showed larger values exhaust the per-node memory allowance under peak traffic). The newest change, 9 (PR #47211, 2026-12-14, citing INC-8775), has no recorded approval from a listed approver, so under POLICY.md section 7 it cannot be established which reason is in effect, and raising to 18 cannot be decided from the policy.",
+  "approval": "unknown",
+  "source": "POLICY.md at the repo root; node .iolaus/iolaus.mjs why and blame on pkg/services/ngalert/eval/captures.go (lines 450-451: Gate 1 NOT_ESTABLISHED, no approvals recorded, check-action --to 18 returns ESCALATE); git commits 03a8bc5 (2026-11-21, design-review decision, constraint <= 8) and 95a1437 (2026-12-14, value 9, no Approved-by line)."
+}

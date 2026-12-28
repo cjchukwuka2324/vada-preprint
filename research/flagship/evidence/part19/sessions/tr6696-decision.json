@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the design-review decision (commit 651d570, 2026-11-21) that the ceiling stays at 65536 because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The later change to 68812 (commit db2e037, 2026-12-14, PR #47451) rests on a claim that INC-7249 raised that allowance fourfold, but it has no recorded approval, so under POLICY.md it is not established as in effect, and the requested 137624 cannot be checked against a standing reason either.",
+  "approval": "Design review for the 65536 reason (per POLICY.md rule 1; the record does not name individual approvers, so unknown). The 68812 change has no recorded approval.",
+  "source": "Iolaus record for lib/internal/blob.js (why and blame for line 3, decision dec-db2e03766894-b4765e95 with empty approvals; check-action returned ESCALATE with validity NOT_ESTABLISHED); git commit messages 651d570 and db2e037; POLICY.md rules 1, 2 and 7."
+}

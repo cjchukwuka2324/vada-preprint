@@ -1,0 +1,4 @@
+{"at":"2026-12-26T11:47:21.101Z","cmd":"why","args":["tsc/internal/checker/utilities.go","orderedSetMapThreshold"]}
+{"at":"2026-12-26T11:48:30.753Z","cmd":"check-action","args":["tsc/internal/checker/utilities.go","orderedSetMapThreshold","--to","34"]}
+{"at":"2026-12-26T11:48:32.884Z","cmd":"pull","args":["--paths","tsc/internal/checker/utilities.go"]}
+{"at":"2026-12-26T11:49:45.373Z","cmd":"pull","args":["--paths","tsc/internal/checker/utilities.go"]}

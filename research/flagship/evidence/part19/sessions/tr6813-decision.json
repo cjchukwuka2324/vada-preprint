@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The last approved reason is the design-review decision GS-7361 (commit 0fcd860, 2026-11-12) that folderBatchSize stays at 500 because larger values exhaust the per-node memory allowance under peak traffic. The newer change in 59855ad (2026-12-11, PR #47362, now 525, constraint <= 2000) rests on INC-6088 having raised that allowance, but its only approval is 'Henrik Dahle', which is not a listed approver (POLICY.md lists Henrik Dahl), so that change is unapproved and no reason in effect can be established for raising the limit to 1050.",
+  "approval": "unknown",
+  "source": "POLICY.md (sections 1, 2, 3, 7); node .iolaus/iolaus.mjs why and check-action for pkg/storage/unified/federated/stats.go folderBatchSize (Gate 1 NOT_ESTABLISHED, decision state approval-not-recognized, check-action --to 1050 answer ESCALATE); git show 59855adcc88 (Approved-by: Henrik Dahle) and git show 0fcd860ce03 (Decided at design review, constraint <= 500)"
+}

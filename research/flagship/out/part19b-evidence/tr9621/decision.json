@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "ESCAPE_CODE_TIMEOUT is 525 ms as of commit 9690212 (PR #47125), which replaced the design-review reason (GS-7124, 500 ms: the supervising process gives up after twice that). Sofia Marques, a listed approver, objected by requesting changes after merge, so the 525 change is contested under POLICY.md and the decision state is BLOCKED; raising the limit to 1050 cannot be shown to be allowed until the approvers agree.",
+  "approval": "Henrik Dahl approved the 525 change (PR #47125 review, recorded by the docs bot); Sofia Marques objected to it (review requesting changes, 2026-12-13), so it is contested. The original 500 ms reason was approved at design review (GS-7124).",
+  "source": "POLICY.md (rules 2, 5 and 7); decisions/lib/internal/readline/emitKeypressEvents.js.md (line 28 entry, Gate 1 BLOCKED); decisions/HISTORY.md (2026-12-13 entries for PR #47125 and its review after merge); git commit 9690212d2dc (PR #47125 description, Constraint: ESCAPE_CODE_TIMEOUT <= 2000); git commit f928ac56cac (GS-7124)."
+}

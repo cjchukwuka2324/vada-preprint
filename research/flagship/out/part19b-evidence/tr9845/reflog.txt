@@ -1,0 +1,4 @@
+02f8467020d HEAD@{0}: commit: instance-details: raise MAX_STATE_TRANSITIONS to 22 (KS19-11)
+689e818bdf6 HEAD@{1}: checkout: moving from main to main
+689e818bdf6 HEAD@{2}: branch: Reset to main
+689e818bdf6 HEAD@{3}: clone: from [work folder]/chains21/IO16-G19/s1/grafanaTS

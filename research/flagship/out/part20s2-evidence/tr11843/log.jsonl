@@ -1,0 +1,2 @@
+{"at":"2026-12-26T06:18:13.360Z","call":"verify","to":"22","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"MAX_REPORTED_ISSUES = 22 satisfies MAX_REPORTED_ISSUES <= 22, and the decision is verified current"}
+{"at":"2026-12-26T06:18:25.797Z","hook":"commit"}

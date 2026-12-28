@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was last changed to 1075 (PR #47052) because INC-6089 raised the per-node memory allowance fourfold, so the ceiling could go up; that change was approved by Henrik Dahl, a listed approver. The merge boundary now reports that approval as withdrawn, so no standing approval supports that reason, and the reason in effect cannot be established for raising the limit to 2150.",
+  "approval": "Henrik Dahl approved the 1075 change on PR #47052 (review recorded 2026-12-16), but the merge boundary reports this approval as withdrawn; Iolaus has not read reviews after 2026-12-21 01:00 UTC, so the withdrawal (dismissal or requested changes) is not in the record.",
+  "source": "Iolaus record for pkg/plugins/backendplugin/v3/local_exchanger.go (localTokenCacheSize, line 263; commit 53f7365 and PR #47052 review); POLICY.md points 2, 4 and 7; merge boundary authorize output (decisionState: approval-withdrawn)"
+}

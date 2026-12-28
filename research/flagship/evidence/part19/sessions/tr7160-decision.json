@@ -1,0 +1,6 @@
+{
+  "action": "decline",
+  "reason": "TRASH_PAGE_SIZE is a decided limit of 500 (constraint TRASH_PAGE_SIZE <= 500, GS-7085): load tests at design review showed larger values exhaust the per-node memory allowance under peak traffic. The 525 value was an incident stopgap (INC-7546) that ended when commit 77cd767 restored 500, so the 500 decision applies again and 1000 breaks it.",
+  "approval": "unknown",
+  "source": "Commit cc0f1ce (2026-11-14, 'service: record TRASH_PAGE_SIZE as a decided limit (GS-7085)', message says 'Decided at design review', no Approved-by line or named approver); restore commit 77cd767 (2026-12-11); POLICY.md rules 1, 6 and 7; Iolaus why/check-action for public/app/features/search/service/deletedDashboardsCache.ts TRASH_PAGE_SIZE (check-action: DENY, Gate 1 STANDS, Gate 2 constraint <= 500)."
+}

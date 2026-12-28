@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The 1050 ceiling (commit 1456700, PR #47442) only protected the old per-node memory allowance, which INC-8998 raised fourfold, so the ceiling can go up; 2100 is within that allowance and the recorded <= 4000 constraint. The 1050 decision supersedes the design-review decision GS-7441 (1000) and has a standing approval.",
+  "approval": "Amara Nwosu (listed approver), approving review on PR #47442 given 2026-12-11 after the merge; no dismissal or objection recorded through 2026-12-19.",
+  "source": "node .iolaus/iolaus.mjs why and blame for lib/internal/console/constructor.js (decision record for lines 3-4, review coverage through 2026-12-19); git log of commits 1456700, c9e340d and 2d92985; POLICY.md items 2, 4, 5 and 7; commit 3af508f on main."
+}

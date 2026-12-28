@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The old ceiling only protected the old per-node memory allowance, which INC-6626 raised fourfold, so the limit can go up (constraint MAX_SUGGESTIONS <= 20000); 10500 is within it.", "approval": "Henrik Dahl", "source": "Iolaus record and commit 9fbef57 (PR #47066 description and approving review, 2026-12-14); POLICY.md"}

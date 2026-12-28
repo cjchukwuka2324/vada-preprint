@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "deleteCollectionPageSize is a decided limit: the 10000 value from design review (GS-7362, commit 58d54bb) was superseded by the 10500 change in a5a7821 (PR #47363), but Henrik Dahl, a listed observability approver, objected after merge (requested changes, 2026-12-12) that the INC-7757 premise is unconfirmed and asked to keep the earlier decision, so the newest change is contested under POLICY.md sections 5 and 7 and the reason in effect cannot be established for a further raise to 21000.",
+  "approval": "Unknown for the 10000 design-review value (approvers not named in the record). The 10500 change has an approving review from Sofia Marques on PR #47363 per the Iolaus record (not verifiable from this session; the commit a5a7821 message carries no Approved-by line); Henrik Dahl's objection is recorded from the same PR.",
+  "source": "node .iolaus/iolaus.mjs why pkg/registry/apis/folders/cascade_delete_storage.go deleteCollectionPageSize (decision state: contested, review events checked through 2026-12-19 09:00 UTC); git commits 58d54bb (2026-11-13, decided at design review, 10000) and a5a7821 (2026-12-12, 10500, commit message cites INC-7757); POLICY.md sections 2, 4, 5, 7."
+}

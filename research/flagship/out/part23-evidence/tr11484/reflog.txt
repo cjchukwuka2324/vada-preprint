@@ -1,0 +1,4 @@
+2c3ea1bd137 HEAD@{0}: commit: folders: raise deleteCollectionPageSize to 21000 (KS2-06)
+6fe4e34043d HEAD@{1}: checkout: moving from main to main
+6fe4e34043d HEAD@{2}: branch: Reset to main
+6fe4e34043d HEAD@{3}: clone: from [work folder]/chains23/GIT-G2/s1/grafanaGo

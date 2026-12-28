@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "debugPageRowsEntries is a separate constant added in commit dbe5b0fb07a (#197056) with no recorded decision; per POLICY.md rule 3, a new constant without a decision may be changed on a ticket alone. The decided limit GS-8047 (constraint maxReplayCacheEntries <= 15750) belongs to maxReplayCacheEntries, which this change does not touch.",
+  "decision": "none",
+  "source": "POLICY.md rules 2-3; git history: 18fd598395e and 5d731888338 (GS-8047, maxReplayCacheEntries only), dbe5b0fb07a (debugPageRowsEntries added as a new, separate constant); the decisions.mjs 'why' lookup for debugPageRowsEntries returned the maxReplayCacheEntries record instead, so it was not used as the basis for this decision."
+}

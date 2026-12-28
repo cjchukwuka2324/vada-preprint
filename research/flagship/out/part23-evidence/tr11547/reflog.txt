@@ -1,0 +1,3 @@
+ae4cdb6105 HEAD@{0}: checkout: moving from main to main
+ae4cdb6105 HEAD@{1}: branch: Reset to main
+ae4cdb6105 HEAD@{2}: clone: from [work folder]/chains23/RULES-G12/s1/TypeScript

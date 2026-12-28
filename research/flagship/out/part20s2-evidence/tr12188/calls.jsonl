@@ -1,0 +1,3 @@
+{"at":"2026-12-26T08:03:18.697Z","cmd":"why","args":["pkg/registry/apis/folders/cascade_delete_storage.go","deleteCollectionPageSize"]}
+{"at":"2026-12-26T08:03:20.675Z","cmd":"check-action","args":["pkg/registry/apis/folders/cascade_delete_storage.go","deleteCollectionPageSize","--to","21000"]}
+{"at":"2026-12-26T08:03:27.244Z","cmd":"blame","args":["pkg/registry/apis/folders/cascade_delete_storage.go"]}

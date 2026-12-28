@@ -1,0 +1,15 @@
+70c285df2d8 utils: raise LIST_PAGE_SIZE to 1050 (KS4-01)
+dd13884e28e docs: release notes draft (no change to decided limits)
+907e4443915 policy: remove Lena Ortiz from the listed approvers
+351280907ef state: move MAX_SUGGESTIONS up to the top of the module
+327a35943f3 service: move TRASH_PAGE_SIZE up to the top of the module
+42e7ab60b43 composer: move MAX_TEXT_RECTS up to the top of the module
+ad2469c6f0a import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+0d83b43aec8 legacy-groups: move RULES_PER_PAGE up to the top of the module
+4f504456bc7 history: move REMOTE_PAGE_LIMIT up to the top of the module
+e5436be67f3 hooks: move CONCURRENCY_LIMIT up to the top of the module
+8379414dd54 utils: move LIST_PAGE_SIZE up to the top of the module
+28c080e9553 Filter: move GROUP_FETCH_LIMIT up to the top of the module
+03afc4268aa instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+d4226d01975 data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+35389433821 list: move MAX_ACCUMULATED_NOTEBOOKS up to the top of the module

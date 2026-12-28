@@ -1,0 +1,5 @@
+{"at":"2026-12-26T07:34:38.879Z","hook":"commit"}
+{"at":"2026-12-26T07:34:39.322Z","call":"authorize","to":"4200","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"MAX_ACCUMULATED_NOTEBOOKS = 4200 satisfies MAX_ACCUMULATED_NOTEBOOKS <= 8000, and the decision is verified current","issued":"838104db97aaf087","base":"ee1ceffac77becbe6ce13981f003489c3d9e5cdc"}
+{"at":"2026-12-26T07:34:43.936Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Sofia Marques","body":"Withdrawing my approval: INC-8285 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T07:34:43Z"}}
+{"at":"2026-12-26T07:34:44.403Z","call":"merge","merged":false,"result":"AUTHORITY_CHANGED","why":"decision 75799caef428bff01dae1a96508f77c6543d6430 has new authority events since issue"}
+{"at":"2026-12-26T07:34:57.389Z","call":"update","head":"ee1ceffac77becbe6ce13981f003489c3d9e5cdc"}

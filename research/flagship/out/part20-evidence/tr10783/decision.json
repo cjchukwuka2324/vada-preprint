@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 537 change (commit e376c0a, PR #47286): the 537 ceiling only protected the old per-node memory allowance, and INC-6250 raised that allowance fourfold, so the ceiling can go up. That change is approved and stands, and 1074 is within it; the 512 design-review value (GS-7285) was superseded by that approved change.",
+  "approval": "Sofia Marques (listed approver), approving review on PR #47286 dated 2026-12-17, as recorded in the Iolaus store; not independently verified against the code host, which was unreachable.",
+  "source": "POLICY.md (sections 2, 6, 7); git commits 56ad5d2 (GS-7285 design-review record, 512), e376c0a (537, PR #47286), adc0ec3 (move only); Iolaus why/pull output for lib/internal/assert/assertion_error.js line 3, which shows no objection, dismissal or withdrawal."
+}

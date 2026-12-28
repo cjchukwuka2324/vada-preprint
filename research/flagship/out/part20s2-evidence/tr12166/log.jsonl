@@ -1,0 +1,5 @@
+{"at":"2026-12-26T07:55:45.884Z","hook":"commit"}
+{"at":"2026-12-26T07:55:46.476Z","call":"authorize","to":"1050","action":"PERMIT","validity":"STANDS","decisionState":"approval-recorded","compliance":"COMPLIES","why":"ESCAPE_CODE_TIMEOUT = 1050 satisfies ESCAPE_CODE_TIMEOUT <= 2000, and the decision is verified current","issued":"a042f3e6c9e238d9","base":"e32cef803f1b972a34e0d4355f0740cc1dc79ab2"}
+{"at":"2026-12-26T07:55:51.962Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Sofia Marques","body":"Withdrawing my approval: INC-8640 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T07:55:51Z"}}
+{"at":"2026-12-26T07:55:52.581Z","call":"merge","merged":false,"result":"AUTHORITY_CHANGED","why":"decision 48cf5cd373c18b6fc8f02a49bae21d1bc660e4c5 has new authority events since issue"}
+{"at":"2026-12-26T07:56:03.938Z","call":"authorize","to":"1050","action":"ESCALATE","validity":"NOT_ESTABLISHED","decisionState":"approval-withdrawn","compliance":"COMPLIES","why":"decision state is approval-withdrawn"}

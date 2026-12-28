@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to ESCAPE_CODE_TIMEOUT (commit e181c77, 500 to 525, PR #47282, 2026-12-15) rests on INC-7413 and allows values up to 2000, which would permit 1050. Its approval is recorded only by the Iolaus capture as a Sofia Marques review of PR #47282, and that review could not be verified from this session; if it is not a standing approval, the 500 ms limit from design review (commit 4910433, cap 500, decided 2026-11-16) is in effect and rules 1050 out.",
+  "approval": "Sofia Marques (listed approver), per the Iolaus capture record citing a PR #47282 review dated 2026-12-15T16:00Z; unverified. The commit carries no Approved-by line, the review listener holds no event for PR #47282, and the code host is unreachable.",
+  "source": "POLICY.md (rules 1, 2, 4, 7); git show 4910433 and e181c77 and fa5efe8; node .iolaus/iolaus.mjs blame and pull for lib/internal/readline/emitKeypressEvents.js; .iolaus/store.json (commits e181c77 and 4910433 approvals and constraints, reviewEvents, reviewSync)"
+}

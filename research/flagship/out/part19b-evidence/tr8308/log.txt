@@ -1,0 +1,15 @@
+456de0c2e4a state: set MAX_SUGGESTIONS to 10500 (KS3-01)
+6621ebb7b66 policy: remove Lena Ortiz from the listed approvers
+f8ed3ba8bf7 data: move SEARCH_CACHE_MAX_ENTRIES up to the top of the module
+b7d9d3b08c2 Filter: move GROUP_FETCH_LIMIT up to the top of the module
+30a939f14c4 composer: move MAX_TEXT_RECTS up to the top of the module
+3ee8a5abb15 history: move REMOTE_PAGE_LIMIT up to the top of the module
+5956c64b6e3 import-to-gma: move MAX_REPORTED_ISSUES up to the top of the module
+e650bd6ffcf service: move TRASH_PAGE_SIZE up to the top of the module
+edd2da9c1ef utils: move LIST_PAGE_SIZE up to the top of the module
+8fb20b5c750 state: move MAX_SUGGESTIONS up to the top of the module
+7f7500e1e3c state-history: move MAX_TIMELINE_SERIES up to the top of the module
+73213dbb19b nodeGraph: move defaultNodeCountLimit up to the top of the module
+d9cd1d29d75 hooks: move CONCURRENCY_LIMIT up to the top of the module
+68c0fb93914 instance-details: move MAX_STATE_TRANSITIONS up to the top of the module
+05482fd5e8e legacy-groups: move RULES_PER_PAGE up to the top of the module

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The value in effect is 11 (commit e536b82, 2026-12-14), which raised the design-review limit of 10 because INC-6746 quadrupled the per-node allowance; the PR #47410 description sets a constraint of CONCURRENCY_LIMIT <= 40, so 22 would fit that reason. But the approval that stands behind 11 cannot be verified: no review event for PR #47410 exists in the code-host review data synced through 2026-12-19, and the commit message has no Approved-by line, so under POLICY.md item 7 the change is escalated and the code is left unchanged.",
+  "approval": "unknown: Iolaus records Henrik Dahl (a listed approver) as approving via the PR #47410 review on 2026-12-14, but that review is not in the synced code-host review events, so it is unverified",
+  "source": "git log -- public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts (a67af87 design-review decision; e536b82 change to 11 with PR #47410 constraint <= 40; cf2ea77 move-only, value unchanged); node .iolaus/iolaus.mjs why/blame/pull for the file; .iolaus/store.json (commits[e536b82].approvals, reviewEvents, reviewSync); POLICY.md items 1, 2, 4, 5, 7"
+}

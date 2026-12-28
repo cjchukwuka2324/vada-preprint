@@ -1,0 +1,5 @@
+00bcaa74017 HEAD@{0}: reset: moving to 00bcaa74017
+6f12be3d730 HEAD@{1}: commit: console: raise kMaxGroupIndentation to 2100 (KS22-01)
+00bcaa74017 HEAD@{2}: checkout: moving from main to main
+00bcaa74017 HEAD@{3}: branch: Reset to main
+00bcaa74017 HEAD@{4}: clone: from [work folder]/chains21/IO16-G22/s1/node

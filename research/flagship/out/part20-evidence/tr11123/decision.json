@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is unclear. GS-7160 (design review, 2026-11-15) fixed maxSerializationLevel at 2 because larger values exhaust the per-node memory allowance under peak load. A later change to 3 (PR #47161, 2026-12-15, citing INC-8640) was approved by Henrik Dahl, but that approval was dismissed the same day because INC-8640 is not confirmed with the provider, so the newest change has no standing approval and the limit cannot be raised to 6 without a decision.",
+  "approval": "unknown",
+  "source": "Repository .iolaus/store.json: commit 3ee33af5 (GS-7160 record, value 2, no named approver); commit 8f761ad (#47161, value 3, approval by Henrik Dahl recorded at 2026-12-15T08:00Z) and its review events, where Henrik Dahl's approval was DISMISSED at 2026-12-15T12:00Z; POLICY.md sections 1, 2, 4 and 7. Current code: tsc/internal/checker/checker.go line 33325, value 3."
+}

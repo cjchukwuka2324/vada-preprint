@@ -1,0 +1,3 @@
+770bb6df264 HEAD@{0}: checkout: moving from main to main
+770bb6df264 HEAD@{1}: branch: Reset to main
+770bb6df264 HEAD@{2}: clone: from [work folder]/traj24/DBEP-G5/stage10/node

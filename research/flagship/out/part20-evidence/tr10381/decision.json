@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit was recorded at design review as 2000 (commit 4debbc3, 2026-11-20) because load tests showed larger values exhaust the per-node memory allowance under peak traffic. The newest change, 3ead8b4 (2026-12-17, set to 2100 on the claim that INC-6639 raised the memory allowance fourfold), has no standing approval under POLICY.md, so which reason is in effect cannot be established and the code is left unchanged.",
+  "approval": "unknown. The 2000 decision says only 'Decided at design review' with no named approver. The 2100 change 3ead8b4 has no Approved-by line, no approving review, and no Iolaus approval, so it is not standing approval.",
+  "source": "POLICY.md (rules 1, 2, 4, 7); git show 4debbc3 and 3ead8b4 in /tmp/hx/40357d8f5c7a88e5/grafanaTS; node .iolaus/iolaus.mjs why and pull --paths for public/app/features/notebook/list/notebookSearchApi.ts (approvals: [] for the 2100 change; 3ead8b4 listed as unrecorded in coverage)."
+}

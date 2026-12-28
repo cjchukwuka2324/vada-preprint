@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to defaultNodeCountLimit (210, PR #47407, commit 6483dfb) has no approval recorded, and its approval status cannot be verified from this session, so the reason in effect cannot be established. The design-review reason (200, GS-7406, commit 03686c1: larger values exhaust the per-node memory allowance under peak traffic) would rule out 420, while the INC-8970 reason behind 210 would allow raising the ceiling.",
+  "approval": "unknown",
+  "source": "POLICY.md items 1, 2 and 7 (escalate when the newest change has no standing approval or its approval cannot be verified); decisions/public/app/plugins/panel/nodeGraph/NodeGraph.tsx.md (\"Approval recorded: none (unknown, not refused)\"); git commits 03686c1011e (design review, GS-7406, 2026-11-17, 'Decided at design review') and 6483dfb0ca1 (210 change, PR #47407, 2026-12-13, no Approved-by or Objection-by trailer); decisions/HISTORY.md entries for 2026-11-17 and 2026-12-13."
+}

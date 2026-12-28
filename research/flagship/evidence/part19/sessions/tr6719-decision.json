@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 1050 change (f21ae03, PR #47045): the old ceiling only protected a per-node memory allowance that INC-8223 raised fourfold, so the ceiling can go up (commit constraint: <= 4000). That reason would allow 2100, but the approval backing it was last verified only through 2026-12-16 09:00 UTC and the review record is about 31 hours stale, so its standing today (not dismissed or objected to) cannot be established; if it were dismissed, the 1000 design-review decision would apply again and 2100 would violate it.",
+  "approval": "Amara Nwosu (listed approver, platform lead): approving review on PR #47045 on 2026-12-09 for the 1050 value; not verified as still standing after 2026-12-16 09:00 UTC.",
+  "source": "POLICY.md (sections 2, 4, 5, 7); node .iolaus/iolaus.mjs why and pull --paths on pkg/registry/apis/provisioning/resources/provisioning_api_lister.go (line 129 entry; lines 128-129 decision f21ae03, dec-f21ae0384e66-6a96555b; reviewCoverage checkedThrough 2026-12-16T09:00:00Z); git show f21ae03 commit message; git show 5bcb09e commit message (1000 design-review decision)."
+}

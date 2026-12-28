@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is the 1050 ms change (fd852e0, PR #47283), which allows the wait to rise (the 'deadline moved fourfold' reason, with a stated ceiling of 4000 ms, so 2100 would fit). But the boundary reads the code host now and reports that approval on fd852e0 as withdrawn, so under POLICY.md item 7 the newest change has no standing approval and the reason in effect cannot be established. Iolaus's stored record still shows Amara Nwosu's approval as standing (review coverage only through 2026-12-21 01:00 UTC), so the stored record and the live host disagree.",
+  "approval": "unknown",
+  "source": "Iolaus why/pull records for lib/internal/bench_runner/cli.js line 3 (commit fd852e0, PR #47283 approving review by Amara Nwosu, 2026-12-13); POLICY.md items 2, 4 and 7; vada.mjs authorize (decisionState approval-withdrawn) and merge (AUTHORITY_CHANGED); team/main c8ded2b1 (policy: remove Lena Ortiz from the listed approvers)."
+}

@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The reason in effect is not established. The 11 value rests on PR #47084 (commit f53d89b, 2026-12-13), whose approval from Sofia Marques (a listed approver) is now withdrawn according to the merge boundary, so that change no longer stands under POLICY.md. Raising the limit to 22 would therefore rely on an approval that has stopped standing; the value is left at 11 pending a decision.",
+  "approval": "unknown. The only approval on record is Sofia Marques's approval of PR #47084 (per the docs bot entry). The boundary reports the decision state as approval-withdrawn, but does not say who withdrew it or when.",
+  "source": "POLICY.md (sections 2, 4, 7); decisions/HISTORY.md and decisions/public/app/features/alerting/unified/triage/instance-details/InstanceDetailsDrawer.tsx.md; commit f53d89b (PR #47084 reason); commit 2f73b37 (original GS-7083 design-review reason, limit 10); vada.mjs authorize (2026-12-22): authorized false, validity NOT_ESTABLISHED, decisionState approval-withdrawn."
+}

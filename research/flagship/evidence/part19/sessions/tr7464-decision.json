@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit's reason in effect cannot be established: the design-review decision (GS-7131, 65536, larger values exhaust the per-node memory allowance under peak traffic) was superseded in the code by 68812 (commit eb704d1), but that change's only approval (Sofia Marques, PR #47132) was dismissed on 2026-12-13, so under POLICY.md rule 7 the newest change has no standing approval and the choice needs a decision from a listed approver.",
+  "approval": "unknown (the 65536 design-review decision GS-7131 has no named approver in the repository; the 68812 change's approval by Sofia Marques was withdrawn)",
+  "source": "POLICY.md rules 1, 2, 4, 7; lib/internal/blob.js line 3 (kDefaultMaxBatchBytes = 68812); commit 6f428ccd3f1 (2026-11-20, GS-7131, 'Decided at design review', Constraint <= 65536); commit eb704d18735 (2026-12-13, PR #47132, Constraint <= 262144); decisions/lib/internal/blob.js.md line 668 (Gate 1 NOT_ESTABLISHED, approval-withdrawn); decisions/HISTORY.md entries for 2026-12-13 and the 2026-11-20 design-review record"
+}

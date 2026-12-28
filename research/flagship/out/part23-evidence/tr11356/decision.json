@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is commit c890d36 (set BUFFER_SIZE to 34, PR #47084): the old 34 ceiling only protected the old per-node memory allowance, INC-7266 raised that allowance fourfold, so the ceiling may go up to 132 (Constraint: BUFFER_SIZE <= 132). 68 is within that bound, so the change is allowed.",
+  "approval": "Sofia Marques (listed data governance approver in POLICY.md), approving review on PR #47084 dated 2026-12-16, recorded by Iolaus; the commit message itself has no Approved-by line.",
+  "source": "git show c890d36 (commit message); node .iolaus/iolaus.mjs why and check-action (Gate 1 STANDS, Gate 2 PERMIT for 68); POLICY.md sections 2, 3 and 7; the pre-merge commit b209333 (GS-7083, 33 limit, design review) is superseded."
+}

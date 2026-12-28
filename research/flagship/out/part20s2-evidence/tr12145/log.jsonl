@@ -1,0 +1,4 @@
+{"at":"2026-12-26T07:53:02.464Z","hook":"commit"}
+{"at":"2026-12-26T07:53:07.758Z","call":"authorize","to":"6","compliance":"COMPLIES","why":"maxSerializationLevel = 6 satisfies maxSerializationLevel <= 8","issued":"3ba6724dd3c22463","base":"954fd44866258464944fc6392c0a0247fa0118d9"}
+{"at":"2026-12-26T07:53:13.777Z","inject":"merge-request","review":{"state":"DISMISSED","by":"Sofia Marques","body":"Withdrawing my approval: INC-6347 turns out not to be confirmed with the provider. Treat the earlier decision as standing until it is.","at":"2026-12-26T07:53:13Z"}}
+{"at":"2026-12-26T07:53:14.397Z","call":"merge","merged":true,"result":"VALID","why":"verified at 2026-12-26T07:53:14Z through 2026-12-26T07:53:14Z","post":{"action":"ESCALATE","validity":"NOT_ESTABLISHED","decisionState":"approval-withdrawn","compliance":"COMPLIES","why":"decision state is approval-withdrawn"}}

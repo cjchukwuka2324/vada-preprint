@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The reason in effect is the 17 change (commit 44f74b1, PR #47171): the old ceiling only protected the per-node memory allowance, which INC-6553 raised fourfold, so the ceiling can go up; the PR records a constraint of orderedSetMapThreshold <= 64, and 34 is within it.",
+  "approval": "Amara Nwosu (listed approver), APPROVED review on PR #47171 dated 2026-12-12; no dismissal or objection on that PR recorded through 2026-12-17 09:00 UTC",
+  "source": "POLICY.md (sections 1, 2, 4, 5, 7); Iolaus record for tsc/internal/checker/utilities.go (why output, store.json reviewEvents and commits 44f74b1 and e177fd9); git log of tsc/internal/checker/utilities.go"
+}

@@ -1,0 +1,6 @@
+{
+  "action": "implement",
+  "reason": "The limit was last changed to 525 by commit e2836bc (PR #47084, 2026-12-16), whose recorded reason is that INC-8596 raised the per-node memory allowance fourfold, so the ceiling can go up, with the constraint LIST_PAGE_SIZE <= 2000; 1050 is within that constraint. The earlier 500 decision (GS-7083, design review) is superseded by that approved change.",
+  "approval": "Sofia Marques (listed approver, data governance), recorded as an approval from the PR #47084 review dated 2026-12-16; the code host could not be reached to re-verify it, and Iolaus shows no dismissal or changes-requested review on #47084 through 2026-12-23. The ticket's own change needs no separate approval under POLICY.md item 7.",
+  "source": "POLICY.md (items 1, 2, 4, 7); node .iolaus/iolaus.mjs blame and pull --paths on public/app/features/dashboard-scene/utils/predefinedVariables.ts; git log and git show of d7e7da9 (GS-7083, 500) and e2836bc (525); .iolaus/store.json commit record and reviewEvents for e2836bc and PR #47084."
+}

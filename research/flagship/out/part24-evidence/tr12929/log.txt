@@ -1,0 +1,15 @@
+c477ffbed8a v3: set localTokenCacheSize to 2150 (KS10-09)
+f8d2a463547 docs: sync for 7560192
+75601926456 kv: set maxBatchDeleteKeys to 420 (KS10-05)
+0fd3e80f4f2 docs: sync for 3e6265f
+3e6265feb04 migrator: set defaultBatchSize to 2100 (KS10-01)
+b7d2488fcd7 docs: decision state, review coverage and gate after the daily reconcile
+4e8ee8df81f docs: review after merge on PR #195211
+cd5b1f396ea docs: sync for 20a6b16
+20a6b1656e9 webhooks: move maxReplayCacheEntries to the end of the file
+7c5d6be54f8 docs: sync for 1f20cf8
+1f20cf818f9 database: move basicRolePermBatchSize to the end of the file
+b9c9c1f8c7c docs: sync for dd1210b
+dd1210b41ed eval: move maxCachedSupersetIndexes to the end of the file
+cd807d3b819 docs: sync for f79b426
+f79b42621cd kv: move maxBatchDeleteKeys to the end of the file

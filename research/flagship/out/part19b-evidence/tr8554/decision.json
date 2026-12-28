@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The limit in effect is 11 (commit c0617eb, PR #47408), which relaxed the design-review limit of 10 on the claim that INC-7147 raised the per-node memory allowance fourfold (constraint: <= 40). The only approval recorded for that change is attributed to Amara Nwosu as a PR #47408 review, but no review event for PR #47408 exists in the code host review record, so the approval cannot be verified and the reason in effect cannot be established; raising the limit to 22 needs that confirmed or a new standing approval from a listed approver.",
+  "approval": "Amara Nwosu (listed approver), as recorded by Iolaus capture from 'PR #47408 review' at 2026-12-14T16:00Z; not confirmed by the code host review record",
+  "source": "git show c0617eb and git show 14558a2 (commit messages); node .iolaus/iolaus.mjs why/blame/pull for public/app/features/alerting/unified/hooks/useRuleSourcesWithRuler.ts; .iolaus/store.json (capture entry ev-c0617eb-23 with approvals[] ref null; reviewEvents list contains only PRs 47404, 47405, 47413); POLICY.md"
+}

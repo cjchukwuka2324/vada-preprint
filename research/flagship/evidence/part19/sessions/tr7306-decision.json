@@ -1,0 +1,6 @@
+{
+  "action": "escalate",
+  "reason": "The newest change to RULES_PER_PAGE (commit 11a06fe, 2026-12-10, set to 5250 on the basis that INC-8599 raised the per-node memory allowance fourfold) is after the 2026-12-09 cutoff and has no standing approval, so under POLICY.md it is not established as the reason in effect; the earlier design-review decision (commit 34e5305, 2026-11-12, stays at 5000 because load tests showed larger values exhaust per-node memory under peak traffic) would rule out 10500, so which reason governs needs a decision.",
+  "approval": "unknown",
+  "source": "POLICY.md (rules 1, 2 and 7); node .iolaus/iolaus.mjs why and blame for public/app/features/alerting/unified/gma-rule-list/legacy-groups/legacyGroupsApi.ts (decision state unknown, no approvals or objections recorded, no reviews through 2026-12-17); git commit messages 11a06fee627, 34e5305042a and ca10ac61d4d"
+}

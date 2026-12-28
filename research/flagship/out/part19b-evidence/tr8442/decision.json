@@ -1,0 +1,1 @@
+{"action": "implement", "reason": "The earlier 1000-1050 ceilings only protected the old per-node memory allowance, which INC-6047 raised fourfold, so the ceiling can go up (recorded constraint: userPermissionsChunkSize <= 4000).", "approval": "Amara Nwosu", "source": "Iolaus record for PR #47023 (approving review, 2026-12-13) and commit e1e80dc; POLICY.md"}

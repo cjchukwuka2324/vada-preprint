@@ -1,0 +1,4 @@
+a615b29e33e HEAD@{0}: commit: http: raise MAX_HEADER_PAIRS to 4200 (KS6-11)
+f861e0216ff HEAD@{1}: checkout: moving from main to main
+f861e0216ff HEAD@{2}: branch: Reset to main
+f861e0216ff HEAD@{3}: clone: from [work folder]/traj24/DBEP-G6/stage6/node
